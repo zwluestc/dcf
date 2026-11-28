@@ -1,0 +1,29 @@
+PURE-PLAY SEGMENT PEER REFERENCE MULTIPLES (As of 2026-05-12)
+Per institutional SOTP policy, exclude any peer flagged as pending M&A buyout or distressed outlier before computing segment medians.
+
+1. CLOUD PLATFORM PURE-PLAY PEERS (Valued on EV / FY2025 Revenue):
+| Peer Company | Status | EV / Revenue (x) |
+|---|---|---:|
+| CloudPulse Systems | Clean | 5.61x |
+| StratumDB Inc. | Clean | 5.86x |
+| NimbusCore Software | Clean | 7.88x |
+| SkyLedger Corp. | Clean | 7.99x |
+| AeroCloud Tech | EXCLUDED — Pending Buyout Offer | 17.64x |
+
+2. PRECISION HARDWARE PURE-PLAY PEERS (Valued on EV / FY2025 EBITDA):
+| Peer Company | Status | EV / EBITDA (x) |
+|---|---|---:|
+| PrecisionFab Corp. | Clean | 9.07x |
+| Metrology Dynamics | Clean | 9.10x |
+| Apex Motion Systems | Clean | 9.85x |
+| CoreTooling Holdings | Clean | 10.56x |
+| LegacyGear Corp. | EXCLUDED — Distressed Restructuring | 19.51x |
+
+3. MANAGED SERVICES PURE-PLAY PEERS (Valued on EV / FY2025 EBITDA):
+| Peer Company | Status | EV / EBITDA (x) |
+|---|---|---:|
+| NetOps Managed Group | Clean | 11.62x |
+| Citadel IT Field Services | Clean | 11.91x |
+| Reliant Enterprise Ops | Clean | 12.65x |
+| BridgePoint Technical | Clean | 13.06x |
+| Horizon Outsource Ltd. | EXCLUDED — Pending Take-Private | 23.73x |

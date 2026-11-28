@@ -1,0 +1,21 @@
+PEER COMPANY FINANCIAL EXTRACT — Brampton Precision plc (P5)
+Sector: Supply Chain Software & Telemetry | Fiscal Year End: Dec 31 | Reporting & Trading Currency: USD
+
+FORM 8-K MATERIAL EVENT NOTICE (2026-06-10):
+Brampton Precision plc entered into a definitive binding all-cash merger agreement with a private equity sponsor. Trading share price reflects deal-arbitrage spread rather than standalone fundamentals (Pending binding all-cash buyout announced 2026-06-10 (deal arb distorted)).
+
+
+ANNUAL & INTERIM FILINGS EXTRACT (USD in millions):
+Fiscal Year End: Dec 31 | Annual Reference: FY2025 | Latest Interim Stub: 6M ended Jun 30
+| Line Item (USD millions) | FY2025 | Prior-Year 6M ended Jun 30 | Current-Year 6M ended Jun 30 |
+|---|---:|---:|---:|
+| Revenue | 1141.9 | 548.1 | 626.7 |
+| Clean EBITDA | 91.1 | 42.8 | 48.5 |
+
+LATEST BALANCE SHEET & MARKET DATA AS OF 2026-07-31 (USD in millions, except per-share):
+- Fully Diluted Shares Outstanding: 54.32 million
+- Closing Share Price on 2026-07-31: USD 42.64
+- Total Funded Debt: USD 225.8 million
+- ASC 842 Lease Liabilities: USD 52.0 million
+- Unrestricted Cash & Equivalents: USD 58.6 million
+- Restricted Cash (Excluded from Cash Deduction): USD 26.1 million

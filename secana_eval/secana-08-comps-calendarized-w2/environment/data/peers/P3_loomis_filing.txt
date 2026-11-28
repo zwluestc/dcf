@@ -1,0 +1,20 @@
+PEER COMPANY FINANCIAL EXTRACT — Loomis Cloud Corp. (P3)
+Sector: Test & Measurement Instrumentation | Fiscal Year End: Jan 31 | Reporting & Trading Currency: USD
+
+CORPORATE STATUS: Standalone publicly traded operating peer; no pending M&A buyout or bankruptcy proceedings.
+
+
+ANNUAL & INTERIM FILINGS EXTRACT (USD in millions):
+Fiscal Year End: Jan 31 | Annual Reference: FY2026 (ended Jan 31, 2026) | Latest Interim Stub: Q1 (3M ended Apr 30)
+| Line Item (USD millions) | FY2026 (ended Jan 31, 2026) | Prior-Year Q1 (3M ended Apr 30) | Current-Year Q1 (3M ended Apr 30) |
+|---|---:|---:|---:|
+| Revenue | 1109.7 | 266.3 | 282.0 |
+| Clean EBITDA | 234.4 | 53.9 | 58.2 |
+
+LATEST BALANCE SHEET & MARKET DATA AS OF 2026-08-21 (USD in millions, except per-share):
+- Fully Diluted Shares Outstanding: 81.37 million
+- Closing Share Price on 2026-08-21: USD 34.31
+- Total Funded Debt: USD 508.7 million
+- ASC 842 Lease Liabilities: USD 142.5 million
+- Unrestricted Cash & Equivalents: USD 209.6 million
+- Restricted Cash (Excluded from Cash Deduction): USD 23.2 million

@@ -1,0 +1,23 @@
+FORM 10-K — FY2025 (CURRENT REALIGNED SEGMENT REPORTING)
+Registrant: Solstice Diversified Technologies (SDTC) | Sector: Multi-Segment Industrial Tech | HQ: Denver, CO | Filing Date: 2026-02-27
+
+NOTE 14. SEGMENT INFORMATION & RETROACTIVE REALIGNMENT (USD in millions)
+Effective January 1, 2025, the Embedded Telemetry Software unit (FY2024 Revenue USD 38.0M, EBIT USD 7.2M) was transferred from Precision Hardware to Cloud Platform. Prior periods below are retroactively recast on the new segment perimeter.
+
+| Operating Segment / Reconciling Line (USD millions) | FY2023 (Recast) Rev | FY2024 (Recast) Rev | FY2025 Rev | FY2024 (Recast) EBIT | FY2025 EBIT | FY2025 D&A |
+|---|---:|---:|---:|---:|---:|---:|
+| Cloud Platform | 287.4 | 354.8 | 453.3 | 74.8 | 112.5 | 20.4 |
+| Precision Hardware | 483.8 | 509.4 | 531.8 | 81.7 | 86.6 | 33.0 |
+| Managed Services | 281.6 | 305.3 | 331.2 | 49.9 | 58.8 | 12.6 |
+| Intersegment Revenue Eliminations | -24.0 | -26.7 | -25.0 | 0.0 | 0.0 | 0.0 |
+| Unallocated Corporate Overhead | 0.0 | 0.0 | 0.0 | -60.1 | -61.6 | 8.6 |
+| Consolidated GAAP Total | 1028.8 | 1142.8 | 1291.3 | 146.3 | 196.3 | 74.6 |
+
+BALANCE SHEET & CAPITALIZATION AS OF VALUATION DATE 2026-04-15 (USD in millions except per-share):
+- Fully Diluted Shares Outstanding: 61.92 million
+- Current Market Share Price on 2026-04-15: USD 45.68
+- Total Funded Debt: USD 353.5 million
+- ASC 842 Operating & Finance Lease Liabilities: USD 79.5 million
+- Unrestricted Cash & Marketable Securities: USD 193.1 million
+- Restricted Cash (Pledged Collateral — Note 4): USD 25.9 million
+- Noncontrolling (Minority) Interest: USD 25.4 million

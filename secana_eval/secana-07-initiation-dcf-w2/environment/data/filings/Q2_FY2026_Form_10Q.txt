@@ -1,0 +1,48 @@
+UNITED STATES SECURITIES AND EXCHANGE COMMISSION — FORM 10-Q
+QUARTERLY REPORT FOR THE SIX MONTHS ENDED JUNE 30, 2026
+Registrant: Helios MedTech Holdings Corp. (Ticker: HLMT) | Filing Date: 2026-07-29
+
+COVER PAGE SHARE COUNT:
+As of July 24, 2026, there were 48.78 million shares of common stock outstanding (Basic Shares Outstanding).
+
+PART I — FINANCIAL INFORMATION (ALL DOLLAR AMOUNTS IN USD THOUSANDS EXCEPT SHARE COUNTS & STRIKES)
+
+CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Six Months Ended June 30, USD in thousands)
+| Line Item (USD thousands) | 1H FY2025 (6M Ended Jun 30, 2025) | 1H FY2026 (6M Ended Jun 30, 2026) |
+|---|---:|---:|
+| Revenue | 467,900 | 545,400 |
+| Operating Income (GAAP) | 93,600 | 96,300 |
+| Depreciation & Amortization (included above) | 27,300 | 31,800 |
+
+CONDENSED CASH FLOW EXTRACT (Six Months Ended June 30, USD in thousands)
+| Line Item (USD thousands) | 1H FY2025 | 1H FY2026 |
+|---|---:|---:|
+| Capital Expenditures | 25,800 | 30,100 |
+
+CONDENSED CONSOLIDATED BALANCE SHEET (As of June 30, 2026, USD in thousands)
+| Assets (USD thousands) | Amount | Liabilities & Equity (USD thousands) | Amount |
+|---|---:|---|---:|
+| Cash and Cash Equivalents (Unrestricted) | 248,900 | Accounts Payable and Accrued Expenses | 118,700 |
+| Short-Term Marketable Securities | 56,600 | Short-Term Debt & Current Portion of LT Debt | 26,200 |
+| Restricted Cash (Escrow / Letters of Credit) | 23,500 | Current Operating Lease Liabilities (ASC 842) | 17,200 |
+| Accounts Receivable, Net | 179,100 | Long-Term Debt (Principal Drawn) | 506,000 |
+| Other Current Assets | 61,800 | Non-Current Operating Lease Liabilities (ASC 842) | 81,300 |
+| Property, Plant & Equipment, Net | 316,700 | Finance Lease Liabilities (Total) | 21,000 |
+| Operating Lease ROU Assets | 90,600 | Other Long-Term Liabilities | 63,700 |
+| Goodwill and Intangibles | 216,100 | Total Liabilities | 834,100 |
+| | | Noncontrolling (Minority) Interest | 21,200 |
+| | | Total Common Stockholders' Equity | 338,000 |
+| Total Assets | 1,193,300 | Total Liabilities & Equity | 1,193,300 |
+
+NOTE 4. CASH, MARKETABLE SECURITIES AND RESTRICTED CASH
+Restricted cash of USD 23,500 thousand is pledged as collateral for performance bonds and customs escrow and is unavailable for general corporate debt service.
+
+NOTE 8. EQUITY AWARDS & DILUTIVE SECURITIES (As of June 30, 2026)
+| Security Tranche | Shares (millions) | Weighted-Average Exercise Price (USD) |
+|---|---:|---:|
+| Unvested Restricted Stock Units (RSUs) | 1.83 | 0.00 |
+| Employee Stock Options — Tranche 1 | 3.44 | 47.41 |
+| Employee Stock Options — Tranche 2 | 2.73 | 94.34 |
+
+NOTE 10. COMMITMENTS & ONE-TIME LITIGATION SETTLEMENT
+During Q2 FY2026, the Company recorded a non-recurring, audited patent litigation settlement charge of USD 19,000 thousand inside GAAP Operating Expenses to permanently resolve a 2019 legacy dispute. No comparable charge occurred in FY2025 or 1H FY2025.

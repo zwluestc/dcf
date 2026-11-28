@@ -1,0 +1,20 @@
+PEER COMPANY FINANCIAL EXTRACT — Harborview Analytics Group (P4)
+Sector: Supply Chain Software & Telemetry | Fiscal Year End: Jun 30 | Reporting & Trading Currency: EUR
+
+CORPORATE STATUS: Standalone publicly traded operating peer; no pending M&A buyout or bankruptcy proceedings.
+
+
+ANNUAL AUDITED INCOME STATEMENT (FY2026 (ended Jun 30, 2026), EUR in millions):
+| Line Item (EUR millions) | FY2026 (ended Jun 30, 2026) |
+|---|---:|
+| Revenue | 798.8 |
+| Clean EBITDA | 193.8 |
+(Fiscal year ends June 30, 2026; full FY2026 equals Calendarized LTM ended June 30, 2026 without stub adjustment.)
+
+LATEST BALANCE SHEET & MARKET DATA AS OF 2026-07-31 (EUR in millions, except per-share):
+- Fully Diluted Shares Outstanding: 73.69 million
+- Closing Share Price on 2026-07-31: EUR 35.73
+- Total Funded Debt: EUR 461.7 million
+- ASC 842 Lease Liabilities: EUR 70.8 million
+- Unrestricted Cash & Equivalents: EUR 205.6 million
+- Restricted Cash (Excluded from Cash Deduction): EUR 22.4 million

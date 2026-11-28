@@ -1,0 +1,10 @@
+FORM 10-K — FY2024 (PRE-REORGANIZATION SEGMENT STRUCTURE)
+Registrant: Solstice Diversified Technologies (SDTC) | Filing Date: 2025-02-25
+NOTE 14. SEGMENT INFORMATION (As Originally Reported Prior to FY2025 Realignment — USD millions)
+| Segment (Old Structure) | FY2024 Revenue | FY2024 EBIT |
+|---|---:|---:|
+| Cloud Platform | 316.8 | 67.6 |
+| Precision Hardware | 547.4 | 88.9 |
+| Managed Services | 305.3 | 49.9 |
+| Intersegment Eliminations / Unallocated Corporate | -26.7 | -60.1 |
+| Consolidated Total | 1142.8 | 146.3 |

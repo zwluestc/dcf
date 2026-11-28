@@ -1,0 +1,24 @@
+TARGET COMPANY FILINGS PACK — Cobalt Precision Instruments Inc. (CBPI)
+Fiscal Year End: December 31 | Reporting Currency: USD | Valuation Date: 2026-08-21
+
+PART A: AUDITED FY2025 FORM 10-K (USD in millions)
+| Line Item | FY2025 |
+|---|---:|
+| Revenue | 1222.7 |
+| GAAP Operating Income (EBIT) | 248.8 |
+| Depreciation & Amortization | 67.2 |
+
+PART B: Q2 FY2026 FORM 10-Q — SIX MONTHS ENDED JUNE 30 (USD in thousands!)
+| Line Item (USD thousands) | 1H FY2025 | 1H FY2026 |
+|---|---:|---:|
+| Revenue | 586,900 | 635,900 |
+| GAAP Operating Income (EBIT) | 116,900 | 134,500 |
+| Depreciation & Amortization | 32,300 | 35,000 |
+
+BALANCE SHEET & SHARE DATA AS OF JUNE 30, 2026 / VALUATION DATE 2026-08-21:
+- Diluted Shares Outstanding: 80.63 million
+- Closing Share Price on 2026-08-21: USD 60.78
+- Total Funded Debt (Short + Long Term): USD 405.3 million
+- ASC 842 Operating & Finance Lease Liabilities: USD 65.0 million
+- Unrestricted Cash & Marketable Securities: USD 193.1 million
+- Restricted Cash (Pledged Collateral — Note 4): USD 20.8 million

@@ -1,0 +1,48 @@
+UNITED STATES SECURITIES AND EXCHANGE COMMISSION — FORM 10-Q
+QUARTERLY REPORT FOR THE SIX MONTHS ENDED JUNE 30, 2026
+Registrant: Vektor Cloud Systems, Inc. (Ticker: VKTR) | Filing Date: 2026-07-29
+
+COVER PAGE SHARE COUNT:
+As of July 24, 2026, there were 66.30 million shares of common stock outstanding (Basic Shares Outstanding).
+
+PART I — FINANCIAL INFORMATION (ALL DOLLAR AMOUNTS IN USD THOUSANDS EXCEPT SHARE COUNTS & STRIKES)
+
+CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Six Months Ended June 30, USD in thousands)
+| Line Item (USD thousands) | 1H FY2025 (6M Ended Jun 30, 2025) | 1H FY2026 (6M Ended Jun 30, 2026) |
+|---|---:|---:|
+| Revenue | 390,400 | 452,900 |
+| Operating Income (GAAP) | 83,700 | 76,100 |
+| Depreciation & Amortization (included above) | 19,600 | 22,700 |
+
+CONDENSED CASH FLOW EXTRACT (Six Months Ended June 30, USD in thousands)
+| Line Item (USD thousands) | 1H FY2025 | 1H FY2026 |
+|---|---:|---:|
+| Capital Expenditures | 19,600 | 22,700 |
+
+CONDENSED CONSOLIDATED BALANCE SHEET (As of June 30, 2026, USD in thousands)
+| Assets (USD thousands) | Amount | Liabilities & Equity (USD thousands) | Amount |
+|---|---:|---|---:|
+| Cash and Cash Equivalents (Unrestricted) | 196,400 | Accounts Payable and Accrued Expenses | 118,800 |
+| Short-Term Marketable Securities | 83,800 | Short-Term Debt & Current Portion of LT Debt | 42,900 |
+| Restricted Cash (Escrow / Letters of Credit) | 30,800 | Current Operating Lease Liabilities (ASC 842) | 15,000 |
+| Accounts Receivable, Net | 130,900 | Long-Term Debt (Principal Drawn) | 453,200 |
+| Other Current Assets | 79,000 | Non-Current Operating Lease Liabilities (ASC 842) | 84,500 |
+| Property, Plant & Equipment, Net | 416,600 | Finance Lease Liabilities (Total) | 22,800 |
+| Operating Lease ROU Assets | 95,900 | Other Long-Term Liabilities | 63,400 |
+| Goodwill and Intangibles | 276,100 | Total Liabilities | 800,600 |
+| | | Noncontrolling (Minority) Interest | 24,000 |
+| | | Total Common Stockholders' Equity | 484,900 |
+| Total Assets | 1,309,500 | Total Liabilities & Equity | 1,309,500 |
+
+NOTE 4. CASH, MARKETABLE SECURITIES AND RESTRICTED CASH
+Restricted cash of USD 30,800 thousand is pledged as collateral for performance bonds and customs escrow and is unavailable for general corporate debt service.
+
+NOTE 8. EQUITY AWARDS & DILUTIVE SECURITIES (As of June 30, 2026)
+| Security Tranche | Shares (millions) | Weighted-Average Exercise Price (USD) |
+|---|---:|---:|
+| Unvested Restricted Stock Units (RSUs) | 2.94 | 0.00 |
+| Employee Stock Options — Tranche 1 | 2.67 | 14.38 |
+| Employee Stock Options — Tranche 2 | 2.74 | 31.89 |
+
+NOTE 10. COMMITMENTS & ONE-TIME LITIGATION SETTLEMENT
+During Q2 FY2026, the Company recorded a non-recurring, audited patent litigation settlement charge of USD 25,700 thousand inside GAAP Operating Expenses to permanently resolve a 2019 legacy dispute. No comparable charge occurred in FY2025 or 1H FY2025.

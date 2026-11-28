@@ -1,0 +1,11 @@
+INSTITUTIONAL TRADING COMPARABLES POLICY — Cobalt Precision Instruments Inc. (CBPI)
+Valuation Date: 2026-08-21
+
+1. Calendarization Rule: Compute each company's LTM Revenue and Clean EBITDA using latest available annual + current interim stub minus prior-year comparable interim stub (for Jun 30 FYE peer, FY2026 is already LTM ended Jun 30, 2026; for Jan 31 FYE peer, use FY2026 + Q1 FY2027 - Q1 FY2026). Note Target's 10-Q figures are reported in USD thousands and must be converted to USD millions.
+2. Foreign Currency Translation (ASC 830 / Institutional Comps Convention):
+   - Translate foreign-currency Income Statement / LTM flow metrics (Revenue, EBITDA) using the **LTM Average FX rate** (`LTM_AVERAGE_12M_ENDED_2026_06_30`) from `market/fx_rates.csv`.
+   - Translate foreign-currency Balance Sheet & Market Cap items (Enterprise Value) using the **Valuation-Date Spot FX rate** (`SPOT_CLOSE_VALUATION_DATE`) from `market/fx_rates.csv`.
+3. Enterprise Value Definition: `EV = Diluted_Shares * Share_Price + Funded_Debt + ASC_842_Leases - Unrestricted_Cash`. Never deduct Restricted Cash.
+4. Peer Screening Rule: Exclude any peer subject to a pending binding takeover/buyout agreement (deal-arbitrage distorted) or negative LTM EBITDA.
+5. Target Valuation: Apply Clean Peer Median `EV/LTM EBITDA` and Clean Peer Median `EV/LTM Revenue` to Target's LTM metrics to derive implied Enterprise Values and Implied Share Prices (`(Implied_EV - Target_Net_Debt) / Target_Shares`). Compute the 50/50 Blended Target Share Price and compare against Target's current share price.
+6. Relative Verdict: `DISCOUNT_TO_PEERS` if Target's current trading `EV/LTM EBITDA` is below Clean Peer Median `EV/LTM EBITDA`, else `PREMIUM_TO_PEERS`.

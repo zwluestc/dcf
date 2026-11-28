@@ -1,6 +1,8 @@
 # DCFEval：高难度、完全可验证的从零构建 DCF 估值评测集
 
-**hangyan 分支 · 行业研究出题**　[使用说明](finance_industry/README.md) · [生成器](finance_industry/generate.py) · [7 种题型定义](finance_industry/scenarios.py) · [14 题主包](exports/industry-research-harbor-v1.zip) · [28 题扩量包](exports/industry-research-harbor-extra28.zip)
+**hangyan 分支 · 新一代公司研究评测集 (`secana_eval`)**　[问题诊断与方案说明](SECANA_README.md) · [全自动造题代码](secana_benchmark/build_all.py) · [12 题 Harbor 评测集](secana_eval/) · [120 项元验收结果](secana_eval_results/acceptance.json)
+
+**hangyan 分支 · 原行业研究出题 (`finance_industry`)**　[使用说明](finance_industry/README.md) · [生成器](finance_industry/generate.py) · [7 种题型定义](finance_industry/scenarios.py) · [14 题主包](exports/industry-research-harbor-v1.zip) · [28 题扩量包](exports/industry-research-harbor-extra28.zip)
 
 
 `DCFEval` 是一个面向 LLM Agent 的高难度端到端财务建模评测集，严格接入 [Harbor](https://github.com/laude-institute/harbor)（`schema_version = "1.4"`）标准任务格式。仓库包含 **20 道完全原创、零人工介入自动生成的 DCF 建模题目**（`DCFEval/dcf-01-saas` 至 `DCFEval/dcf-20-returns`），绝不包含任何外网原题。

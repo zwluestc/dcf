@@ -1,0 +1,24 @@
+TARGET COMPANY FILINGS PACK — Northstar Logistics Tech Corp. (NSLT)
+Fiscal Year End: December 31 | Reporting Currency: USD | Valuation Date: 2026-07-31
+
+PART A: AUDITED FY2025 FORM 10-K (USD in millions)
+| Line Item | FY2025 |
+|---|---:|
+| Revenue | 976.3 |
+| GAAP Operating Income (EBIT) | 184.7 |
+| Depreciation & Amortization | 53.7 |
+
+PART B: Q2 FY2026 FORM 10-Q — SIX MONTHS ENDED JUNE 30 (USD in thousands!)
+| Line Item (USD thousands) | 1H FY2025 | 1H FY2026 |
+|---|---:|---:|
+| Revenue | 468,600 | 528,300 |
+| GAAP Operating Income (EBIT) | 86,800 | 104,200 |
+| Depreciation & Amortization | 25,800 | 29,100 |
+
+BALANCE SHEET & SHARE DATA AS OF JUNE 30, 2026 / VALUATION DATE 2026-07-31:
+- Diluted Shares Outstanding: 56.27 million
+- Closing Share Price on 2026-07-31: USD 48.96
+- Total Funded Debt (Short + Long Term): USD 377.3 million
+- ASC 842 Operating & Finance Lease Liabilities: USD 85.3 million
+- Unrestricted Cash & Marketable Securities: USD 216.1 million
+- Restricted Cash (Pledged Collateral — Note 4): USD 25.2 million

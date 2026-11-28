@@ -1,0 +1,20 @@
+PEER COMPANY FINANCIAL EXTRACT — Loomis Cloud Corp. (P3)
+Sector: Supply Chain Software & Telemetry | Fiscal Year End: Jan 31 | Reporting & Trading Currency: USD
+
+CORPORATE STATUS: Standalone publicly traded operating peer; no pending M&A buyout or bankruptcy proceedings.
+
+
+ANNUAL & INTERIM FILINGS EXTRACT (USD in millions):
+Fiscal Year End: Jan 31 | Annual Reference: FY2026 (ended Jan 31, 2026) | Latest Interim Stub: Q1 (3M ended Apr 30)
+| Line Item (USD millions) | FY2026 (ended Jan 31, 2026) | Prior-Year Q1 (3M ended Apr 30) | Current-Year Q1 (3M ended Apr 30) |
+|---|---:|---:|---:|
+| Revenue | 1296.4 | 311.1 | 338.2 |
+| Clean EBITDA | 354.7 | 81.6 | 91.8 |
+
+LATEST BALANCE SHEET & MARKET DATA AS OF 2026-07-31 (USD in millions, except per-share):
+- Fully Diluted Shares Outstanding: 82.76 million
+- Closing Share Price on 2026-07-31: USD 54.28
+- Total Funded Debt: USD 584.5 million
+- ASC 842 Lease Liabilities: USD 152.6 million
+- Unrestricted Cash & Equivalents: USD 394.9 million
+- Restricted Cash (Excluded from Cash Deduction): USD 24.5 million

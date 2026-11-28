@@ -1,0 +1,20 @@
+PEER COMPANY FINANCIAL EXTRACT — SummitCore Technologies (P2)
+Sector: Test & Measurement Instrumentation | Fiscal Year End: Sep 30 | Reporting & Trading Currency: USD
+
+CORPORATE STATUS: Standalone publicly traded operating peer; no pending M&A buyout or bankruptcy proceedings.
+
+
+ANNUAL & INTERIM FILINGS EXTRACT (USD in millions):
+Fiscal Year End: Sep 30 | Annual Reference: FY2025 (ended Sep 30, 2025) | Latest Interim Stub: 9M ended Jun 30
+| Line Item (USD millions) | FY2025 (ended Sep 30, 2025) | Prior-Year 9M ended Jun 30 | Current-Year 9M ended Jun 30 |
+|---|---:|---:|---:|
+| Revenue | 999.5 | 729.6 | 835.0 |
+| Clean EBITDA | 269.5 | 194.0 | 221.0 |
+
+LATEST BALANCE SHEET & MARKET DATA AS OF 2026-08-21 (USD in millions, except per-share):
+- Fully Diluted Shares Outstanding: 50.03 million
+- Closing Share Price on 2026-08-21: USD 72.45
+- Total Funded Debt: USD 481.3 million
+- ASC 842 Lease Liabilities: USD 161.8 million
+- Unrestricted Cash & Equivalents: USD 231.9 million
+- Restricted Cash (Excluded from Cash Deduction): USD 12.4 million

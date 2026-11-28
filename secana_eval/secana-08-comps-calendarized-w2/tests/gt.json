@@ -1,0 +1,189 @@
+{
+  "task_id": "secana-08-comps-calendarized-w2",
+  "archetype": "comps_calendarized",
+  "company_name": "Cobalt Precision Instruments Inc.",
+  "ticker": "CBPI",
+  "valuation_date": "2026-08-21",
+  "metrics": [
+    {
+      "metric_id": "target_ltm_revenue_m",
+      "pillar": "P1_reconciliation",
+      "label": "Target Calendarized LTM Revenue",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 1271.7,
+      "headline": true
+    },
+    {
+      "metric_id": "target_ltm_ebitda_m",
+      "pillar": "P1_reconciliation",
+      "label": "Target Calendarized LTM Clean EBITDA",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 336.3,
+      "headline": true
+    },
+    {
+      "metric_id": "target_net_debt_m",
+      "pillar": "P1_reconciliation",
+      "label": "Target Net Debt incl. ASC 842 Leases (excl. Restricted Cash)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 277.2,
+      "headline": false
+    },
+    {
+      "metric_id": "sep_fye_peer_ltm_rev_m",
+      "pillar": "P1_reconciliation",
+      "label": "SummitCore Technologies Calendarized LTM Revenue (9M Stub)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 1104.9,
+      "headline": false
+    },
+    {
+      "metric_id": "sep_fye_peer_ltm_ebitda_m",
+      "pillar": "P1_reconciliation",
+      "label": "SummitCore Technologies Calendarized LTM EBITDA (9M Stub)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 296.5,
+      "headline": false
+    },
+    {
+      "metric_id": "eur_peer_ltm_rev_usd_m",
+      "pillar": "P2_forensics_ops",
+      "label": "QuarryPeak Systems Corp. LTM Revenue in USD (at Avg FX)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 1530.76651,
+      "headline": false
+    },
+    {
+      "metric_id": "eur_peer_ev_usd_m",
+      "pillar": "P2_forensics_ops",
+      "label": "QuarryPeak Systems Corp. Enterprise Value in USD (at Spot FX)",
+      "unit": "USD_M",
+      "kind": "derived_ratio",
+      "value": 4970.62659,
+      "headline": false
+    },
+    {
+      "metric_id": "eur_peer_ev_ebitda_x",
+      "pillar": "P2_forensics_ops",
+      "label": "QuarryPeak Systems Corp. EV / LTM EBITDA Multiple",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 16.782519,
+      "headline": false
+    },
+    {
+      "metric_id": "clean_peer_count",
+      "pillar": "P2_forensics_ops",
+      "label": "Number of Eligible Clean Peers Included",
+      "unit": "COUNT",
+      "kind": "integer_count",
+      "value": 4,
+      "headline": false
+    },
+    {
+      "metric_id": "peer_median_ev_ebitda_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Clean Peer Median EV / LTM EBITDA",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 13.578804,
+      "headline": true
+    },
+    {
+      "metric_id": "peer_mean_ev_ebitda_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Clean Peer Mean EV / LTM EBITDA",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 14.259264,
+      "headline": false
+    },
+    {
+      "metric_id": "peer_median_ev_rev_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Clean Peer Median EV / LTM Revenue",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 3.060132,
+      "headline": true
+    },
+    {
+      "metric_id": "target_current_ev_ebitda_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Target Current Trading EV / LTM EBITDA",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 15.396644,
+      "headline": false
+    },
+    {
+      "metric_id": "implied_price_ebitda_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Target Implied Share Price (Median EV/EBITDA)",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 53.197964,
+      "headline": true
+    },
+    {
+      "metric_id": "implied_price_rev_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Target Implied Share Price (Median EV/Revenue)",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 44.826619,
+      "headline": false
+    },
+    {
+      "metric_id": "blended_target_price_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Blended 50/50 Comps Implied Target Share Price",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 49.012292,
+      "headline": true
+    },
+    {
+      "metric_id": "blended_upside_pct",
+      "pillar": "P3_valuation_credit",
+      "label": "Implied Upside / (Downside) vs Current Share Price",
+      "unit": "PCT",
+      "kind": "valuation_dcf",
+      "value": -19.361152,
+      "headline": true
+    },
+    {
+      "metric_id": "relative_valuation_verdict",
+      "pillar": "P4_diagnostics",
+      "label": "Relative Valuation Verdict (DISCOUNT_TO_PEERS/PREMIUM_TO_PEERS)",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "PREMIUM_TO_PEERS",
+      "headline": true
+    },
+    {
+      "metric_id": "excluded_outlier_peer",
+      "pillar": "P4_diagnostics",
+      "label": "Excluded Outlier Peer Exact Company Name",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "Harborview Analytics Group",
+      "headline": true
+    },
+    {
+      "metric_id": "highest_ebitda_margin_peer",
+      "pillar": "P4_diagnostics",
+      "label": "Highest LTM EBITDA Margin Clean Peer Name",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "SummitCore Technologies",
+      "headline": false
+    }
+  ]
+}

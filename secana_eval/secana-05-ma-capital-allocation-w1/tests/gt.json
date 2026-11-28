@@ -1,0 +1,189 @@
+{
+  "task_id": "secana-05-ma-capital-allocation-w1",
+  "archetype": "ma_capital_allocation",
+  "company_name": "Atlas Flow Control Holdings",
+  "ticker": "AFCH",
+  "valuation_date": "2026-06-15",
+  "metrics": [
+    {
+      "metric_id": "standalone_diluted_eps_usd",
+      "pillar": "P1_reconciliation",
+      "label": "Standalone FY2025 Diluted EPS",
+      "unit": "USD",
+      "kind": "derived_ratio",
+      "value": 1.633981,
+      "headline": true
+    },
+    {
+      "metric_id": "existing_debt_face_m",
+      "pillar": "P1_reconciliation",
+      "label": "Pre-Deal Total Debt Principal Face Value (Note 7)",
+      "unit": "USD_M",
+      "kind": "raw_accounting",
+      "value": 1109.2,
+      "headline": false
+    },
+    {
+      "metric_id": "goodwill_created_ppa_m",
+      "pillar": "P1_reconciliation",
+      "label": "Goodwill Created in Purchase Price Allocation",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 489.9,
+      "headline": true
+    },
+    {
+      "metric_id": "incr_intang_amort_m",
+      "pillar": "P1_reconciliation",
+      "label": "Annual Incremental Intangible Amortization",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 32.17,
+      "headline": false
+    },
+    {
+      "metric_id": "predeal_roic_incl_gw_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "Pre-Deal ROIC Including Goodwill & Intangibles",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 9.8101,
+      "headline": true
+    },
+    {
+      "metric_id": "predeal_roic_excl_gw_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "Pre-Deal ROIC Excluding Goodwill & Intangibles",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 16.942426,
+      "headline": false
+    },
+    {
+      "metric_id": "gross_buyback_yield_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Gross Share Buyback Yield",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 4.518079,
+      "headline": false
+    },
+    {
+      "metric_id": "net_share_reduction_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Net Share Count Reduction (%)",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 1.435407,
+      "headline": false
+    },
+    {
+      "metric_id": "sbc_buyback_offset_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "Share Repurchases Offset by SBC Issuance (%)",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 70.264317,
+      "headline": true
+    },
+    {
+      "metric_id": "pf_combined_rev_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Pro-Forma Combined Revenue",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 2044.9,
+      "headline": false
+    },
+    {
+      "metric_id": "pf_adj_ebitda_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Pro-Forma Year-1 Adjusted EBITDA (incl. Phased Synergies)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 425.52,
+      "headline": true
+    },
+    {
+      "metric_id": "pf_net_interest_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Pro-Forma Net Interest Expense (incl. Foregone Cash Yield)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 146.2262,
+      "headline": false
+    },
+    {
+      "metric_id": "pf_diluted_eps_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Pro-Forma Year-1 Adjusted Diluted EPS",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 1.245546,
+      "headline": true
+    },
+    {
+      "metric_id": "eps_accretion_dilution_pct",
+      "pillar": "P3_valuation_credit",
+      "label": "Year-1 EPS Accretion / (Dilution) (%)",
+      "unit": "PCT",
+      "kind": "valuation_dcf",
+      "value": -23.772306,
+      "headline": true
+    },
+    {
+      "metric_id": "debt_maturing_24m_pct",
+      "pillar": "P3_valuation_credit",
+      "label": "Legacy Debt Principal Maturing Within 24 Months (%)",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 19.356293,
+      "headline": false
+    },
+    {
+      "metric_id": "pf_net_leverage_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Pro-Forma Net Debt (Face + Leases - Cash) / PF EBITDA",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 4.980494,
+      "headline": true
+    },
+    {
+      "metric_id": "stressed_interest_exp_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Stressed PF Interest Expense (+250 bps Refi & Floating Shock)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 168.0662,
+      "headline": false
+    },
+    {
+      "metric_id": "stressed_interest_coverage_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Stressed PF EBIT / Interest Coverage Ratio",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 1.774003,
+      "headline": false
+    },
+    {
+      "metric_id": "deal_eps_verdict",
+      "pillar": "P4_diagnostics",
+      "label": "Year-1 Deal EPS Verdict (ACCRETIVE/DILUTIVE)",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "DILUTIVE",
+      "headline": true
+    },
+    {
+      "metric_id": "high_refi_wall_gt_20pct",
+      "pillar": "P4_diagnostics",
+      "label": "Legacy 24-Month Maturity Wall Exceeds 20% of Legacy Principal",
+      "unit": "BOOL",
+      "kind": "boolean",
+      "value": false,
+      "headline": false
+    }
+  ]
+}

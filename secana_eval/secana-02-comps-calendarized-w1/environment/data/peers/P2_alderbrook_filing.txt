@@ -1,0 +1,20 @@
+PEER COMPANY FINANCIAL EXTRACT — Alderbrook Instrumentation (P2)
+Sector: Supply Chain Software & Telemetry | Fiscal Year End: Sep 30 | Reporting & Trading Currency: USD
+
+CORPORATE STATUS: Standalone publicly traded operating peer; no pending M&A buyout or bankruptcy proceedings.
+
+
+ANNUAL & INTERIM FILINGS EXTRACT (USD in millions):
+Fiscal Year End: Sep 30 | Annual Reference: FY2025 (ended Sep 30, 2025) | Latest Interim Stub: 9M ended Jun 30
+| Line Item (USD millions) | FY2025 (ended Sep 30, 2025) | Prior-Year 9M ended Jun 30 | Current-Year 9M ended Jun 30 |
+|---|---:|---:|---:|
+| Revenue | 968.2 | 706.8 | 800.9 |
+| Clean EBITDA | 228.1 | 164.2 | 181.0 |
+
+LATEST BALANCE SHEET & MARKET DATA AS OF 2026-07-31 (USD in millions, except per-share):
+- Fully Diluted Shares Outstanding: 94.34 million
+- Closing Share Price on 2026-07-31: USD 35.60
+- Total Funded Debt: USD 550.9 million
+- ASC 842 Lease Liabilities: USD 88.7 million
+- Unrestricted Cash & Equivalents: USD 135.1 million
+- Restricted Cash (Excluded from Cash Deduction): USD 25.9 million
