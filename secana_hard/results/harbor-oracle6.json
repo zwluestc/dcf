@@ -1,0 +1,44 @@
+{
+    "id": "3d2660c4-b34c-4506-b352-eb1173d335f2",
+    "started_at": "2026-11-30T00:12:52.455514",
+    "updated_at": "2026-11-30T00:16:41.584420",
+    "finished_at": "2026-11-30T00:16:41.584420",
+    "n_total_trials": 6,
+    "stats": {
+        "n_completed_trials": 6,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "oracle__hard6-local-tasks": {
+                "n_trials": 6,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "hard-01-company-dcf-forensic__agjyDp5",
+                            "hard-02-industry-supply-cost-cur__9aL2Uta",
+                            "hard-03-company-forensic-qoe-cre__RViFrfo",
+                            "hard-04-industry-comps-calendar__z2aFSB4",
+                            "hard-05-company-sotp-ma-swap-cre__Aux9Td4",
+                            "hard-06-industry-cohort-unit-eco__6KsJmXs"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

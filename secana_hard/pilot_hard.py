@@ -149,7 +149,16 @@ def main():
     parser.add_argument("--task", action="append", choices=HARD_TASKS)
     args = parser.parse_args()
     tags = args.model or list(MODELS)
-    env = dict(os.environ, PYTHONPATH=str(ROOT), SECANA_HARD_TASKS=str(args.tasks.resolve()), LITELLM_LOCAL_MODEL_COST_MAP="True")
+    path_val = os.environ.get("PATH", "")
+    if "/usr/local/bin" not in path_val.split(":"):
+        path_val = "/usr/local/bin:" + path_val
+    env = dict(
+        os.environ,
+        PATH=path_val,
+        PYTHONPATH=str(ROOT),
+        SECANA_HARD_TASKS=str(args.tasks.resolve()),
+        LITELLM_LOCAL_MODEL_COST_MAP="True",
+    )
     domestic_key = env.pop("ENVMUX_API_KEY", None)
     if any(tag != "sol" for tag in tags):
         if not env.get("ENVMUX_BASE_URL"):

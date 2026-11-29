@@ -51,12 +51,55 @@ python3 -B secana_hard/accept_hard.py secana_hard/tasks --save secana_hard/resul
 
 ---
 
-## 四、Harbor Oracle 验收与 4 模型实测命令
+## 四、Harbor 0.24.0 真容器实测结果（Oracle 6/6 + 四模型 24/24 完整准确率总表）
+
+全部 24 份模型评测均在隔离 Harbor 0.24.0 Docker 容器（`dcfeval-calc:v1` + 独立禁网 Verifier 容器）内执行。其中首轮 6 份因默认 `900s` 超时或偶发 `curl 56` 断连未完成，放宽超时至 `2400s` 后补跑齐全部 **24/24**（原始明细见 [`results/scores_4models.json`](results/scores_4models.json) 与 [`results/harbor-oracle6.json`](results/harbor-oracle6.json)）。
+
+### 1. 四模型综合准确率总表（对比 `secana20` 基线：饱和问题已彻底打破）
+
+| 模型 | `secana20` 基线均分 | **`secana_hard` 最终均分** | 较基线降幅 | 满分题数 | Excel 指标命中 | Excel 均分 | 报告均分 | 平均耗时 (s) | 平均轮次 | 总 Token |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`Oracle`（Harbor 真容器）** | 100.00 | **100.00** | 0.00 | **6/6** | **122/122 (100.0%)** | 100.00 | 100.00 | — | 1.00 | 0 |
+| **`GPT-6.2-Sol`** | 98.80 | **89.55** | -9.25 | **3/6** | **112/122 (91.8%)** | **93.79** | **93.55** | 524.4 | **1.00** | 179,242 |
+| **`DeepSeek V4.1 Flash 1017`** | 100.00 | **68.08** | **-31.92** | **0/6** | **84/122 (68.9%)** | 71.97 | 75.67 | 461.8 | 1.17 | 300,589 |
+| **`Qwen4-Max`** | 92.07 | **50.31** | **-41.76** | **1/6** | **70/122 (57.4%)** | 57.40 | 44.88 | 432.8 | 1.83 | 467,001 |
+| **`GLM-5.3`** | 98.50 | **29.38** | **-69.12** | **0/6** | **49/122 (40.2%)** | 39.94 | 43.64 | 91.9 | 1.50 | 97,711 |
+
+> **关键结论**：四模型形成约 **20 分一档的严格单调梯度（`89.55% → 68.08% → 50.31% → 29.38%`）**；且 `GPT-6.2-Sol` 在消耗更少 Token（179k vs DeepSeek 301k / Qwen 467k）与最少轮次（1.00 轮）的情况下全面领先，验证了评分器无长答案偏置。
+
+### 2. 逐题得分矩阵（百分制，括号内为 Excel 指标命中数）
+
+| 任务 ID | 类别 | `GPT-6.2-Sol` | `DeepSeek Flash` | `Qwen4-Max` | `GLM-5.3` |
+|---|---|---:|---:|---:|---:|
+| `hard-01-company-dcf-forensic` | 公司研究（DCF + ERP 底稿 + 拆股） | **63.82** (15/21) | 54.41 (14/21) | 51.28 (13/21) | 5.60 (6/21) |
+| `hard-02-industry-supply-cost-curve` | 行业研究 I（供需 + 90 分位成本曲线） | **100.00** (20/20) | 97.08 (19/20) | 0.00 (0/20) | 25.07 (10/20) |
+| `hard-03-company-forensic-qoe-credit` | 公司研究（排雷 + 2,400 行账龄 + 修订案） | **90.41** (19/20) | 78.02 (15/20) | 70.00 (20/20†) | 90.41 (19/20) |
+| `hard-04-industry-comps-calendar-split` | 行业研究 II（8 家跨国可比 + 14 份 8-K） | **100.00** (21/21) | 0.00 (0/21) | **100.00** (21/21) | 0.00 (0/21) |
+| `hard-05-company-sotp-ma-swap-credit` | 公司研究（SOTP + 40% JV + IRS 互换） | **83.06** (17/20) | **83.06** (17/20) | 80.61 (16/20) | 0.00 (0/20) |
+| `hard-06-industry-cohort-unit-econ` | 行业研究 III（3,200 行 Cohort 切面） | **100.00** (20/20) | 95.92 (19/20) | 0.00 (0/20) | 55.20 (14/20) |
+| **6 题综合均分** | — | **89.55** | **68.08** | **50.31** | **29.38** |
+
+> † `Qwen4-Max` 在 `hard-03` 写出 `output.xlsx`（20/20 全中）但脚本中途报错未写出 `report.md`，因此仅获 Excel 的 70.00 分。
+
+### 3. 失败 Case 深度归因 & 下一轮扩至 20 题前的 3 处口径校准发现
+
+- **真实模型能力差距（有效区分信号）**：
+  1. **大规模非结构化底稿解析与代码鲁棒性**：`DeepSeek` 在 `hard-04`（27 文件跨财年/8-K 拆股）2 轮均执行失败（第 1 轮 629 行代码字符串未闭合，第 2 轮正则解析 `250.8.` 尾句点崩溃）；`Qwen` 在 `hard-02 / 06` 未成功交付，`GLM` 在 `hard-04 / 05` 未交付且 `hard-01 / 02` 大面积算错。
+  2. **隐蔽财务与会计概念错误**：`DeepSeek` 在 `hard-01` 把少数股东权益 `+21M` 误计入净债务、在 `hard-02` 把 HHI 写成 0–1 小数、在 `hard-03` 2,400 行账龄坏账与 DSO 算偏 9.6 天、在 `hard-06` 算错盈亏平衡订阅收入；`Qwen` 在 `hard-01` 误把非关联方未售出代销计入关联方剥离项、在 `hard-05` 算错净杠杆与集团折价；`GLM` 在 `hard-03` 将 SBC-FCF 算反符号、在 `hard-06` 目标价错乘 $10^6$。
+- **通过多模型一致性反查出的 3 处微口径分歧（扩量至 20 题前建议顺手显式钉死）**：
+  1. `hard-01` `pretax_cost_of_debt_pct` & 线性增速递减端点：Sol / DeepSeek / Qwen 三家一致按含租赁与担保的 `economic_total_debt` 加权求得 `6.025%`（参考解仅加权 `DRAWN_TERM/NOTE` 为 `6.145%`），且 Sol 与 DeepSeek 均把线性递减理解为 Year 1 = `g0` 到 Year 5 = `g`（`t=0..4 / 4`，参考解用 `t=1..5 / 5`）；
+  2. `hard-05` `stressed_interest_exp_m` & `stressed_interest_coverage_x`：Sol / DeepSeek / Qwen 三家一致按现金利息支出（不含现金机会成本）与 `EBITDA / Cash Interest` 算得 `150.22M / 6.37x`（参考解用含机会成本的净利息与 `EBIT / Net Interest` 得 `156.37M / 4.70x`）；
+  3. `hard-03` 报告反驳句误扣 0.05：Sol 在研报中反驳卖方快评“误判为 `COVENANT_COMPLIANT`”时触发同句互斥词惩罚，后续需在 `_strip_conditional_clauses` 中一并豁免引述反驳语境（如 `broker / claimed / incorrectly / rather than`）。
+
+---
+
+## 五、Harbor Oracle 验收与 4 模型复现命令
 
 ```bash
-# 1. Harbor Oracle 6/6 全量验收（保证 6/6 全部 reward = 1.0）
+# 1. Harbor Oracle 6/6 全量验证（保证 6/6 全部 reward = 1.0）
 harbor run -p secana_hard/tasks -a oracle -n 3 --jobs-dir "$PWD/build/hard6-oracle" --job-name oracle6
 
 # 2. 复用 secana20 网关一键实测 4 模型（大 CSV 自动提供表头+前8行预览，完整原表在容器 /work/data/ 读取）
 python3 secana_hard/pilot_hard.py --tasks secana_hard/tasks --jobs build/hard6-eval --workers 2
+python3 secana_hard/summarize_hard.py build/hard6-eval --prefix hard6 --save secana_hard/results/scores_4models.json
 ```
