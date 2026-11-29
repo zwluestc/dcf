@@ -5,12 +5,13 @@ from openpyxl import load_workbook
 from openpyxl.formula import Tokenizer
 from openpyxl.workbook.defined_name import DefinedName
 
-from grade import structure_fingerprint
+from grade import defined_name_entries
+from reference import save_workbook
 
 # Three assignments per wave. Rotate industry mechanisms between successive waves.
 SETS = ((2,5,9),(1,4,8))
 BUGS = (
-    ("WorkingCapital",14,"=Statements!{c}6*(Inputs!{c}28+Inputs!$B$5)/360"),
+    ("WorkingCapital",14,"=Statements!{c}6*(Inputs!{c}28+Inputs!$B$18)/360"),
     ("Debt",11,"=Statements!{p}20*Inputs!$B$10"),
     ("FixedAssets",9,"=(Statements!{p}19+Statements!{c}18)*Inputs!$B$16"),
     ("CashFlow",26,"=Statements!{c}13+Statements!{c}9+Statements!{c}31"),
@@ -22,7 +23,7 @@ SCHEDULES = {"Operations":(4,5,6),"Margins":(7,8,10),"FixedAssets":(9,18,19),
              "CashFlow":(26,27,28,29,32),"BalanceSheet":(22,23,24,25),"Discounting":(33,)}
 TASK_CONTRACT = """
 ## Inherited analyst model
-Open prior_model.xlsx, update its previous close from the two signed filings, apply the latest approved assumptions in the CFO and treasury notes, diagnose internal calculation discrepancies, and save the repaired model as /work/output.xlsx. Preserve all 15 tabs, their order and visibility, named ranges, report labels and existing layout. Retain unaffected formulas, inputs and links. Correct the faulty formulas on their owning schedules. The existing Ledger rows specify the site and line item. Update their native amounts and source references from the current filings. The latest signed assumptions supersede the prior workbook. Deliver an editable model that also recalculates after subsequent input changes.
+Open prior_model.xlsx, update its previous close from the two signed filings, replace its Q3 draft assumptions with the signed CFO and treasury assumptions, and save the repaired model as /work/output.xlsx. Preserve all 15 tabs, their order and visibility, named ranges and report labels. Retain unaffected formulas, inputs and links. Correct the faulty formulas on their owning schedules. Equivalent formulas and changes to display formatting or column width are acceptable. The existing Ledger rows specify the site and line item. Update their native amounts and source references from the current filings. Deliver an editable model that recalculates after subsequent input changes.
 """
 
 
@@ -49,8 +50,8 @@ def add_name(wb,name,dest):
         wb.defined_names.append(definition)
 
 
-def install(task):
-    if not is_takeover(task.name): return
+def install(task, all_takeover=False):
+    if not (all_takeover or is_takeover(task.name)): return
     wb=load_workbook(task/"solution/reference.xlsx")
     st=wb["Statements"]
     for name,rows in SCHEDULES.items():
@@ -82,20 +83,20 @@ def install(task):
     wb["Discounting"].sheet_state="hidden"
     add_name(wb,"PriceMultiplier","'Inputs'!$B$4")
     add_name(wb,"EquityValue","'DCF'!$B$8")
-    wb.save(task/"solution/reference.xlsx")
+    save_workbook(wb, task/"solution/reference.xlsx")
     idx=case_index(task.name)
     slots=SETS[(idx//10)%2]
-    variant=(idx//10*3+slots.index(idx%10+1))%len(BUGS)
+    variant = ((idx//10*3 + slots.index(idx%10+1)) if is_takeover(task.name) else idx) % len(BUGS)
     sheet,row,wrong=BUGS[variant]
-    col="CDEFG"[(idx//2)%5]; prev="BCDEF"[(idx//2)%5]
-    address=col+str(row)
-    wb[sheet][address]=wrong.format(c=col,p=prev)
+    addresses = [f"{c}{row}" for c in "CDEFG"]
+    for addr, col, prev in zip(addresses, "CDEFG", "BCDEF"):
+        wb[sheet][addr] = wrong.format(c=col, p=prev)
     # A second internal error affects the valuation bridge, independent of the first.
     bridge="B6" if variant%2==0 else "B8"
     wb["DCF"][bridge]="=B5/(1+B4)^4.5" if bridge=="B6" else "=B7+Statements!B22-Statements!C20"
-    for k,value in {"B4":0.97,"B5":-2,"B6":round(wb["Inputs"]["B6"].value-0.004,6)}.items():
+    for k,value in {"B3":1,"B4":0.97,"B5":-2,"B6":round(wb["Inputs"]["B6"].value-0.004,6)}.items():
         wb["Inputs"][k]=value
-    editable={"Inputs":["B4","B5","B6"],"DCF":[bridge],sheet:[address],"Ledger":[]}
+    editable={"Inputs":["B3","B4","B5","B6"],"DCF":[bridge],sheet:addresses,"Ledger":[]}
     for r in range(4,32):
         # Stale native amounts from the old close must be replaced using disclosures.
         # Do not provide the new numeric history or the amended references.
@@ -103,11 +104,20 @@ def install(task):
         wb["Ledger"][f"G{r}"]="Prior close"
         editable["Ledger"].extend([f"D{r}",f"G{r}"])
     starter=task/"environment/data/prior_model.xlsx"
-    wb.save(starter)
+    contract = {"sheets": [[ws.title, ws.sheet_state] for ws in wb.worksheets],
+                "defined_names": defined_name_entries(wb), "editable": editable,
+                "preserved_labels": [], "unaffected_formulas": []}
+    for ws in wb.worksheets:
+        for cells in ws.iter_rows():
+            for cell in cells:
+                if cell.value is None or cell.coordinate in editable.get(ws.title, ()):
+                    continue
+                if cell.data_type == "s" and (cell.row in (1, 3) or cell.column == 1):
+                    contract["preserved_labels"].append([ws.title, cell.coordinate, cell.value])
+                if cell.data_type == "f" and (ws.title in SCHEDULES or ws.title == "Checks"):
+                    contract["unaffected_formulas"].append([ws.title, cell.coordinate])
+    save_workbook(wb, starter)
     wb.close()
-    with_spec=load_workbook(starter)
-    contract={"editable":editable,"digest":structure_fingerprint(with_spec,editable)}
-    with_spec.close()
     spec_path=task/"tests/answers.json"
     spec=json.loads(spec_path.read_text())
     spec["inherited"]=contract

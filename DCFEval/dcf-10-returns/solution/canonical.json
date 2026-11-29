@@ -103,7 +103,12 @@
     "exit_multiple": 7.12,
     "shares": 12.841,
     "opening_units": 882,
-    "dep_rate": 0.1057
+    "dep_rate": 0.1057,
+    "scenario": 2,
+    "bear_price_delta": -0.09,
+    "bear_dso_delta": 4,
+    "bull_price_delta": 0.08,
+    "bull_dso_delta": -3
   },
   "ledger": [
     {

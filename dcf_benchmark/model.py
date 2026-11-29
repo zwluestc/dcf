@@ -315,6 +315,13 @@ def generate(k, seed, wave=0):
         for site, j in (("North", float(a)), ("South", float(b))):
             ledger.append(dict(site=site, account=key, amount=j))
     r.shuffle(ledger)
+    draws.update(
+        scenario=2,
+        bear_price_delta=-r.randint(6, 9) / 100,
+        bear_dso_delta=r.randint(4, 8),
+        bull_price_delta=r.randint(6, 9) / 100,
+        bull_dso_delta=-r.randint(3, 6),
+    )
 
     return dict(
         seed=seed,
@@ -401,6 +408,9 @@ def branches_covered(d):
 
 def calculate(d, override=None):
     s = d["scalar"] | (override or {})
+    scenario = {1: "bear", 2: None, 3: "bull"}[s.get("scenario", 2)]
+    price = s["price_multiplier"] + (s[scenario + "_price_delta"] if scenario else 0)
+    shift = s["dso_shift"] + (s[scenario + "_dso_delta"] if scenario else 0)
     series = d["series"]
     h = defaultdict(float)
     for e in d["ledger"]:
@@ -442,7 +452,7 @@ def calculate(d, override=None):
         i = {k: v[t] for k, v in series.items()}
         x = {}
         x[4], x[5] = operating(d["slug"], p[4], i["A"], i["B"], i["C"])
-        x[6] = x[5] * i["unit_price"] * s["price_multiplier"]
+        x[6] = x[5] * i["unit_price"] * price
         x[7] = x[6] * i["cogs_pct"]
         x[8] = i["opex_fixed"]
         x[18] = x[6] * i["capex_pct"]
@@ -453,7 +463,7 @@ def calculate(d, override=None):
         x[11] = (p[20] + x[20]) / 2 * s["debt_cost"]
         x[12] = max(0, x[10] - x[11]) * s["tax_rate"]
         x[13] = x[10] - x[11] - x[12]
-        x[14] = x[6] * (i["dso"] + s["dso_shift"]) / 365
+        x[14] = x[6] * (i["dso"] + shift) / 365
         x[15] = x[7] * i["dio"] / 365
         x[16] = x[7] * i["dpo"] / 365
         x[17] = x[14] + x[15] - x[16]
@@ -477,9 +487,20 @@ def calculate(d, override=None):
     ev = pvt + sum(col[33] for col in cols[1:])
     eq = ev + h["cash"] - h["debt"]
     vals = [w, tv, pvt, ev, eq, eq / s["shares"]]
+    sensitivity = {}
+    growth = d["terminal"] == "perpetuity"
+    for row, offset in enumerate(range(-2, 3), 5):
+        rate = w + offset * 0.005
+        pv = sum(col[32] / (1 + rate) ** (t - (0.5 if d["timing"] == "midyear" else 0))
+                 for t, col in enumerate(cols[1:], 1))
+        for col, step in zip("EFGHI", range(-2, 3)):
+            param = s["g"] + step * 0.005 if growth else s["exit_multiple"] + step * 0.5
+            terminal = x[32] * (1 + param) / (rate - param) if growth else (x[10] + x[9]) * param
+            sensitivity[f"{col}{row}"] = (pv + terminal / (1 + rate)**5 + h["cash"] - h["debt"]) / s["shares"]
 
     assert s["g"] < w and all(abs(c[24] - c[25]) < 1e-8 for c in cols)
     return {
         "Statements": {f"{chr(66 + t)}{row}": v for t, c in enumerate(cols) for row, v in c.items()},
         "DCF": dict(zip(("B" + str(r) for r in VAL), vals)),
+        "Sensitivity": sensitivity,
     }

@@ -1,15 +1,18 @@
 """Pure-Python openpyxl dynamic formula reference workbook builder.
 
 In raw Harbor mode, ALL numeric inputs, schedules, and assumptions are parsed strictly from the
-7 public source exhibits in `environment/data/` — zero reliance on private `canonical.json` —
+public source exhibits in `environment/data/` — zero reliance on private `canonical.json` —
 making `reference.xlsx` + LibreOffice a genuinely independent verification path against `model.py`.
 """
-import csv
 import json
 import re
 import sys
+from datetime import datetime
+from io import BytesIO
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from openpyxl import Workbook
+from openpyxl.writer.excel import ExcelWriter
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 
@@ -114,11 +117,22 @@ def style_sheet(ws, max_row, max_col):
         cell.font = FONT_HEADER
 
 
+def save_workbook(wb, path):
+    """Give identical generated models stable OOXML properties, ZIP dates and hashes."""
+    epoch = (1980, 1, 1, 0, 0, 0)
+    wb.properties.created = wb.properties.modified = datetime(*epoch)
+    buffer = BytesIO()
+    ExcelWriter(wb, ZipFile(buffer, "w", ZIP_DEFLATED)).save()
+    with ZipFile(buffer) as source, ZipFile(path, "w") as dest:
+        for name in sorted(source.namelist()):
+            dest.writestr(ZipInfo(name, epoch), source.read(name), compress_type=ZIP_DEFLATED)
+
+
 def build_task_workbook(root: Path):
     pub = root / "environment/data"
     raw = not (pub / "case.json").exists()
     if raw:
-        # Strict public-only input path: reconstruct solely from the 7 public source exhibits
+        # Reconstruct solely from the public exhibits.
         d, _, _ = reconstruct(pub)
         driver_labels = {}
         ops_lines = (pub / "operations_memo.md").read_text().splitlines()
@@ -138,7 +152,7 @@ def build_task_workbook(root: Path):
     ws_in = wb.create_sheet("Inputs")
     ws_led = wb.create_sheet("Ledger")
 
-    style_sheet(ws_dcf, 16 if raw else 10, 2)
+    style_sheet(ws_dcf, 16, 9)
     style_sheet(ws_stmt, 34, 7)
     style_sheet(ws_in, 35, 7)
     style_sheet(ws_led, 40, 6 if raw else 3)
@@ -153,7 +167,10 @@ def build_task_workbook(root: Path):
             cell.number_format = "0"
 
     ws_in["A1"] = "Forecast assumptions"
-    ws_in["A3"], ws_in["B3"] = ("Source: public exhibits only" if raw else "Source: synthetic case.json"), "Assumption"
+    ws_in["A3"], ws_in["B3"] = "Scenario (1 Bear, 2 Base, 3 Bull)", d["scalar"]["scenario"]
+    ws_in["B3"].fill = PatternFill(fill_type=None)
+    ws_in["B3"].font = FONT_INPUT
+    ws_in["B3"].number_format = "0"
 
     # Inputs scalar block: Inputs!B4:B6 MUST be price_multiplier, dso_shift, risk_free
     sc_keys = SCALAR_ORDER
@@ -170,6 +187,13 @@ def build_task_workbook(root: Path):
 
     def inp_ref(key):
         return f"Inputs!$B${4 + sc_keys.index(key)}"
+
+    for row, measure, control in ((17, "price", "B4"), (18, "dso", "B5")):
+        ws_in[f"A{row}"] = f"Effective {measure}"
+        ws_in[f"B{row}"] = f"={control}+IF($B$3=1,E{row},IF($B$3=3,G{row},0))"
+        for label, col, scenario in (("D", "E", "bear"), ("F", "G", "bull")):
+            ws_in[f"{label}{row}"] = f"{scenario.title()} {measure} delta"
+            ws_in[f"{col}{row}"] = d["scalar"][f"{scenario}_{measure}_delta"]
 
     for j, val in enumerate(["Forecast driver", "Unit / basis", 2026, 2027, 2028, 2029, 2030], start=1):
         cell = ws_in.cell(row=20, column=j, value=val)
@@ -333,7 +357,7 @@ def build_task_workbook(root: Path):
         formulas = {
             4: op_formulas[0],
             5: op_formulas[1],
-            6: f"{q(5)}*{dr('unit_price')}*{inp_ref('price_multiplier')}",
+            6: f"{q(5)}*{dr('unit_price')}*Inputs!$B$17",
             7: f"{q(6)}*{dr('cogs_pct')}",
             8: dr("opex_fixed"),
             9: f"({p(19)}+{q(18)}/2)*{inp_ref('dep_rate')}",
@@ -341,7 +365,7 @@ def build_task_workbook(root: Path):
             11: f"AVERAGE({p(20)},{q(20)})*{inp_ref('debt_cost')}",
             12: f"MAX(0,{q(10)}-{q(11)})*{inp_ref('tax_rate')}",
             13: f"{q(10)}-{q(11)}-{q(12)}",
-            14: f"{q(6)}*({dr('dso')}+{inp_ref('dso_shift')})/365",
+            14: f"{q(6)}*({dr('dso')}+Inputs!$B$18)/365",
             15: f"{q(7)}*{dr('dio')}/365",
             16: f"{q(7)}*{dr('dpo')}/365",
             17: f"{q(14)}+{q(15)}-{q(16)}",
@@ -393,6 +417,29 @@ def build_task_workbook(root: Path):
     for idx, expr in enumerate(dcf_formulas):
         ws_dcf[f"B{4 + idx}"] = "=" + expr
     ws_dcf["B4"].number_format = NF_PCT
+    if not raw:
+        ws_dcf["B13"] = "=" + inp_ref("shares")
+    growth = d["terminal"] == "perpetuity"
+    ws_dcf["D4"] = "Sensitivity (EUR/sh)"
+    ws_dcf.column_dimensions["D"].width = 23
+    for index, step in enumerate(range(-2, 3)):
+        row, col = 5 + index, "EFGHI"[index]
+        rate_offset = f"{step * 0.005:+g}" if step else ""
+        param_offset = (f"{step * (0.005 if growth else 0.5):+g}" if step else "")
+        ws_dcf[f"D{row}"] = "=$B$4" + rate_offset
+        ws_dcf[f"D{row}"].number_format = NF_PCT
+        ws_dcf[f"{col}4"] = "=" + inp_ref("g" if growth else "exit_multiple") + param_offset
+        ws_dcf[f"{col}4"].number_format = NF_PCT if growth else NF_MULT
+    for row in range(5, 10):
+        rate = f"$D{row}"
+        pv = "+".join(f"Statements!${year}$32/(1+{rate})^{exponent:g}"
+                      for exponent, year in zip((t - (0.5 if d["timing"] == "midyear" else 0)
+                                                  for t in range(1, 6)), "CDEFG"))
+        for col in "EFGHI":
+            param = f"{col}$4"
+            tv = (f"Statements!$G$32*(1+{param})/({rate}-{param})" if growth else
+                  f"(Statements!$G$10+Statements!$G$9)*{param}")
+            ws_dcf[f"{col}{row}"] = f"=({pv}+{tv}/(1+{rate})^5+Statements!$B$22-Statements!$B$20)/$B$13"
     for r in (7, 8, 9):
         ws_dcf[f"A{r}"].font = FONT_BOLD
         ws_dcf[f"B{r}"].font = FONT_BOLD
@@ -403,7 +450,7 @@ def build_task_workbook(root: Path):
     ws_stmt.freeze_panes = "A4"
 
     out_path = root / "solution/reference.xlsx"
-    wb.save(out_path)
+    save_workbook(wb, out_path)
     print(f"built {root.name} (public-exhibits-only={raw}) -> {out_path}")
 
 

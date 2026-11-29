@@ -5,7 +5,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from takeover import install, is_takeover
+from takeover import install
 from audit_sources import audit
 from generate import build as build_structured
 from raw import build as build_raw
@@ -30,7 +30,7 @@ def write_manifest(dataset_dir: Path, manifest_path: Path, seed: int, waves: int
         tasks.append(
             {
                 "task": task.name,
-                "mode":"repair" if is_takeover(task.name) else "build",
+                "mode":"repair" if "inherited" in ans else "build",
                 "public_files":{p.name:sha256_file(p) for p in sorted((task/"environment/data").iterdir())},
                 "wave": canon.get("wave", 0) + 1,
                 "company": canon.get("company", ""),
@@ -59,7 +59,7 @@ def write_manifest(dataset_dir: Path, manifest_path: Path, seed: int, waves: int
             }
         )
     manifest = {
-        "schema_version": "v1-filings-repair",
+        "schema_version": "v2",
         "repair_tasks":sum(t["mode"]=="repair" for t in tasks),
         "seed": seed,
         "waves": waves,
@@ -77,17 +77,18 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--seed", type=int, default=2026, help="Master random seed for scaling task generation")
     p.add_argument("--waves", type=int, default=2, help="Number of 10-case waves (default 2 -> 20 tasks)")
+    p.add_argument("--all-takeover", action="store_true", help="Build every case as an inherited model repair")
     p.add_argument("--out", type=Path, default=Path("DCFEval"), help="Output Harbor dataset directory")
     p.add_argument("--manifest", type=Path, default=Path("results/manifest.json"), help="Output manifest JSON path")
     args = p.parse_args()
 
-    with tempfile.TemporaryDirectory() as td:
+    with tempfile.TemporaryDirectory(dir=Path.cwd()) as td:
         staged = Path(td) / "structured"
         print(f"[1/4] Generating structured canonical cases (seed={args.seed}, waves={args.waves})...")
         build_structured(staged, args.seed, waves=args.waves)
 
-        print(f"[2/4] Compiling 7-exhibit raw Harbor tasks -> {args.out}...")
-        build_raw(staged, args.out)
+        print(f"[2/4] Compiling public exhibits and Harbor tasks -> {args.out}...")
+        build_raw(staged, args.out, all_takeover=args.all_takeover)
 
     print("[3/4] Generating dynamic-formula Excel reference workbooks strictly from public exhibits (openpyxl)...")
     build_reference(args.out)
@@ -95,7 +96,7 @@ def main():
     print("[4/4] Auditing independent round-trip reconstruction strictly from public exhibits...")
     totals = {}
     for task in sorted(args.out.glob("dcf-*")):
-        install(task)
+        install(task, all_takeover=args.all_takeover)
         totals[task.name] = audit(task)
     manifest = write_manifest(args.out, args.manifest, args.seed, args.waves, totals)
     print(

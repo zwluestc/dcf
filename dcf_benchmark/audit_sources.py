@@ -1,9 +1,9 @@
-"""Reconstruct canonical inputs strictly from the 7 public exhibits and verify exact equivalence."""
-import csv
+"""Reconstruct canonical inputs from public exhibits and verify each valuation state."""
 import json
 import math
 import re
 import sys
+from decimal import Decimal
 from pathlib import Path
 from statistics import median
 
@@ -14,7 +14,6 @@ from forward import forward
 
 def reconstruct(p: Path):
     read = lambda f: (p / f).read_text()
-    rows = lambda f: list(csv.DictReader(read(f).splitlines()))
     numbers = r"([\d.]+)"
 
     def get(pattern, text):
@@ -39,6 +38,11 @@ def reconstruct(p: Path):
         risk_free=get("Risk-free rate " + numbers + " bp", tr) / 10000,
         erp=get("risk premium " + numbers + " bp", tr) / 10000,
     )
+    s["scenario"] = int(get(r"(\d+) for Base \(signed default\)", vp))
+    for name in ("Bear", "Bull"):
+        price, days = re.search(rf"^{name}: ([+-][\d.]+), ([+-]\d+)$", vp, re.M).groups()
+        s[name.lower() + "_price_delta"] = float(price)
+        s[name.lower() + "_dso_delta"] = int(days)
 
     budget, peers = plan_and_peers(p)
     asset = median(
@@ -94,11 +98,36 @@ def reconstruct(p: Path):
     return case, asset, dilution
 
 
+def audit_filings(pub, evidence):
+    extracted = {}
+    for site in ("North", "South"):
+        entries = read_ledger(pub, site)
+        assert len(entries) == 14
+        for _, native, scale, cite in entries:
+            extracted[cite] = [native, scale, native / scale]
+        report = (pub / (site.lower() + "_annual_report.txt")).read_text()
+        lines = dict(re.findall(r"^\[(BS\d+)\] (.+)$", report, re.M))
+        for period in ("FY2024 comparative", "FY2025 reported"):
+            balances = {}
+            for key, line in lines.items():
+                value = re.search(period + r" (\(?[\d., ]+\)?)\.(?: |$)", line)[1]
+                value = value.replace(",", "") if site == "North" else value.replace(" ", "").replace(",", ".")
+                balances[key] = Decimal(value.strip("()")) * (-1 if value.startswith("(") else 1)
+            assets = sum(balances[k] for k in ("BS01", "BS02", "BS04", "BS05"))
+            funding = sum(balances[k] for k in ("BS03", "BS06", "BS07"))
+            clearing = balances["BS08"] * (-1 if "receivable" in lines["BS08"] else 1)
+            assert assets == funding + clearing, (pub, site, period)
+    assert len(extracted) == 28 and extracted.keys() == evidence.keys(), pub
+    for ref, values in extracted.items():
+        assert all(math.isclose(a, b, rel_tol=1e-12) for a, b in zip(values, evidence[ref])), (pub, ref)
+
+
 def audit(task: Path):
     case, asset, inc = reconstruct(task / "environment/data")
     root = task / "tests"
     gold = json.loads((root / "answers.json").read_text())
     canon = json.loads((task / "solution/canonical.json").read_text())
+    audit_filings(task / "environment/data", gold["filing_evidence"])
     eq = lambda a, b: math.isclose(a, b, abs_tol=1e-8, rel_tol=1e-10)
 
     for k, v in canon["scalar"].items():
@@ -108,10 +137,11 @@ def audit(task: Path):
 
     n = 0
     for mode, target, override in [("base", gold["base"], {})] + [
-        (key, data["expected"], {{"B4": "price_multiplier", "B5": "dso_shift", "B6": "risk_free"}[cell]: v for cell, v in data["changes"].items()})
-        for key, data in gold["shocks"].items()
+        (key, data["expected"], {{"B3": "scenario", "B4": "price_multiplier", "B5": "dso_shift", "B6": "risk_free"}[cell]: v for cell, v in data["changes"].items()})
+        for key, data in (gold["shocks"] | gold["scenarios"]).items()
     ]:
         computed = calculate(case, override)
+        assert eq(computed["Sensitivity"]["G7"], computed["DCF"]["B9"])
         computed["DCF"].update(B12=case["scalar"]["beta"], B13=case["scalar"]["shares"], B14=asset, B15=inc)
         for sh, values in target.items():
             for cell, v in values.items():

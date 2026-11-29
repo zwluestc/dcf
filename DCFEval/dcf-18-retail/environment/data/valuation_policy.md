@@ -1,4 +1,12 @@
 # CFO sign-off
 Use the latest signed FY2025 subsidiary filings, including signed amendments. Normalize expense signs and currency units. Eliminate interoffice clearing when consolidating.
 
-Forecast price multiplier 1.041; additive shift to budget collection days 4. Annual net PP&E depreciation rate 14.9600%. Timing: midyear for the five annual FCFFs, five years for the terminal value. Terminal method is perpetuity; the going-concern growth mandate is 2.0600% and the exit EBITDA assumption is 9.91x. Use only the parameter for the assigned terminal method. No terminal premium or minority interest.
+Forecast price multiplier 1.0; additive shift to budget collection days 0.0. Annual net PP&E depreciation rate 14.9600%. Timing: midyear for the five annual FCFFs, five years for the terminal value. Terminal method is perpetuity; the going-concern growth mandate is 2.0600% and the exit EBITDA assumption is 9.91x. Use only the parameter for the assigned terminal method. No terminal premium or minority interest.
+
+Set Inputs!B3 to 1 for Bear, 2 for Base (signed default), or 3 for Bull.
+effective_price_multiplier = Inputs!B4 + IF(Inputs!B3=1, bear_price_delta, IF(Inputs!B3=3, bull_price_delta, 0))
+effective_dso_shift = Inputs!B5 + IF(Inputs!B3=1, bear_dso_delta, IF(Inputs!B3=3, bull_dso_delta, 0))
+Use the effective multiplier in revenue and add the effective shift to budget collection days.
+Signed scenario adjustments (price multiplier points, collection days):
+Bear: -0.08, +8
+Bull: +0.07, -3

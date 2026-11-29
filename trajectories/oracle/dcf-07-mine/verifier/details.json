@@ -3,6 +3,8 @@
   "pass_strict": true,
   "raw_score": 1.0,
   "dynamic_gate": 1.0,
+  "structure_gate": 1.0,
+  "structure_checks": {},
   "formula_ratio": 1.0,
   "responsiveness_ratio": 1.0,
   "shock_ratio": 1.0,
@@ -15,8 +17,12 @@
   "excel_errors": [],
   "groups": {
     "controls": [
-      10,
-      10
+      11,
+      11
+    ],
+    "sensitivity": [
+      36,
+      36
     ],
     "history": [
       19,
@@ -35,8 +41,8 @@
       10
     ],
     "formulas": [
-      155,
-      155
+      180,
+      180
     ],
     "filings": [
       28,
@@ -51,20 +57,24 @@
       20
     ],
     "shock_operations": [
-      120,
-      120
+      145,
+      145
     ],
     "ties_shock": [
       40,
       40
     ],
     "shock_collection": [
-      45,
-      45
+      70,
+      70
     ],
     "shock_discount": [
-      11,
-      11
+      36,
+      36
+    ],
+    "scenarios": [
+      46,
+      46
     ]
   },
   "examples": {}

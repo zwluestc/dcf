@@ -1,4 +1,4 @@
-"""Compile canonical cases into realistic 7-exhibit public Harbor tasks with dynamic peers & TSM options."""
+"""Compile canonical cases into public Harbor tasks with filings, scenarios, peers and TSM options."""
 import csv
 import json
 import random
@@ -7,6 +7,7 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 from filings import overhaul
+from generate import SCENARIO_RULE
 from takeover import is_takeover, TASK_CONTRACT
 
 GL = {
@@ -195,6 +196,11 @@ Both bank facility accounts are interest-bearing debt. The current portion is no
 Use only POSTED year-end source rows; amounts are unsigned magnitudes and the normal side is shown. North reports in thousands of euros; South in euros. The two sites are additive with no intercompany transactions. Sales, direct costs, administration, depreciation, interest and tax are FY2025 full-year flows; the other posted accounts are closing balances.
 
 Forecast price multiplier {s['price_multiplier']}; additive shift to budget collection days {s['dso_shift']}. Annual net PP&E depreciation rate {D(s['dep_rate']) * 100}%. Timing: {d['timing']} for the five annual FCFFs, five years for the terminal value. Terminal method is {d['terminal']}; the going-concern growth mandate is {D(s['g']) * 100}% and the exit EBITDA assumption is {s['exit_multiple']}x. Use only the parameter for the assigned terminal method. No terminal premium or minority interest.
+
+{SCENARIO_RULE}
+Signed scenario adjustments (price multiplier points, collection days):
+Bear: {s['bear_price_delta']:+.2f}, {s['bear_dso_delta']:+d}
+Bull: {s['bull_price_delta']:+.2f}, {s['bull_dso_delta']:+d}
 """
     )
 
@@ -206,7 +212,7 @@ def public_instruction(d, original):
     policy = original[original.index("Cash COGS is") : original.index("## Valuation")]
     return (
         f"# {d['title']} | FY2025 valuation\n\n"
-        "Start from a blank workbook. Read the seven source exhibits in /work/data/. They are original synthetic records, not a public company's filings. "
+        "Start from a blank workbook. Review the nine public documents in /work/data/. They are synthetic company records. "
         "Deliver a self-contained /work/output.xlsx. Use the operating memo, budget, two site extracts and treasury/peer and valuation notes to build your own schedules, "
         "including peer beta and option dilution. Preserve full precision. Inputs and outputs are in EUR millions and millions of shares unless a source explicitly uses different units. "
         "Price per share is in EUR. The required price is DCF intrinsic value, not the market quote.\n\n"
@@ -214,20 +220,20 @@ def public_instruction(d, original):
         "No other balances, tax deferrals, distributions, funding, issuance or transactions. "
         "Revenue-equivalent billable units express full-price equivalent annual volume: deduct expected warranty credits (returns), ADD immediate upfront license fees recognised in full (license), "
         "and apply minimum billing guarantees (royalty), strictly following operations_memo.md. "
-        "Forecast revenue = those revenue-equivalent billable units times full annual unit price (converted to EUR millions) times the editable price_multiplier. "
+        "Forecast revenue = those revenue-equivalent billable units times full annual unit price (converted to EUR millions) times the effective scenario price multiplier. "
         "Budget rate fields suffixed pct are percentages (e.g., 45.0 = 45%), while operations memo ratios are decimal fractions (e.g., 0.08 = 8%).\n\n"
         + policy
         + "CAPM/WACC use the signed treasury policy. Discount each annual FCFF at year-end (1–5) or midyear (0.5–4.5) as signed. "
         "Terminal at FY2030 close; perpetuity grows last FCFF by g, exit method uses final EBITDA. "
         "Equity value is EV plus FY2025 cash less FY2025 debt. Divide by TSM diluted shares.\n\n"
         + out
-        + "\nAdditional required outputs (included in the 155 graded live-formula cells): "
+        + "\nAdditional required formula outputs: "
         "DCF!B12 = relevered equity beta; DCF!B13 = diluted shares (millions); DCF!B14 = median unlevered peer beta; DCF!B15 = TSM incremental shares (millions). "
         "All four must resolve to live upstream calculation formulas. Their base values and formulas are graded as part of valuation.\n"
     )
 
 
-def build(baseline, out):
+def build(baseline, out, all_takeover=False):
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -238,16 +244,16 @@ def build(baseline, out):
         asset, increment = sources(d, dst / "environment/data")
         pub = dst / "environment/data"
         evidence = overhaul(pub, d["company"], d["seed"])
-        takeover = is_takeover(src.name)
+        takeover = all_takeover or is_takeover(src.name)
         policy = pub / "valuation_policy.md"
         policy.write_text("# CFO sign-off\nUse the latest signed FY2025 subsidiary filings, including signed amendments. Normalize expense signs and currency units. Eliminate interoffice clearing when consolidating.\n\n"+policy.read_text().split("\n\n",1)[1])
         treasury = pub / "treasury_note.md"
         treasury.write_text(treasury.read_text().replace("peer_set.csv","peer_research.txt"))
         shutil.copy(src / "environment/Dockerfile", dst / "environment/Dockerfile")
-        if len(list((dst / "environment/data").iterdir())) != 7:
+        if len(list((dst / "environment/data").iterdir())) != 9:
             raise ValueError("unexpected public file(s)")
         brief=public_instruction(d,(src / "instruction.md").read_text()).replace("two site extracts","two subsidiary annual filings")
-        brief += "\nClean both filings into Ledger, one row for each site and economic line, beginning at row 4. Columns D, E, F and G contain the FY2025 positive native amount, divisor to millions, formula converting to EUR millions, and source reference (filename#note ID). Use N03-N04 for non-current debt. Include six income lines, six operating/equity balances and both debt maturities per site. Link historical statements to your cleaned records.\n"
+        brief += "\nClean both filings into Ledger, one row for each site and economic line. Label the FY2025 native amount, scale/divisor to millions, EUR millions conversion formula, and source reference (filename#note ID). Use N03-N04 for non-current debt. Include six income lines, six operating/equity balances and both debt maturities per site. Link historical statements to your cleaned records.\n"
         if takeover:
             brief=brief.replace("Start from a blank workbook.", "Continue the inherited /work/data/prior_model.xlsx.").replace("Other inputs and helper tabs may be laid out freely.","Preserve the inherited workbook layout.")
             brief += TASK_CONTRACT
@@ -262,7 +268,7 @@ def build(baseline, out):
         a["filing_evidence"] = evidence
         s = d["scalar"]
         extra = {"B12": s["beta"], "B13": s["shares"], "B14": asset, "B15": increment}
-        for y in [a["base"]] + [v["expected"] for v in a["shocks"].values()]:
+        for y in [a["base"]] + [v["expected"] for v in (a["shocks"] | a["scenarios"]).values()]:
             y["DCF"].update(extra)
         p.write_text(json.dumps(a, indent=2) + "\n")
 

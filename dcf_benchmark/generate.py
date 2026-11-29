@@ -5,7 +5,6 @@ import random
 import shutil
 from pathlib import Path
 
-from takeover import is_takeover
 from model import CASES, ROWS, VAL, HIST, generate, calculate, branches_covered
 
 HERE = Path(__file__).resolve().parent
@@ -35,6 +34,12 @@ def save(p, data):
     p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
 
+SCENARIO_RULE = """Set Inputs!B3 to 1 for Bear, 2 for Base (signed default), or 3 for Bull.
+effective_price_multiplier = Inputs!B4 + IF(Inputs!B3=1, bear_price_delta, IF(Inputs!B3=3, bull_price_delta, 0))
+effective_dso_shift = Inputs!B5 + IF(Inputs!B3=1, bear_dso_delta, IF(Inputs!B3=3, bull_dso_delta, 0))
+Use the effective multiplier in revenue and add the effective shift to budget collection days."""
+
+
 def instruction(d):
     return f"""# {d['title']} | CFO valuation assignment
 
@@ -52,11 +57,17 @@ Cash COGS is cogs_pct of sales; operating expenses are opex_fixed excluding D&A.
 CAPM cost of equity: risk_free + beta times erp. WACC uses target debt_weight and statutory tax shield on debt_cost. Discount each forecast FCFF using {d['timing']} timing (0.5–4.5 for midyear; 1–5 for year-end). Terminal method: {d['terminal']}. Perpetuity uses 2030 FCFF grown one year at g; exit uses 2030 EBITDA times exit_multiple. For BOTH conventions, terminal value is at end-2030 and discounted five years. Bridge EV using **actual FY2025 closing** cash and debt only; divide equity value by shares.
 
 ## Delivery contract
+{SCENARIO_RULE}
+
 Inputs!B4:B6 must be editable numeric values stored in the exact underlying units below (display formatting is optional), and downstream formulas must respond dynamically to edits:
 - Inputs!B4 (`price_multiplier`): dimensionless decimal multiplier (e.g., `1.0`).
 - Inputs!B5 (`dso_shift`): additive shift in calendar days (e.g., `0.0`).
 - Inputs!B6 (`risk_free`): annual decimal fraction (e.g., 320 bp MUST be stored as `0.032`, not `320` or `3.2`; display as `3.20%` is optional).
 Other inputs and helper tabs may be laid out freely.
+
+In DCF!D4 enter "Sensitivity (EUR/sh)". In D5:D9 link to B4 at offsets −1, −0.5, 0, +0.5 and +1 percentage points.
+In E4:I4 link to the assigned terminal input at the same percentage-point offsets for growth or −1, −0.5, 0, +0.5 and +1 turns for the exit multiple.
+Each cell in E5:I9 must explicitly discount the five annual FCFFs at its row WACC using the signed timing, discount its column's terminal value five years, add FY2025 cash, subtract FY2025 debt and divide by diluted shares. Use live Excel formulas throughout the table. G7 must equal B9. Reference business assumptions from input cells.
 
 Formula scope: every required computed forecast cell in Statements!C4:G33 EXCEPT row 8 (exogenous Cash operating expense, which may either link to a budget sheet or hold the numeric EUR millions budget value), plus every required output in DCF!B4:B9 (and DCF!B12:B15 where requested), MUST be a live Excel formula referencing upstream computation cells (hardcoded numbers, constant-only formulas such as `=1.13`, or bare links to hardcoded helper cells are rejected).
 
@@ -67,7 +78,7 @@ Statements!B3:G3 must be the numeric years 2025–2030. Row numbers below denote
 DCF sheet outputs (rates such as WACC in B4 must evaluate to annual decimal fractions, e.g., `0.0827` for 8.27%):
 {chr(10).join(f'- B{n}: {v}' for n, v in VAL.items())}
 
-Numeric tolerance: greater of EUR million (or native-unit) absolute 0.000001 and 0.0001% relative. Scoring follows a practitioner four-pillar rubric: three-statement & FCFF accuracy (40%), materiality-weighted valuation bridge & per-share value (25%), base & post-shock accounting reconciliation (15%), and assumption sensitivity delta linkage across the three editable assumptions (20%), multiplied by an anti-hardcoding dynamic formula gate.
+Numeric tolerance: greater of EUR million (or native-unit) absolute 0.000001 and 0.0001% relative. The four pillars cover financial statements and FCFF (40%), valuation including the sensitivity matrix (25%), reconciliation and controls (15%), and independent shocks plus scenario performance (20%). Formula liveness, filing provenance and inherited model preservation also affect the score.
 """
 
 
@@ -83,9 +94,9 @@ def build(out, seed, waves=2):
             for attempt in range(600):
                 cand_seed = sd + attempt * 104729
                 d = generate(k, cand_seed, wave=wave)
-                if is_takeover(f"dcf-{offset+k+1:02}-{slug}"):
-                    d["scalar"].update(price_multiplier=round(1.02+.003*k,4),dso_shift=2+k%5)
                 baseline = calculate(d)
+                bear = calculate(d, {"scenario": 1})
+                bull = calculate(d, {"scenario": 3})
                 w = baseline["DCF"]["B4"]
                 ev = baseline["DCF"]["B7"]
                 pvt = baseline["DCF"]["B6"]
@@ -93,7 +104,12 @@ def build(out, seed, waves=2):
                 pv_share = pvt / ev if ev > 0 else 0.0
                 ev_mult = ev / ebitda25 if ebitda25 > 0 else 0.0
                 if (
-                    w - d["scalar"]["g"] >= 0.025
+                    w - d["scalar"]["g"] >= 0.03
+                    and min(baseline["Sensitivity"].values()) > 0
+                    and bear["DCF"]["B7"] < ev < bull["DCF"]["B7"]
+                    and bear["DCF"]["B9"] > 0
+                    and min(bear["Statements"][c + "22"] for c in "CDEFG") >= 0
+                    and min(d["series"]["dso"]) + d["scalar"]["bull_dso_delta"] > 5
                     and baseline["DCF"]["B5"] > 0
                     and baseline["DCF"]["B9"] > 0
                     and min(baseline["Statements"][c + "22"] for c in "CDEFG") >= 0
@@ -155,6 +171,11 @@ workdir = "/tests"
                 round(s["risk_free"] + rng.uniform(0.006, 0.015), 6),
             ]
             tar = {"base": baseline, "controls": {f"B{i + 4}": s[key] for i, key in enumerate(keys)}, "shocks": {}}
+            tar["controls"]["B3"] = s["scenario"]
+            tar["scalar"] = s
+            tar["terminal"] = d["terminal"]
+            tar["scenarios"] = {"bear": {"changes": {"B3": 1}, "expected": bear},
+                                "bull": {"changes": {"B3": 3}, "expected": bull}}
             for i, (key, new, kind) in enumerate(zip(keys, vs, ["operations", "collection", "discount"])):
                 tar["shocks"][kind] = {"changes": {f"B{i + 4}": new}, "expected": calculate(d, {key: new})}
             save(task / "tests/answers.json", tar)

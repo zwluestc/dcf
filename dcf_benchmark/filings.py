@@ -1,4 +1,4 @@
-"""Synthetic annual filings and signed source documents used by the v1 suite."""
+"""Synthetic annual filings and signed source documents."""
 import csv
 import random
 import re
@@ -54,7 +54,13 @@ def overhaul(pub, company, seed):
                  "Profit or loss expenses are shown in parentheses. Cost schedules use expense magnitudes.",
                  "Each comparative is FY2024. Flows span twelve months. Balances are at 31 December.",
                  "Use the signed amendment in note N01 for billings. Debt in BS07 is the total facility.", ""]
-        prev = {k:v*Decimal("0.91") for k,v in source.items()}
+        prev = {k: (v * Decimal(rng.randint(850, 1120)) / 1000).quantize(Decimal("0.001"))
+                for k, v in sorted(source.items())}
+        assets = ("1015", "1210", "1320", "1520")
+        liabilities = ("2315", "2112", "2710")
+        clearing = sum(source[k] for k in assets) - sum(source[k] for k in liabilities) - source["3105"]
+        prev_clearing = (clearing * Decimal("0.95")).quantize(Decimal("0.001"))
+        prev["3105"] = sum(prev[k] for k in assets) - sum(prev[k] for k in liabilities) - prev_clearing
         bill_before = source["4100"] + Decimal(scale)*Decimal("0.37")
         for heading,prefix in (("Statement of profit or loss","IS"),("Statement of financial position","BS")):
             lines.append(heading)
@@ -64,16 +70,16 @@ def overhaul(pub, company, seed):
                 sign = -1 if ref.startswith("IS") and k!="4100" else 1
                 lines.append(f"[{ref}] {caption}. FY2024 comparative {show(sign*prev[k])}. FY2025 reported {show(sign*amount)}.")
             if prefix=="BS":
-                lines.append(f"[BS07] Borrowings, current and non-current together. FY2025 reported {show(source['2112']+source['2710'])}.")
-                clearing = sum(source[k] for k in ("1015","1210","1320","1520"))-sum(source[k] for k in ("2315","2112","2710","3105"))
-                lines.append(f"[BS08] Interoffice clearing {'payable' if clearing>=0 else 'receivable'}: {show(abs(clearing))}. Eliminated on group consolidation.")
+                lines.append(f"[BS07] Borrowings, current and non-current together. FY2024 comparative {show(prev['2112']+prev['2710'])}. FY2025 reported {show(source['2112']+source['2710'])}.")
+                lines.append(f"[BS08] Interoffice clearing {'payable' if clearing>=0 else 'receivable'}. FY2024 comparative {show(abs(prev_clearing))}. FY2025 reported {show(abs(clearing))}. Eliminated on group consolidation.")
             lines.append("")
         lines += ["Notes and subsequent amendment",
                   f"[N01] Signed amendment, 14 March 2026. For FY2025, replace IS01 with {show(source['4100'])}. Do not add both releases.",
                   f"[N03] Audited facility principal outstanding at 31 December 2025 totals {show(source['2112']+source['2710'])}.",
                   f"[N04] Included in N03, the principal due within the next twelve months is {show(source['2112'])}.",
                   "The remainder of N03 is non-current. Both portions bear interest. Trade creditors exclude the facility.",
-                  f"[M01] Prior unsigned credit proposal: projected new facility {show(source['2112']*2)}. It was never drawn."]
+                  f"[M01] Prior unsigned credit proposal: projected new facility {show(source['2112']*2)}. It was never drawn.",
+                  f"[M02] A non-recurring settlement gain of {show(Decimal(scale)*Decimal('0.24'))} was excluded from the operating lines presented above. The closing balance sheet already reflects its settlement."]
         (pub/filename).write_text("\n".join(lines)+"\n")
         local.unlink()
         for k,(ref,_) in LINES.items():
@@ -90,6 +96,14 @@ def overhaul(pub, company, seed):
                 lambda r: f"For FY{r['fy']} the approved expense is EUR {r['fixed_expense_EUR_thousands']} thousand. Cash costs absorb {r['cash_cost_pct_of_sales']}% of sales and investment absorbs {r['investment_pct_of_sales']}%. Collect in {r['collection_days']} days, hold stock for {r['stock_days']} days and pay suppliers in {r['supplier_days']} days. Scheduled principal is EUR {r['debt_amort_EUR_thousands']} thousand.")
     convert_csv("peer_set.csv","peer_research.txt","Treasury research | Market observations",
                 lambda r: f"{r['peer']} reports an observed equity beta of {r['observed_equity_beta']}. Net debt/equity is {r['net_debt_to_equity_x']}x and the statutory tax rate is {r['statutory_tax_pct']}%.")
+    (pub / "board_governance_update.txt").write_text(
+        f"{company} | Governance committee, FY2025\nThe board held 8 meetings. Attendance was 96%. "
+        f"The remuneration register records EUR {rng.randint(120, 240)},000 in annual director fees, "
+        "included in reported administration costs. No change to the approved budget was proposed.\n")
+    (pub / "esg_highlights_2025.txt").write_text(
+        f"{company} | Sustainability review, FY2025\nAverage headcount was {rng.randint(420, 950)}. "
+        f"Operational carbon intensity was {rng.randint(12, 29)} tonnes CO2e per EUR million of revenue. "
+        "Figures use the sustainability reporting perimeter.\n")
     return evidence
 
 

@@ -11,7 +11,7 @@ trajectories/
 │   ├── dcf-01-saas/
 │   │   ├── agent/trajectory.json             # 执行元信息（轮次、耗时、Token、交付状态）
 │   │   └── verifier/
-│   │       ├── details.json                  # grade.py v3.0 完整逐项评分与抽样明细
+│   │       ├── details.json                  # DCFEval v2 逐项评分、结构检查与抽样明细
 │   │       └── reward.txt                    # 最终得分（1.0）
 │   └── ... (dcf-02-foundry ~ dcf-20-returns)
 └── <model_slug>/                             # 各 Frontier Model 完整解题轨迹（评测完成后归档推送）

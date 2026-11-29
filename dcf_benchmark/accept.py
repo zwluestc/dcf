@@ -1,30 +1,17 @@
-"""Reference acceptance, alternative-layout verification, practitioner fairness, and 7-category negative tests.
-
-Verifies for every task (100 total checks across 10 tasks):
-1. Reference Oracle (`solution/reference.xlsx`): reward == 1.0, pass_strict == True.
-2. Independent Alternative Layout (`alt_layout.xlsx`): completely different helper sheet names,
-   minimal Inputs sheet (only B4:B6), exogenous numeric row 8, plain actuals without Ledger,
-   equivalent alternative Excel formulas, and cross-sheet DCF!B12:B15 links -> MUST ALSO score 1.0!
-3. Practitioner Fairness (`single_dep_bug.xlsx`): 100% live dynamic formulas with one upstream parenthesis
-   typo in Depreciation -> `dynamic_gate == 1.0` (zero anti-hardcoding gate penalty), `ties == 20/20`,
-   `ties_shock == 40/40`, `shock_collection` 100%, and `0.65 < reward < 1.0`.
-4. Seven negative mutation counterexamples (70 total across 10 tasks): frozen (<0.20), terminal,
-   missing, fake_formula, alias_hardcode, zero_mul_cheat, itm_filter -> ALL strictly < 1.0.
-"""
-import csv
+"""Verify every build and repair oracle, equivalent implementation, and negative fixture with Calc."""
 import json
-import os
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from collections import defaultdict
 from openpyxl import Workbook, load_workbook
 
 from audit_sources import reconstruct
 from filings import plan_and_peers, read_ledger
+from reference import CHART_TO_KEY
 from grade import build_filing_probe, build_leaf_probe_workbook, grade, run_soffice_recalc
 
 
@@ -51,9 +38,10 @@ def build_alt_layout_workbook(task: Path, out_path: Path):
     series = d["series"]
 
     wb = Workbook()
-    # Minimal Inputs sheet: ONLY editable B4:B6, zero extra parameters here
+    # Only the four editable assumptions live on Inputs.
     ws_in = wb.active
     ws_in.title = "Inputs"
+    ws_in["A3"], ws_in["B3"] = "Scenario", s["scenario"]
     ws_in["A4"], ws_in["B4"] = "price_multiplier", s["price_multiplier"]
     ws_in["A5"], ws_in["B5"] = "dso_shift", s["dso_shift"]
     ws_in["A6"], ws_in["B6"] = "risk_free", s["risk_free"]
@@ -72,6 +60,10 @@ def build_alt_layout_workbook(task: Path, out_path: Path):
     ws_cap["A6"], ws_cap["B6"] = "GrowthG", s["g"]
     ws_cap["A7"], ws_cap["B7"] = "ExitMult", s["exit_multiple"]
     ws_cap["A8"], ws_cap["B8"] = "DepRate", s["dep_rate"]
+    for row, measure, control in ((10, "price", "B4"), (11, "dso", "B5")):
+        ws_ops[f"A{row}"] = s["bear_" + measure + "_delta"]
+        ws_ops[f"B{row}"] = s["bull_" + measure + "_delta"]
+        ws_ops[f"C{row}"] = f"=Inputs!{control}+IF(Inputs!B3=3,B{row},IF(Inputs!B3=1,A{row},0))"
 
     # Peer unlevering table in columns D:H of WACC_TSM
     _,peers=plan_and_peers(pub)
@@ -113,38 +105,30 @@ def build_alt_layout_workbook(task: Path, out_path: Path):
     for j, y in enumerate(range(2025, 2031), start=2):
         ws_st.cell(3, j, y)
 
-    # FY2025 actuals entered directly as aggregated numbers (no Ledger tab!)
-    h = {}
-    for e in d["ledger"]:
-        h[e["account"]] = h.get(e["account"], 0.0) + e["amount"]
+    ledger = wb.create_sheet("Ledger")
+    for col, label in enumerate(("Scale/divisor", "Site", "source_ref", "EUR_millions", "Account", "native_amount"), 1):
+        ledger.cell(10, col, label)
+    row_refs = defaultdict(list)
+    idx = 11
+    for site in ("North", "South"):
+        for code, native, scale, cite in reversed(read_ledger(pub, site)):
+            values = [scale, site, cite, f"=F{idx}/A{idx}", code, native]
+            for col, value in enumerate(values, 1):
+                ledger.cell(idx, col, value)
+            row_refs[CHART_TO_KEY[code]].append(f"Ledger!D{idx}")
+            idx += 1
     ws_st["B4"] = s["opening_units"]
     for row_num, key in [
         (6, "revenue"), (7, "cogs"), (8, "opex"), (9, "da"), (11, "interest"),
         (12, "tax"), (14, "ar"), (15, "inv"), (16, "ap"), (19, "ppe"),
         (20, "debt"), (22, "cash"), (23, "equity"),
     ]:
-        ws_st[f"B{row_num}"] = h[key]
+        ws_st[f"B{row_num}"] = "=" + "+".join(row_refs[key])
     ws_st["B10"] = "=B6-B7-B8-B9"
     ws_st["B13"] = "=B10-B11-B12"
     ws_st["B17"] = "=B14+B15-B16"
     ws_st["B24"] = "=B22+B14+B15+B19"
     ws_st["B25"] = "=B16+B20+B23"
-
-    if (pub/"north_annual_report.txt").exists():
-        # Independent layout for forecasting; the Ledger evidence contract is shared.
-        from collections import defaultdict
-        ledger=wb.create_sheet("Ledger")
-        row_refs=defaultdict(list)
-        from reference import CHART_TO_KEY
-        idx=4
-        for site in ("North","South"):
-            for code,native,units,cite in reversed(read_ledger(pub,site)):
-                for j,v in enumerate([site,code,CHART_TO_KEY[code],native,units,f"=D{idx}/E{idx}",cite],1):
-                    ledger.cell(idx,j,v)
-                row_refs[CHART_TO_KEY[code]].append(f"Ledger!F{idx}")
-                idx+=1
-        for rr,key in {6:"revenue",7:"cogs",8:"opex",9:"da",11:"interest",12:"tax",14:"ar",15:"inv",16:"ap",19:"ppe",20:"debt",22:"cash",23:"equity"}.items():
-            ws_st[f"B{rr}"]="="+"+".join(row_refs[key])
 
     # Forecast columns C..G using DIFFERENT equivalent Excel formulas + numeric Row 8!
     for t in range(5):
@@ -173,7 +157,7 @@ def build_alt_layout_workbook(task: Path, out_path: Path):
 
         ws_st[f"{col}4"] = "=" + op[0]
         ws_st[f"{col}5"] = "=" + op[1]
-        ws_st[f"{col}6"] = f"={col}5*{P}*Inputs!$B$4"
+        ws_st[f"{col}6"] = f"={col}5*{P}*Ops_Budget!$C$10"
         ws_st[f"{col}7"] = f"={col}6*{CG}"
         # Deliberately put exogenous fixed opex as a PLAIN NUMERIC VALUE (not a formula!)
         ws_st[f"{col}8"] = series["opex_fixed"][t]
@@ -185,7 +169,7 @@ def build_alt_layout_workbook(task: Path, out_path: Path):
         ws_st[f"{col}11"] = f"=0.5*({prev}20+{col}20)*WACC_TSM!$B$4"
         ws_st[f"{col}12"] = f"=IF({col}10-{col}11>0,({col}10-{col}11)*WACC_TSM!$B$5,0)"
         ws_st[f"{col}13"] = f"={col}10-{col}11-{col}12"
-        ws_st[f"{col}14"] = f"={col}6*({DSO}+Inputs!$B$5)/365"
+        ws_st[f"{col}14"] = f"={col}6*({DSO}+Ops_Budget!$C$11)/365"
         ws_st[f"{col}15"] = f"={col}7*{DIO}/365"
         ws_st[f"{col}16"] = f"={col}7*{DPO}/365"
         ws_st[f"{col}17"] = f"={col}14+{col}15-{col}16"
@@ -219,6 +203,22 @@ def build_alt_layout_workbook(task: Path, out_path: Path):
     ws_dcf["B7"] = "=Statements!C33+Statements!D33+Statements!E33+Statements!F33+Statements!G33+B6"
     ws_dcf["B8"] = "=B7+Statements!B22-Statements!B20"
     ws_dcf["B9"] = "=B8/B13"
+    ws_dcf["D4"] = "Sensitivity (EUR/sh)"
+    growth = d["terminal"] == "perpetuity"
+    for i, col in enumerate("EFGHI"):
+        row = i + 5
+        ws_dcf[f"D{row}"] = f"=B4+({i}-2)*0.005"
+        ws_dcf[col+"4"] = f"=WACC_TSM!B{6 if growth else 7}+({i}-2)*{0.005 if growth else 0.5}"
+    for row in range(5, 10):
+        rate = f"$D{row}"
+        flows = f"NPV({rate},Statements!$C$32:$G$32)"
+        if d["timing"] == "midyear":
+            flows += f"*(1+{rate})^0.5"
+        for col in "EFGHI":
+            param = col + "$4"
+            tv = (f"Statements!$G$32*(1+{param})/({rate}-{param})" if growth else
+                  f"{param}*(Statements!$G$9+Statements!$G$10)")
+            ws_dcf[f"{col}{row}"] = f"=({flows}+({tv})/(1+{rate})^5-Statements!$B$20+Statements!$B$22)/$B$13"
 
     wb.save(out_path)
 
@@ -228,7 +228,7 @@ def stage_for_batch(tag: str, wb_path: Path, spec: dict, batch_in: Path):
     build_leaf_probe_workbook(wb_path, batch_in / f"{tag}__leaf_probe.xlsx")
     if "filing_evidence" in spec:
         build_filing_probe(wb_path,batch_in/f"{tag}__filing_probe.xlsx",spec)
-    for k, v in spec["shocks"].items():
+    for k, v in (spec["shocks"] | spec["scenarios"]).items():
         w = load_workbook(wb_path, keep_links=False)
         for addr, n in v["changes"].items():
             w["Inputs"][addr] = n
@@ -238,7 +238,7 @@ def stage_for_batch(tag: str, wb_path: Path, spec: dict, batch_in: Path):
 
 def make_recalc_loader(tag: str, batch_out: Path):
     def _loader(_src: Path, out: Path):
-        for suffix in ("base", "leaf_probe","filing_probe", *("operations", "collection", "discount")):
+        for suffix in ("base", "leaf_probe", "filing_probe", "bear", "bull", "operations", "collection", "discount"):
             f = batch_out / f"{tag}__{suffix}.xlsx"
             if f.exists():
                 shutil.copyfile(f, out / f"{suffix}.xlsx")
@@ -251,7 +251,7 @@ def eval_repair(task,spec):
     good=grade(ref,spec)
     assert good["reward"]==1 and good["pass_strict"], (task.name,good)
     unchanged=grade(prior,spec)
-    assert 0<unchanged["reward"]<1, (task.name,unchanged)
+    assert 0<unchanged["reward"]<1 and not unchanged["pass_strict"], (task.name,unchanged)
     negative={"unchanged":unchanged}
     with tempfile.TemporaryDirectory() as td:
         temp=Path(td)/"output.xlsx"
@@ -259,8 +259,16 @@ def eval_repair(task,spec):
         w["Discounting"].sheet_state="visible"
         w.save(temp); w.close()
         broken=grade(temp,spec)
-        assert broken["reward"]==0 and "structure" in broken["reason"]
+        assert broken["structure_gate"] < 0.60 and broken["reward"] < 0.60 and not broken["pass_strict"]
         negative["changed_visibility"]=broken
+        w = load_workbook(ref)
+        del w["Checks"]
+        del w["Margins"]
+        w.save(temp)
+        w.close()
+        stripped = grade(temp, spec)
+        assert stripped["structure_gate"] < 0.60 and stripped["reward"] < 0.60 and not stripped["pass_strict"]
+        negative["stripped_sheets"] = stripped
         # Apply the signed controls and cleaned filing rows, leaving both code faults.
         w=load_workbook(prior); fixed=load_workbook(ref)
         for sheet in ("Inputs","Ledger"):
@@ -268,17 +276,24 @@ def eval_repair(task,spec):
                 w[sheet][addr]=fixed[sheet][addr].value
         w.save(temp)
         stale=grade(temp,spec)
-        assert stale["groups"]["filings"]==[28,28] and 0<stale["reward"]<1
+        assert stale["groups"]["filings"]==[28,28] and 0<stale["reward"]<1 and not stale["pass_strict"]
         negative["unfixed_formulas"]=stale
         # Fix the actual inherited model in place, then test preservation and recalculation.
         for sheet,addrs in spec["inherited"]["editable"].items():
             for addr in addrs:
-                w[sheet][addr]=fixed[sheet][addr].value
+                value = fixed[sheet][addr].value
+                if sheet not in ("Inputs", "Ledger", "DCF"):
+                    assert value != w[sheet][addr].value
+                    value = "=1*(" + value[1:] + ")"
+                w[sheet][addr] = value
+        for addr in ("B4", "B5", "B6"):
+            w["Inputs"][addr].number_format = "0.000000"
+        w["Inputs"].column_dimensions["B"].width += 9
         w.save(temp); w.close(); fixed.close()
         repaired=grade(temp,spec)
         assert repaired["pass_strict"] and repaired["reward"]==1
     print("checked inherited",task.name,flush=True)
-    return task.name,dict(oracle_local=good,repaired_in_place=repaired,negative=negative)
+    return task.name,dict(oracle_local=good,repaired_with_reformat=repaired,negative=negative)
 
 
 def eval_task(task: Path):
@@ -308,12 +323,30 @@ def eval_task(task: Path):
         w_bug.close()
 
         staged_paths = {"oracle": ref, "alt_layout": alt_path, "single_dep_bug": dep_bug_path}
-        formula_neg_modes = ["terminal", "fake_formula", "alias_hardcode", "zero_mul_cheat"] + (
+        formula_neg_modes = ["terminal", "fake_formula", "alias_hardcode", "zero_mul_cheat",
+                             "magic_number_cheat", "scenario_dead", "matrix_hardcoded", "wrong_source"] + (
             ["itm_filter"] if "B15" in spec["base"]["DCF"] else []
         )
         for mode in formula_neg_modes:
             p = tp / f"{mode}.xlsx"
-            if mode == "terminal":
+            if mode in ("magic_number_cheat", "scenario_dead", "matrix_hardcoded", "wrong_source"):
+                w = load_workbook(ref)
+                if mode == "magic_number_cheat":
+                    for col in "CDEFG":
+                        for row in (12, 30):
+                            cell = w["Statements"][f"{col}{row}"]
+                            cell.value = cell.value.replace("Inputs!$B$11", str(spec["scalar"]["tax_rate"]))
+                elif mode == "scenario_dead":
+                    w["Inputs"]["B17"] = "=B4"
+                    w["Inputs"]["B18"] = "=B5"
+                elif mode == "matrix_hardcoded":
+                    for addr, value in spec["base"]["Sensitivity"].items():
+                        w["DCF"][addr] = value
+                else:
+                    w["Ledger"]["G4"] = "Superseded filing#IS01"
+                w.save(p)
+                w.close()
+            elif mode == "terminal":
                 w = load_workbook(ref)
                 w["DCF"]["B6"] = "=B5/(1+B4)^4"
                 w.save(p)
@@ -356,10 +389,10 @@ def eval_task(task: Path):
                 w.close()
             staged_paths[mode] = p
 
-        # Single batch LibreOffice recalculation for all 8 formula workbooks (40 xlsx files in 1 soffice startup)
+        # One Calc profile per task amortizes startup over its workbooks and probes.
         for tag, wb_p in staged_paths.items():
             stage_for_batch(tag, wb_p, spec, batch_in)
-        run_soffice_recalc(batch_in, batch_out, timeout=180)
+        run_soffice_recalc(batch_in, batch_out, timeout=600)
 
         # On dcf-01-saas, also exercise standalone `grade(ref, spec)` without recalc_fn to verify CLI path
         good = grade(ref, spec) if task.name == "dcf-01-saas" else grade(ref, spec, recalc_fn=make_recalc_loader("oracle", batch_out))
@@ -376,18 +409,8 @@ def eval_task(task: Path):
         assert dep_res["groups"]["ties_shock"] == [40, 40], (task.name, "single_dep_bug shock ties", dep_res)
         sc_ok, sc_tot = dep_res["groups"]["shock_collection"]
         assert sc_ok == sc_tot, (task.name, "single_dep_bug collection delta double-penalized", dep_res)
-        assert 0.55 < dep_res["reward"] < 1.0, (task.name, "single_dep_bug reward out of range", dep_res)
+        assert 0.50 < dep_res["reward"] < 1.0 and not dep_res["pass_strict"], (task.name, "single_dep_bug reward out of range", dep_res)
         result["single_dep_bug"] = dep_res
-
-        if "filing_evidence" in spec:
-            with_provenance=load_workbook(ref)
-            with_provenance["Ledger"]["G4"]="Superseded filing#IS01"
-            path=tp/"wrong_source.xlsx"
-            with_provenance.save(path)
-            with_provenance.close()
-            wrong_source=grade(path,spec)
-            assert wrong_source["groups"]["filings"]==[27,28] and not wrong_source["pass_strict"]
-            result["negative"]["wrong_source"]=wrong_source
 
         # Build `frozen` from LibreOffice-recalculated oracle__base.xlsx and grade directly via standalone soffice
         frozen_path = tp / "frozen.xlsx"
@@ -402,7 +425,7 @@ def eval_task(task: Path):
             r = grade(p, spec, recalc_fn=loader)
             assert r["reward"] < 1.0 and not r["pass_strict"], (task.name, mode, r)
             if mode == "frozen":
-                assert r["reward"] < 0.20, f"frozen hardcoding score too high: {r['reward']}"
+                assert r["reward"] < 0.25, f"frozen hardcoding score too high: {r['reward']}"
                 assert all(r["groups"]["shock_" + g][0] == 0 for g in ["operations", "collection", "discount"])
             if mode in ("fake_formula", "alias_hardcode", "zero_mul_cheat"):
                 ok_f, tot_f = r["groups"]["formulas"]
@@ -414,6 +437,13 @@ def eval_task(task: Path):
                 assert ok_v < tot_v
             if mode == "itm_filter":
                 assert any(t[0] == "DCF!B9" for t in r["examples"]["valuation"])
+            if mode in ("magic_number_cheat", "matrix_hardcoded"):
+                passed, total = r["groups"]["formulas"]
+                assert total - passed == (10 if mode == "magic_number_cheat" else 25) and r["dynamic_gate"] < 1
+            if mode == "scenario_dead":
+                assert r["groups"]["scenarios"][0] < r["groups"]["scenarios"][1]
+            if mode == "wrong_source":
+                assert r["groups"]["filings"] == [27, 28]
             result["negative"][mode] = r
     print(f"checked {task.name}: oracle={good['reward']} alt={alt_res['reward']} dep_bug={dep_res['reward']}", flush=True)
     return task.name, result

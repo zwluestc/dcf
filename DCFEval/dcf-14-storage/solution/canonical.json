@@ -91,8 +91,8 @@
     ]
   },
   "scalar": {
-    "price_multiplier": 1.029,
-    "dso_shift": 5,
+    "price_multiplier": 1.0,
+    "dso_shift": 0.0,
     "risk_free": 0.0334,
     "beta": 1.1654,
     "erp": 0.0503,
@@ -103,7 +103,12 @@
     "exit_multiple": 9.08,
     "shares": 12.401,
     "opening_units": 1177,
-    "dep_rate": 0.1397
+    "dep_rate": 0.1397,
+    "scenario": 2,
+    "bear_price_delta": -0.06,
+    "bear_dso_delta": 5,
+    "bull_price_delta": 0.07,
+    "bull_dso_delta": -3
   },
   "ledger": [
     {

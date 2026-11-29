@@ -1,31 +1,4 @@
-"""Grade one isolated DCF workbook via headless LibreOffice recalculation (v3.0 Practitioner Edition).
-
-Practitioner-aligned Four-Pillar Rubric (raw_score = 100%):
-1. Three-Statement & FCFF Forecast Accuracy (40%):
-   - `history` (7%): FY2025 closing balance sheet & income statement consolidation (19 cells).
-   - `forecast` (21%): FY2026-2030 operating drivers, IS, BS, and CFS lines (130 cells).
-   - `fcff` (12%): FY2026-2030 unlevered tax, Change in NWC, FCFF, and PV of FCFF (20 cells).
-2. Valuation Bridge & Per-Share Accuracy (25%):
-   - `valuation` (25%): Materiality-weighted DCF outputs — core valuation bridge `DCF!B4:B9` (20%,
-     with intrinsic share price `B9` = 5%, `EV`/`EqV` = 3.5% each, `WACC` = 3%, `TV`/`PV(TV)` = 2.5% each)
-     plus Peer Beta & TSM dilution schedule `DCF!B12:B15` (5%, 1.25% each).
-3. Accounting Integrity & Model Hygiene (15%):
-   - `ties` (9%): 20 base FY2026-2030 accounting identities (BS balance, Cash roll, Equity roll, FCFF tie).
-   - `ties_shock` (4%): 40 post-shock dynamic accounting identities across `operations` and `collection`
-     shocks (verifying the balance sheet and cash flow remain balanced when assumptions change).
-   - `controls` (2%): Editable `Inputs!B4:B6`, year headers `Statements!B3:G3`, and zero Excel formula errors.
-4. Assumption Sensitivity Delta Linkage (20%):
-   - `shock_operations` (7%), `shock_collection` (6%), `shock_discount` (7%): Graded on shock response
-     deltas `(actual_shock - actual_base)` vs `(expected_shock - expected_base)` so localized base errors
-     are never double-counted when downstream sensitivity mechanics are genuinely linked.
-
-Anti-Hardcoding Dynamic Gate (`dynamic_gate` in [0.20, 1.00]):
-- Combines recursive formula AST + leaf-input perturbation (`leaf_probe`, blocking `=const + 0*Inputs!B4`
-  dead-reference cheats across all 155 computed cells) with live shock responsiveness (`responsiveness_ratio`,
-  checking whether shock-sensitive cells actually move, independent of base-level offsets).
-- `dynamic_gate = 0.20 + 0.80 * (0.65 * formula_ratio + 0.35 * responsiveness_ratio)`.
-  Genuine dynamic models achieve `dynamic_gate = 1.0`; static pasted-value workbooks get `0.20` (`reward ~ 0.15`).
-"""
+"""Grade a DCFEval workbook using live Calc outputs, filing probes and semantic preservation."""
 import hashlib
 import argparse
 import json
@@ -38,6 +11,8 @@ import tempfile
 import zipfile
 from pathlib import Path
 from openpyxl import load_workbook
+from openpyxl.formula import Tokenizer
+from openpyxl.formula.tokenizer import TokenizerError
 
 CELL_REF_RE = re.compile(r"(?:(?:'[^']+'|[A-Za-z0-9_]+)!)?\$?[A-Za-z]{1,3}\$?\d+")
 BARE_LINK_RE = re.compile(r"^=\s*(?:(?:'([^']+)'|([A-Za-z0-9_]+))!)?\$?([A-Za-z]{1,3})\$?(\d+)\s*$")
@@ -93,7 +68,30 @@ def is_excel_error(val):
     return isinstance(val, str) and val.startswith(EXCEL_ERR_PREFIXES)
 
 
-def resolves_to_computation(wb, sheet_name, cell_addr, allow_pure_input_link=False, visited=None):
+ALLOWED_LITERALS = {0, 1, 2, 3, 4, 5, 0.5, 1.5, 2.5, 3.5, 4.5, 0.4, 0.9, 0.005, 0.01, 100, 365, 1000, 10000, 1000000}
+
+
+def has_forbidden_magic_number(formula, scalar_dict):
+    """Tokenization keeps cell addresses, quoted text and sheet names out of numeric operands."""
+    if not isinstance(formula, str) or not formula.startswith("="):
+        return False
+    business = {abs(v) for v in scalar_dict.values() if is_num(v)} - ALLOWED_LITERALS
+    try:
+        tokens = [t for t in Tokenizer(formula).items if t.type != "WSPACE"]
+    except (TokenizerError, IndexError, ValueError):
+        return True
+    for i, token in enumerate(tokens):
+        if token.type != "OPERAND" or token.subtype != "NUMBER":
+            continue
+        value = abs(float(token.value))
+        if i + 1 < len(tokens) and tokens[i+1].value == "%":
+            value /= 100
+        if value not in ALLOWED_LITERALS and any(math.isclose(value, b, rel_tol=1e-12) for b in business):
+            return True
+    return False
+
+
+def resolves_to_computation(wb, sheet_name, cell_addr, allow_pure_input_link=False, visited=None, scalar=None):
     """Verify a cell is a genuine formula referencing upstream cells (not a constant or static alias)."""
     if visited is None:
         visited = set()
@@ -106,6 +104,8 @@ def resolves_to_computation(wb, sheet_name, cell_addr, allow_pure_input_link=Fal
     if cell.data_type != "f" or not isinstance(cell.value, str):
         return False
     expr = cell.value.strip()
+    if scalar and has_forbidden_magic_number(expr, scalar):
+        return False
     if not CELL_REF_RE.search(expr):
         return False
 
@@ -117,7 +117,7 @@ def resolves_to_computation(wb, sheet_name, cell_addr, allow_pure_input_link=Fal
             return False
         target_cell = wb[target_sheet][target_addr]
         if target_cell.data_type == "f":
-            return resolves_to_computation(wb, target_sheet, target_addr, allow_pure_input_link, visited)
+            return resolves_to_computation(wb, target_sheet, target_addr, allow_pure_input_link, visited, scalar)
         return allow_pure_input_link and type(target_cell.value) in (int, float)
 
     return bool(COMPUTE_OP_RE.search(expr))
@@ -200,25 +200,28 @@ def run_soffice_recalc(src_dir: Path, out_dir: Path, timeout: int = 125):
     )
 
 
-def structure_fingerprint(wb, editable):
-    """Hash the inherited layout and unaffected model, independent of ZIP serialization."""
+def defined_name_entries(wb):
     names = wb.defined_names
     entries = names.values() if hasattr(names,"values") else names.definedName
-    signature = {"names":sorted((n.name,n.attr_text) for n in entries), "sheets":[]}
-    for ws in wb.worksheets:
-        free=set(editable.get(ws.title,()))
-        cells=[]
-        for row in ws.iter_rows():
-            for cell in row:
-                val=cell.value
-                if val is None and not cell.has_style and cell.coordinate not in free: continue
-                if cell.coordinate in free: val="<editable>"
-                elif type(val) in (float,int): val=format(val,".12g")
-                cells.append((cell.coordinate,val,cell.number_format))
-        signature["sheets"].append((ws.title,ws.sheet_state,ws.freeze_panes,sorted(str(r) for r in ws.merged_cells.ranges),
-            sorted((k,v.width,v.hidden) for k,v in ws.column_dimensions.items()),
-            sorted((k,v.height,v.hidden) for k,v in ws.row_dimensions.items()),cells))
-    return hashlib.sha256(json.dumps(signature,ensure_ascii=False).encode()).hexdigest()
+    return sorted([n.name, re.sub(r"'([A-Za-z0-9_]+)'!", r"\1!", n.attr_text or "")] for n in entries)
+
+
+def evaluate_inherited_preservation(wb, contract):
+    if not contract:
+        return {}, 1.0
+    names = defined_name_entries(wb)
+    checks = {
+        "sheets": wb.sheetnames == [title for title, _ in contract["sheets"]],
+        "visibility": all(s in wb.sheetnames and wb[s].sheet_state == state for s, state in contract["sheets"]),
+        "defined_names": all(entry in names for entry in contract["defined_names"]),
+        "unaffected_formulas": all(s in wb.sheetnames and wb[s][addr].data_type == "f"
+                                   for s, addr in contract["unaffected_formulas"]),
+        "preserved_labels": all(s in wb.sheetnames and wb[s][addr].value == label
+                                for s, addr, label in contract["preserved_labels"]),
+    }
+    if not all(checks[k] for k in ("sheets", "visibility", "defined_names")):
+        return checks, 0.5
+    return checks, 1.0 if all(checks.values()) else 0.9
 
 
 FILING_HISTORY_ROWS = {"N01":6,"IS02":7,"IS03":8,"IS04":9,"IS05":11,"IS06":12,
@@ -230,15 +233,49 @@ def filing_increment(ref):
     return (int(hashlib.sha256(ref.encode()).hexdigest()[:4],16)+1)/10000
 
 
+def filing_records(wb, spec):
+    """Locate filing records in the submitted layout, before Calc evaluates their formulas."""
+    if "Ledger" not in wb.sheetnames:
+        return
+    headers = {}
+    for row in wb["Ledger"].iter_rows():
+        refs = [c for c in row if isinstance(c.value, str) and re.fullmatch(r"[\w.-]+#[\w-]+", c.value)]
+        if not refs:
+            fields = {}
+            for c in row:
+                label = str(c.value).lower().replace("_", " ")
+                if "native" in label or "local amount" in label:
+                    fields["native"] = c.column
+                elif "divisor" in label or "scale" in label:
+                    fields["scale"] = c.column
+                elif "eur" in label and ("million" in label or "eur m" in label):
+                    fields["converted"] = c.column
+                elif "source" in label or "filing ref" in label:
+                    fields["source"] = c.column
+            if len(fields) >= 2:
+                headers = fields
+            continue
+        for ref in refs:
+            if ref.value not in spec["filing_evidence"]:
+                continue
+            if headers.get("source", ref.column) != ref.column:
+                continue
+            amount, divisor, _ = spec["filing_evidence"][ref.value]
+            scale = headers.get("scale") or next((c.column for c in row if c.value == divisor), 5)
+            native = headers.get("native") or next((c.column for c in row if c.column != scale
+                                                    and close(c.value, amount)), 4)
+            eur = headers.get("converted") or next((c.column for c in row if c.data_type == "f"), 6)
+            if "inherited" in spec and (not 4 <= ref.row <= 31 or (native, scale, eur, ref.column) != (4, 5, 6, 7)):
+                continue
+            yield ref.value, ref.row, native, scale, eur
+
+
 def build_filing_probe(src,dst,spec):
     wb=load_workbook(src)
-    if "Ledger" in wb.sheetnames:
-        sheet=wb["Ledger"]
-        for r in range(4,32):
-            ref=sheet[f"G{r}"].value
-            native=sheet[f"D{r}"].value
-            if ref in spec["filing_evidence"] and is_num(native):
-                sheet[f"D{r}"]=native+filing_increment(ref)*spec["filing_evidence"][ref][1]
+    for ref, row, native, _, _ in filing_records(wb, spec):
+        cell = wb["Ledger"].cell(row, native)
+        if is_num(cell.value):
+            cell.value += filing_increment(ref) * spec["filing_evidence"][ref][1]
     wb.save(dst)
     wb.close()
 
@@ -274,36 +311,43 @@ def grade(path, spec, recalc_fn=None):
         out.mkdir()
         base = spec["base"]
         wb = load_workbook(path, keep_links=False)
+        structure_checks, structure_gate = evaluate_inherited_preservation(wb, spec.get("inherited"))
         if not {"DCF", "Statements", "Inputs"}.issubset(wb.sheetnames):
-            return {"reward": 0.0, "pass_strict": False, "reason": "missing required sheet(s)", "sheets": wb.sheetnames}
-
-        inherited = spec.get("inherited")
-        if inherited and structure_fingerprint(wb,inherited["editable"]) != inherited["digest"]:
             wb.close()
-            return {"reward":0.0,"pass_strict":False,"reason":"inherited workbook structure or unaffected content changed"}
-        filing_formulas = set()
-        if "Ledger" in wb.sheetnames:
-            for r in range(4,32):
-                if wb["Ledger"][f"F{r}"].data_type=="f":
-                    filing_formulas.add(r)
+            return {"reward": 0.0, "pass_strict": False, "reason": "missing required sheet(s)",
+                    "structure_gate": structure_gate, "structure_checks": structure_checks}
+        records = list(filing_records(wb, spec)) if "filing_evidence" in spec else []
+        filing_formulas = {r for _, r, _, _, eur in records if wb["Ledger"].cell(r, eur).data_type == "f"}
         for cell, v in spec["controls"].items():
             audit("controls", "Inputs!" + cell, wb["Inputs"][cell].value, v)
 
-        # Static AST audit on the 155 computed cells (Row 8 exogenous fixed opex is exempted)
+        # Statements row 8 is the exogenous operating budget.
         static_formula_ok = {}
-        for sheet, cells in base.items():
+        for section, cells in base.items():
+            sheet = "DCF" if section == "Sensitivity" else section
             for cell in cells:
                 if sheet == "DCF" or (cell[0] != "B" and int(cell[1:]) != 8):
                     static_formula_ok[(sheet, cell)] = resolves_to_computation(
-                        wb, sheet, cell, allow_pure_input_link=False
+                        wb, sheet, cell, scalar=spec.get("scalar")
                     )
+        axes = {}
+        if "Sensitivity" in base:
+            growth = spec["terminal"] == "perpetuity"
+            param = spec["scalar"]["g" if growth else "exit_multiple"]
+            for i, step in enumerate(range(-2, 3)):
+                axes[f"D{5+i}"] = base["DCF"]["B4"] + step * 0.005
+                axes["EFGHI"[i] + "4"] = param + step * (0.005 if growth else 0.5)
+            axis_live = {c: wb["DCF"][c].data_type == "f" and resolves_to_computation(wb, "DCF", c, True, scalar=spec.get("scalar"))
+                         for c in axes}
+            audit("sensitivity", "DCF!D4", wb["DCF"]["D4"].value, "Sensitivity (EUR/sh)",
+                  ok=wb["DCF"]["D4"].value == "Sensitivity (EUR/sh)")
         wb.close()
 
         shutil.copyfile(path, p / "base.xlsx")
         build_leaf_probe_workbook(path, p / "leaf_probe.xlsx")
         if spec.get("filing_evidence"):
             build_filing_probe(path,p/"filing_probe.xlsx",spec)
-        for k, v in spec["shocks"].items():
+        for k, v in (spec["shocks"] | spec.get("scenarios", {})).items():
             w = load_workbook(path, keep_links=False)
             for addr, n in v["changes"].items():
                 w["Inputs"][addr] = n
@@ -320,14 +364,20 @@ def grade(path, spec, recalc_fn=None):
         w_probe = load_workbook(out / "leaf_probe.xlsx", data_only=True, read_only=False)
 
         actual_base = {"Statements": {}, "DCF": {}}
-        for sh, cs in base.items():
+        for c, target in axes.items():
+            value = w_base["DCF"][c].value
+            audit("sensitivity", f"DCF!{c}", value, target, ok=axis_live[c] and close(value, target))
+        for section, cs in base.items():
+            sh = "DCF" if section == "Sensitivity" else section
             for c, v in cs.items():
                 aval = w_base[sh][c].value
                 actual_base[sh][c] = aval
                 if is_excel_error(aval) and len(excel_errors) < 20:
                     excel_errors.append([sh + "!" + c, aval])
                 r = int(c[1:])
-                if sh == "DCF":
+                if section == "Sensitivity":
+                    audit("sensitivity", f"DCF!{c}", aval, v)
+                elif sh == "DCF":
                     audit("valuation", f"DCF!{c}", aval, v, weight=DCF_CELL_WEIGHTS.get(c, 1.25))
                 elif c[0] == "B":
                     audit("history", f"Statements!{c}", aval, v)
@@ -336,7 +386,7 @@ def grade(path, spec, recalc_fn=None):
                 else:
                     audit("forecast", f"Statements!{c}", aval, v)
 
-        # Combine static AST + live leaf_probe sensitivity for the 155 formula cells
+        # Combine static checks with the live leaf perturbation.
         for (sh, c), ast_ok in static_formula_ok.items():
             bval = actual_base[sh][c]
             pval = w_probe[sh][c].value
@@ -363,15 +413,15 @@ def grade(path, spec, recalc_fn=None):
                 deltas[hist_row]=deltas.get(hist_row,0)+filing_increment(ref)
             if "Ledger" in w_base.sheetnames:
                 ledger=w_base["Ledger"]
-                for r in range(4,32):
-                    ref=ledger[f"G{r}"].value
-                    by_source.setdefault(ref,[]).append((r,[ledger[f"{c}{r}"].value for c in "DEF"]))
+                for ref, r, native, scale, eur in records:
+                    values = [ledger.cell(r, col).value for col in (native, scale, eur)]
+                    by_source.setdefault(ref, []).append((r, values, eur))
             for ref,expected in spec["filing_evidence"].items():
                 found=by_source.get(ref,[])
                 ok=(len(found)==1 and found[0][0] in filing_formulas and
                     all(close(v,target) for v,target in zip(found[0][1],expected)))
                 if ok:
-                    changed = filing_probe["Ledger"][f"F{found[0][0]}"].value
+                    changed = filing_probe["Ledger"].cell(found[0][0], found[0][2]).value
                     ok=close(changed,expected[2]+filing_increment(ref))
                 audit("filings",ref,found,expected,ok=ok)
             for hist_row,delta in deltas.items():
@@ -400,9 +450,10 @@ def grade(path, spec, recalc_fn=None):
         responsive_total = 0
         for k, v in spec["shocks"].items():
             w_sh = load_workbook(out / (k + ".xlsx"), data_only=True, read_only=False)
-            for sh, cs in v["expected"].items():
+            for section, cs in v["expected"].items():
+                sh = "DCF" if section == "Sensitivity" else section
                 for c, exp_sh in cs.items():
-                    exp_b = base[sh][c]
+                    exp_b = base[section][c]
                     if abs(exp_sh - exp_b) <= max(1e-5, abs(exp_b) * 1e-5):
                         continue
                     act_sh = w_sh[sh][c].value
@@ -425,6 +476,17 @@ def grade(path, spec, recalc_fn=None):
                     audit("ties_shock", f"{k}:{label}", err if bs_moved else "static_unmoved_bs", 0, ok=tie_ok)
             w_sh.close()
 
+        for k, scenario in spec.get("scenarios", {}).items():
+            w = load_workbook(out / (k + ".xlsx"), data_only=True)
+            for sh, cells in (("Statements", [c + r for c in "CDEFG" for r in ("6", "32")]),
+                              ("DCF", ["B7", "B8", "B9"])):
+                for c in cells:
+                    audit("scenarios", f"{k}:{sh}!{c}", w[sh][c].value, scenario["expected"][sh][c])
+            for label, err, _ in check_accounting_ties(w["Statements"]):
+                if label.endswith((":balance", ":cash")):
+                    audit("scenarios", f"{k}:{label}", err, 0)
+            w.close()
+
     # Practitioner Four-Pillar Weights (Total = 100.0 points; `formulas` acts strictly via `dynamic_gate`)
     weights = dict(
         # Pillar 1: 3-Statement & FCFF Forecast Accuracy (40%)
@@ -432,15 +494,17 @@ def grade(path, spec, recalc_fn=None):
         forecast=21.0,
         fcff=12.0,
         # Pillar 2: Valuation Bridge & Per-Share Accuracy (25%)
-        valuation=25.0,
+        valuation=20.0,
+        sensitivity=5.0,
         # Pillar 3: Accounting Integrity & Model Hygiene (15%)
         ties=9.0,
         ties_shock=4.0,
         controls=2.0,
         # Pillar 4: Assumption Sensitivity Delta Linkage (20%)
-        shock_operations=7.0,
-        shock_collection=6.0,
-        shock_discount=7.0,
+        shock_operations=5.0,
+        shock_collection=5.0,
+        shock_discount=5.0,
+        scenarios=5.0,
     )
     raw_score = sum(
         weights[g] * (weighted_pts[g][0] / weighted_pts[g][1])
@@ -462,7 +526,7 @@ def grade(path, spec, recalc_fn=None):
         correct,total=groups["filings"]
         linked,links=groups["filing_links"]
         filing_factor=0.80+0.20*(correct+linked)/(total+links)
-    reward = round(raw_score * dynamic_gate * filing_factor, 9)
+    reward = round(raw_score * dynamic_gate * filing_factor * structure_gate, 9)
     pass_strict = (reward == 1.0) and (len(excel_errors) == 0)
 
     pillar_scores = {
@@ -471,7 +535,7 @@ def grade(path, spec, recalc_fn=None):
             4,
         ),
         "valuation_bridge_25": round(
-            weights["valuation"] * weighted_pts["valuation"][0] / weighted_pts["valuation"][1] if "valuation" in weighted_pts else 0.0,
+            sum(weights[g] * weighted_pts[g][0] / weighted_pts[g][1] for g in ("valuation", "sensitivity") if g in weighted_pts),
             4,
         ),
         "accounting_integrity_15": round(
@@ -481,7 +545,7 @@ def grade(path, spec, recalc_fn=None):
         "sensitivity_delta_20": round(
             sum(
                 weights[g] * weighted_pts[g][0] / weighted_pts[g][1]
-                for g in ("shock_operations", "shock_collection", "shock_discount")
+                for g in ("shock_operations", "shock_collection", "shock_discount", "scenarios")
                 if g in weighted_pts
             ),
             4,
@@ -493,6 +557,8 @@ def grade(path, spec, recalc_fn=None):
         pass_strict=pass_strict,
         raw_score=round(raw_score, 9),
         dynamic_gate=round(dynamic_gate, 9),
+        structure_gate=structure_gate,
+        structure_checks=structure_checks,
         formula_ratio=round(formula_ratio, 6),
         responsiveness_ratio=round(responsiveness_ratio, 6),
         shock_ratio=round(shock_delta_ratio, 6),
