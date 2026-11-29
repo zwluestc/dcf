@@ -1,0 +1,19 @@
+OPERATIONAL KPI & COHORT SUPPLEMENT — FY2025
+Registrant: Ironbark Connected Fleet Systems (IBCF) | Published: 2026-02-26
+
+ANNUAL RECURRING REVENUE (ARR) BRIDGE — FY2025 (USD in millions)
+| ARR Component (USD millions) | Amount |
+|---|---:|
+| Beginning ARR (Jan 1, 2025) | 408.1 |
+| Less: Churned & Contracted ARR (Gross Dollar Churn) | (34.5) |
+| Plus: Existing-Customer Expansion ARR | 85.4 |
+| Plus: New-Logo Acquired ARR | 75.2 |
+| Ending ARR (Dec 31, 2025) | 534.2 |
+
+ENTERPRISE CUSTOMER LOGO COUNT ROLLFORWARD — FY2025
+| Logo Metric | Count |
+|---|---:|
+| Beginning Enterprise Customers (Jan 1, 2025) | 1480 |
+| Churned Customers during FY2025 | 120 |
+| New Gross Logo Additions during FY2025 | 329 |
+| Ending Enterprise Customers (Dec 31, 2025) | 1689 |

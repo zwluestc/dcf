@@ -1,0 +1,42 @@
+FORM 10-K — STANDALONE ANNUAL REPORT FOR FY2025
+Registrant: Stratos Aerospace Components Inc. (STAC) | Sector: Precision Avionics & Actuators | HQ: Phoenix, AZ | Filing Date: 2026-02-26
+
+CONSOLIDATED FINANCIAL SUMMARY — FY2025 (USD in millions except per-share)
+| Line Item | FY2025 |
+|---|---:|
+| Standalone Revenue | 1658.8 |
+| Standalone GAAP Operating Income (EBIT) | 330.5 |
+| Depreciation & Amortization | 79.6 |
+| Statutory / Effective Income Tax Rate | 24.00% |
+| Current Share Price (as of 2026-06-15) | USD 62.96 |
+
+BALANCE SHEET EXTRACTS AS OF DECEMBER 31, 2025 (USD in millions):
+- Unrestricted Cash & Equivalents: USD 376.0 million
+- Restricted Cash (Performance Bond Collateral): USD 36.0 million
+- Goodwill: USD 550.0 million
+- Identifiable Intangible Assets, Net: USD 164.2 million
+- Long-Term & Short-Term Debt, Carrying Value (net of USD 17.7M unamortized issuance costs): USD 1189.3 million
+- Total ASC 842 Lease Liabilities: USD 98.6 million
+- Total Stockholders' Equity: USD 1170.9 million
+
+NOTE 7. DEBT MATURITY WATERFALL & INTEREST RATE PROFILE (Principal Face Value — USD in millions)
+All legacy debt facilities bear fixed coupon rates with a principal-weighted average interest rate of 5.80% (annual standalone interest expense = Principal Face Value * 5.80%).
+| Maturity Schedule | Principal Face Value (USD millions) |
+|---|---:|
+| Year 1 (2026 — within 12 months) | 139.9 |
+| Year 2 (2027 — months 13-24) | 147.7 |
+| Year 3 (2028) | 179.1 |
+| Year 4 (2029) | 191.5 |
+| Year 5 (2030) | 258.4 |
+| Thereafter (2031+) | 290.4 |
+| Total Principal Face Value | 1207.0 |
+| Less: Unamortized Debt Issuance Discount | (17.7) |
+| Carrying Value on Balance Sheet | 1189.3 |
+
+NOTE 11. SHARE REPURCHASES & STOCK-BASED COMPENSATION SHARE ROLLFORWARD (FY2025)
+| Share Count Bridge | Shares (millions) |
+|---|---:|
+| Beginning Diluted Shares (Jan 1, 2025) | 93.62 |
+| Less: Open-Market Shares Repurchased (at avg price USD 58.32, total USD 222.2M) | (3.81) |
+| Plus: Shares Issued under Employee SBC Plans | 2.74 |
+| Ending Diluted Shares (Dec 31, 2025 — used for Standalone & Pro-Forma EPS) | 92.55 |

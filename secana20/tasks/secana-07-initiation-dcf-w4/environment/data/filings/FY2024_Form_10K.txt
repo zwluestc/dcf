@@ -1,0 +1,16 @@
+UNITED STATES SECURITIES AND EXCHANGE COMMISSION — FORM 10-K
+ANNUAL REPORT FOR THE FISCAL YEAR ENDED DECEMBER 31, 2024
+Registrant: Vektor Cloud Systems, Inc. (Ticker: VKTR) | Sector: Enterprise Infrastructure Software | Headquarters: Austin, TX
+Filing Date: 2025-02-26
+
+ITEM 7. MANAGEMENT'S DISCUSSION AND ANALYSIS
+Fiscal 2024 consolidated operations reflect both our core platform businesses and the Legacy Field Services division, which remained consolidated throughout FY2024 prior to strategic review.
+
+ITEM 8. CONSOLIDATED STATEMENTS OF OPERATIONS (As Originally Reported — USD in millions)
+| Line Item | FY2023 | FY2024 |
+|---|---:|---:|
+| Total Consolidated Revenue | 832.4 | 928.6 |
+| Operating Income (GAAP) | 156.5 | 173.9 |
+
+NOTE 2. BASIS OF PRESENTATION
+Amounts above are reported in USD millions as of the original FY2024 filing date prior to any subsequent divestiture or discontinued-operations reclassification.

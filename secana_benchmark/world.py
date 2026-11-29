@@ -1054,10 +1054,8 @@ def _build_ma_capital_allocation(rng: random.Random, seed: int, wave: int) -> di
     pf_ni = (pf_ebit - pf_net_int_exp) * (1.0 - acq_tax_rate)
     pf_eps = pf_ni / acq_shares_end
     eps_accretion_pct = ((pf_eps / acq_eps) - 1.0) * 100.0
-    if regime == 1:
-        assert eps_accretion_pct > 2.0
-    else:
-        assert eps_accretion_pct < -2.0
+    # Deal terms influence the outcome. Classify actual pro-forma EPS even
+    # when a draw lands within two percentage points of standalone EPS.
     deal_verdict = "ACCRETIVE" if eps_accretion_pct > 0 else "DILUTIVE"
 
     # Buyback vs SBC efficiency

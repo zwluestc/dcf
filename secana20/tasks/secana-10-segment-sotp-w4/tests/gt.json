@@ -1,0 +1,189 @@
+{
+  "task_id": "secana-10-segment-sotp-w4",
+  "archetype": "segment_sotp",
+  "company_name": "Solstice Diversified Technologies",
+  "ticker": "SDTC",
+  "valuation_date": "2026-05-12",
+  "metrics": [
+    {
+      "metric_id": "fy24_recast_cloud_rev_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2024 Recast Cloud Platform Segment Revenue",
+      "unit": "USD_M",
+      "kind": "raw_accounting",
+      "value": 356.1,
+      "headline": true
+    },
+    {
+      "metric_id": "fy24_recast_hw_rev_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2024 Recast Precision Hardware Segment Revenue",
+      "unit": "USD_M",
+      "kind": "raw_accounting",
+      "value": 562.3,
+      "headline": false
+    },
+    {
+      "metric_id": "fy25_consolidated_rev_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Consolidated Revenue (after Eliminations)",
+      "unit": "USD_M",
+      "kind": "raw_accounting",
+      "value": 1375.1,
+      "headline": false
+    },
+    {
+      "metric_id": "fy25_consolidated_ebit_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Consolidated GAAP EBIT (after Corporate Overhead)",
+      "unit": "USD_M",
+      "kind": "raw_accounting",
+      "value": 203.3,
+      "headline": false
+    },
+    {
+      "metric_id": "cloud_2y_cagr_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "Cloud Platform 2-Year Revenue CAGR (FY23-FY25)",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 23.466712,
+      "headline": true
+    },
+    {
+      "metric_id": "top_margin_expansion_segment",
+      "pillar": "P2_forensics_ops",
+      "label": "Segment with Highest YoY Operating Margin Expansion",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "Managed Services",
+      "headline": true
+    },
+    {
+      "metric_id": "top_margin_expansion_bps",
+      "pillar": "P2_forensics_ops",
+      "label": "YoY Operating Margin Expansion of Top Segment",
+      "unit": "BPS",
+      "kind": "rate_bps",
+      "value": 435.275794,
+      "headline": false
+    },
+    {
+      "metric_id": "top_growth_driver_segment",
+      "pillar": "P2_forensics_ops",
+      "label": "Segment Contributing Most Incremental Revenue in FY25",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "Cloud Platform",
+      "headline": false
+    },
+    {
+      "metric_id": "top_growth_contrib_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "Top Segment Share of Consolidated Incremental Revenue",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 63.335838,
+      "headline": false
+    },
+    {
+      "metric_id": "cloud_peer_median_ev_rev_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Clean Pure-Play Cloud Peer Median EV/Revenue",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 7.72,
+      "headline": false
+    },
+    {
+      "metric_id": "hw_peer_median_ev_ebitda_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Clean Pure-Play Hardware Peer Median EV/EBITDA",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 9.31,
+      "headline": false
+    },
+    {
+      "metric_id": "svc_peer_median_ev_ebitda_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Clean Pure-Play Services Peer Median EV/EBITDA",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 10.97,
+      "headline": false
+    },
+    {
+      "metric_id": "ev_cloud_segment_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Implied Cloud Platform Segment Enterprise Value",
+      "unit": "USD_M",
+      "kind": "valuation_dcf",
+      "value": 3399.888,
+      "headline": false
+    },
+    {
+      "metric_id": "gross_segments_ev_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Gross Sum-of-Segments Enterprise Value (pre-Corporate)",
+      "unit": "USD_M",
+      "kind": "valuation_dcf",
+      "value": 5441.809,
+      "headline": true
+    },
+    {
+      "metric_id": "capitalized_corp_overhead_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Capitalized Unallocated Corporate Overhead EV (negative)",
+      "unit": "USD_M",
+      "kind": "valuation_dcf",
+      "value": -682.332088,
+      "headline": true
+    },
+    {
+      "metric_id": "net_sotp_ev_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Net SOTP Enterprise Value",
+      "unit": "USD_M",
+      "kind": "valuation_dcf",
+      "value": 4759.476912,
+      "headline": false
+    },
+    {
+      "metric_id": "net_debt_incl_leases_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Net Debt incl. ASC 842 Leases (excl. Restricted Cash)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 324.7,
+      "headline": false
+    },
+    {
+      "metric_id": "sotp_value_per_share_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Implied SOTP Equity Value per Share",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 54.928551,
+      "headline": true
+    },
+    {
+      "metric_id": "conglomerate_discount_pct",
+      "pillar": "P3_valuation_credit",
+      "label": "Current Trading Premium/(Discount) vs SOTP (%)",
+      "unit": "PCT",
+      "kind": "valuation_dcf",
+      "value": 20.993544,
+      "headline": true
+    },
+    {
+      "metric_id": "sotp_verdict",
+      "pillar": "P4_diagnostics",
+      "label": "SOTP Valuation Verdict (DISCOUNT_OVER_15PCT/FAIRLY_VALUED/PREMIUM_OVER_15PCT)",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "PREMIUM_OVER_15PCT",
+      "headline": true
+    }
+  ]
+}

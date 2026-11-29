@@ -1,0 +1,36 @@
+UNITED STATES SECURITIES AND EXCHANGE COMMISSION — FORM 10-K
+ANNUAL REPORT FOR THE FISCAL YEAR ENDED DECEMBER 31, 2025
+Registrant: Helios MedTech Holdings Corp. (Ticker: HLMT) | Sector: Surgical Robotics & Diagnostics | Headquarters: Boston, MA
+Filing Date: 2026-02-24
+
+ITEM 1. BUSINESS OVERVIEW
+Helios MedTech Holdings Corp. provides mission-critical solutions in Surgical Robotics & Diagnostics. In Q1 FY2025, the Board approved and completed the divestiture of the Legacy Field Services division. In accordance with ASC 205-20, all prior-period comparative statements below have been retroactively recast to present Continuing Operations exclusively.
+
+ITEM 8. CONSOLIDATED STATEMENTS OF OPERATIONS — CONTINUING OPERATIONS (USD in millions)
+| Line Item (Continuing Operations, USD millions) | FY2023 (Recast) | FY2024 (Recast) | FY2025 |
+|---|---:|---:|---:|
+| Continuing Operations Revenue | 871.7 | 972.2 | 1110.7 |
+| Operating Income (GAAP) | 144.1 | 161.9 | 204.4 |
+| Depreciation & Amortization (included in OpEx/COGS) | 57.2 | 63.4 | 69.7 |
+| Stock-Based Compensation Expense | 42.1 | 47.3 | 52.6 |
+
+SELECTED CASH FLOW ITEMS — CONTINUING OPERATIONS (USD in millions)
+| Cash Flow Line Item | FY2024 (Recast) | FY2025 |
+|---|---:|---:|
+| Capital Expenditures (Additions to PP&E) | 54.0 | 58.7 |
+
+NOTE 1. DISCONTINUED OPERATIONS & RETROACTIVE RECAST
+The Legacy Field Services unit (which contributed USD 70.7 million of revenue and USD 3.9 million of operating income in the originally filed FY2024 Form 10-K) was divested in March 2025 and removed from continuing operations across all comparative periods.
+
+NOTE 7. DEBT FACILITIES AND INTEREST RATE SCHEDULE (As of FY2025 & Carried Unchanged through Q2 FY2026)
+| Facility | Status | Principal Drawn (USD millions) | Contractual Interest Rate (%) | Maturity |
+|---|---|---:|---:|---|
+| Senior Term Loan A | Drawn | 166.1 | 5.42% | 2028-06 |
+| Senior Unsecured Notes 2030 | Drawn | 269.3 | 6.78% | 2030-09 |
+| Revolving Credit Facility (Committed) | Undrawn | 0.0 (Commitment: 156.3) | 7.03% (if drawn) | 2029-03 |
+
+NOTE 11. CUSTOMER CONCENTRATION
+During FY2025, our single largest enterprise customer (Apex Global Networks) accounted for 14.8% of consolidated continuing revenue.
+
+ITEM 9A. CONTROLS AND PROCEDURES (ICFR)
+Management concluded that internal control over financial reporting (ICFR) was effective as of December 31, 2025, with no material weaknesses identified.

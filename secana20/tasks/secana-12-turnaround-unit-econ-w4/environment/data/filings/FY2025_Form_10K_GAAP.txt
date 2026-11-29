@@ -1,0 +1,32 @@
+UNITED STATES SECURITIES AND EXCHANGE COMMISSION — FORM 10-K (FY2025)
+Registrant: PulseMetric Workflow Corp. (PMWF) | Sector: B2B Workflow SaaS | HQ: San Francisco, CA | Filing Date: 2026-02-26
+
+CONSOLIDATED STATEMENTS OF OPERATIONS (USD in millions)
+| Line Item (USD millions) | FY2024 | FY2025 |
+|---|---:|---:|
+| Subscription Revenue (Recurring) | 476.3 | 570.3 |
+| Professional Services & Implementation Revenue | 79.4 | 94.8 |
+| Total Consolidated Revenue | 555.7 | 665.1 |
+| Cost of Subscription Revenue | 87.8 | 103.3 |
+| Cost of Professional Services Revenue | 73.4 | 81.5 |
+| Sales & Marketing Expense (Total — see Note 6 split) | 170.1 | 193.3 |
+| Research & Development Expense | 141.1 | 158.5 |
+| General & Administrative Expense | 62.4 | 68.6 |
+| GAAP Operating Income (EBIT) | 23.91 | 59.90 |
+| Memo: Depreciation & Amortization | 24.6 | 27.9 |
+| Memo: Consolidated EBITDA (EBIT + D&A) | 48.46 | 87.80 |
+
+CASH FLOW & BALANCE SHEET HIGHLIGHTS AS OF FY2025 / VALUATION DATE 2026-04-22 (USD in millions except per-share):
+- Operating Cash Flow (CFO, FY2025): USD 115.6 million
+- Capital Expenditures (FY2025): USD 23.3 million
+- Fully Diluted Shares Outstanding: 66.39 million
+- Closing Share Price on 2026-04-22: USD 95.03
+- Total Funded Debt: USD 154.7 million
+- ASC 842 Lease Liabilities: USD 30.2 million
+- Unrestricted Cash & Marketable Securities: USD 240.4 million
+- Restricted Cash (Customer Escrow Deposits — Note 4): USD 15.8 million
+
+NOTE 6. SALES & MARKETING EXPENSE DISAGGREGATION (FY2025, USD in millions)
+Total Sales & Marketing expense of USD 193.3 million comprises:
+- New-Logo Customer Acquisition S&M (Direct AE commissions, outbound marketing, SDRs): USD 139.5 million
+- Existing-Customer Success & Renewal Support S&M: USD 53.8 million

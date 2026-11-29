@@ -1,0 +1,189 @@
+{
+  "task_id": "secana-15-forensic-qoe-w5",
+  "archetype": "forensic_qoe",
+  "company_name": "Crestline Medical Devices Inc.",
+  "ticker": "CLMD",
+  "valuation_date": "2026-03-20",
+  "metrics": [
+    {
+      "metric_id": "fy24_recast_revenue_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2024 Recast Continuing Revenue",
+      "unit": "USD_M",
+      "kind": "raw_accounting",
+      "value": 924.3,
+      "headline": false
+    },
+    {
+      "metric_id": "fy25_gaap_ebit_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Reported GAAP Operating Income",
+      "unit": "USD_M",
+      "kind": "raw_accounting",
+      "value": 149.8,
+      "headline": false
+    },
+    {
+      "metric_id": "bad_debt_reserve_release_m",
+      "pillar": "P2_forensics_ops",
+      "label": "Implied EBIT Boost from Bad-Debt Allowance Rate Cut",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 4.2,
+      "headline": true
+    },
+    {
+      "metric_id": "fy25_clean_ebit_m",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Normalized Core EBIT (excl. one-time gain & reserve release)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 127.3,
+      "headline": true
+    },
+    {
+      "metric_id": "fy25_clean_ebitda_m",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Normalized Clean Cash EBITDA",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 176.3,
+      "headline": true
+    },
+    {
+      "metric_id": "nongaap_margin_wedge_bps",
+      "pillar": "P2_forensics_ops",
+      "label": "Management Non-GAAP vs Clean EBITDA Margin Spread",
+      "unit": "BPS",
+      "kind": "rate_bps",
+      "value": 812.584443,
+      "headline": true
+    },
+    {
+      "metric_id": "sloan_accrual_ratio_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Sloan Accrual Ratio ((NI - CFO) / Avg Assets)",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 1.99673,
+      "headline": true
+    },
+    {
+      "metric_id": "cash_conversion_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Operating Cash Conversion (CFO / GAAP Net Income)",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 70.547709,
+      "headline": false
+    },
+    {
+      "metric_id": "sbc_adjusted_fcf_m",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 SBC-Adjusted Free Cash Flow (CFO - CapEx - SBC)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": -24.66,
+      "headline": true
+    },
+    {
+      "metric_id": "fy24_dso_days",
+      "pillar": "P1_reconciliation",
+      "label": "FY2024 Days Sales Outstanding (Ending Net AR / Recast Rev * 365)",
+      "unit": "DAYS",
+      "kind": "derived_ratio",
+      "value": 52.354971,
+      "headline": false
+    },
+    {
+      "metric_id": "fy25_dso_days",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Days Sales Outstanding (Ending Net AR / Rev * 365)",
+      "unit": "DAYS",
+      "kind": "derived_ratio",
+      "value": 75.321318,
+      "headline": false
+    },
+    {
+      "metric_id": "dso_expansion_days",
+      "pillar": "P2_forensics_ops",
+      "label": "YoY DSO Expansion (FY25 minus FY24)",
+      "unit": "DAYS",
+      "kind": "derived_ratio",
+      "value": 22.966347,
+      "headline": true
+    },
+    {
+      "metric_id": "fy25_ccc_days",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Cash Conversion Cycle (DSO + DIO - DPO)",
+      "unit": "DAYS",
+      "kind": "derived_ratio",
+      "value": 108.981086,
+      "headline": false
+    },
+    {
+      "metric_id": "wc_cash_trap_m",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Net Cash Trapped in Working Capital (dAR + dInv - dAP)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 103.05,
+      "headline": false
+    },
+    {
+      "metric_id": "clean_net_leverage_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Net Debt (incl. Leases, excl. Restricted Cash) / Clean EBITDA",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 2.75553,
+      "headline": true
+    },
+    {
+      "metric_id": "clean_interest_coverage_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Clean EBIT / Interest Expense Coverage Ratio",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 3.468665,
+      "headline": false
+    },
+    {
+      "metric_id": "covenant_status",
+      "pillar": "P4_diagnostics",
+      "label": "Bank Covenant Compliance on Clean Basis (COVENANT_BREACH/COVENANT_COMPLIANT)",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "COVENANT_COMPLIANT",
+      "headline": true
+    },
+    {
+      "metric_id": "primary_cash_drag_driver",
+      "pillar": "P4_diagnostics",
+      "label": "Primary Working Capital Cash Drag (AR_EXPANSION/INVENTORY_BUILD)",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "AR_EXPANSION",
+      "headline": false
+    },
+    {
+      "metric_id": "has_goodwill_impairment",
+      "pillar": "P4_diagnostics",
+      "label": "Goodwill Impairment Charge Recorded in FY2025",
+      "unit": "BOOL",
+      "kind": "boolean",
+      "value": false,
+      "headline": false
+    },
+    {
+      "metric_id": "has_icfr_material_weakness",
+      "pillar": "P4_diagnostics",
+      "label": "Material Weakness in ICFR Disclosed in FY2025",
+      "unit": "BOOL",
+      "kind": "boolean",
+      "value": false,
+      "headline": false
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+PEER COMPANY FINANCIAL EXTRACT — Trident Optical Works (P3)
+Sector: Supply Chain Software & Telemetry | Fiscal Year End: Jan 31 | Reporting & Trading Currency: USD
+
+CORPORATE STATUS: Standalone publicly traded operating peer; no pending M&A buyout or bankruptcy proceedings.
+
+
+ANNUAL & INTERIM FILINGS EXTRACT (USD in millions):
+Fiscal Year End: Jan 31 | Annual Reference: FY2026 (ended Jan 31, 2026) | Latest Interim Stub: Q1 (3M ended Apr 30)
+| Line Item (USD millions) | FY2026 (ended Jan 31, 2026) | Prior-Year Q1 (3M ended Apr 30) | Current-Year Q1 (3M ended Apr 30) |
+|---|---:|---:|---:|
+| Revenue | 1456.8 | 349.6 | 388.8 |
+| Clean EBITDA | 270.5 | 62.2 | 68.5 |
+
+LATEST BALANCE SHEET & MARKET DATA AS OF 2026-08-21 (USD in millions, except per-share):
+- Fully Diluted Shares Outstanding: 74.18 million
+- Closing Share Price on 2026-08-21: USD 51.26
+- Total Funded Debt: USD 557.7 million
+- ASC 842 Lease Liabilities: USD 125.3 million
+- Unrestricted Cash & Equivalents: USD 304.4 million
+- Restricted Cash (Excluded from Cash Deduction): USD 14.3 million

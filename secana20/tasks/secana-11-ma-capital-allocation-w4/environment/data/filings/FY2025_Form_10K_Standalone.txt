@@ -1,0 +1,42 @@
+FORM 10-K — STANDALONE ANNUAL REPORT FOR FY2025
+Registrant: Atlas Flow Control Holdings (AFCH) | Sector: Fluid Handling & Flow Systems | HQ: Houston, TX | Filing Date: 2026-02-26
+
+CONSOLIDATED FINANCIAL SUMMARY — FY2025 (USD in millions except per-share)
+| Line Item | FY2025 |
+|---|---:|
+| Standalone Revenue | 1632.4 |
+| Standalone GAAP Operating Income (EBIT) | 280.2 |
+| Depreciation & Amortization | 78.4 |
+| Statutory / Effective Income Tax Rate | 24.00% |
+| Current Share Price (as of 2026-07-10) | USD 55.92 |
+
+BALANCE SHEET EXTRACTS AS OF DECEMBER 31, 2025 (USD in millions):
+- Unrestricted Cash & Equivalents: USD 418.4 million
+- Restricted Cash (Performance Bond Collateral): USD 37.5 million
+- Goodwill: USD 644.4 million
+- Identifiable Intangible Assets, Net: USD 174.1 million
+- Long-Term & Short-Term Debt, Carrying Value (net of USD 17.6M unamortized issuance costs): USD 1198.3 million
+- Total ASC 842 Lease Liabilities: USD 97.0 million
+- Total Stockholders' Equity: USD 1144.1 million
+
+NOTE 7. DEBT MATURITY WATERFALL & INTEREST RATE PROFILE (Principal Face Value — USD in millions)
+All legacy debt facilities bear fixed coupon rates with a principal-weighted average interest rate of 5.63% (annual standalone interest expense = Principal Face Value * 5.63%).
+| Maturity Schedule | Principal Face Value (USD millions) |
+|---|---:|
+| Year 1 (2026 — within 12 months) | 143.0 |
+| Year 2 (2027 — months 13-24) | 126.1 |
+| Year 3 (2028) | 184.9 |
+| Year 4 (2029) | 188.2 |
+| Year 5 (2030) | 256.7 |
+| Thereafter (2031+) | 317.0 |
+| Total Principal Face Value | 1215.9 |
+| Less: Unamortized Debt Issuance Discount | (17.6) |
+| Carrying Value on Balance Sheet | 1198.3 |
+
+NOTE 11. SHARE REPURCHASES & STOCK-BASED COMPENSATION SHARE ROLLFORWARD (FY2025)
+| Share Count Bridge | Shares (millions) |
+|---|---:|
+| Beginning Diluted Shares (Jan 1, 2025) | 92.61 |
+| Less: Open-Market Shares Repurchased (at avg price USD 50.82, total USD 258.7M) | (5.09) |
+| Plus: Shares Issued under Employee SBC Plans | 1.81 |
+| Ending Diluted Shares (Dec 31, 2025 — used for Standalone & Pro-Forma EPS) | 89.33 |

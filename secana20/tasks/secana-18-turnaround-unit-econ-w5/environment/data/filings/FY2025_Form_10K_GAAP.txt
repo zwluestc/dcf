@@ -1,0 +1,32 @@
+UNITED STATES SECURITIES AND EXCHANGE COMMISSION — FORM 10-K (FY2025)
+Registrant: Ironbark Connected Fleet Systems (IBCF) | Sector: Industrial IoT Fleet Subscriptions | HQ: Detroit, MI | Filing Date: 2026-02-26
+
+CONSOLIDATED STATEMENTS OF OPERATIONS (USD in millions)
+| Line Item (USD millions) | FY2024 | FY2025 |
+|---|---:|---:|
+| Subscription Revenue (Recurring) | 376.3 | 470.4 |
+| Professional Services & Implementation Revenue | 64.0 | 77.1 |
+| Total Consolidated Revenue | 440.3 | 547.5 |
+| Cost of Subscription Revenue | 87.5 | 102.9 |
+| Cost of Professional Services Revenue | 58.1 | 64.6 |
+| Sales & Marketing Expense (Total — see Note 6 split) | 124.3 | 141.3 |
+| Research & Development Expense | 100.5 | 112.9 |
+| General & Administrative Expense | 56.6 | 62.2 |
+| GAAP Operating Income (EBIT) | 32.03 | 63.60 |
+| Memo: Depreciation & Amortization | 20.2 | 23.0 |
+| Memo: Consolidated EBITDA (EBIT + D&A) | 52.27 | 86.60 |
+
+CASH FLOW & BALANCE SHEET HIGHLIGHTS AS OF FY2025 / VALUATION DATE 2026-03-28 (USD in millions except per-share):
+- Operating Cash Flow (CFO, FY2025): USD 110.1 million
+- Capital Expenditures (FY2025): USD 19.2 million
+- Fully Diluted Shares Outstanding: 67.97 million
+- Closing Share Price on 2026-03-28: USD 42.49
+- Total Funded Debt: USD 144.6 million
+- ASC 842 Lease Liabilities: USD 41.4 million
+- Unrestricted Cash & Marketable Securities: USD 210.5 million
+- Restricted Cash (Customer Escrow Deposits — Note 4): USD 18.8 million
+
+NOTE 6. SALES & MARKETING EXPENSE DISAGGREGATION (FY2025, USD in millions)
+Total Sales & Marketing expense of USD 141.3 million comprises:
+- New-Logo Customer Acquisition S&M (Direct AE commissions, outbound marketing, SDRs): USD 107.1 million
+- Existing-Customer Success & Renewal Support S&M: USD 34.2 million

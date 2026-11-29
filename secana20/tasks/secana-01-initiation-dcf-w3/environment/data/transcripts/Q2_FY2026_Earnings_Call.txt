@@ -1,0 +1,9 @@
+Aurelia Grid Automation Inc. (AUGA) — Q2 FY2026 EARNINGS CONFERENCE CALL TRANSCRIPT
+Date: 2026-07-30
+
+CFO PREPARED REMARKS:
+"Turning to profitability, our 1H FY2026 GAAP operating income reflects the one-time patent settlement disclosed in Note 10 of our Form 10-Q. Our debt capital structure remains unchanged from the drawn facilities detailed in Note 7 of our FY2025 Form 10-K, with our committed revolving credit facility completely undrawn."
+
+ANALYST Q&A EXCERPT:
+Analyst: "Should we treat the USD 32.4 million customer onboarding add-back in your 8-K Adjusted EBITDA as truly one-time?"
+CFO: "Fair question — those onboarding engineering teams scale continuously with new bookings each year, so institutional investors modeling recurring operating cash flow typically keep those costs inside operating expenses."

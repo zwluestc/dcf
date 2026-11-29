@@ -1,0 +1,24 @@
+TARGET COMPANY FILINGS PACK — Veridian Specialty Chemicals Corp. (VRSC)
+Fiscal Year End: December 31 | Reporting Currency: USD | Valuation Date: 2026-07-31
+
+PART A: AUDITED FY2025 FORM 10-K (USD in millions)
+| Line Item | FY2025 |
+|---|---:|
+| Revenue | 1011.8 |
+| GAAP Operating Income (EBIT) | 175.7 |
+| Depreciation & Amortization | 55.6 |
+
+PART B: Q2 FY2026 FORM 10-Q — SIX MONTHS ENDED JUNE 30 (USD in thousands!)
+| Line Item (USD thousands) | 1H FY2025 | 1H FY2026 |
+|---|---:|---:|
+| Revenue | 485,700 | 538,500 |
+| GAAP Operating Income (EBIT) | 82,600 | 97,800 |
+| Depreciation & Amortization | 26,700 | 29,600 |
+
+BALANCE SHEET & SHARE DATA AS OF JUNE 30, 2026 / VALUATION DATE 2026-07-31:
+- Diluted Shares Outstanding: 79.84 million
+- Closing Share Price on 2026-07-31: USD 49.85
+- Total Funded Debt (Short + Long Term): USD 340.6 million
+- ASC 842 Operating & Finance Lease Liabilities: USD 73.7 million
+- Unrestricted Cash & Marketable Securities: USD 181.3 million
+- Restricted Cash (Pledged Collateral — Note 4): USD 24.6 million

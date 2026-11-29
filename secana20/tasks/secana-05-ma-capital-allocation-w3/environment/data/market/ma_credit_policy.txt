@@ -1,0 +1,24 @@
+INSTITUTIONAL M&A, CAPITAL ALLOCATION & CREDIT STRESS METHODOLOGY — Granite Packaging Solutions Corp. (GPSC)
+1. Debt Basis: Always use **Principal Face Value** (from Note 7, NOT carrying value net of unamortized discount) for ROIC Invested Capital, Pro-Forma Net Debt, and Maturity Wall percentages. Never deduct Restricted Cash.
+2. Standalone EPS: `Standalone_EBIT - Standalone_Interest (Debt_Face * Avg_Rate)`, taxed at 24.00%, divided by FY2025 Ending Diluted Shares.
+3. Pre-Deal ROIC:
+   - `NOPAT = Standalone_EBIT * (1 - TaxRate)`.
+   - `Invested_Capital_Incl_GW = Debt_Face + Leases + Equity - Unrestricted_Cash`.
+   - `Invested_Capital_Excl_GW = Invested_Capital_Incl_GW - Goodwill - Intangibles`.
+4. Buyback Efficiency:
+   - `Gross_Buyback_Yield (%) = Buyback_Dollars / (Ending_Shares * Current_Share_Price) * 100`.
+   - `Net_Share_Reduction (%) = (Begin_Shares - Ending_Shares) / Begin_Shares * 100`.
+   - `SBC_Buyback_Offset (%) = SBC_Issued_Shares / Repurchased_Shares * 100`.
+5. Pro-Forma Year-1 Adjusted Earnings & Accretion/Dilution:
+   - `Goodwill_Created = Purchase_Price - Net_Book_Assets - Intangible_StepUp`.
+   - `Incr_Intang_Amort = Intangible_StepUp / Amort_Life_Years`.
+   - `Y1_Phased_Synergies = RunRate_Synergies * Y1_Phase_Pct`.
+   - `PF_Adj_EBITDA = Acq_EBITDA + Target_EBITDA + Y1_Phased_Synergies` (exclude one-time integration costs).
+   - `PF_EBIT = Acq_EBIT + Target_EBIT + Y1_Phased_Synergies - Incr_Intang_Amort`.
+   - `PF_Net_Interest = Acq_Interest + TLB_Principal * (SOFR + Spread) + Notes_Principal * Notes_Rate + Cash_Used * Foregone_Cash_Yield`.
+   - `PF_EPS = (PF_EBIT - PF_Net_Interest) * (1 - TaxRate) / Ending_Shares`.
+   - Verdict: `ACCRETIVE` if `PF_EPS > Standalone_EPS`, else `DILUTIVE`.
+6. Credit & +250 bps Stress Test:
+   - `PF_Net_Leverage = (Acq_Debt_Face + New_Debt + Leases - (Acq_Cash - Cash_Used)) / PF_Adj_EBITDA`.
+   - `Debt_Maturing_24M_Pct = (Year1 + Year2) / Legacy_Debt_Face * 100`.
+   - Stress Test: Apply a **+250 bps (+2.50%)** rate shock to ALL floating-rate debt (New TLB) PLUS all legacy fixed-rate debt maturing within 24 months (Year 1 + Year 2). `Stressed_Interest = PF_Net_Interest + (Year1 + Year2 + New_TLB) * 0.025`. `Stressed_ICR = PF_EBIT / Stressed_Interest`.

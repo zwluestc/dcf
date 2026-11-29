@@ -1,0 +1,189 @@
+{
+  "task_id": "secana-18-turnaround-unit-econ-w5",
+  "archetype": "turnaround_unit_econ",
+  "company_name": "Ironbark Connected Fleet Systems",
+  "ticker": "IBCF",
+  "valuation_date": "2026-03-28",
+  "metrics": [
+    {
+      "metric_id": "fy25_ending_arr_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Ending Annual Recurring Revenue (ARR)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 534.2,
+      "headline": true
+    },
+    {
+      "metric_id": "fy25_net_new_arr_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Net New ARR",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 126.1,
+      "headline": false
+    },
+    {
+      "metric_id": "gdr_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Gross Dollar Retention (GDR)",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 91.54619,
+      "headline": false
+    },
+    {
+      "metric_id": "nrr_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Net Dollar Retention (NRR)",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 112.472433,
+      "headline": true
+    },
+    {
+      "metric_id": "sub_gross_margin_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Pure Subscription Gross Margin (%)",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 78.125,
+      "headline": true
+    },
+    {
+      "metric_id": "blended_gross_margin_pct",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Blended Consolidated Gross Margin (%)",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 69.406393,
+      "headline": false
+    },
+    {
+      "metric_id": "new_logo_cac_k",
+      "pillar": "P2_forensics_ops",
+      "label": "New-Logo CAC (New-Logo S&M / New Customers)",
+      "unit": "USD_K",
+      "kind": "derived_ratio",
+      "value": 325.531915,
+      "headline": true
+    },
+    {
+      "metric_id": "cac_payback_months",
+      "pillar": "P2_forensics_ops",
+      "label": "CAC Payback Period (Months, Subscription GM Basis)",
+      "unit": "MONTHS",
+      "kind": "derived_ratio",
+      "value": 21.875745,
+      "headline": true
+    },
+    {
+      "metric_id": "ltv_cac_ratio_x",
+      "pillar": "P2_forensics_ops",
+      "label": "Unit LTV / CAC Ratio (Logo Churn Basis)",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 6.765484,
+      "headline": false
+    },
+    {
+      "metric_id": "rule_of_40_score",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Rule of 40 Score (Rev Growth % + FCF Margin %)",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 40.949776,
+      "headline": true
+    },
+    {
+      "metric_id": "incremental_ebitda_margin_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Incremental EBITDA Margin (Operating Leverage)",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 32.024254,
+      "headline": false
+    },
+    {
+      "metric_id": "breakeven_sub_rev_m",
+      "pillar": "P3_valuation_credit",
+      "label": "EBIT Break-Even Subscription Revenue (holding Services GP & OpEx fixed)",
+      "unit": "USD_M",
+      "kind": "valuation_dcf",
+      "value": 388.992,
+      "headline": false
+    },
+    {
+      "metric_id": "net_debt_incl_leases_m",
+      "pillar": "P1_reconciliation",
+      "label": "Net Debt / (Net Cash) incl. Leases, excl. Restricted Cash",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": -24.5,
+      "headline": false
+    },
+    {
+      "metric_id": "base_target_price_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Base-Case Implied Target Share Price",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 61.663381,
+      "headline": false
+    },
+    {
+      "metric_id": "bull_target_price_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Bull-Case Implied Target Share Price",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 87.206267,
+      "headline": false
+    },
+    {
+      "metric_id": "bear_target_price_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Bear-Case Implied Target Share Price",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 36.010463,
+      "headline": false
+    },
+    {
+      "metric_id": "prob_weighted_price_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Probability-Weighted Expected Target Share Price",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 61.635873,
+      "headline": true
+    },
+    {
+      "metric_id": "risk_reward_ratio_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Risk/Reward Asymmetry Ratio (Bull Upside % / Bear Downside %)",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 6.901152,
+      "headline": true
+    },
+    {
+      "metric_id": "risk_reward_verdict",
+      "pillar": "P4_diagnostics",
+      "label": "Risk/Reward Verdict (ASYMMETRIC_LONG/BALANCED/ASYMMETRIC_SHORT)",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "ASYMMETRIC_LONG",
+      "headline": true
+    },
+    {
+      "metric_id": "passes_rule_of_40",
+      "pillar": "P4_diagnostics",
+      "label": "Company Meets or Exceeds Rule of 40 Threshold (>= 40%)",
+      "unit": "BOOL",
+      "kind": "boolean",
+      "value": true,
+      "headline": false
+    }
+  ]
+}

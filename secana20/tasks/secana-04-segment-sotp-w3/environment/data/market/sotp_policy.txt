@@ -1,0 +1,21 @@
+INSTITUTIONAL SUM-OF-THE-PARTS (SOTP) METHODOLOGY — Redwood Cyber & Services Group (RWCY)
+1. Segment Recast: Always use retroactively realigned segment figures from Note 14 of the FY2025 Form 10-K (never the superseded FY2024 filing boundaries).
+2. Operating Metrics:
+   - Segment 2-Year Revenue CAGR = `(Rev_25 / Rev_23)^(1/2) - 1`.
+   - YoY Operating Margin Expansion (bps) = `(EBIT_25/Rev_25 - EBIT_24/Rev_24) * 10000`.
+   - Incremental Revenue Contribution % = `(Seg_Rev_25 - Seg_Rev_24) / (Cons_Rev_25 - Cons_Rev_24) * 100`.
+3. Segment Valuation:
+   - Exclude flagged M&A/distressed outliers from each peer basket and take the clean median multiple.
+   - Value `Cloud Platform` on `FY25 Revenue * Clean Peer Median EV/Revenue`.
+   - Value `Precision Hardware` and `Managed Services` on `FY25 Segment EBITDA * Clean Peer Median EV/EBITDA` (where `Segment EBITDA = Segment EBIT + Segment D&A`).
+4. Capitalized Corporate Overhead:
+   - Compute Gross Sum-of-Segments EV = `EV_Cloud + EV_Hardware + EV_Services`.
+   - Compute EBITDA-weighted blended segment multiple = `Gross_Segments_EV / (EBITDA_Cloud + EBITDA_Hardware + EBITDA_Services)`.
+   - Unallocated Corporate EBITDA = `Unallocated_Corp_EBIT + Unallocated_Corp_DA` (negative number).
+   - Capitalized Corporate Overhead EV = `Unallocated_Corp_EBITDA * Blended_Segment_Multiple` (negative EV deduction).
+   - Net SOTP EV = `Gross_Segments_EV + Capitalized_Corp_Overhead_EV`.
+5. Equity Bridge & Verdict:
+   - `Net_Debt = Funded_Debt + ASC_842_Leases - Unrestricted_Cash` (do not deduct Restricted Cash).
+   - `SOTP_Equity_Value = Net_SOTP_EV - Net_Debt - Minority_Interest`; divide by Diluted Shares.
+   - `Conglomerate_Discount_Pct = (Current_Price / SOTP_Value_Per_Share - 1) * 100` (negative means trading at a discount).
+   - Verdict: `DISCOUNT_OVER_15PCT` if `<= -15%`, `PREMIUM_OVER_15PCT` if `>= +15%`, else `FAIRLY_VALUED`.

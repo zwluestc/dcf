@@ -1,0 +1,21 @@
+PEER COMPANY FINANCIAL EXTRACT — Loomis Cloud Corp. (P5)
+Sector: Electronic Materials | Fiscal Year End: Dec 31 | Reporting & Trading Currency: USD
+
+FORM 8-K MATERIAL EVENT NOTICE (2026-06-10):
+Loomis Cloud Corp. entered into a definitive binding all-cash merger agreement with a private equity sponsor. Trading share price reflects deal-arbitrage spread rather than standalone fundamentals (Pending binding all-cash buyout announced 2026-06-10 (deal arb distorted)).
+
+
+ANNUAL & INTERIM FILINGS EXTRACT (USD in millions):
+Fiscal Year End: Dec 31 | Annual Reference: FY2025 | Latest Interim Stub: 6M ended Jun 30
+| Line Item (USD millions) | FY2025 | Prior-Year 6M ended Jun 30 | Current-Year 6M ended Jun 30 |
+|---|---:|---:|---:|
+| Revenue | 1522.4 | 730.8 | 822.7 |
+| Clean EBITDA | 146.3 | 68.8 | 75.7 |
+
+LATEST BALANCE SHEET & MARKET DATA AS OF 2026-07-31 (USD in millions, except per-share):
+- Fully Diluted Shares Outstanding: 40.02 million
+- Closing Share Price on 2026-07-31: USD 102.35
+- Total Funded Debt: USD 333.7 million
+- ASC 842 Lease Liabilities: USD 72.3 million
+- Unrestricted Cash & Equivalents: USD 98.0 million
+- Restricted Cash (Excluded from Cash Deduction): USD 17.1 million

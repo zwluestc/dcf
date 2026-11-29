@@ -1,0 +1,20 @@
+PEER COMPANY FINANCIAL EXTRACT — Mariner Enterprise Data (P3)
+Sector: Electronic Materials | Fiscal Year End: Jan 31 | Reporting & Trading Currency: USD
+
+CORPORATE STATUS: Standalone publicly traded operating peer; no pending M&A buyout or bankruptcy proceedings.
+
+
+ANNUAL & INTERIM FILINGS EXTRACT (USD in millions):
+Fiscal Year End: Jan 31 | Annual Reference: FY2026 (ended Jan 31, 2026) | Latest Interim Stub: Q1 (3M ended Apr 30)
+| Line Item (USD millions) | FY2026 (ended Jan 31, 2026) | Prior-Year Q1 (3M ended Apr 30) | Current-Year Q1 (3M ended Apr 30) |
+|---|---:|---:|---:|
+| Revenue | 857.1 | 205.7 | 220.3 |
+| Clean EBITDA | 238.8 | 54.9 | 63.2 |
+
+LATEST BALANCE SHEET & MARKET DATA AS OF 2026-08-21 (USD in millions, except per-share):
+- Fully Diluted Shares Outstanding: 47.15 million
+- Closing Share Price on 2026-08-21: USD 62.41
+- Total Funded Debt: USD 513.7 million
+- ASC 842 Lease Liabilities: USD 89.1 million
+- Unrestricted Cash & Equivalents: USD 227.6 million
+- Restricted Cash (Excluded from Cash Deduction): USD 17.7 million

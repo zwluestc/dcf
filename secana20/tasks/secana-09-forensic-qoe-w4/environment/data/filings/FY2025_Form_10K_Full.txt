@@ -1,0 +1,58 @@
+UNITED STATES SECURITIES AND EXCHANGE COMMISSION — FORM 10-K
+ANNUAL REPORT FOR THE FISCAL YEAR ENDED DECEMBER 31, 2025
+Registrant: Meridian Industrial Supply Corp. (MRIS) | Sector: Industrial Distribution | HQ: Cleveland, OH | Filing Date: 2026-02-28
+
+ITEM 8. CONSOLIDATED STATEMENTS OF OPERATIONS — CONTINUING OPERATIONS (USD in millions)
+| Line Item (USD millions) | FY2024 (Recast) | FY2025 |
+|---|---:|---:|
+| Revenue | 1074.3 | 1173.9 |
+| Cost of Goods Sold (COGS) | 651.3 | 689.9 |
+| Operating Income (GAAP EBIT) | 166.85 | 189.60 |
+| Interest Expense | 31.9 | 34.7 |
+| Income Tax Expense | 32.07 | 35.63 |
+| GAAP Net Income | 103.76 | 119.27 |
+| Memo: Depreciation & Amortization | 52.0 | 55.3 |
+| Memo: Stock-Based Compensation (SBC) | 45.6 | 50.1 |
+
+CONSOLIDATED BALANCE SHEET SELECTED ACCOUNTS (As of December 31, USD in millions)
+| Balance Sheet Line Item (USD millions) | FY2024 | FY2025 |
+|---|---:|---:|
+| Cash and Cash Equivalents (Unrestricted) | 124.4 | 108.2 |
+| Restricted Cash (Escrow Collateral) | 27.5 | 27.5 |
+| Accounts Receivable, Net (see Note 5) | 149.74 | 246.93 |
+| Inventories | 135.0 | 161.9 |
+| Total Assets | 1486.9 | 1588.1 |
+| Accounts Payable | 93.9 | 103.0 |
+| Total Funded Debt (Short + Long Term) | 847.2 | 901.3 |
+| Total ASC 842 Lease Liabilities | 70.5 | 70.5 |
+
+CONSOLIDATED STATEMENTS OF CASH FLOWS (USD in millions)
+| Cash Flow Line Item (USD millions) | FY2025 |
+|---|---:|
+| Net Cash Provided by Operating Activities (CFO) | 82.18 |
+| Capital Expenditures (Additions to PP&E) | 46.4 |
+
+NOTE 5. ACCOUNTS RECEIVABLE AND ALLOWANCE FOR CREDIT LOSSES (USD in millions)
+| Receivables Schedule | FY2024 | FY2025 |
+|---|---:|---:|
+| Gross Trade Accounts Receivable | 157.9 | 254.7 |
+| Less: Allowance for Doubtful Accounts | 8.16 | 7.77 |
+| Accounts Receivable, Net | 149.74 | 246.93 |
+| Implied Allowance Rate (% of Gross AR) | 5.17% | 3.05% |
+
+NOTE 5 NARRATIVE: In Q4 FY2025, management revised its historical loss-rate methodology, lowering the credit loss allowance from 5.17% of gross receivables in FY2024 to 3.05% in FY2025 despite rising distributor payment terms.
+
+NOTE 6. GOODWILL: During Q4 FY2025, following annual impairment testing, the Company recorded a non-cash Goodwill Impairment Charge of USD 18.5 million in non-operating restructuring items.
+
+NOTE 8. ONE-TIME OPERATING GAIN
+During Q3 FY2025, GAAP Operating Income benefited from a non-recurring gain of USD 27.5 million from the sale of an idle warehouse facility and related legal settlement.
+
+NOTE 9. SENIOR CREDIT FACILITY FINANCIAL COVENANTS
+Under our Amended Credit Agreement, the Company must maintain at fiscal year-end:
+- Maximum Consolidated Net Leverage Ratio (Net Debt incl. Leases excl. Restricted Cash / Clean EBITDA): <= 3.50x
+- Minimum Interest Coverage Ratio (Clean EBIT / Interest Expense): >= 3.00x
+(Lender covenant calculation strictly excludes one-time asset-sale gains, bad-debt reserve-rate releases, SBC add-backs, and recurring facility restructuring expenses.)
+
+ITEM 9. AUDITOR DISCLOSURE: There were no changes in or disagreements with the Company's independent registered public accounting firm during FY2024 or FY2025.
+
+ITEM 9A. CONTROLS AND PROCEDURES: Management identified a material weakness in ICFR over manual accounts receivable aging overrides and allowance estimation in FY2025.

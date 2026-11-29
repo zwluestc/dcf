@@ -1,0 +1,32 @@
+UNITED STATES SECURITIES AND EXCHANGE COMMISSION — FORM 10-K (FY2025)
+Registrant: Clearpath Revenue Analytics Inc. (CPRA) | Sector: Vertical Analytics SaaS | HQ: New York, NY | Filing Date: 2026-02-26
+
+CONSOLIDATED STATEMENTS OF OPERATIONS (USD in millions)
+| Line Item (USD millions) | FY2024 | FY2025 |
+|---|---:|---:|
+| Subscription Revenue (Recurring) | 366.8 | 442.3 |
+| Professional Services & Implementation Revenue | 72.8 | 55.6 |
+| Total Consolidated Revenue | 439.6 | 497.9 |
+| Cost of Subscription Revenue | 69.2 | 81.4 |
+| Cost of Professional Services Revenue | 42.3 | 47.0 |
+| Sales & Marketing Expense (Total — see Note 6 split) | 112.0 | 127.3 |
+| Research & Development Expense | 94.5 | 106.2 |
+| General & Administrative Expense | 57.2 | 62.9 |
+| GAAP Operating Income (EBIT) | 51.37 | 73.10 |
+| Memo: Depreciation & Amortization | 18.4 | 20.9 |
+| Memo: Consolidated EBITDA (EBIT + D&A) | 69.76 | 94.00 |
+
+CASH FLOW & BALANCE SHEET HIGHLIGHTS AS OF FY2025 / VALUATION DATE 2026-03-28 (USD in millions except per-share):
+- Operating Cash Flow (CFO, FY2025): USD 118.0 million
+- Capital Expenditures (FY2025): USD 17.4 million
+- Fully Diluted Shares Outstanding: 55.19 million
+- Closing Share Price on 2026-03-28: USD 48.15
+- Total Funded Debt: USD 196.6 million
+- ASC 842 Lease Liabilities: USD 29.7 million
+- Unrestricted Cash & Marketable Securities: USD 241.7 million
+- Restricted Cash (Customer Escrow Deposits — Note 4): USD 13.4 million
+
+NOTE 6. SALES & MARKETING EXPENSE DISAGGREGATION (FY2025, USD in millions)
+Total Sales & Marketing expense of USD 127.3 million comprises:
+- New-Logo Customer Acquisition S&M (Direct AE commissions, outbound marketing, SDRs): USD 91.3 million
+- Existing-Customer Success & Renewal Support S&M: USD 36.0 million

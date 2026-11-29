@@ -1,0 +1,20 @@
+PEER COMPANY FINANCIAL EXTRACT — NordicSensor AG (P2)
+Sector: Electronic Materials | Fiscal Year End: Sep 30 | Reporting & Trading Currency: USD
+
+CORPORATE STATUS: Standalone publicly traded operating peer; no pending M&A buyout or bankruptcy proceedings.
+
+
+ANNUAL & INTERIM FILINGS EXTRACT (USD in millions):
+Fiscal Year End: Sep 30 | Annual Reference: FY2025 (ended Sep 30, 2025) | Latest Interim Stub: 9M ended Jun 30
+| Line Item (USD millions) | FY2025 (ended Sep 30, 2025) | Prior-Year 9M ended Jun 30 | Current-Year 9M ended Jun 30 |
+|---|---:|---:|---:|
+| Revenue | 1090.4 | 796.0 | 911.5 |
+| Clean EBITDA | 241.1 | 173.6 | 195.8 |
+
+LATEST BALANCE SHEET & MARKET DATA AS OF 2026-08-21 (USD in millions, except per-share):
+- Fully Diluted Shares Outstanding: 79.13 million
+- Closing Share Price on 2026-08-21: USD 44.39
+- Total Funded Debt: USD 592.2 million
+- ASC 842 Lease Liabilities: USD 119.7 million
+- Unrestricted Cash & Equivalents: USD 245.6 million
+- Restricted Cash (Excluded from Cash Deduction): USD 22.5 million

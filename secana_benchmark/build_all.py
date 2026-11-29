@@ -48,15 +48,20 @@ def _dir_sha256(root: Path) -> str:
     return h.hexdigest()
 
 
-def build_all(out_dir: Path, seed: int, waves: int, manifest_path: Path) -> None:
-    if out_dir.exists():
-        shutil.rmtree(out_dir)
+def build_all(out_dir: Path, seed: int, waves: int, manifest_path: Path,
+              count: int | None = None, start_wave: int = 1) -> None:
+    if waves < 1 or start_wave < 1 or (count is not None and not 1 <= count <= waves * len(ARCHETYPES)):
+        raise ValueError("Specify positive waves/start-wave and count within the requested waves.")
+    if out_dir.exists() and any(out_dir.iterdir()):
+        raise ValueError(f"Choose a new or empty output directory: {out_dir}")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     manifest_tasks = []
     idx = 1
-    for wave in range(waves):
+    for wave in range(start_wave - 1, start_wave - 1 + waves):
         for arch in ARCHETYPES:
+            if count is not None and idx > count:
+                break
             world = build_world(arch, seed, wave, idx)
             idx += 1
             tid = world["task_id"]
@@ -171,6 +176,7 @@ workdir = "/tests"
         "schema_version": "1.4",
         "seed": seed,
         "waves": waves,
+        "start_wave": start_wave,
         "total_tasks": len(manifest_tasks),
         "archetypes": ARCHETYPES,
         "tasks": manifest_tasks,
@@ -183,10 +189,12 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Build secana_eval Harbor benchmark tasks.")
     p.add_argument("--seed", type=int, default=202611)
     p.add_argument("--waves", type=int, default=2)
+    p.add_argument("--start-wave", type=int, default=1)
+    p.add_argument("--count", type=int, help="Emit the first N instances in wave order.")
     p.add_argument("--out", type=Path, default=Path("secana_eval"))
     p.add_argument("--manifest", type=Path, default=Path("secana_eval_results/manifest.json"))
     args = p.parse_args()
-    build_all(args.out, args.seed, args.waves, args.manifest)
+    build_all(args.out, args.seed, args.waves, args.manifest, args.count, args.start_wave)
 
 
 if __name__ == "__main__":

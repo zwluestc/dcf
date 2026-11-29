@@ -1,0 +1,31 @@
+INSTITUTIONAL MACRO SNAPSHOT & VALUATION METHODOLOGY MANDATE
+Coverage: Aurelia Grid Automation Inc. (AUGA) | Valuation Date (As-Of): 2026-08-14
+
+U.S. TREASURY 10-YEAR CONSTANT MATURITY YIELD TABLE:
+| Observation Date | 10Y Treasury Yield (%) |
+|---|---:|
+| 2026-03-31 | 3.99% |
+| 2026-06-30 | 4.28% |
+| 2026-08-14 | 4.17% |
+
+INSTITUTIONAL METHODOLOGY CONVENTIONS (MANDATORY FOR INVESTMENT COMMITTEE):
+1. Continuing Operations & LTM: Always use retroactively recast continuing operations from the latest audited 10-K. Compute LTM (ended June 30, 2026) as FY2025 + 1H FY2026 - 1H FY2025 (converting 10-Q USD thousands to USD millions). Ignore superseded flash releases.
+2. Clean Operating Earnings: Adjust GAAP EBIT ONLY for genuinely non-recurring audited items (e.g., Note 10 one-time litigation settlement). Reject recurring operational add-backs such as management's ongoing customer onboarding costs.
+3. Diluted Shares (TSM): Start with Form 10-Q cover-page Basic Shares Outstanding. Add 100% of unvested RSUs plus Treasury Stock Method net dilution from IN-THE-MONEY options only (strike < valuation-date closing price from weekly_prices_2y.csv). Exclude out-of-the-money options.
+4. Enterprise Value & Net Debt: Include Short-Term Debt, Long-Term Debt, Current & Non-Current ASC 842 Operating Lease Liabilities, and Finance Lease Liabilities. Deduct Unrestricted Cash and Short-Term Marketable Securities ONLY (do NOT deduct Restricted Cash). Add Minority Interest to compute Enterprise Value.
+5. WACC Conventions:
+   - Risk-Free Rate: 10Y Treasury Yield on Valuation Date (2026-08-14).
+   - Equity Risk Premium (ERP): 5.50%.
+   - Equity Beta: 2-year weekly OLS regression beta (`cov(r_stock, r_index) / var(r_index)`) using simple weekly returns across all consecutive rows of `market/weekly_prices_2y.csv`.
+   - Pre-Tax Cost of Debt: Principal-weighted average interest rate across DRAWN debt tranches only (exclude undrawn revolving facilities). Statutory marginal tax rate = 24.00%.
+   - Capital Weights: Market Cap (Diluted TSM Shares * Valuation-Date Closing Price) vs. Total Debt including Leases.
+6. 5-Year FCFF DCF Model (Year-End Discounting, Years 1-5):
+   - Initial growth anchor `g0` = 1H FY2026 YoY Revenue Growth (`Rev_1H26 / Rev_1H25 - 1`).
+   - Terminal perpetual growth rate `g` = 2.50%.
+   - Forecast Year `t` (`t = 1..5`) revenue growth tapers linearly: `g_t = g0 + (g - g0) * (t / 5)`.
+   - Hold LTM Clean EBIT margin, LTM D&A % of revenue, and LTM CapEx % of revenue constant across Years 1-5.
+   - Incremental Net Working Capital investment each year = `delta_Revenue_t * 8.00%`.
+   - `FCFF_t = EBIT_t * (1 - TaxRate) + DA_t - CapEx_t - delta_NWC_t`, discounted at `(1 + WACC)^t`.
+   - Terminal Value at end of Year 5 = `FCFF_5 * (1 + g) / (WACC - g)`, discounted by `(1 + WACC)^5`.
+   - Implied Equity Value = Implied EV - Net Debt (incl. Leases) - Minority Interest.
+7. Institutional Rating Rule: `OVERWEIGHT` if Upside >= +15.0%, `UNDERWEIGHT` if Upside <= -15.0%, otherwise `NEUTRAL`.

@@ -1,0 +1,42 @@
+FORM 10-K — STANDALONE ANNUAL REPORT FOR FY2025
+Registrant: Granite Packaging Solutions Corp. (GPSC) | Sector: Specialty Fiber & Rigid Packaging | HQ: Atlanta, GA | Filing Date: 2026-02-26
+
+CONSOLIDATED FINANCIAL SUMMARY — FY2025 (USD in millions except per-share)
+| Line Item | FY2025 |
+|---|---:|
+| Standalone Revenue | 1455.0 |
+| Standalone GAAP Operating Income (EBIT) | 253.0 |
+| Depreciation & Amortization | 69.8 |
+| Statutory / Effective Income Tax Rate | 24.00% |
+| Current Share Price (as of 2026-06-15) | USD 66.34 |
+
+BALANCE SHEET EXTRACTS AS OF DECEMBER 31, 2025 (USD in millions):
+- Unrestricted Cash & Equivalents: USD 365.8 million
+- Restricted Cash (Performance Bond Collateral): USD 37.8 million
+- Goodwill: USD 485.9 million
+- Identifiable Intangible Assets, Net: USD 255.0 million
+- Long-Term & Short-Term Debt, Carrying Value (net of USD 21.6M unamortized issuance costs): USD 1150.8 million
+- Total ASC 842 Lease Liabilities: USD 84.6 million
+- Total Stockholders' Equity: USD 1077.0 million
+
+NOTE 7. DEBT MATURITY WATERFALL & INTEREST RATE PROFILE (Principal Face Value — USD in millions)
+All legacy debt facilities bear fixed coupon rates with a principal-weighted average interest rate of 5.92% (annual standalone interest expense = Principal Face Value * 5.92%).
+| Maturity Schedule | Principal Face Value (USD millions) |
+|---|---:|
+| Year 1 (2026 — within 12 months) | 101.1 |
+| Year 2 (2027 — months 13-24) | 149.4 |
+| Year 3 (2028) | 203.2 |
+| Year 4 (2029) | 180.2 |
+| Year 5 (2030) | 205.9 |
+| Thereafter (2031+) | 332.6 |
+| Total Principal Face Value | 1172.4 |
+| Less: Unamortized Debt Issuance Discount | (21.6) |
+| Carrying Value on Balance Sheet | 1150.8 |
+
+NOTE 11. SHARE REPURCHASES & STOCK-BASED COMPENSATION SHARE ROLLFORWARD (FY2025)
+| Share Count Bridge | Shares (millions) |
+|---|---:|
+| Beginning Diluted Shares (Jan 1, 2025) | 109.55 |
+| Less: Open-Market Shares Repurchased (at avg price USD 64.00, total USD 309.1M) | (4.83) |
+| Plus: Shares Issued under Employee SBC Plans | 2.34 |
+| Ending Diluted Shares (Dec 31, 2025 — used for Standalone & Pro-Forma EPS) | 107.06 |

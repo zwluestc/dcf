@@ -1,0 +1,20 @@
+FORM 8-K (ITEM 2.01) — DEFINITIVE ACQUISITION OF VANGUARD FLUIDICS LLC
+Registrant: Stratos Aerospace Components Inc. (STAC) | Announcement Date: 2026-06-15
+
+TRANSACTION OVERVIEW & PURCHASE PRICE ALLOCATION (USD in millions):
+Stratos Aerospace Components Inc. announced the cash-and-debt funded acquisition of 100% of Vanguard Fluidics LLC on a cash-free, debt-free basis for a total equity purchase price of USD 1134.5 million.
+- Acquired Net Identifiable Tangible Book Assets: USD 373.0 million
+- Identifiable Intangible Assets Fair-Value Step-Up: USD 322.9 million (amortized straight-line over 10 years)
+- Residual Purchase Price Allocated to Goodwill per ASC 805.
+
+TARGET STANDALONE LTM OPERATING PROFILE (USD in millions):
+- Vanguard Fluidics LLC Revenue: USD 495.5 million
+- Vanguard Fluidics LLC EBITDA: USD 119.1 million
+- Vanguard Fluidics LLC Depreciation & Amortization: USD 20.8 million
+
+SOURCES OF FINANCING & SYNERGIES (USD in millions):
+- Balance Sheet Unrestricted Cash Used: USD 169.2 million (foregone pre-tax cash yield: 4.00%)
+- New Floating-Rate Term Loan B (TLB): USD 579.2 million priced at SOFR (4.40%) + 260 bps
+- New Fixed-Rate Senior Notes: USD 386.1 million at fixed coupon 6.80%
+- Identified Annual Run-Rate Cost Synergies: USD 23.7 million, with 60.0% realized in Year 1
+- One-Time Year-1 Integration & Advisory Costs: USD 13.0 million (excluded from Year-1 Adjusted Pro-Forma EBITDA and Adjusted Pro-Forma EPS per transaction reporting convention)

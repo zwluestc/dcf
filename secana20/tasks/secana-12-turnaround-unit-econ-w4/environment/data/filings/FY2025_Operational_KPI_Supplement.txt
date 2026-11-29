@@ -1,0 +1,19 @@
+OPERATIONAL KPI & COHORT SUPPLEMENT — FY2025
+Registrant: PulseMetric Workflow Corp. (PMWF) | Published: 2026-02-26
+
+ANNUAL RECURRING REVENUE (ARR) BRIDGE — FY2025 (USD in millions)
+| ARR Component (USD millions) | Amount |
+|---|---:|
+| Beginning ARR (Jan 1, 2025) | 498.5 |
+| Less: Churned & Contracted ARR (Gross Dollar Churn) | (30.3) |
+| Plus: Existing-Customer Expansion ARR | 80.0 |
+| Plus: New-Logo Acquired ARR | 95.6 |
+| Ending ARR (Dec 31, 2025) | 643.8 |
+
+ENTERPRISE CUSTOMER LOGO COUNT ROLLFORWARD — FY2025
+| Logo Metric | Count |
+|---|---:|
+| Beginning Enterprise Customers (Jan 1, 2025) | 1680 |
+| Churned Customers during FY2025 | 154 |
+| New Gross Logo Additions during FY2025 | 359 |
+| Ending Enterprise Customers (Dec 31, 2025) | 1885 |

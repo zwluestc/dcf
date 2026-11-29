@@ -403,7 +403,7 @@ def main() -> None:
     score, details = grade_submission(xlsx_path, report_path, gt)
     logs_dir.mkdir(parents=True, exist_ok=True)
     (logs_dir / "reward.txt").write_text(f"{score:.6f}\n", encoding="utf-8")
-    (logs_dir / "reward.json").write_text(json.dumps(details, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (logs_dir / "details.json").write_text(json.dumps(details, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

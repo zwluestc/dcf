@@ -1,0 +1,21 @@
+PEER COMPANY FINANCIAL EXTRACT — Westgate Managed Tech (P5)
+Sector: Electronic Materials | Fiscal Year End: Dec 31 | Reporting & Trading Currency: USD
+
+FORM 8-K MATERIAL EVENT NOTICE (2026-06-10):
+Westgate Managed Tech entered into a definitive binding all-cash merger agreement with a private equity sponsor. Trading share price reflects deal-arbitrage spread rather than standalone fundamentals (Pending binding all-cash buyout announced 2026-06-10 (deal arb distorted)).
+
+
+ANNUAL & INTERIM FILINGS EXTRACT (USD in millions):
+Fiscal Year End: Dec 31 | Annual Reference: FY2025 | Latest Interim Stub: 6M ended Jun 30
+| Line Item (USD millions) | FY2025 | Prior-Year 6M ended Jun 30 | Current-Year 6M ended Jun 30 |
+|---|---:|---:|---:|
+| Revenue | 1380.7 | 662.7 | 714.6 |
+| Clean EBITDA | 87.9 | 41.3 | 47.1 |
+
+LATEST BALANCE SHEET & MARKET DATA AS OF 2026-08-21 (USD in millions, except per-share):
+- Fully Diluted Shares Outstanding: 77.47 million
+- Closing Share Price on 2026-08-21: USD 33.04
+- Total Funded Debt: USD 173.0 million
+- ASC 842 Lease Liabilities: USD 46.0 million
+- Unrestricted Cash & Equivalents: USD 84.4 million
+- Restricted Cash (Excluded from Cash Deduction): USD 25.4 million

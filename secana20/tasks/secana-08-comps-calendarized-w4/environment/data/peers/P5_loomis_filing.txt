@@ -1,0 +1,21 @@
+PEER COMPANY FINANCIAL EXTRACT — Loomis Cloud Corp. (P5)
+Sector: Supply Chain Software & Telemetry | Fiscal Year End: Dec 31 | Reporting & Trading Currency: USD
+
+FORM 8-K MATERIAL EVENT NOTICE (2026-06-10):
+Loomis Cloud Corp. entered into a definitive binding all-cash merger agreement with a private equity sponsor. Trading share price reflects deal-arbitrage spread rather than standalone fundamentals (Pending binding all-cash buyout announced 2026-06-10 (deal arb distorted)).
+
+
+ANNUAL & INTERIM FILINGS EXTRACT (USD in millions):
+Fiscal Year End: Dec 31 | Annual Reference: FY2025 | Latest Interim Stub: 6M ended Jun 30
+| Line Item (USD millions) | FY2025 | Prior-Year 6M ended Jun 30 | Current-Year 6M ended Jun 30 |
+|---|---:|---:|---:|
+| Revenue | 1095.5 | 525.8 | 599.6 |
+| Clean EBITDA | 94.6 | 44.5 | 50.0 |
+
+LATEST BALANCE SHEET & MARKET DATA AS OF 2026-08-21 (USD in millions, except per-share):
+- Fully Diluted Shares Outstanding: 51.78 million
+- Closing Share Price on 2026-08-21: USD 57.29
+- Total Funded Debt: USD 186.0 million
+- ASC 842 Lease Liabilities: USD 45.5 million
+- Unrestricted Cash & Equivalents: USD 70.8 million
+- Restricted Cash (Excluded from Cash Deduction): USD 27.6 million

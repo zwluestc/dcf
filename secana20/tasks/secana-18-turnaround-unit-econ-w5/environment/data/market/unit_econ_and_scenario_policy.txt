@@ -1,0 +1,27 @@
+INSTITUTIONAL UNIT ECONOMICS & SCENARIO VALUATION MANDATE — Ironbark Connected Fleet Systems (IBCF)
+Valuation Date: 2026-03-28
+
+1. Retention & Margin Definitions:
+   - `GDR (%) = (Beginning_ARR - Churned_ARR) / Beginning_ARR * 100`.
+   - `NRR (%) = (Beginning_ARR - Churned_ARR + Expansion_ARR) / Beginning_ARR * 100`.
+   - `Pure Subscription Gross Margin (%) = (Sub_Rev - Sub_COGS) / Sub_Rev * 100` (distinct from Blended Gross Margin!).
+   - `Rule of 40 = Total_Revenue_YoY_Growth_% + (FCF / Total_Revenue * 100)` where `FCF = CFO - CapEx`.
+   - `Incremental EBITDA Margin (%) = (EBITDA_25 - EBITDA_24) / (Total_Rev_25 - Total_Rev_24) * 100`.
+2. Unit Economics (USD thousands per customer):
+   - `New_Logo_ARPU_K = (New_Logo_ARR_M * 1000) / New_Gross_Logos`.
+   - `New_Logo_CAC_K = (New_Logo_SM_M * 1000) / New_Gross_Logos` (use Note 6 New-Logo Acquisition S&M ONLY — exclude Customer Success/Renewal S&M!).
+   - `CAC_Payback_Months = (New_Logo_CAC_K / (New_Logo_ARPU_K * Sub_Gross_Margin_Decimal)) * 12`.
+   - `Logo_Churn_Rate = Churned_Customers / Beginning_Customers`.
+   - `LTV / CAC = ((New_Logo_ARPU_K * Sub_Gross_Margin_Decimal) / Logo_Churn_Rate) / New_Logo_CAC_K`.
+3. Operating Break-Even Subscription Revenue:
+   - Holding FY2025 Services Gross Profit (`Svc_Rev - Svc_COGS`) and Total Fixed OpEx (`Total_SM + R&D + G&A`) constant, compute the Subscription Revenue level at which Consolidated GAAP EBIT equals zero: `BreakEven_Sub_Rev = (Total_OpEx - Services_GP) / Sub_Gross_Margin_Decimal`.
+4. 3-Scenario FY2026 Forward Valuation Matrix:
+   - `Net_Debt = Funded_Debt + ASC_842_Leases - Unrestricted_Cash` (may be negative = Net Cash; exclude Restricted Cash).
+   - For each scenario, `FY26_Ending_ARR = FY25_Ending_ARR * (1 + ARR_Growth)`, `Implied_EV = FY26_Ending_ARR * Target_EV_ARR_Multiple`, `Implied_Price = (Implied_EV - Net_Debt) / Diluted_Shares`:
+     - **Base Case** (Probability 50%): FY26 ARR Growth = +20%, Target EV/ARR = 6.5x
+     - **Bull Case** (Probability 25%): FY26 ARR Growth = +30%, Target EV/ARR = 8.5x
+     - **Bear Case** (Probability 25%): FY26 ARR Growth = +8%, Target EV/ARR = 4.2x
+   - `Prob_Weighted_Price = 0.50*Base + 0.25*Bull + 0.25*Bear`.
+   - `Bull_Upside_% = (Bull_Price / Current_Price - 1) * 100`; `Bear_Downside_% = (Current_Price - Bear_Price) / Current_Price * 100`.
+   - `Risk_Reward_Ratio = Bull_Upside_% / Bear_Downside_%`.
+   - Verdict: `ASYMMETRIC_LONG` if `>= 2.0x`, `ASYMMETRIC_SHORT` if `<= 0.75x`, else `BALANCED`.

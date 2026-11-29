@@ -1,0 +1,20 @@
+PEER COMPANY FINANCIAL EXTRACT — Alderbrook Instrumentation (P4)
+Sector: Electronic Materials | Fiscal Year End: Jun 30 | Reporting & Trading Currency: EUR
+
+CORPORATE STATUS: Standalone publicly traded operating peer; no pending M&A buyout or bankruptcy proceedings.
+
+
+ANNUAL AUDITED INCOME STATEMENT (FY2026 (ended Jun 30, 2026), EUR in millions):
+| Line Item (EUR millions) | FY2026 (ended Jun 30, 2026) |
+|---|---:|
+| Revenue | 817.1 |
+| Clean EBITDA | 202.2 |
+(Fiscal year ends June 30, 2026; full FY2026 equals Calendarized LTM ended June 30, 2026 without stub adjustment.)
+
+LATEST BALANCE SHEET & MARKET DATA AS OF 2026-08-21 (EUR in millions, except per-share):
+- Fully Diluted Shares Outstanding: 71.61 million
+- Closing Share Price on 2026-08-21: EUR 42.54
+- Total Funded Debt: EUR 357.2 million
+- ASC 842 Lease Liabilities: EUR 107.7 million
+- Unrestricted Cash & Equivalents: EUR 200.7 million
+- Restricted Cash (Excluded from Cash Deduction): EUR 24.7 million

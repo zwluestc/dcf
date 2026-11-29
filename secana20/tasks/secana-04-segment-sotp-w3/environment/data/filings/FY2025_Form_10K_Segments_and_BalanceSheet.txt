@@ -1,0 +1,23 @@
+FORM 10-K — FY2025 (CURRENT REALIGNED SEGMENT REPORTING)
+Registrant: Redwood Cyber & Services Group (RWCY) | Sector: Enterprise Security & Infrastructure | HQ: Reston, VA | Filing Date: 2026-02-27
+
+NOTE 14. SEGMENT INFORMATION & RETROACTIVE REALIGNMENT (USD in millions)
+Effective January 1, 2025, the Embedded Telemetry Software unit (FY2024 Revenue USD 33.4M, EBIT USD 5.9M) was transferred from Precision Hardware to Cloud Platform. Prior periods below are retroactively recast on the new segment perimeter.
+
+| Operating Segment / Reconciling Line (USD millions) | FY2023 (Recast) Rev | FY2024 (Recast) Rev | FY2025 Rev | FY2024 (Recast) EBIT | FY2025 EBIT | FY2025 D&A |
+|---|---:|---:|---:|---:|---:|---:|
+| Cloud Platform | 254.7 | 316.6 | 399.4 | 71.3 | 107.5 | 18.0 |
+| Precision Hardware | 422.1 | 437.2 | 461.9 | 64.8 | 67.0 | 28.6 |
+| Managed Services | 308.5 | 343.7 | 374.8 | 52.7 | 62.2 | 14.2 |
+| Intersegment Revenue Eliminations | -28.4 | -31.6 | -26.0 | 0.0 | 0.0 | 0.0 |
+| Unallocated Corporate Overhead | 0.0 | 0.0 | 0.0 | -49.0 | -49.9 | 9.2 |
+| Consolidated GAAP Total | 956.9 | 1065.9 | 1210.1 | 139.8 | 186.8 | 70.0 |
+
+BALANCE SHEET & CAPITALIZATION AS OF VALUATION DATE 2026-04-15 (USD in millions except per-share):
+- Fully Diluted Shares Outstanding: 79.71 million
+- Current Market Share Price on 2026-04-15: USD 35.57
+- Total Funded Debt: USD 444.0 million
+- ASC 842 Operating & Finance Lease Liabilities: USD 100.7 million
+- Unrestricted Cash & Marketable Securities: USD 199.5 million
+- Restricted Cash (Pledged Collateral — Note 4): USD 23.1 million
+- Noncontrolling (Minority) Interest: USD 28.6 million

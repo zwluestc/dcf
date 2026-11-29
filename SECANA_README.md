@@ -71,8 +71,8 @@ seed + waves ──► Path A: world.py (6大公司研究题型 DAG + 会计/估
 运行一键生成与 10 项正反例/元验证脚本：
 
 ```bash
-python3 -B secana_benchmark/build_all.py --seed 202611 --waves 2 --out secana_eval --manifest secana_eval_results/manifest.json
-python3 -B secana_benchmark/accept.py secana_eval --save secana_eval_results/acceptance.json
+python3 -B secana_benchmark/build_all.py --seed 202611 --waves 2 --out build/secana12/tasks --manifest build/secana12/manifest.json
+python3 -B secana_benchmark/accept.py build/secana12/tasks --save build/secana12/acceptance.json
 ```
 
 **全套 12 题 × 10 项对抗检验 = 120/120 全部通过**（完整数据见 [`secana_eval_results/acceptance.json`](secana_eval_results/acceptance.json) 与 [`secana_eval_results/manifest.json`](secana_eval_results/manifest.json)）：
@@ -108,6 +108,6 @@ harbor run -p secana_eval -a codex -m openai/gpt-5 -n 4 \
   --jobs-dir "$PWD/secana_jobs" --job-name eval-gpt5
 
 # 3. 零人工一键扩容至 30 题（5 waves × 6 archetypes，新随机种子）
-python3 -B secana_benchmark/build_all.py --seed 202701 --waves 5 --out /tmp/secana_eval_30
-python3 -B secana_benchmark/accept.py /tmp/secana_eval_30
+python3 -B secana_benchmark/build_all.py --seed 202701 --waves 5 --out build/secana30/tasks --manifest build/secana30/manifest.json
+python3 -B secana_benchmark/accept.py build/secana30/tasks --save build/secana30/acceptance.json
 ```

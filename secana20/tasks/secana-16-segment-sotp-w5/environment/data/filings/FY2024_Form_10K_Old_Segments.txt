@@ -1,0 +1,10 @@
+FORM 10-K — FY2024 (PRE-REORGANIZATION SEGMENT STRUCTURE)
+Registrant: Kestrel Photonics & Systems Corp. (KPSC) | Filing Date: 2025-02-25
+NOTE 14. SEGMENT INFORMATION (As Originally Reported Prior to FY2025 Realignment — USD millions)
+| Segment (Old Structure) | FY2024 Revenue | FY2024 EBIT |
+|---|---:|---:|
+| Cloud Platform | 230.0 | 55.6 |
+| Precision Hardware | 542.4 | 78.4 |
+| Managed Services | 360.0 | 56.2 |
+| Intersegment Eliminations / Unallocated Corporate | -24.8 | -57.9 |
+| Consolidated Total | 1107.6 | 132.3 |

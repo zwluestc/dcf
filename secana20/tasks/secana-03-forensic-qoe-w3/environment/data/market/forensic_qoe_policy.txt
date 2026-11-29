@@ -1,0 +1,17 @@
+INSTITUTIONAL FORENSIC QUALITY-OF-EARNINGS (QoE) METHODOLOGY — Borealis Building Products Inc. (BLBP)
+Report Date: 2026-03-20
+
+1. Bad-Debt Reserve Release Adjustment: Quantify the artificial FY2025 EBIT boost from lowering the bad-debt allowance percentage as: `Gross_AR_FY25 * (Allow_Rate_FY24) - Actual_Allowance_FY25` (where `Allow_Rate_FY24 = Allowance_FY24 / Gross_AR_FY24`).
+2. Normalized Core EBIT & Clean Cash EBITDA:
+   - `Clean_EBIT = GAAP_EBIT - One_Time_Gain (Note 8) - Bad_Debt_Reserve_Release`.
+   - `Clean_EBITDA = Clean_EBIT + D&A`. (Reject management's SBC add-back and recurring branch restructuring add-backs.)
+3. Non-GAAP Margin Wedge (bps): `(Management_Adj_EBITDA / Rev_FY25 - Clean_EBITDA / Rev_FY25) * 10000`.
+4. Accruals & Cash Flow Quality:
+   - `Sloan_Accrual_Ratio (%) = (GAAP_NI - CFO) / ((Assets_FY24 + Assets_FY25) / 2) * 100`.
+   - `Cash_Conversion (%) = (CFO / GAAP_NI) * 100`.
+   - `SBC_Adjusted_FCF = CFO - CapEx - SBC`.
+5. Working Capital Cycle (365-Day Ending Balance Convention, using FY2024 Recast Revenue):
+   - `DSO = (Net_AR / Revenue) * 365`, `DIO = (Inventory / COGS) * 365`, `DPO = (AP / COGS) * 365`, `CCC = DSO + DIO - DPO`.
+   - `WC_Cash_Trap = (Net_AR_25 - Net_AR_24) + (Inv_25 - Inv_24) - (AP_25 - AP_24)`.
+   - `Primary_Cash_Drag_Driver`: `AR_EXPANSION` if `delta_Net_AR >= delta_Inventory`, else `INVENTORY_BUILD`.
+6. Covenant Test on Clean Basis: `Net_Debt = Funded_Debt + ASC_842_Leases - Unrestricted_Cash` (never deduct Restricted Cash). Output `COVENANT_BREACH` if `Net_Debt / Clean_EBITDA > 3.50` OR `Clean_EBIT / Interest_Expense < 3.00`, else `COVENANT_COMPLIANT`.

@@ -1,0 +1,23 @@
+FORM 10-K — FY2025 (CURRENT REALIGNED SEGMENT REPORTING)
+Registrant: Kestrel Photonics & Systems Corp. (KPSC) | Sector: Optical & Automated Systems | HQ: Raleigh, NC | Filing Date: 2026-02-27
+
+NOTE 14. SEGMENT INFORMATION & RETROACTIVE REALIGNMENT (USD in millions)
+Effective January 1, 2025, the Embedded Telemetry Software unit (FY2024 Revenue USD 36.5M, EBIT USD 6.2M) was transferred from Precision Hardware to Cloud Platform. Prior periods below are retroactively recast on the new segment perimeter.
+
+| Operating Segment / Reconciling Line (USD millions) | FY2023 (Recast) Rev | FY2024 (Recast) Rev | FY2025 Rev | FY2024 (Recast) EBIT | FY2025 EBIT | FY2025 D&A |
+|---|---:|---:|---:|---:|---:|---:|
+| Cloud Platform | 213.8 | 266.5 | 336.3 | 61.8 | 92.6 | 15.1 |
+| Precision Hardware | 472.8 | 505.9 | 533.3 | 72.2 | 75.8 | 33.1 |
+| Managed Services | 323.5 | 360.0 | 398.9 | 56.2 | 66.2 | 15.2 |
+| Intersegment Revenue Eliminations | -22.3 | -24.8 | -23.4 | 0.0 | 0.0 | 0.0 |
+| Unallocated Corporate Overhead | 0.0 | 0.0 | 0.0 | -57.9 | -49.7 | 9.3 |
+| Consolidated GAAP Total | 987.8 | 1107.6 | 1245.1 | 132.3 | 184.9 | 72.7 |
+
+BALANCE SHEET & CAPITALIZATION AS OF VALUATION DATE 2026-04-15 (USD in millions except per-share):
+- Fully Diluted Shares Outstanding: 65.17 million
+- Current Market Share Price on 2026-04-15: USD 38.18
+- Total Funded Debt: USD 385.4 million
+- ASC 842 Operating & Finance Lease Liabilities: USD 91.9 million
+- Unrestricted Cash & Marketable Securities: USD 179.5 million
+- Restricted Cash (Pledged Collateral — Note 4): USD 23.4 million
+- Noncontrolling (Minority) Interest: USD 22.7 million

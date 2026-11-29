@@ -1,0 +1,48 @@
+UNITED STATES SECURITIES AND EXCHANGE COMMISSION — FORM 10-Q
+QUARTERLY REPORT FOR THE SIX MONTHS ENDED JUNE 30, 2026
+Registrant: Aurelia Grid Automation Inc. (Ticker: AUGA) | Filing Date: 2026-07-29
+
+COVER PAGE SHARE COUNT:
+As of July 24, 2026, there were 73.28 million shares of common stock outstanding (Basic Shares Outstanding).
+
+PART I — FINANCIAL INFORMATION (ALL DOLLAR AMOUNTS IN USD THOUSANDS EXCEPT SHARE COUNTS & STRIKES)
+
+CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Six Months Ended June 30, USD in thousands)
+| Line Item (USD thousands) | 1H FY2025 (6M Ended Jun 30, 2025) | 1H FY2026 (6M Ended Jun 30, 2026) |
+|---|---:|---:|
+| Revenue | 520,300 | 573,900 |
+| Operating Income (GAAP) | 99,700 | 96,800 |
+| Depreciation & Amortization (included above) | 28,800 | 31,800 |
+
+CONDENSED CASH FLOW EXTRACT (Six Months Ended June 30, USD in thousands)
+| Line Item (USD thousands) | 1H FY2025 | 1H FY2026 |
+|---|---:|---:|
+| Capital Expenditures | 29,800 | 32,900 |
+
+CONDENSED CONSOLIDATED BALANCE SHEET (As of June 30, 2026, USD in thousands)
+| Assets (USD thousands) | Amount | Liabilities & Equity (USD thousands) | Amount |
+|---|---:|---|---:|
+| Cash and Cash Equivalents (Unrestricted) | 213,500 | Accounts Payable and Accrued Expenses | 138,000 |
+| Short-Term Marketable Securities | 67,600 | Short-Term Debt & Current Portion of LT Debt | 33,600 |
+| Restricted Cash (Escrow / Letters of Credit) | 45,400 | Current Operating Lease Liabilities (ASC 842) | 16,400 |
+| Accounts Receivable, Net | 187,600 | Long-Term Debt (Principal Drawn) | 401,400 |
+| Other Current Assets | 61,900 | Non-Current Operating Lease Liabilities (ASC 842) | 90,200 |
+| Property, Plant & Equipment, Net | 340,100 | Finance Lease Liabilities (Total) | 18,500 |
+| Operating Lease ROU Assets | 98,700 | Other Long-Term Liabilities | 52,600 |
+| Goodwill and Intangibles | 292,700 | Total Liabilities | 750,700 |
+| | | Noncontrolling (Minority) Interest | 25,100 |
+| | | Total Common Stockholders' Equity | 531,700 |
+| Total Assets | 1,307,500 | Total Liabilities & Equity | 1,307,500 |
+
+NOTE 4. CASH, MARKETABLE SECURITIES AND RESTRICTED CASH
+Restricted cash of USD 45,400 thousand is pledged as collateral for performance bonds and customs escrow and is unavailable for general corporate debt service.
+
+NOTE 8. EQUITY AWARDS & DILUTIVE SECURITIES (As of June 30, 2026)
+| Security Tranche | Shares (millions) | Weighted-Average Exercise Price (USD) |
+|---|---:|---:|
+| Unvested Restricted Stock Units (RSUs) | 2.01 | 0.00 |
+| Employee Stock Options — Tranche 1 | 3.32 | 18.28 |
+| Employee Stock Options — Tranche 2 | 2.90 | 38.29 |
+
+NOTE 10. COMMITMENTS & ONE-TIME LITIGATION SETTLEMENT
+During Q2 FY2026, the Company recorded a non-recurring, audited patent litigation settlement charge of USD 20,100 thousand inside GAAP Operating Expenses to permanently resolve a 2019 legacy dispute. No comparable charge occurred in FY2025 or 1H FY2025.

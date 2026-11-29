@@ -1,0 +1,36 @@
+UNITED STATES SECURITIES AND EXCHANGE COMMISSION — FORM 10-K
+ANNUAL REPORT FOR THE FISCAL YEAR ENDED DECEMBER 31, 2025
+Registrant: Vektor Cloud Systems, Inc. (Ticker: VKTR) | Sector: Enterprise Infrastructure Software | Headquarters: Austin, TX
+Filing Date: 2026-02-24
+
+ITEM 1. BUSINESS OVERVIEW
+Vektor Cloud Systems, Inc. provides mission-critical solutions in Enterprise Infrastructure Software. In Q1 FY2025, the Board approved and completed the divestiture of the Legacy Field Services division. In accordance with ASC 205-20, all prior-period comparative statements below have been retroactively recast to present Continuing Operations exclusively.
+
+ITEM 8. CONSOLIDATED STATEMENTS OF OPERATIONS — CONTINUING OPERATIONS (USD in millions)
+| Line Item (Continuing Operations, USD millions) | FY2023 (Recast) | FY2024 (Recast) | FY2025 |
+|---|---:|---:|---:|
+| Continuing Operations Revenue | 720.3 | 816.5 | 949.6 |
+| Operating Income (GAAP) | 148.3 | 166.6 | 202.9 |
+| Depreciation & Amortization (included in OpEx/COGS) | 37.8 | 42.0 | 46.1 |
+| Stock-Based Compensation Expense | 40.2 | 45.2 | 50.2 |
+
+SELECTED CASH FLOW ITEMS — CONTINUING OPERATIONS (USD in millions)
+| Cash Flow Line Item | FY2024 (Recast) | FY2025 |
+|---|---:|---:|
+| Capital Expenditures (Additions to PP&E) | 46.6 | 50.6 |
+
+NOTE 1. DISCONTINUED OPERATIONS & RETROACTIVE RECAST
+The Legacy Field Services unit (which contributed USD 112.1 million of revenue and USD 7.3 million of operating income in the originally filed FY2024 Form 10-K) was divested in March 2025 and removed from continuing operations across all comparative periods.
+
+NOTE 7. DEBT FACILITIES AND INTEREST RATE SCHEDULE (As of FY2025 & Carried Unchanged through Q2 FY2026)
+| Facility | Status | Principal Drawn (USD millions) | Contractual Interest Rate (%) | Maturity |
+|---|---|---:|---:|---|
+| Senior Term Loan A | Drawn | 174.5 | 5.44% | 2028-06 |
+| Senior Unsecured Notes 2030 | Drawn | 294.4 | 7.19% | 2030-09 |
+| Revolving Credit Facility (Committed) | Undrawn | 0.0 (Commitment: 157.5) | 6.92% (if drawn) | 2029-03 |
+
+NOTE 11. CUSTOMER CONCENTRATION
+Our customer base remained well diversified in FY2025; no single customer exceeded 10% of consolidated revenue (largest single customer represented 7.7% of revenue).
+
+ITEM 9A. CONTROLS AND PROCEDURES (ICFR)
+Management identified a material weakness in internal control over financial reporting (ICFR) related to IT general controls over revenue billing interfaces during FY2025. Remediation is ongoing.

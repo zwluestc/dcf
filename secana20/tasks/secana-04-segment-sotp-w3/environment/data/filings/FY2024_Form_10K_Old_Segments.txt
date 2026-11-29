@@ -1,0 +1,10 @@
+FORM 10-K — FY2024 (PRE-REORGANIZATION SEGMENT STRUCTURE)
+Registrant: Redwood Cyber & Services Group (RWCY) | Filing Date: 2025-02-25
+NOTE 14. SEGMENT INFORMATION (As Originally Reported Prior to FY2025 Realignment — USD millions)
+| Segment (Old Structure) | FY2024 Revenue | FY2024 EBIT |
+|---|---:|---:|
+| Cloud Platform | 283.2 | 65.4 |
+| Precision Hardware | 470.6 | 70.7 |
+| Managed Services | 343.7 | 52.7 |
+| Intersegment Eliminations / Unallocated Corporate | -31.6 | -49.0 |
+| Consolidated Total | 1065.9 | 139.8 |

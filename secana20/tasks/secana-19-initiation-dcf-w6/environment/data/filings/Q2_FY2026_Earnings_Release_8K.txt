@@ -1,0 +1,9 @@
+FORM 8-K — Q2 FY2026 EARNINGS RELEASE (NON-GAAP SUPPLEMENT)
+Registrant: Aurelia Grid Automation Inc. (AUGA) | Release Date: 2026-07-29
+
+MANAGEMENT HIGHLIGHTS
+Management emphasizes LTM Management Adjusted EBITDA of USD 344.90 million.
+In computing Management Adjusted EBITDA, management begins with LTM GAAP Operating Income, adds back LTM D&A, adds back the non-recurring Q2 FY2026 patent litigation settlement charge (Note 10), and FURTHER adds back USD 32.0 million of "Customer Onboarding & Commercial Scale-Up Costs".
+
+FOOTNOTE DISCLOSURE ON NON-GAAP ADJUSTMENTS:
+The USD 32.0 million "Customer Onboarding & Commercial Scale-Up Costs" represent ongoing field-engineering wages and sales onboarding expenses incurred every quarter to acquire and activate new customers.
