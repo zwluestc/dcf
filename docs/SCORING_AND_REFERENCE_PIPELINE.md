@@ -2,7 +2,10 @@
 
 本文档系统梳理 `DCFEval` 评测集的两大核心工程规范：
 1. **DCF 从业者四支柱评分标准（[`dcf_benchmark/grade.py`](../dcf_benchmark/grade.py) v3.0 & [`accept.py`](../dcf_benchmark/accept.py)）**：从真实投行 / 买方估值审阅标准出发，彻底解决原版（v1）“静态硬编码反超动态模型”、v2.1 “39 格扰动盲区可被 `+0*B4` 伪公式绕过”以及“上游单点笔误触发三重连坐惩罚”等结构性缺陷。
-2. **双独立路径参考解生产与校验闭环（[`model.py`](../dcf_benchmark/model.py) → [`raw.py`](../dcf_benchmark/raw.py) → [`reference.py`](../dcf_benchmark/reference.py) → [`audit_sources.py`](../dcf_benchmark/audit_sources.py) → [`build_all.py`](../dcf_benchmark/build_all.py)）**：零私有依赖、全参数化防同质化、双分支强制覆盖、纯公开材料构建参考解。
+2. **Python 和 Excel 参考解的生成与核验（[`model.py`](../dcf_benchmark/model.py) → [`raw.py`](../dcf_benchmark/raw.py) → [`reference.py`](../dcf_benchmark/reference.py) → [`audit_sources.py`](../dcf_benchmark/audit_sources.py) → [`build_all.py`](../dcf_benchmark/build_all.py)）**：零私有依赖、全参数化防同质化、双分支强制覆盖、纯公开材料构建参考解。
+
+
+从零估值题现另有直接法现金流复算、手算样题、已知输入变动与双实现故障对照。冻结题集后再盲测模型，任何分歧均回查原始证据。[三路 GT 验收与模型复核](GT_VALIDATION.md)
 
 ---
 
@@ -66,7 +69,7 @@
 
 ---
 
-## 二、参考解双独立路径生产与 200 项自动化验收
+## 二、Python 和 Excel 参考解与 200 项自动化验收
 
 ### 1. 四项核心流程设计
 1. **100% 开源纯 Python 可复现**：移除所有 Node.js / 私有 Excel 包依赖，使用纯 Python `openpyxl`（[`reference.py`](../dcf_benchmark/reference.py)）生成动态公式工作簿，支持 `--waves N` / `--seed S` 零人工无限扩展。
@@ -74,7 +77,7 @@
 3. **全参数化防同质化 + 2×2 象限均衡 + 双分支与合理性门禁**：20 题覆盖 10 种行业机制 × 2 波次，`{perpetuity, exit EBITDA} × {midyear, year-end}` 四个象限各精确 5 题；每题按首年计费量连贯标定单价并筛查持续经营、估值倍数（`4.5x <= EV/FY25 EBITDA <= 22.0x`、`50% <= PV(TV)/EV <= 85%`）及 `branches_covered()` 非线性双分支激活；动态生成 3/5 家同行、动态流动/非流动债拆比、动态含价内+价外多批次期权。
 4. **自包含 Docker 环境与标准开放评测接口**：每题 `Dockerfile` 内联自包含 + `build_timeout_sec = 1200`；`pilot.py` 采用标准 OpenAI-compatible 环境变量接口并自动记录每轮耗时、Token 与轮次至 `agent/trajectory.json`。
 
-### 2. 双独立路径校验闭环
+### 2. Python 与 Excel 的核对流程
 
 ```mermaid
 flowchart LR

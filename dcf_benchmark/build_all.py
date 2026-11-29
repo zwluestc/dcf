@@ -75,6 +75,8 @@ def main():
     p.add_argument("--waves", type=int, default=2, help="Number of 10-case waves (default 2 -> 20 tasks)")
     p.add_argument("--out", type=Path, default=Path("DCFEval"), help="Output Harbor dataset directory")
     p.add_argument("--manifest", type=Path, default=Path("results/manifest.json"), help="Output manifest JSON path")
+    p.add_argument("--verify-gt", type=Path, metavar="REPORT_DIR",
+                   help="Validate the generated from-scratch ground truth with Calc and write its frozen report")
     args = p.parse_args()
 
     with tempfile.TemporaryDirectory() as td:
@@ -98,6 +100,9 @@ def main():
         f"({manifest['total_audit_checked_values']:,} checked values, quadrants={manifest['quadrant_counts']})."
     )
     print(f"Wrote manifest -> {args.manifest}")
+    if args.verify_gt is not None:
+        from verify_gt import run
+        run(args.out.resolve(), args.verify_gt.resolve())
 
 
 if __name__ == "__main__":

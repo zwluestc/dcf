@@ -12,7 +12,7 @@
 
 - [第一章：评测集构造](#第一章评测集构造)
   - [1.1 题目定位、约束达标与 20 题总览](#11-题目定位约束达标与-20-题总览)
-  - [1.2 造题方案解读（参考解生产 · 零歧义保障 · Harbor 自动化组装）](#12-造题方案解读参考解生产--零歧义保障--harbor-自动化组装)
+  - [1.2 造题方案解读（参考解生产 · 口径核对 · Harbor 自动化组装）](#12-造题方案解读参考解生产--口径核对--harbor-自动化组装)
   - [1.3 从业者四支柱评分标准（v3.0）与底层防贴死数门控](#13-从业者四支柱评分标准v30与底层防贴死数门控)
 - [第二章：评估落地](#第二章评估落地)
   - [2.1 落地规范核对与 Oracle 20/20 全量验收（200 项正反例）](#21-落地规范核对与-oracle-2020-全量验收200-项正反例)
@@ -64,7 +64,7 @@
 
 ---
 
-## 1.2 造题方案解读（参考解生产 · 零歧义保障 · Harbor 自动化组装）
+## 1.2 造题方案解读（参考解生产 · 口径核对 · Harbor 自动化组装）
 
 整套造题流水线位于 [`dcf_benchmark/`](dcf_benchmark/)，通过单条命令即可无人工端到端重建或扩容：
 
@@ -83,29 +83,38 @@ flowchart LR
     A --> V["Stage 4: accept.py (200 项验收)\n20 Oracle=1.0 · 20 异构布局=1.0\n20 单点笔误(Gate=1.0) · 140 反例<1.0"]
     LO --> V
     AU --> V
+    R --> C["公开材料直接法现金流"]
+    C --> GT["verify_gt.py：三路核验、手算、共同错误对照、冻结指纹"]
+    A --> GT
+    LO --> GT
 ```
 
-### 一、如何利用程序自动化得到可信参考解（双独立路径互验机制）
+### 一、从零估值题的三路参考答案
 
-为避免“同一段脚本既出真值又写答案”导致的自洽性假阳性，参考解由**两条完全解耦的程序路径**独立产出并交由**第三方电子表格引擎（LibreOffice Calc）**交叉校验：
+每题先固定估值日、签署材料和估值政策。下面三条路径核验给定口径下的数值。前沿模型在答案冻结后作答，评分分歧进入复核队列。[完整方案与复跑命令](docs/GT_VALIDATION.md)
 
-1. **路径 A：纯 Python 确定性数值预言机（[`model.py`](dcf_benchmark/model.py) + [`generate.py`](dcf_benchmark/generate.py)）**
-   - 从确定性种子采样公司历史总账、五年经营与财务预算、资本结构、折现率、同行 Beta 及期权参数；
-   - `model.calculate()` 按严谨三表递推与 DCF 方程计算基准解及 3 组敏感性扰动解（`price_multiplier` 单价乘数、`dso_shift` 应收账期偏移、`risk_free` 无风险利率），并内置硬断言：每年资产负债表 `|Assets - (Liabilities + Equity)| < 1e-8` 且 `g < WACC`；
-   - 输出机器真值至 `tests/answers.json`（私有评测答案，不暴露给解题 Agent）。
-2. **路径 B：零私有输入、纯公开材料驱动的 Excel 公式生成器（[`audit_sources.py`](dcf_benchmark/audit_sources.py) + [`reference.py`](dcf_benchmark/reference.py)）**
-   - `reference.py` 在原始材料模式下**完全不读取 `canonical.json` 或 `answers.json`**，仅调用 `audit_sources.reconstruct()` 解析 `environment/data/` 中的 7 份公开文件（CSV/Markdown）；
-   - 使用开源 `openpyxl` 独立构建 5 张工作表（`DCF`、`Statements`、`Inputs`、`Ledger`、`Capital`），全部 155 个计算型单元格均写入**活体 Excel 公式**（含 Hamada 去/再杠杆、TSM 价内过滤、行业递推、半期折旧、均债计息、无杠杆税、FCFF 与折现、终值与股权桥），保存为 `solution/reference.xlsx`；
-   - 注意：`openpyxl` 保存的文件不预填公式缓存值，交由独立第三方 **无头 LibreOffice Calc** 在基准与 3 组假设扰动下实时重算，再与路径 A 的 `tests/answers.json` 逐格比对（容差 $\max(10^{-6}, 10^{-6}|v|)$）。
-3. **双路闭环证明**：只有当路径 A（Python 数值引擎）与路径 B（7 份公开文本 → `openpyxl` Excel 公式 → LibreOffice 独立求值）在**全部基准、3 组动态扰动与 60 项会计恒等式上 100% 一致**时，参考解才通过入库门禁。同时提供 [`forward.py`](dcf_benchmark/forward.py) 正向 Python CLI/API 方便随时抽验任意单题三表与估值。
+| 路径 | 输入与算法 | 核验范围 |
+|---|---|---|
+| A · Python 数值模型 | 从种子生成的结构化总账与预算出发，由 EBIT 推到自由现金流，再计算企业价值和每股价值 | 给出基准、售价乘数、回款账期、无风险利率四个情景的目标。[数值引擎](dcf_benchmark/model.py) |
+| B · 公开材料重建 Excel | 读取考生可见的七份 CSV/Markdown，生成五表工作簿，写入公式并交由 LibreOffice Calc 重算 | 20 题 × 4 个情景 × 179 个目标，**14,320/14,320** 在容差内一致。[公式生成器](dcf_benchmark/reference.py) |
+| C · 直接法现金流 | 单独解析七份材料，从客户收款和供应商付款推导 FCFF，再按政策计算终值、股权桥与每股价值 | 20 题 × 4 个情景 × 38 个关键数值，**3,040/3,040** 通过。[直接法复算](dcf_benchmark/public_valuation.py) |
 
-### 二、如何系统性确保题目无歧义（四道工程化消歧防线）
+为检验两个实现可能共有的错误，另设四道可手算的小题、现金注资与一拆二两类输入变动、三个双实现故障对照。Python 和 Excel 同时把第五年末的终值按 4.5 年折现时，两边都算得 53.4404 欧元/股，手算的 51 欧元/股将其检出。当前题集通过 **22,994 项检查**，三个共同错误均被检出。[冻结结果](results/gt-validation/results.json) · [逐项记录](results/gt-validation/checks.csv.gz)
 
-财务建模评测最大的风险是“实务存在多种合法口径，导致合理作答被误判”。本方案建立四道自动化消歧防线：
+从仓库根目录可复核发布的冻结版本，或对新种子生成的题集建立自己的冻结记录：
+
+```bash
+python3 dcf_benchmark/verify_gt.py DCFEval /tmp/dcf-gt-check --expect-freeze results/gt-validation/results.json
+python3 dcf_benchmark/build_all.py --seed 2027 --waves 1 --out /tmp/dcf-new --manifest /tmp/dcf-new-manifest.json --verify-gt /tmp/dcf-new-gt
+```
+
+### 二、如何核对题目口径与评分依据
+
+财务建模评测最大的风险是“实务存在多种合法口径，导致合理作答被误判”。本方案采用以下四类核对：
 
 1. **防线 1：公开原始材料无损往返还原审计（[`audit_sources.py`](dcf_benchmark/audit_sources.py)）**
-   - 造题最后阶段强制将每题 `environment/data/` 下的 7 份公开原始文件反向解析回结构化参数，再重算全套三表、估值与 3 组扰动，校验与 `tests/answers.json` 的最大误差 $< 10^{-8}$；
-   - 全套 20 题共通过 **14,320 / 14,320 项**往返一致性校验，从数学上证明：**仅凭公开材料即可唯一确定所有输入与输出，不存在信息缺失、舍入断层或隐含假设**。
+   - 造题最后阶段强制将每题 `environment/data/` 下的 7 份公开原始文件反向解析回结构化参数，再重算全套三表、估值与 3 组扰动，按绝对容差 `1e-8`、相对容差 `1e-10` 核对 `tests/answers.json`；
+   - 全套 20 题共通过 **14,320 / 14,320 项**往返一致性校验，说明按当前解析规则可从公开材料复现目标值。若出现另一种有原文支持的解释，应回到材料复核。
 2. **防线 2：题面逐项显式消歧契约（[`raw.py`](dcf_benchmark/raw.py) + `instruction.md`）**
    - **历史关账与单位口径**：显式标注 `north_close.csv`（`amount_EUR_thousands` 欧元千）与 `south_close.csv`（`amount_EUR_units` 欧元元）；明确仅汇总 `status=POSTED` 凭证、剔除 `status=VOID` 作废凭证；明确流动银行借款（`2112`）与长期借款（`2710`）合并为有息债务（Term debt）不计入应付账款；明确期末权益（`3105`）已包含 FY2025 当年净利润且**明确声明不要求 FY2025 历史现金流量表**。
    - **比率单位与经营口径**：明文区分 `finance_budget.csv` 带 `pct` 后缀字段为百分数（如 `45.0 = 45%`），而 `operations_memo.md` 比率为小数（如 `0.08 = 8%`）；明确 `license` 一次性签约费当期全额计入收入、`returns` 预期质保抵扣冲减收入、`royalty` 适用最低保底条款，彻底消除字面歧义；去除 `operations_memo.md` 行尾数字后的多余句号粘连噪声。
