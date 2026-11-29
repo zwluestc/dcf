@@ -1,0 +1,14 @@
+TARGET COMPANY FILINGS EXTRACT — Borealis Factory Automation Corp. (BFAC)
+Sector: Global Industrial Automation & Motion Controls | FYE: Dec 31 | Currency: USD | Valuation Date: 2026-07-31
+
+FY2025 Form 10-K (USD millions): Revenue = 1140.0, Clean EBITDA = 250.8.
+Q2 FY2026 Form 10-Q — Six Months Ended June 30 (USD THOUSANDS):
+| Line Item (USD thousands) | 1H FY2025 | 1H FY2026 |
+|---|---:|---:|
+| Revenue | 548,000 | 616,000 |
+| Clean EBITDA | 118,400 | 138,600 |
+
+Capitalization as of 2026-07-31:
+- Diluted Shares: 64.50 million | Share Price: USD 41.93
+- Funded Debt: USD 390.0M | ASC 842 Leases: USD 82.0M
+- Unrestricted Cash: USD 178.0M | Restricted Cash (Escrow): USD 29.0M

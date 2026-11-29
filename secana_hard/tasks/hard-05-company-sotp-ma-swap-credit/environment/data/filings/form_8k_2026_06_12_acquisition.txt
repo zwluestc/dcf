@@ -1,0 +1,14 @@
+FORM 8-K (ITEM 2.01) — DEFINITIVE ACQUISITION OF MERIDIAN EDGE AUTOMATION LLC
+Registrant: Helios Diversified Systems, Inc. (HDSI) | Announcement Date: 2026-06-15
+
+TRANSACTION TERMS & PURCHASE PRICE ALLOCATION (USD millions):
+Total Purchase Consideration: USD 1140.0 million (cash-free, debt-free), financed via:
+- Unrestricted Balance Sheet Cash: USD 150.0M (foregone pre-tax cash yield: 4.10%)
+- New Unhedged Floating-Rate Term Loan B (TLB): USD 420.0M priced at SOFR + 280 bps (maturing 2031)
+- New Fixed-Rate Senior Notes: USD 310.0M at 7.10% coupon (maturing 2032)
+- Newly Issued HDSI Common Stock to Seller: USD 260.0M issued at current market price (USD 132.08/share)
+
+PPA & TARGET PROFILE:
+- Target LTM Revenue: USD 380.0M | Target EBITDA: USD 88.0M | Target D&A: USD 16.0M
+- Acquired Tangible Net Book Assets: USD 410.0M | Identifiable Intangibles Step-Up: USD 290.0M (10-year straight-line amortization)
+- Annual Run-Rate Cost Synergies: USD 32.0M (50% realized in Year 1); one-time integration costs are excluded from Year-1 Adjusted Pro-Forma EBITDA & EPS.

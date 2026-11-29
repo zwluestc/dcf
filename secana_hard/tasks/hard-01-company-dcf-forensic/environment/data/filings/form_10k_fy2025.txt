@@ -1,0 +1,17 @@
+FORM 10-K — FISCAL YEAR ENDED DECEMBER 31, 2025
+Registrant: Kestrel Cloud Infrastructure, Inc. (KCLI) | Sector: Enterprise Cloud Infrastructure | HQ: Seattle, WA | Filing Date: 2026-02-25
+
+ITEM 8. CONSOLIDATED STATEMENTS OF OPERATIONS — CONTINUING OPERATIONS (USD in millions)
+In March 2025, the Company divested its Legacy Managed Hosting business; prior periods below reflect Continuing Operations under ASC 205-20.
+| Line Item (USD millions) | FY2023 | FY2024 | FY2025 |
+|---|---:|---:|---:|
+| Revenue (Continuing Operations) | 712.4 | 818.6 | 946.0 |
+| Operating Income (GAAP) | 134.8 | 152.3 | 184.5 |
+| Depreciation & Amortization | 46.2 | 51.4 | 56.8 |
+| Capital Expenditures | 41.0 | 45.8 | 49.2 |
+
+NOTE 9. CONVERTIBLE SENIOR NOTES & DEBT TERMS
+The Company's 2.25% Convertible Senior Notes due 2029 (FAC-05, principal USD 210.0M) are convertible at the holders' option into common stock at a fixed conversion price of USD 35.00 per share (post-split adjusted).
+
+NOTE 17. RELATED-PARTY AFFILIATE TRANSACTIONS
+Cascade Channel Partners LLC (ERP Customer ID: `CUST-8842`) is 49%-owned by an investment vehicle controlled by the Company's Chairman. Shipments to `CUST-8842` carry an average gross margin of 60% and grant full contractual return privileges until sold through to end customers.

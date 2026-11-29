@@ -1,0 +1,4 @@
+SENIOR SECURED CREDIT AGREEMENT (ORIGINAL EXECUTION COPY — DATED 2023-06-15)
+Section 7.11 Financial Covenants:
+- Maximum Consolidated Net Leverage Ratio: <= 3.75x (tested on Management Adjusted EBITDA, excluding off-balance-sheet guarantees).
+- Minimum Interest Coverage Ratio: >= 2.50x.

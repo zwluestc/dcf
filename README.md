@@ -1,5 +1,7 @@
 # DCFEval：高难度、完全可验证的从零构建 DCF 估值评测集
 
+**hangyan 分支 · v2 Hard Mode 高难 6 题（3 公司研究 + 3 完整行业研究 + 升级评分器）**　[方案与 78 项回归验收](secana_hard/README.md) · [6 题 Harbor 目录](secana_hard/tasks/) · [造题代码](secana_hard/build_hard.py) · [4 模型试测入口](secana_hard/pilot_hard.py)
+
 **hangyan 分支 · SECANA 新 20 题和四模型实测**　[样本、结果与评分复核](secana20/README.md) · [20 题 Harbor 下载](exports/secana20-20261129-harbor.zip)
 
 **hangyan 分支 · 新一代公司研究评测集 (`secana_eval`)**　[问题诊断与方案说明](SECANA_README.md) · [全自动造题代码](secana_benchmark/build_all.py) · [12 题 Harbor 评测集](secana_eval/) · [120 项元验收结果](secana_eval_results/acceptance.json)

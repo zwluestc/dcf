@@ -1,0 +1,26 @@
+FORM 10-Q — SIX MONTHS ENDED JUNE 30, 2026
+Registrant: Kestrel Cloud Infrastructure, Inc. (KCLI) | Filing Date: 2026-07-29
+Cover Page: Common stock outstanding as of July 24, 2026 (Basic Shares): 56.40 million shares (post-split).
+
+NOTE 1. BASIS OF PRESENTATION
+Final reviewed six-month revenue below updates preliminary figures released on July 18, 2026 following audit cut-off adjustments. All financial statement tables below are stated in USD THOUSANDS.
+
+CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS & CASH FLOWS (USD in thousands)
+| Line Item (USD thousands) | 1H FY2025 (6M) | 1H FY2026 (6M) |
+|---|---:|---:|
+| Reported Revenue (GAAP — see Note 10 & VDR ERP ledger) | 452,000 | 569,818 |
+| Reported Operating Income (GAAP) | 86,400 | 104,520 |
+| Depreciation & Amortization | 27,200 | 32,253 |
+| Capital Expenditures | 23,600 | 27,953 |
+
+SELECTED BALANCE SHEET BALANCES AS OF JUNE 30, 2026 (USD in thousands)
+| Account (USD thousands) | Balance |
+|---|---:|
+| Cash and Cash Equivalents (Unrestricted) | 192,400 |
+| Short-Term Marketable Securities | 64,599 |
+| Restricted Cash (Escrow / Customs Collateral) | 38,500 |
+| Noncontrolling (Minority) Interest | 21,000 |
+(Detailed debt, lease, guarantee, and equity grant schedules are provided in `/work/data/vdr/`.)
+
+NOTE 10. NON-RECURRING PATENT SETTLEMENT
+In May 2026, GAAP operating expenses included a non-recurring, one-time patent litigation settlement charge of USD 24,500 thousand resolving a legacy 2018 dispute.

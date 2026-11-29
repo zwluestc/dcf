@@ -1,0 +1,254 @@
+{
+  "task_id": "hard-05-company-sotp-ma-swap-credit",
+  "archetype": "hard_05_company_sotp_ma_swap_credit",
+  "company_name": "Helios Diversified Systems, Inc.",
+  "ticker": "HDSI",
+  "valuation_date": "2026-06-15",
+  "valid_sources": [
+    "broker/ma_flash_note.txt",
+    "filings/form_10k_fy2025_notes.txt",
+    "filings/form_8k_2026_06_12_acquisition.txt",
+    "market/ic_sotp_ma_boundaries.txt",
+    "scorecard_template.xlsx",
+    "vdr/debt_and_swap_register.csv",
+    "vdr/segment_gl_ledger_fy24_25.csv"
+  ],
+  "authoritative_sources": [
+    "segment_gl_ledger_fy24_25.csv",
+    "debt_and_swap_register.csv",
+    "form_10k_fy2025_notes.txt",
+    "form_8k_2026_06_12_acquisition.txt",
+    "ic_sotp_ma_boundaries.txt"
+  ],
+  "metrics": [
+    {
+      "metric_id": "fy24_recast_cloud_rev_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2024 Realigned Cloud Platform Revenue",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 1186.94319,
+      "headline": true,
+      "anchors": [
+        "fy2024 realigned cloud",
+        "recast cloud"
+      ]
+    },
+    {
+      "metric_id": "fy25_consolidated_rev_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Consolidated External Revenue",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 3683.79178,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "fy25_consolidated_ebit_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Consolidated GAAP EBIT",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 675.90999,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "legacy_drawn_debt_face_m",
+      "pillar": "P1_reconciliation",
+      "label": "Pre-Deal Drawn Debt Principal Face Value",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 1216.6,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "jv_lookthrough_equity_m",
+      "pillar": "P2_forensics_ops",
+      "label": "40% Unconsolidated JV Look-Through Equity Value",
+      "unit": "USD_M",
+      "kind": "valuation_dcf",
+      "value": 597.0,
+      "headline": true,
+      "anchors": [
+        "look-through",
+        "joint venture",
+        "jv equity"
+      ]
+    },
+    {
+      "metric_id": "capitalized_corp_overhead_m",
+      "pillar": "P2_forensics_ops",
+      "label": "Capitalized Corporate Overhead EV",
+      "unit": "USD_M",
+      "kind": "valuation_dcf",
+      "value": -954.598267,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "sotp_value_per_share_usd",
+      "pillar": "P2_forensics_ops",
+      "label": "Standalone SOTP Intrinsic Value per Share",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 171.535082,
+      "headline": true,
+      "anchors": [
+        "sotp",
+        "intrinsic value per share"
+      ]
+    },
+    {
+      "metric_id": "conglomerate_discount_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "Trading Premium / (Discount) vs SOTP",
+      "unit": "PCT",
+      "kind": "valuation_dcf",
+      "value": -23.001173,
+      "headline": true,
+      "anchors": [
+        "conglomerate discount",
+        "discount vs sotp"
+      ]
+    },
+    {
+      "metric_id": "new_shares_issued_ma_m",
+      "pillar": "P3_valuation_credit",
+      "label": "New Acquirer Shares Issued as Stock Consideration",
+      "unit": "SHARES_M",
+      "kind": "derived_ratio",
+      "value": 1.968504,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "goodwill_created_ppa_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Goodwill Created in Acquisition PPA",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 440.0,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "standalone_diluted_eps_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Standalone Diluted EPS",
+      "unit": "USD",
+      "kind": "derived_ratio",
+      "value": 5.818864,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "pf_adj_ebitda_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Pro-Forma Year-1 Adjusted EBITDA",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 956.36687,
+      "headline": true,
+      "anchors": [
+        "pro-forma",
+        "adjusted ebitda"
+      ]
+    },
+    {
+      "metric_id": "pf_diluted_eps_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Pro-Forma Year-1 Adjusted Diluted EPS",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 5.682184,
+      "headline": true,
+      "anchors": [
+        "pro-forma",
+        "diluted eps"
+      ]
+    },
+    {
+      "metric_id": "eps_accretion_dilution_pct",
+      "pillar": "P3_valuation_credit",
+      "label": "Year-1 EPS Accretion / (Dilution)",
+      "unit": "PCT",
+      "kind": "valuation_dcf",
+      "value": -2.348917,
+      "headline": true,
+      "anchors": [
+        "accretion",
+        "dilution"
+      ]
+    },
+    {
+      "metric_id": "rate_shock_exposed_debt_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Unhedged Floating & 24M Maturing Rate-Exposed Debt",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 923.5,
+      "headline": true,
+      "anchors": [
+        "rate-exposed",
+        "unhedged"
+      ]
+    },
+    {
+      "metric_id": "stressed_interest_exp_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Stressed PF Interest Expense (+250 bps)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 156.37009,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "stressed_interest_coverage_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Stressed PF Interest Coverage Ratio",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 4.699812,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "pf_net_leverage_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Pro-Forma Net Leverage Ratio",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 1.926666,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "deal_eps_verdict",
+      "pillar": "P4_diagnostics",
+      "label": "Year-1 M&A EPS Impact Verdict",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "DILUTIVE",
+      "headline": true,
+      "anchors": [
+        "verdict",
+        "accretive",
+        "dilutive"
+      ]
+    },
+    {
+      "metric_id": "sotp_verdict",
+      "pillar": "P4_diagnostics",
+      "label": "Standalone SOTP Valuation Verdict",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "DISCOUNT_OVER_15PCT",
+      "headline": false,
+      "anchors": []
+    }
+  ]
+}

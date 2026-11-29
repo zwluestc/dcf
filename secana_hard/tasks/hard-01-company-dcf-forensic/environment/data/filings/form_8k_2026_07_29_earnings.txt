@@ -1,0 +1,3 @@
+FORM 8-K — Q2 FY2026 EARNINGS RELEASE (NON-GAAP SUPPLEMENT)
+Registrant: Kestrel Cloud Infrastructure, Inc. (KCLI) | Date: 2026-07-29
+Management reported Non-GAAP Adjusted EBITDA adding back both the May 2026 patent settlement (Note 10) and USD 34.8 million of "Ongoing Customer Onboarding & Field Deployment Engineering Costs" incurred across every quarter to activate new cloud workloads.

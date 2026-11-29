@@ -1,0 +1,93 @@
+{
+  "benchmark": "secana_hard",
+  "version": "2.0",
+  "schema_version": "1.4",
+  "seed": 202612,
+  "total_tasks": 6,
+  "tasks": [
+    {
+      "task_id": "hard-01-company-dcf-forensic",
+      "archetype": "hard_01_company_dcf_forensic",
+      "company_name": "Kestrel Cloud Infrastructure, Inc.",
+      "ticker": "KCLI",
+      "sector": "Enterprise Cloud Infrastructure",
+      "valuation_date": "2026-07-31",
+      "metrics_count": 21,
+      "headlines_count": 11,
+      "dataroom_files": 16,
+      "dataroom_kb": 127.6,
+      "dataroom_sha256": "f70a5ec1f56c144db87d2a9568eb590993437e6d133ff5814d6c945fbcd511ab",
+      "dual_path_oracle_score": 1.0
+    },
+    {
+      "task_id": "hard-02-industry-supply-cost-curve",
+      "archetype": "hard_02_industry_supply_cost_curve",
+      "company_name": "Global Wet-Process Lithium-Ion Battery Separator Industry",
+      "ticker": "IND-SEP",
+      "sector": "Battery Materials & Specialty Films",
+      "valuation_date": "2026-06-30",
+      "metrics_count": 20,
+      "headlines_count": 10,
+      "dataroom_files": 8,
+      "dataroom_kb": 27.6,
+      "dataroom_sha256": "85fbf074fe8e602af89a21c0ddbb50bacc9dab35144d18eb0bdc2b4f6a59795c",
+      "dual_path_oracle_score": 1.0
+    },
+    {
+      "task_id": "hard-03-company-forensic-qoe-credit",
+      "archetype": "hard_03_company_forensic_qoe_credit",
+      "company_name": "Vanguard Industrial Components Corp.",
+      "ticker": "VICC",
+      "sector": "Precision Industrial Distribution",
+      "valuation_date": "2026-03-25",
+      "metrics_count": 20,
+      "headlines_count": 10,
+      "dataroom_files": 9,
+      "dataroom_kb": 131.6,
+      "dataroom_sha256": "42afc0619b8f2b4ae7c2746c2a3b4a055224956279e3d43e03e128d5a8db5196",
+      "dual_path_oracle_score": 1.0
+    },
+    {
+      "task_id": "hard-04-industry-comps-calendar-split",
+      "archetype": "hard_04_industry_comps_calendar_split",
+      "company_name": "Borealis Factory Automation Corp.",
+      "ticker": "BFAC",
+      "sector": "Global Industrial Automation & Motion Controls",
+      "valuation_date": "2026-07-31",
+      "metrics_count": 21,
+      "headlines_count": 9,
+      "dataroom_files": 27,
+      "dataroom_kb": 13.1,
+      "dataroom_sha256": "75627698bbbade43c2e39e58c797671812ac356c76311b9dcd2353dd9673df95",
+      "dual_path_oracle_score": 1.0
+    },
+    {
+      "task_id": "hard-05-company-sotp-ma-swap-credit",
+      "archetype": "hard_05_company_sotp_ma_swap_credit",
+      "company_name": "Helios Diversified Systems, Inc.",
+      "ticker": "HDSI",
+      "sector": "Diversified Industrial & Cloud Systems",
+      "valuation_date": "2026-06-15",
+      "metrics_count": 20,
+      "headlines_count": 9,
+      "dataroom_files": 7,
+      "dataroom_kb": 172.7,
+      "dataroom_sha256": "bde9bdf403a56db0d08950419557ddb697acff5b5b4094df2b8a8f43f760eedf",
+      "dual_path_oracle_score": 1.0
+    },
+    {
+      "task_id": "hard-06-industry-cohort-unit-econ",
+      "archetype": "hard_06_industry_cohort_unit_econ",
+      "company_name": "StrataOps Connected Cloud, Inc.",
+      "ticker": "SOCC",
+      "sector": "Enterprise Industrial SaaS & Telemetry",
+      "valuation_date": "2026-03-31",
+      "metrics_count": 20,
+      "headlines_count": 10,
+      "dataroom_files": 7,
+      "dataroom_kb": 168.0,
+      "dataroom_sha256": "03bead286739ecbf8d2001f01ab333501475d571c85f93a676da84fc06095952",
+      "dual_path_oracle_score": 1.0
+    }
+  ]
+}

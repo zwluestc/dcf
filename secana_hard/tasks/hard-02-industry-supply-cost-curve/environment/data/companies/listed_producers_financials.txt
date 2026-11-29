@@ -1,0 +1,19 @@
+LISTED SEPARATOR PRODUCERS — VALUATION & PRICE STRESS PARAMETERS (As of 2026-06-30)
+Global Industry Reference Pricing:
+- Current Spot ASP: USD 0.833 / sqm
+- Bear-Cycle Stress ASP: USD 0.654 / sqm
+
+Listed Producers Universe (6 of the 8 global producers in the capacity census are publicly listed):
+| Producer | Ticker | Enterprise Value (USD M) |
+|---|---|---:|
+| SinoFilm Energy Tech | SFET | 2975.8 |
+| HanRiver Separator Corp. | HRSC | 1615.2 |
+| NipponPorous Materials | NPMT | 1014.6 |
+| Yangtze Membrane Co. | YMCO | 1888.1 |
+| RheinBarrier AG | RBAG | 224.4 |
+| PacificCell Films Inc. | PCFI | 318.1 |
+
+Market Regime Classification Thresholds (Base Supply-Demand Balance as % of Base Demand):
+- `STRUCTURAL_SHORTAGE`: balance <= -3.0% of base demand
+- `STRUCTURAL_OVERSUPPLY`: balance >= +3.0% of base demand
+- `BALANCED_MARKET`: strictly between -3.0% and +3.0%

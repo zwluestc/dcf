@@ -1,0 +1,5 @@
+GLOBAL BATTERY MATERIALS ASSOCIATION — TECHNICAL BOM SPECIFICATION
+As-Of Date: 2026-06-30
+Effective wet-process separator consumption intensity (including cell-manufacturing process scrap), in square metres per kWh of net cell production (equivalent to million sqm per GWh):
+- LFP Chemistry: 1.45 sqm / kWh
+- NMC Chemistry: 1.85 sqm / kWh

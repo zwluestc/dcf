@@ -1,0 +1,5 @@
+INVESTMENT COMMITTEE SOTP, M&A & CREDIT STRESS MANDATE — Helios Diversified Systems, Inc. (HDSI)
+Valuation Date: 2026-06-15
+- Standalone SOTP: Capitalize Unallocated Corporate Overhead EBITDA at the EBITDA-weighted blended segment multiple, include proportional look-through equity value for the 40% unconsolidated JV, and classify standalone trading vs SOTP (`DISCOUNT_OVER_15PCT` <= -15%, `PREMIUM_OVER_15PCT` >= +15%, else `FAIRLY_VALUED`).
+- Pro-Forma Year-1 M&A: Reflect full equity dilution from stock consideration, phased Year-1 synergies, PPA intangible amortization, and foregone cash yield; classify as `ACCRETIVE` or `DILUTIVE`.
+- Rate Stress Test (+250 bps): Apply +250 bps strictly to unhedged floating-rate debt plus legacy fixed-rate debt maturing within 24 months of 2026-06-15 (<= 2028-06-15).

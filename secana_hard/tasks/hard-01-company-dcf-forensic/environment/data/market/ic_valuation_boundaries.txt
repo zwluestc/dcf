@@ -1,0 +1,8 @@
+INVESTMENT COMMITTEE BOUNDARY PARAMETERS — Kestrel Cloud Infrastructure, Inc. (KCLI)
+Valuation Date: 2026-07-31
+10-Year U.S. Treasury Yield: 4.20% (as of 2026-07-31); Prior Quarter (2026-06-30): 4.34%.
+Equity Risk Premium (ERP): 5.50%.
+Statutory Marginal Tax Rate: 24.00%.
+DCF Explicit Forecast Horizon: 5 years (year-end discounting), linearly tapering revenue growth from normalized 1H FY2026 YoY organic growth to terminal perpetual growth rate of 2.50%, holding normalized LTM EBIT, D&A, and CapEx margins constant, with incremental NWC equal to 8.0% of annual revenue change.
+Institutional Rating Thresholds: OVERWEIGHT (>= +15.0% upside), UNDERWEIGHT (<= -15.0% downside), otherwise NEUTRAL.
+Standard institutional equity research conventions apply across continuing-operations recasts, ASC 606 revenue recognition, economic debt & off-balance-sheet parent guarantees, convertible-bond if-converted dilution, TSM equity dilution, and split-adjusted OLS beta.

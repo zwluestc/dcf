@@ -1,0 +1,285 @@
+{
+  "task_id": "hard-01-company-dcf-forensic",
+  "archetype": "hard_01_company_dcf_forensic",
+  "company_name": "Kestrel Cloud Infrastructure, Inc.",
+  "ticker": "KCLI",
+  "valuation_date": "2026-07-31",
+  "valid_sources": [
+    "broker/sellside_initiation_note.txt",
+    "filings/form_10k_fy2024.txt",
+    "filings/form_10k_fy2025.txt",
+    "filings/form_10q_q2_2026.txt",
+    "filings/form_8k_2025_08_15.txt",
+    "filings/form_8k_2026_07_29_earnings.txt",
+    "filings/press_release_2026_07_18.txt",
+    "governance/comp_committee_minutes_2026.txt",
+    "market/ic_valuation_boundaries.txt",
+    "market/weekly_prices_2y.csv",
+    "scorecard_template.xlsx",
+    "transcripts/q2_2026_earnings_call.txt",
+    "vdr/debt_and_lease_register.csv",
+    "vdr/equity_awards_ledger.csv",
+    "vdr/erp_accounting_manual.txt",
+    "vdr/erp_revenue_ledger_1h26.csv"
+  ],
+  "authoritative_sources": [
+    "erp_revenue_ledger_1h26.csv",
+    "erp_accounting_manual.txt",
+    "debt_and_lease_register.csv",
+    "equity_awards_ledger.csv",
+    "weekly_prices_2y.csv",
+    "form_10k_fy2025.txt",
+    "form_10q_q2_2026.txt",
+    "form_8k_2025_08_15.txt",
+    "q2_2026_earnings_call.txt",
+    "comp_committee_minutes_2026.txt",
+    "ic_valuation_boundaries.txt"
+  ],
+  "metrics": [
+    {
+      "metric_id": "fy24_continuing_revenue_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2024 Continuing Operations Revenue",
+      "unit": "USD_M",
+      "kind": "raw_accounting",
+      "value": 818.6,
+      "headline": true,
+      "anchors": [
+        "fy2024 continuing",
+        "fy24 revenue"
+      ]
+    },
+    {
+      "metric_id": "h1_2026_normalized_revenue_m",
+      "pillar": "P1_reconciliation",
+      "label": "1H FY2026 Normalized Earned Revenue",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 537.551,
+      "headline": true,
+      "anchors": [
+        "1h fy2026",
+        "1h26 normalized revenue"
+      ]
+    },
+    {
+      "metric_id": "affiliate_revenue_adjustment_m",
+      "pillar": "P1_reconciliation",
+      "label": "1H FY2026 Unrecognized Affiliate Consignment Adjustment",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 32.267,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "ltm_normalized_revenue_m",
+      "pillar": "P1_reconciliation",
+      "label": "LTM Normalized Revenue",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 1031.551,
+      "headline": true,
+      "anchors": [
+        "ltm normalized revenue",
+        "ltm revenue"
+      ]
+    },
+    {
+      "metric_id": "ltm_normalized_ebit_m",
+      "pillar": "P2_forensics_ops",
+      "label": "LTM Normalized Operating Income (EBIT)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 207.76,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "ltm_normalized_ebitda_m",
+      "pillar": "P2_forensics_ops",
+      "label": "LTM Normalized EBITDA",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 269.613,
+      "headline": true,
+      "anchors": [
+        "ltm normalized ebitda",
+        "ltm ebitda"
+      ]
+    },
+    {
+      "metric_id": "ltm_organic_growth_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "1H FY2026 Normalized YoY Revenue Growth",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 18.927212,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "fully_diluted_shares_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Fully Diluted Share Count",
+      "unit": "SHARES_M",
+      "kind": "derived_ratio",
+      "value": 65.319106,
+      "headline": true,
+      "anchors": [
+        "fully diluted shares",
+        "diluted share count"
+      ]
+    },
+    {
+      "metric_id": "economic_total_debt_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Economic Total Debt",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 843.1,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "economic_net_debt_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Economic Net Debt",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 586.1,
+      "headline": true,
+      "anchors": [
+        "economic net debt",
+        "net debt"
+      ]
+    },
+    {
+      "metric_id": "current_enterprise_value_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Current Enterprise Value",
+      "unit": "USD_M",
+      "kind": "derived_ratio",
+      "value": 3664.034172,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "split_adjusted_beta_2y",
+      "pillar": "P3_valuation_credit",
+      "label": "2-Year Weekly Equity Beta",
+      "unit": "RATIO",
+      "kind": "derived_ratio",
+      "value": 1.254792,
+      "headline": true,
+      "anchors": [
+        "equity beta",
+        "weekly beta"
+      ]
+    },
+    {
+      "metric_id": "pretax_cost_of_debt_pct",
+      "pillar": "P3_valuation_credit",
+      "label": "Pre-Tax Cost of Debt",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 6.145207,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "wacc_pct",
+      "pillar": "P3_valuation_credit",
+      "label": "Weighted Average Cost of Capital (WACC)",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 9.711119,
+      "headline": true,
+      "anchors": [
+        "wacc",
+        "weighted average cost of capital"
+      ]
+    },
+    {
+      "metric_id": "year5_fcff_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Year-5 Projected FCFF",
+      "unit": "USD_M",
+      "kind": "valuation_dcf",
+      "value": 252.292226,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "implied_ev_dcf_m",
+      "pillar": "P3_valuation_credit",
+      "label": "DCF Implied Enterprise Value",
+      "unit": "USD_M",
+      "kind": "valuation_dcf",
+      "value": 3086.221322,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "implied_share_price_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "DCF Implied Share Price",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 37.953999,
+      "headline": true,
+      "anchors": [
+        "implied share price",
+        "intrinsic value",
+        "target price"
+      ]
+    },
+    {
+      "metric_id": "implied_upside_pct",
+      "pillar": "P3_valuation_credit",
+      "label": "Implied Upside / (Downside)",
+      "unit": "PCT",
+      "kind": "valuation_dcf",
+      "value": -18.901711,
+      "headline": true,
+      "anchors": [
+        "implied upside",
+        "upside",
+        "downside"
+      ]
+    },
+    {
+      "metric_id": "investment_rating",
+      "pillar": "P4_diagnostics",
+      "label": "Investment Rating",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "UNDERWEIGHT",
+      "headline": true,
+      "anchors": [
+        "investment rating",
+        "rating"
+      ]
+    },
+    {
+      "metric_id": "convertible_notes_treated_as_equity",
+      "pillar": "P4_diagnostics",
+      "label": "Convertible Notes Treated as Diluted Equity",
+      "unit": "BOOL",
+      "kind": "boolean",
+      "value": true,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "roic_2025_psu_vested",
+      "pillar": "P4_diagnostics",
+      "label": "ROIC_2025 PSU Cohort Met Vesting Hurdle",
+      "unit": "BOOL",
+      "kind": "boolean",
+      "value": false,
+      "headline": false,
+      "anchors": []
+    }
+  ]
+}

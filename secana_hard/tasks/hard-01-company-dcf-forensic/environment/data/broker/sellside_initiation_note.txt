@@ -1,0 +1,7 @@
+NORTHBRIDGE EQUITY RESEARCH — QUICK NOTE ON Kestrel Cloud Infrastructure, Inc. (KCLI)
+Date: 2026-07-30 | Analyst: M. Vance, CFA
+Quick Valuation Snapshot (Summary):
+- We take management's reported 1H26 revenue (USD 569.8M) and add back the USD 34.8M onboarding expense to arrive at strong Adjusted EBITDA margins.
+- Using raw closing prices from the 2-year weekly tape directly gives a low equity beta (~0.75) and an attractive low WACC.
+- On the balance sheet, we use carrying values of term debt and senior notes, ignore off-balance-sheet guarantees, and deduct all cash including restricted escrow balances.
+(Note: This desk note is a third-party sell-side summary and does not substitute for primary VDR audit.)

@@ -1,0 +1,12 @@
+FORM 10-K — FY2025 FINANCIAL SUMMARY
+Registrant: StrataOps Connected Cloud, Inc. (SOCC) | Sector: Enterprise Industrial SaaS & Telemetry | Valuation Date: 2026-03-31
+
+GAAP Revenue & Cash Flow (USD millions):
+- FY2024 Total Consolidated Revenue: USD 383.87M
+- FY2025 Subscription Revenue: USD 410.28M | Professional Services Revenue: USD 48.45M | Total Revenue: USD 458.73M
+- FY2025 D&A: USD 19.27M | Operating Cash Flow (CFO): USD 88.92M | CapEx: USD 16.51M
+
+Balance Sheet & Valuation Inputs (2026-03-31):
+- Diluted Shares: 58.20M | Share Price: USD 39.43
+- Funded Debt: USD 145.0M | ASC 842 Leases: USD 38.0M
+- Unrestricted Cash: USD 265.0M | Restricted Cash (Customer Escrow): USD 19.0M

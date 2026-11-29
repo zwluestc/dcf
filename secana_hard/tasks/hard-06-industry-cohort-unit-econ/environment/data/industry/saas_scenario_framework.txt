@@ -1,0 +1,10 @@
+INVESTMENT COMMITTEE SAAS SCENARIO VALUATION FRAMEWORK — StrataOps Connected Cloud, Inc. (SOCC)
+Valuation Date: 2026-03-31
+3-Scenario FY2026 Valuation Matrix (EV = FY26 Ending ARR * EV/ARR Multiple):
+- Base Case (Probability 50%): FY26 ARR Growth = +20%, Target EV/ARR = 6.2x
+- Bull Case (Probability 25%): FY26 ARR Growth = +30%, Target EV/ARR = 8.4x
+- Bear Case (Probability 25%): FY26 ARR Growth = +8%, Target EV/ARR = 4.0x
+
+Positioning Verdict Thresholds on Risk/Reward Asymmetry Ratio (`Bull Upside % / Bear Downside %`):
+- `ASYMMETRIC_LONG`: >= 2.0x | `ASYMMETRIC_SHORT`: <= 0.75x | otherwise `BALANCED`.
+Standard SaaS institutional conventions apply for customer-level GDR/NRR, Logo Churn, Subscription-only Gross Margin, New-Logo CAC, CAC Payback, LTV/CAC, Rule of 40, and EBIT break-even subscription revenue (holding services GP and fixed OpEx constant).

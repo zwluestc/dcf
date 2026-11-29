@@ -1,0 +1,14 @@
+INDUSTRY PEER FINANCIAL FILING — Pacifica Drives Corp. (C06)
+Fiscal Year End: Dec 31 | Reporting & Trading Currency: USD
+Latest Reported Share Count Date: June 30, 2026 (from latest 10-Q/10-K cover page)
+
+| Line Item (USD millions) | FY2025 | Prior 6M ended Jun 30 | Current 6M ended Jun 30 |
+|---|---:|---:|---:|
+| Revenue | 1022.6 | 490.8 | 548.8 |
+| Clean EBITDA | 254.2 | 119.5 | 132.8 |
+
+Balance Sheet & Market Tape:
+- Reported Diluted Shares (as of latest filing date Jun 30, 2026): 68.49 million
+- Closing Share Price on Valuation Date (2026-07-31): USD 41.46
+- Funded Debt: USD 448.3M | ASC 842 Leases: USD 101.8M
+- Unrestricted Cash: USD 171.6M | Restricted Cash: USD 19.4M

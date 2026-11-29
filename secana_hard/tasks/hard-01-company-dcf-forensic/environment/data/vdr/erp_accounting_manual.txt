@@ -1,0 +1,11 @@
+Kestrel Cloud Infrastructure, Inc. (KCLI) — ERP ORDER-TO-CASH SYSTEM CODEBOOK
+Effective FY2025-FY2026:
+- ST-01: Final posted commercial invoice (title transferred upon delivery).
+- ST-02: Cancelled / reversed invoice credit memo (not revenue).
+- ST-03: Draft unposted billing batch pending quarter-end review (not revenue).
+- ST-04: Consignment shipment subject to contractual right-of-return; economic revenue is earned under ASC 606 only once end-user sell-through is CONFIRMED (`sell_through_status = CONFIRMED`). Shipments remaining UNSOLD carry full return rights.
+
+1H FY2026 Period-Average Translation Rates (USD per 1 unit of foreign currency):
+- USD: 1.0000
+- EUR: 1.0850
+- GBP: 1.2650

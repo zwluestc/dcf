@@ -1,0 +1,14 @@
+INDUSTRY PEER FINANCIAL FILING — Redline Controls Inc. (C03)
+Fiscal Year End: Jan 31 | Reporting & Trading Currency: USD
+Latest Reported Share Count Date: June 30, 2026 (from latest 10-Q/10-K cover page)
+
+| Line Item (USD millions) | FY2026 (Jan 31) | Prior 3M ended Apr 30 | Current 3M ended Apr 30 |
+|---|---:|---:|---:|
+| Revenue | 1224.0 | 293.8 | 309.4 |
+| Clean EBITDA | 273.6 | 62.9 | 71.0 |
+
+Balance Sheet & Market Tape:
+- Reported Diluted Shares (as of latest filing date Jun 30, 2026): 57.90 million
+- Closing Share Price on Valuation Date (2026-07-31): USD 57.81
+- Funded Debt: USD 617.4M | ASC 842 Leases: USD 114.3M
+- Unrestricted Cash: USD 205.9M | Restricted Cash: USD 26.1M

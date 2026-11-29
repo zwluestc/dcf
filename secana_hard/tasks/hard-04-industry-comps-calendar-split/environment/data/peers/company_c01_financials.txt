@@ -1,0 +1,14 @@
+INDUSTRY PEER FINANCIAL FILING — Aether Motion Systems, Inc. (C01)
+Fiscal Year End: Dec 31 | Reporting & Trading Currency: USD
+Latest Reported Share Count Date: June 30, 2026 (from latest 10-Q/10-K cover page)
+
+| Line Item (USD millions) | FY2025 | Prior 6M ended Jun 30 | Current 6M ended Jun 30 |
+|---|---:|---:|---:|
+| Revenue | 1544.2 | 741.2 | 825.4 |
+| Clean EBITDA | 328.8 | 154.5 | 175.3 |
+
+Balance Sheet & Market Tape:
+- Reported Diluted Shares (as of latest filing date Jun 30, 2026): 52.47 million
+- Closing Share Price on Valuation Date (2026-07-31): USD 71.50
+- Funded Debt: USD 623.4M | ASC 842 Leases: USD 157.4M
+- Unrestricted Cash: USD 295.8M | Restricted Cash: USD 16.4M

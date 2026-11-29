@@ -1,0 +1,6 @@
+INVESTMENT COMMITTEE INDUSTRY & COMPS MANDATE — Global Industrial Automation & Motion Controls
+Valuation Date: 2026-07-31
+- Compute 9-company industry LTM revenue shares (Target + all 8 peers in USD) to report industry CR4 and HHI.
+- Screen trading comparables to undisturbed standalone positive-EBITDA peers; calendarize all mismatched fiscal years to latest LTM; translate foreign-currency income flows at LTM average FX and balance-sheet/market-cap values at valuation-date spot FX; adjust for any post-filing corporate actions prior to 2026-07-31.
+- Derive Target's 50/50 blended implied share price from Eligible Peer Median EV/LTM EBITDA and Eligible Peer Median EV/LTM Revenue.
+- Verdict: `DISCOUNT_TO_PEERS` if Target current trading EV/LTM EBITDA < Eligible Peer Median EV/LTM EBITDA, else `PREMIUM_TO_PEERS`.
