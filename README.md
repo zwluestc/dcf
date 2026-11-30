@@ -1,33 +1,50 @@
-# DCFEval v2 · 财报建模与存量模型修复
+# DCFEval v3 · Multi-Turn Long-Horizon Interactive Finance Agent Suite
 
-DCFEval v2 包含 20 道离线 Harbor 财务建模题，覆盖 10 种经营模式。默认题集中，14 题从空表开始，6 题修复存量模型（02、05、09、11、14、18）。两种作业使用同一分布生成的公司、财务数据和预算。每题都要求提交可在 LibreOffice Calc 中重算的 `/work/output.xlsx`。[题目清单](results/manifest.json)
+DCFEval v3 用 20 个三阶段委托检验金融建模 Agent 能否在需求改变后继续维护同一份 Excel 模型。每次提交都会冻结一份工作簿，再向 Agent 开放下一封业务备忘录。默认 14 题从空表开始，6 题接手 15 张表的旧模型（02、05、09、11、14、18）。两种任务共覆盖 10 种经营模式。[题目清单](results/manifest.json)
 
-每题提供九份公开文件。建模者须辨认两家子公司的披露单位、比较期、更正附注及债务到期结构，整理 28 条带来源的 FY2025 明细，再预测 FY2026–2030 三张报表与 FCFF。董事会治理及 ESG 简报用于检验资料筛选。修复题另附 15 张工作表的旧模型，须更新四个控制输入和历史明细，修正贯穿五个预测年度的底稿公式，以及一处独立的估值桥错误。[建模样题](DCFEval/dcf-01-saas/instruction.md) · [修复样题](DCFEval/dcf-02-foundry/instruction.md)
+| 阶段 | 在上一阶段基础上交付的内容 | 冻结文件（位于 `/work/deliverables/`） | 权重 |
+|---|---|---|---:|
+| 1 · 初始估值 | 从九份公开文件提取 28 条 FY2025 明细，建模 FY2026–2030 三张报表、FCFF、情景和 5×5 敏感性表。修复题还须更新旧输入和修正两处公式错误。 | `phase1_initial.xlsx` | 35% |
+| 2 · 预算修订 | 按新备忘录调整两年的回款周期和单年设备支出，让变动传导至报表与原估值。 | `phase2_revised.xlsx` | 35% |
+| 3 · 估值复核 | 在保留修订成果和主估值的同时，用另一种终值方法建立每股价值复核桥。 | `phase3_final.xlsx` | 30% |
 
-`Inputs!B3` 切换 Bear、Base、Bull，分别调整售价和回款天数。Base 下仍独立测试售价、回款和无风险利率。每份工作簿在 `DCF!E5:I9` 用显式公式计算 25 个每股价值，中央格与基准估值一致。评分器核验公式、来源和会计勾稽。修复时可以调整显示格式和列宽，也可以用等价公式改写底稿。[评分与验收说明](docs/SCORING_AND_REFERENCE_PIPELINE.md)
+提交第三阶段还会生成与最终快照逐字节相同的 `/work/output.xlsx`。建模者只需从题面和初始数据室开始。[建模样题](DCFEval/dcf-01-saas/instruction.md) · [修复样题](DCFEval/dcf-02-foundry/instruction.md)
 
-## 复现
+## 运行任务
 
-在仓库根目录运行以下命令。生成和来源审计依赖 Python 3.9+ 与 openpyxl，完整验收另需 LibreOffice Calc。生成器会重建指定的输出目录。
+Harbor 1.4 任务自带 `dcf_gate`。将当前工作簿保存在 `/work/model.xlsx`，运行 `dcf_gate submit 1 /work/model.xlsx` 取得下一封备忘录，依次提交阶段 2、3。每题 Agent 时限为 1800 秒，独立验证器时限为 300 秒。
+
+```sh
+harbor run -p DCFEval -a oracle
+harbor run -p DCFEval -a codex -m <model>
+```
+
+交互式评测器将每次试验放入独立、断网的 `dcfeval-calc:v1` 容器。模型通过 `list_files`、`read_file`、`run_python` 和 `submit_phase` 主动检查资料、修改工作簿。宿主机用 `ENVMUX_BASE_URL` 和 `ENVMUX_API_KEY` 调用 Chat Completions，网关不支持原生工具时自动改用 JSON 动作。Kimi 默认启用 thinking，可用 `--kimi-max` 显式启用最高推理强度。
+
+```sh
+python3 dcf_benchmark/long_horizon_eval.py --help
+python3 dcf_benchmark/long_horizon_eval.py --dry-run-oracle --task dcf-02-foundry --jobs-dir dcf_benchmark/jobs/dry
+python3 dcf_benchmark/long_horizon_eval.py --model openai/gpt-6.2-sol --workers 2 --max-turns 24 --jobs-dir dcf_benchmark/jobs/live
+```
+
+本地需已安装上述 Docker 镜像。干跑不需要密钥。每个新试验目录记录 `turns.jsonl`、`status.json`、各阶段快照和验证器报告，包含工具返回值、提交状态、分阶段得分、API 时间和推理 token 数。[交互式评测器](dcf_benchmark/long_horizon_eval.py)
+
+## 生成与验收
+
+在仓库根目录运行。生成和公开资料审计需要 Python 3.9+ 与 openpyxl，本地验收还需要 LibreOffice Calc；可通过 `SOFFICE` 指定程序路径。生成器会重建指定输出目录。
 
 ```sh
 python3 dcf_benchmark/build_all.py --seed 2026 --waves 2 --out DCFEval --manifest results/manifest.json
 python3 dcf_benchmark/accept.py DCFEval results/acceptance.json trajectories/oracle
-```
-
-用相同种子加上 `--all-takeover` 可将同一批公司全部生成为修复题。
-
-```sh
+python3 dcf_benchmark/report.py --models oracle=trajectories/oracle --json-out results/leaderboard.json
 python3 dcf_benchmark/build_all.py --seed 2026 --waves 2 --all-takeover --out repair20/DCFEval --manifest repair20/manifest.json
 ```
 
-两种生成方式分别核对 24,480 个数值目标，覆盖 Base、Bear、Bull 和三项独立扰动。每道题的 `tests/` 和 `solution/` 供验证使用。给独立 Agent 的材料为题面和 `environment/data/`。
-
-默认 v2 题集的 LibreOffice 验收结果为 **oracle 20/20 满分**。14 份替代布局和 6 份改过显示格式的等价修复也全部通过严格评分。14 份仅写错折旧公式的工作簿保留全部 60 项基准与扰动勾稽，得分在 0.5596 至 0.5993 之间。包含这些工作簿在内，验收共覆盖 232 个提交样例。[逐题验收结果](results/acceptance.json)
+默认和全修复配置各核对 74,280 个数值，覆盖三个阶段的 Base、Bear、Bull 和三种独立扰动。默认配置的 Calc 验收包括 20 份 Oracle、14 份不同布局、6 份等价修复，以及 278 个应当失分的反例。验收记录给出每题、每阶段的实际得分。[评分与参考解流程](docs/SCORING_AND_REFERENCE_PIPELINE.md) · [验收明细](results/acceptance.json) · [排行榜](results/leaderboard.json)
 
 ## 历史模型评测
 
-下表为旧版题集的平均得分。分母为 20 题，唯有标注的 main 结果为当时已评分的 17 题。v2 的 oracle 是公式参考解，其逐题验收与历史模型试验分别归档。[v1 混合题集报告](results/domestic-thinking/report.md) · [v1 全修复逐题分数](results/repair20/trials.csv) · [main 固定版本报告](https://github.com/zwluestc/dcf/blob/54179c302783d73b8894f04f8dfbdd79b879d951/README.md)
+下表为旧版题集的平均得分。分母为 20 题，唯有标注的 main 结果为当时已评分的 17 题。[v1 混合题集报告](results/domestic-thinking/report.md) · [v1 全修复逐题分数](results/repair20/trials.csv) · [main 固定版本报告](https://github.com/zwluestc/dcf/blob/54179c302783d73b8894f04f8dfbdd79b879d951/README.md)
 
 | 模型 | main 从零建模 | v1 混合 | v1 全修复 |
 |---|---:|---:|---:|

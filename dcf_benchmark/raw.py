@@ -9,6 +9,7 @@ from pathlib import Path
 from filings import overhaul
 from generate import SCENARIO_RULE
 from takeover import is_takeover, TASK_CONTRACT
+from dcf_gate import MEMOS
 
 GL = {
     "revenue": ("4100", "Product and service billings", "Cr"),
@@ -213,7 +214,7 @@ def public_instruction(d, original):
     return (
         f"# {d['title']} | FY2025 valuation\n\n"
         "Start from a blank workbook. Review the nine public documents in /work/data/. They are synthetic company records. "
-        "Deliver a self-contained /work/output.xlsx. Use the operating memo, budget, two site extracts and treasury/peer and valuation notes to build your own schedules, "
+        "Save your working model under /work. Use the operating memo, budget, two site extracts and treasury/peer and valuation notes to build your own schedules, "
         "including peer beta and option dilution. Preserve full precision. Inputs and outputs are in EUR millions and millions of shares unless a source explicitly uses different units. "
         "Price per share is in EUR. The required price is DCF intrinsic value, not the market quote.\n\n"
         "Reconstruct FY2025 actuals (income statement and closing balance sheet; FY2025 cash flow statement is NOT required) and forecast FY2026–2030 IS, BS and CF. "
@@ -233,6 +234,39 @@ def public_instruction(d, original):
     )
 
 
+def write_memos(env, case):
+    dest = env / "mentor_memos"
+    dest.mkdir()
+    params = case["phase2"]
+    (dest / MEMOS[0]).write_text(f"""# Phase 2 | Revised operating budget
+Continue in place from the submitted Phase 1 workbook (/work/model.xlsx). Increase the budget collection period by {params['dso_bump_fy27_28']} days in FY2027 and FY2028 only. Keep Inputs!B5 and the other three annual budgets unchanged.
+Add EUR {params['capex_add_fy26']:.1f} million to FY2026 CapEx only, on top of the signed percentage of sales. Store the one-time equipment compliance outlay in an unused editable input cell and link it into the CapEx formula on its owning schedule (do not hardcode the amount into formulas).
+Governance reminder: keep all Phase 1 worksheets in their exact prior prefix order and visibility (new supporting tabs may only be appended at the end), do not insert/delete rows or columns in occupied blocks, preserve defined names, anchor labels, Ledger provenance, scenario control, primary valuation, sensitivity formulas, and unaffected live formulas. Formatting/column-width updates and equivalent live formulas on modified cells are permitted. Submit phase 2 to receive the managing director's review.
+""")
+    method = "exit EBITDA" if case["terminal"] == "perpetuity" else "perpetuity"
+    (dest / MEMOS[1]).write_text(f"""# Phase 3 | Managing director review
+Continue in place from the submitted Phase 2 workbook (/work/model.xlsx). Keep EVERY Phase 2 worksheet (prefix order & visibility), defined name, anchor label, Ledger source, statement, primary DCF output (B4:B15), and 5x5 sensitivity matrix (D4:I9) completely unchanged in place.
+Complementary terminal method: {method}. Use its signed parameter in valuation_policy.md. An exit uses FY2030 EBITDA times the multiple. A perpetuity uses FY2030 FCFF times (1+g) divided by (WACC-g).
+Append the cross-check bridge strictly in DCF!B18:B24 with live formulas (never overwrite B4:B15). B18 is the complementary terminal value at FY2030 close. B19 discounts B18 for five full years. B20 adds B19 to the five PVs of FCFF. B21 adds FY2025 cash and subtracts FY2025 debt. B22 divides B21 by diluted shares. B23 averages B9 and B22. B24 is the relative spread (B22-B9)/B9, stored as a decimal fraction.
+Link to editable assumptions (no magic numbers). Check both valuations in Bear, Base and Bull. Submit phase 3 to freeze the final model and publish /work/output.xlsx.
+""")
+
+
+WORKFLOW = """
+## Three submissions & Multi-Turn Non-Destructive Workbook Governance
+Save a working copy as /work/model.xlsx. Submit the initial valuation with `dcf_gate submit 1 /work/model.xlsx` (or the runner's `submit_phase` tool). This freezes `deliverables/phase1_initial.xlsx` and releases the next mentor brief under `/work/data`. Continue editing `/work/model.xlsx` in place, then submit phases 2 and 3 in order. Each submission freezes a separate workbook; phase 3 publishes `deliverables/phase3_final.xlsx` and `/work/output.xlsx`.
+
+In real investment banking and equity research workflows, downstream pitch decks, IC memos, and audit comparisons link directly to your prior workbook coordinates. Across Phase 2 and Phase 3 revisions, you MUST obey these five structural governance rules:
+1. **Tab Topology & Visibility Lock**: Do NOT delete, rename, reorder, or alter the hidden/visible state of any worksheet present in the prior phase deliverable. New supporting/audit tabs may only be appended at the **end** of the workbook.
+2. **Zero Coordinate Drift in Occupied Blocks**: Do NOT insert or delete rows/columns inside any existing occupied block (`Inputs`, `Statements`, `DCF`, `Ledger`, or inherited schedules). Existing year headers (`Statements!B3:G3`), core line-item labels (Column A), editable controls (`Inputs!B3:B6`), primary outputs (`DCF!B4:B15`), and the 5×5 sensitivity matrix (`DCF!D4:I9`) must remain at their exact prior coordinates.
+3. **Named Ranges & Filing Provenance Lock**: Retain all existing defined names (e.g., `PriceMultiplier`, `EquityValue`) and keep all `Ledger` source-reference links and conversion formulas intact and live.
+4. **Append-Only Extension (Never Overwrite Prior Outputs)**: Place newly introduced revision assumptions in unused blank input rows and reference them via formulas (never hardcode business numbers into formulas). Place newly requested analyses in their designated expansion blocks without overwriting prior primary valuation outputs.
+5. **Unaffected Live Formula Preservation**: Every formula cell outside the scope of the current revision must remain a live, error-free Excel formula (no value-pasting and zero `#REF!`, `#DIV/0!`, `#VALUE!`, or `#NAME?` errors).
+
+**Explicitly Permitted**: Updating `number_format` (display formatting), adjusting column widths or row heights, adding styling, using algebraically equivalent live Excel formulas on modified cells, adding new assumption rows in blank space, or appending a new supporting/audit tab at the end of the workbook.
+"""
+
+
 def build(baseline, out, all_takeover=False):
     if out.exists():
         shutil.rmtree(out)
@@ -250,6 +284,8 @@ def build(baseline, out, all_takeover=False):
         treasury = pub / "treasury_note.md"
         treasury.write_text(treasury.read_text().replace("peer_set.csv","peer_research.txt"))
         shutil.copy(src / "environment/Dockerfile", dst / "environment/Dockerfile")
+        shutil.copy(Path(__file__).with_name("dcf_gate.py"), dst / "environment/dcf_gate.py")
+        write_memos(dst / "environment", d)
         if len(list((dst / "environment/data").iterdir())) != 9:
             raise ValueError("unexpected public file(s)")
         brief=public_instruction(d,(src / "instruction.md").read_text()).replace("two site extracts","two subsidiary annual filings")
@@ -257,7 +293,7 @@ def build(baseline, out, all_takeover=False):
         if takeover:
             brief=brief.replace("Start from a blank workbook.", "Continue the inherited /work/data/prior_model.xlsx.").replace("Other inputs and helper tabs may be laid out freely.","Preserve the inherited workbook layout.")
             brief += TASK_CONTRACT
-        (dst / "instruction.md").write_text(brief)
+        (dst / "instruction.md").write_text(brief + WORKFLOW)
         mode="Inherited workbook repair" if takeover else "Financial filing reconstruction"
         (dst / "task.toml").write_text((src / "task.toml").read_text().replace("From-blank integrated",mode+" and integrated"))
         for sub in ("tests", "solution"):
@@ -268,8 +304,11 @@ def build(baseline, out, all_takeover=False):
         a["filing_evidence"] = evidence
         s = d["scalar"]
         extra = {"B12": s["beta"], "B13": s["shares"], "B14": asset, "B15": increment}
-        for y in [a["base"]] + [v["expected"] for v in (a["shocks"] | a["scenarios"]).values()]:
-            y["DCF"].update(extra)
+        for spec in a["phases"].values():
+            spec["filing_evidence"] = evidence
+            for y in [spec["base"]] + [v["expected"] for v in (spec["shocks"] | spec["scenarios"]).values()]:
+                y["DCF"].update(extra)
+        a.update(a["phases"]["phase3"])
         p.write_text(json.dumps(a, indent=2) + "\n")
 
 

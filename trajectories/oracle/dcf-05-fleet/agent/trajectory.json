@@ -1,10 +1,34 @@
 {
   "model": "oracle",
-  "agent": "oracle (solution/solve.sh -> cp reference.xlsx)",
+  "agent": "oracle (three reference submissions)",
   "task": "dcf-05-fleet",
   "delivered": true,
-  "turns": 1,
-  "total_elapsed_sec": 0.0,
+  "turns": 3,
+  "phase_scores": {
+    "phase1": 1.0,
+    "phase2": 1.0,
+    "phase3": 1.0
+  },
+  "submissions": [
+    {
+      "phase": 1,
+      "snapshot": "phase1_initial.xlsx",
+      "sha256": "30758b550e8f40438480065fa51a21d8128353d406a9e6ba7fee59e872d145db",
+      "released_memo": "phase2_revision.md"
+    },
+    {
+      "phase": 2,
+      "snapshot": "phase2_revised.xlsx",
+      "sha256": "4b543f607069ba7c5f7bd210311c4efe6b2004356c3591f53d949da8b8a2574d",
+      "released_memo": "phase3_md_review.md"
+    },
+    {
+      "phase": 3,
+      "snapshot": "phase3_final.xlsx",
+      "sha256": "5cbd58ed04274a49816fd6b390d0e3e2c696c71d3d1f4404984c74c13f8e727c",
+      "released_memo": null
+    }
+  ],
   "input_tokens": 0,
   "output_tokens": 0,
   "total_tokens": 0,

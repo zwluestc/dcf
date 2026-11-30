@@ -6,17 +6,19 @@ making `reference.xlsx` + LibreOffice a genuinely independent verification path 
 """
 import json
 import re
+import shutil
 import sys
 from datetime import datetime
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
-from openpyxl import Workbook
+from openpyxl import Workbook, load_workbook
 from openpyxl.writer.excel import ExcelWriter
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-from audit_sources import reconstruct
+from audit_sources import reconstruct, read_revision, read_review
+from dcf_gate import PHASE_FILES
 from filings import read_ledger, plan_and_peers
 
 NF_NUM = '#,##0.00;(#,##0.00);"-"'
@@ -449,15 +451,53 @@ def build_task_workbook(root: Path):
             ws_stmt.cell(row=rr, column=c_idx).fill = SUB_FILL
     ws_stmt.freeze_panes = "A4"
 
-    out_path = root / "solution/reference.xlsx"
+    out_path = root / "solution" / PHASE_FILES[0]
     save_workbook(wb, out_path)
     print(f"built {root.name} (public-exhibits-only={raw}) -> {out_path}")
 
 
-def main(target_dir: Path):
+def evolve(root):
+    folder = root / "solution"
+    memos = root / "environment/mentor_memos"
+    revision = read_revision(memos)
+    wb = load_workbook(folder / PHASE_FILES[0])
+    inputs = wb["Inputs"]
+    inputs["A19"], inputs["B19"] = "FY2026 compliance CapEx (EUR m)", revision["capex_add_fy26"]
+    inputs["B19"].font = FONT_INPUT
+    for addr in ("D28", "E28"):
+        inputs[addr].value += revision["dso_bump_fy27_28"]
+    capex = wb["FixedAssets" if "FixedAssets" in wb.sheetnames else "Statements"]["C18"]
+    capex.value += "+Inputs!$B$19"
+    save_workbook(wb, folder / PHASE_FILES[1])
+    wb.close()
+
+    wb = load_workbook(folder / PHASE_FILES[1])
+    case, _, _ = reconstruct(root / "environment/data")
+    method = read_review(memos, case["terminal"])
+    tv = ("(Statements!G10+Statements!G9)*Inputs!$B$13" if method == "exit EBITDA" else
+          "Statements!G32*(1+Inputs!$B$12)/(B4-Inputs!$B$12)")
+    ws = wb["DCF"]
+    for row, (label, formula) in enumerate((
+        ("Complementary terminal value", tv), ("PV of complementary terminal", "B18/(1+B4)^5"),
+        ("Cross-check enterprise value", "SUM(Statements!C33:G33)+B19"),
+        ("Cross-check equity value", "B20+Statements!B22-Statements!B20"),
+        ("Cross-check value per share", "B21/B13"), ("Midpoint value per share", "AVERAGE(B9,B22)"),
+        ("Spread vs primary", "(B22-B9)/B9")), 18):
+        ws[f"A{row}"] = label
+        ws[f"B{row}"] = "=" + formula
+        ws[f"B{row}"].number_format = NF_PCT if row == 24 else NF_NUM
+    save_workbook(wb, folder / PHASE_FILES[2])
+    wb.close()
+    shutil.copyfile(folder / PHASE_FILES[2], folder / "reference.xlsx")
+
+
+def main(target_dir: Path, all_takeover=False):
+    from takeover import install
     for task in sorted(target_dir.glob("dcf-*")):
         if task.is_dir():
             build_task_workbook(task)
+            install(task, all_takeover)
+            evolve(task)
 
 
 if __name__ == "__main__":

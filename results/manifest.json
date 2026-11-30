@@ -1,5 +1,5 @@
 {
-  "schema_version": "v2",
+  "schema_version": "v3-long-horizon",
   "repair_tasks": 6,
   "seed": 2026,
   "waves": 2,
@@ -10,7 +10,7 @@
     "perpetuity / year-end": 5,
     "exit EBITDA / year-end": 5
   },
-  "total_audit_checked_values": 24480,
+  "total_audit_checked_values": 74280,
   "tasks": [
     {
       "task": "dcf-01-saas",
@@ -26,6 +26,10 @@
         "treasury_note.md": "a5bf0cae3b23b64b36c2bec756905ffd8af6f47f0a60714531745995b352ad88",
         "valuation_policy.md": "fd9a4cff08f9395ade77c3a974930644e95819a4f38dc1b5e4c1c084a70a3a44"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "da4a1542d8ad33c7cd4407cbdb4f804fffb216a87475c17773aaf99360a9a74f",
+        "phase3_md_review.md": "8a842462d09dda79d0a0a08314934b4b291c78967a5ddaba1637487849797c64"
+      },
       "wave": 1,
       "company": "SpruceCollab (云杉协作)",
       "slug": "saas",
@@ -36,18 +40,18 @@
       "fy25_revenue": 105.1,
       "fy25_ebitda": 47.6,
       "wacc": 0.083018,
-      "tv": 715.6546,
-      "pv_tv": 480.3149,
-      "ev": 623.7087,
-      "equity_value": 621.1087,
-      "share_price": 50.4188,
-      "pv_tv_share": 0.7701,
-      "ev_to_fy25_ebitda": 13.1,
-      "audit_checked_values": 1224,
+      "tv": 720.8439,
+      "pv_tv": 483.7977,
+      "ev": 611.1446,
+      "equity_value": 608.5446,
+      "share_price": 49.3989,
+      "pv_tv_share": 0.7916,
+      "ev_to_fy25_ebitda": 12.84,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "6f5cdfd0162a252497b91767d30e004c53cc0bb0dcce81b56bf60afa566e4fdf",
-        "answers": "1f4947e956b1b55189e77826a4ee1823d7cc20c52b845bd6fddd30168619af79",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "e5a73e394d0cce677e3fb3f0e7f816f5a4da0e8ecb446f669b9f661f5fff408e",
+        "answers": "dc1b74095a75b8fad2036b18ca1f0053b449e86d0ff164df3e2c6ed9f3909651",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "fe458a3b0f4e3eaf027d1bf538f92fc4f4a632c6ff7f81e542b60a5c56715bf0"
       }
     },
@@ -66,6 +70,10 @@
         "treasury_note.md": "0aafbe076acaaedcc9b6fc15b9d6e32d197afecb060084b884cea7566319f216",
         "valuation_policy.md": "f3d45e7b4b5f555c40906ca674b14fac39aeb0310bfb03bbcd23ed1edf6dc840"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "b093696fc98215e06c38d04dba6445ac538bb7e4d4d03b412791909f31667ad8",
+        "phase3_md_review.md": "bb1d194247f9a69148f6e4fc677c8485e86626098f8af2f335b0decd5fe29d25"
+      },
       "wave": 1,
       "company": "Elmbridge Semi (榆桥微芯)",
       "slug": "foundry",
@@ -78,16 +86,16 @@
       "wacc": 0.08702,
       "tv": 937.8964,
       "pv_tv": 617.9693,
-      "ev": 882.0186,
-      "equity_value": 877.1186,
-      "share_price": 63.426,
-      "pv_tv_share": 0.7006,
-      "ev_to_fy25_ebitda": 11.48,
-      "audit_checked_values": 1224,
+      "ev": 871.0179,
+      "equity_value": 866.1179,
+      "share_price": 62.6306,
+      "pv_tv_share": 0.7095,
+      "ev_to_fy25_ebitda": 11.34,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "7a189a9e932eb5c774314411273bb2bad77c9d3b3398c1cc379ffa647462c9e6",
-        "answers": "5431493ea96646069577d48695abf4f81481037cdf57d2cf7593ea70d3d054aa",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "7f09ad603ab9c64caad2c1a7674edbb5ee8f49212bdf3e27d3cb8b1217167a81",
+        "answers": "68050237d710d198160c9634c32200f670e5dcb5fe612918f9096c63cd43fc5c",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "a0bf38f2e9c26c122347aef56a09eb1e0aef101c14f09d2cf58de48107dd1e82"
       }
     },
@@ -105,6 +113,10 @@
         "treasury_note.md": "55a8556975755175cc91a35e33359062147ba040878b1f819996f7980a45b168",
         "valuation_policy.md": "64bf45ef1322a98c66a38768ec34471310a0913239538d4f03b1421c066892c7"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "07dfa1ea202c71209e6829f1d755cc8fc600bcf57ac97f39bd757d86045f4fa2",
+        "phase3_md_review.md": "8a842462d09dda79d0a0a08314934b4b291c78967a5ddaba1637487849797c64"
+      },
       "wave": 1,
       "company": "Starport Machinery (星浦机床)",
       "slug": "orders",
@@ -115,18 +127,18 @@
       "fy25_revenue": 113.1,
       "fy25_ebitda": 34.2,
       "wacc": 0.073481,
-      "tv": 401.9975,
-      "pv_tv": 282.0022,
-      "ev": 373.8833,
-      "equity_value": 373.9833,
-      "share_price": 22.4574,
-      "pv_tv_share": 0.7543,
-      "ev_to_fy25_ebitda": 10.93,
-      "audit_checked_values": 1224,
+      "tv": 406.1962,
+      "pv_tv": 284.9476,
+      "ev": 367.6159,
+      "equity_value": 367.7159,
+      "share_price": 22.0811,
+      "pv_tv_share": 0.7751,
+      "ev_to_fy25_ebitda": 10.75,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "e69c61ed94d99c2d16381d35446f93a89bfbecf66fab30fc378d8cd90e19bab3",
-        "answers": "a3cc93f3d572633a5deb988c67d4297a0d7158e6de4b1013bbce8cfc64ab5e96",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "63117972bd21d938adb250e6aac98296697c654810101822ffb4d2624920aa3a",
+        "answers": "fbd4c60462a6d0621cb34c187a3e0c8803207b1f81ba8751b26d426ae2d81996",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "dd5f169855f5ae96b572e26d354a0dfb998764e2fcc974d2685bab25b56b29b6"
       }
     },
@@ -144,6 +156,10 @@
         "treasury_note.md": "36c18f7e6815579bfbb11a3799fd61e8e7b33a48014afd4921740f7a8efdf1df",
         "valuation_policy.md": "d0ae7e8d408407877174c04be148037692b40dfe4b044297239e83c232aa0bc6"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "c4811937eab3ed93bc59346f7920d2c6ec57c21e600ceeb7f0e9da8796e16963",
+        "phase3_md_review.md": "bb1d194247f9a69148f6e4fc677c8485e86626098f8af2f335b0decd5fe29d25"
+      },
       "wave": 1,
       "company": "Ninggang ColdChain (宁港冷仓)",
       "slug": "storage",
@@ -156,16 +172,16 @@
       "wacc": 0.08088,
       "tv": 635.0918,
       "pv_tv": 430.4754,
-      "ev": 619.5173,
-      "equity_value": 611.2173,
-      "share_price": 68.5913,
-      "pv_tv_share": 0.6949,
-      "ev_to_fy25_ebitda": 7.54,
-      "audit_checked_values": 1224,
+      "ev": 610.1364,
+      "equity_value": 601.8364,
+      "share_price": 67.5386,
+      "pv_tv_share": 0.7055,
+      "ev_to_fy25_ebitda": 7.42,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "e911e8c3d1fe8ade01a6b25af6c671fff7aad3083bd59334a565ff5f5f91ca57",
-        "answers": "5bff36e3c36e66b7a980b867e62bb19e706064fb71cd70e6d9afc07581b8744b",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "25baf25b345be5ab4257cf6023e2e3dede167638eeb0e859bef0f1b042f0adb3",
+        "answers": "c0d728f9a05a1097fa2e4c6a7c465daa4d548c3a50b605795508fa7f7fb5ce42",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "e6fd8d3a53147c740fed3b01da2dd07479f07eff8610b8713178168597f6b4f3"
       }
     },
@@ -184,6 +200,10 @@
         "treasury_note.md": "27e0675408cd679d61f165b31c3dfaddaae63e095b7f280675ea9579fc6c4f9a",
         "valuation_policy.md": "5bb327bf631015599f4763162b5a864c28fa15f6cc018f6f0ff0e0d4376f8e54"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "9c9d6b3912ebbdd7fa5db069ddad2e477eaf627dc86d37a9be17af69bac710af",
+        "phase3_md_review.md": "8a842462d09dda79d0a0a08314934b4b291c78967a5ddaba1637487849797c64"
+      },
       "wave": 1,
       "company": "RiverRidge Fleet (川岭器租)",
       "slug": "fleet",
@@ -194,18 +214,18 @@
       "fy25_revenue": 193.8,
       "fy25_ebitda": 85.4,
       "wacc": 0.086351,
-      "tv": 1059.4387,
-      "pv_tv": 700.205,
-      "ev": 964.5303,
-      "equity_value": 959.9303,
-      "share_price": 75.0649,
-      "pv_tv_share": 0.726,
-      "ev_to_fy25_ebitda": 11.29,
-      "audit_checked_values": 1224,
+      "tv": 1062.4975,
+      "pv_tv": 702.2266,
+      "ev": 956.8759,
+      "equity_value": 952.2759,
+      "share_price": 74.4664,
+      "pv_tv_share": 0.7339,
+      "ev_to_fy25_ebitda": 11.2,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "a8851b3048ef27a6095d11cf9f22ea83a5051b87d4d2d158d273b9b073382da1",
-        "answers": "5527e3636165bd965b7b047c702f878fba97acc03a153c6d57692911bebca95c",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "01ce019d71970d055c570aed91702d1b58895b83674d8ae3bd2fa98687242f2e",
+        "answers": "09bfe5d0e76066e65d66874a78e37cf4d59353398c6f8d89c73df89ae4890fa1",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "d06fdbf347715705ef1f5e570817120631a6cbf035e40f64eb0016d7f5bf9baa"
       }
     },
@@ -223,6 +243,10 @@
         "treasury_note.md": "1e9bfabd370c72bbfa5fea7669725f3cbfaa2a69a4eea3ee9cc8b36d5d0d5a4d",
         "valuation_policy.md": "21452070037406051ccbbc8c0375abcc7cf64070446300e498dca778d894b5d7"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "7dadc306241b376567fb87b58620ebb86fb24b7afd6b2ccb3979c7ea6ebddbb3",
+        "phase3_md_review.md": "bb1d194247f9a69148f6e4fc677c8485e86626098f8af2f335b0decd5fe29d25"
+      },
       "wave": 1,
       "company": "ClearRiver CAD (晴川图软)",
       "slug": "license",
@@ -235,16 +259,16 @@
       "wacc": 0.092628,
       "tv": 580.9321,
       "pv_tv": 373.0467,
-      "ev": 530.8788,
-      "equity_value": 524.7788,
-      "share_price": 42.053,
-      "pv_tv_share": 0.7027,
-      "ev_to_fy25_ebitda": 8.82,
-      "audit_checked_values": 1224,
+      "ev": 522.2415,
+      "equity_value": 516.1415,
+      "share_price": 41.3608,
+      "pv_tv_share": 0.7143,
+      "ev_to_fy25_ebitda": 8.68,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "6d956e59a72c2089fddde9536ef4836707895dd949354a34c4d5af09e43ef153",
-        "answers": "79f2d05e70fdfae66c50a614a46992a3c9d7e572f1933c59ebaa3112f195dc29",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "0c6f44d3d41bd484f7d6bfae8f3bd8dd7d8df86f15052bee5c628a5ced4f8cfe",
+        "answers": "d79c4828ce3d0ed2ab91e79f31e33e43f7ce75e75d32de2e7e1736e9006b004b",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "bdd036bd7be730396ff9626b322cb459fa28185853700a4adc73e9f5bc663be8"
       }
     },
@@ -252,39 +276,43 @@
       "task": "dcf-07-mine",
       "mode": "build",
       "public_files": {
-        "board_governance_update.txt": "6a6cbf60cb369b60496915e1588575b77a8daa37bc274823fdb26b830494bcfc",
-        "budget_approval.txt": "81f8818fb9254e00a30ae67a69c96f71ab4e26e8cd8347f58fc2b35f79d29831",
-        "esg_highlights_2025.txt": "1c75b07a795cd04aab5bc6feb5aea62c7e222c78d7f2f79c736ac52e5ec6f5d4",
-        "north_annual_report.txt": "162f65a57268007854a5055c3e2b114fb170d93cfc86776be84dabcfffa83714",
-        "operations_memo.md": "45e541b4f0e6a9b6a20786fdd521e73e4eb638356dfcc53fa3788102bb7ce250",
-        "peer_research.txt": "bb7e5fd09632b92bcc3dd77094ba344432af4e4437a146577c116047462cf7ff",
-        "south_annual_report.txt": "e7d589d9a5677475fb1c1ada383278f600d002136babf86623f1eaba10ff5737",
-        "treasury_note.md": "953cae98c411288d3bf1cbbbfe56913627249c41909e0bb04a3226f4b55bef38",
-        "valuation_policy.md": "5c110ff9b4770ad63c3116ced9169f03d955f72eed2c838463839fe672c6922f"
+        "board_governance_update.txt": "204181376bcec084ec3742152408ef547f801007654ce9b866c2f897bfa054d0",
+        "budget_approval.txt": "720bd52685c37a683dda52febea4f11f9ec5bb6350d2d6fba16a14b51e0a591a",
+        "esg_highlights_2025.txt": "c8760b493522a00cd412c042ac670046e24c6a235ec2592db116d4e4c00d7be6",
+        "north_annual_report.txt": "f4f1013c56e619b0bff76b403ca01df081721a515e3742e574f5d8aa480cdc94",
+        "operations_memo.md": "f47f24cace37b3e1148cba6961eb9361032d025f2a44fbff9b97ba02965f2019",
+        "peer_research.txt": "59211801dd9890a22b9c3b7cd4c8d9324ce04838481817df45f6564e225c9f70",
+        "south_annual_report.txt": "296003b5057d5d06a54a9e53e53a466c09857e9d07bd3dfaa06d2897c7a1974d",
+        "treasury_note.md": "592f3e7eb822a20e9c1d3ac3998f239e2d9ed457b5f32fde54fa8e3e87d04c0d",
+        "valuation_policy.md": "bea817673bed5a6a53592ad7c5cede785ebc0547c8e3157f8bd92088cdafb349"
+      },
+      "mentor_memos": {
+        "phase2_revision.md": "a40408aa38760f85d8e25d5bafaa7570d25283125f52db1913cf8aafe5c775b6",
+        "phase3_md_review.md": "8a842462d09dda79d0a0a08314934b4b291c78967a5ddaba1637487849797c64"
       },
       "wave": 1,
       "company": "StoneCourt Copper (石庭铜业)",
       "slug": "mine",
       "title": "StoneCourt Copper (石庭铜业) | 矿业：储量、开采上限与回收率",
-      "seed": 217538,
+      "seed": 426996,
       "terminal": "perpetuity",
       "timing": "year-end",
-      "fy25_revenue": 144.2,
-      "fy25_ebitda": 68.1,
-      "wacc": 0.08272,
-      "tv": 463.2968,
-      "pv_tv": 311.3718,
-      "ev": 463.916,
-      "equity_value": 455.916,
-      "share_price": 27.4996,
-      "pv_tv_share": 0.6712,
-      "ev_to_fy25_ebitda": 6.81,
-      "audit_checked_values": 1224,
+      "fy25_revenue": 98.5,
+      "fy25_ebitda": 33.3,
+      "wacc": 0.084866,
+      "tv": 256.4955,
+      "pv_tv": 170.6866,
+      "ev": 253.4408,
+      "equity_value": 249.2408,
+      "share_price": 16.6627,
+      "pv_tv_share": 0.6735,
+      "ev_to_fy25_ebitda": 7.61,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "e0d20b7e9dd4cb2e05a7659a7918563d93962f89a5b126a257a07f2128b2d5b0",
-        "answers": "47495bc2d010cf5bbfb17557ab2759eb1a836cb62475fda1a1cfd0df064a3c5a",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
-        "operations_memo": "45e541b4f0e6a9b6a20786fdd521e73e4eb638356dfcc53fa3788102bb7ce250"
+        "instruction": "e18efe6784758c7375cb34fd29de721048a0cbfd2db6cda9abf840ae93ff4e3d",
+        "answers": "bf6bf6fa60a7fcedd5b1dea6be3d4d3926ba204f6db390d48958628b53163c4b",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
+        "operations_memo": "f47f24cace37b3e1148cba6961eb9361032d025f2a44fbff9b97ba02965f2019"
       }
     },
     {
@@ -301,6 +329,10 @@
         "treasury_note.md": "0820e60b812b133b2b3c9097b5be573611ccde0966f3faf9ddfd2c3b5332e56a",
         "valuation_policy.md": "3998b3ced8b4f02a61479a0a98616c9a193f6c8a9f1e8090a6091fbf40f99503"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "5fe5d2c30bd195357dd4aba1153494b0fe8bf9c7173626d7fb5a6daf46edaabb",
+        "phase3_md_review.md": "bb1d194247f9a69148f6e4fc677c8485e86626098f8af2f335b0decd5fe29d25"
+      },
       "wave": 1,
       "company": "Platform Books (月台书铺)",
       "slug": "retail",
@@ -313,16 +345,16 @@
       "wacc": 0.094837,
       "tv": 488.6428,
       "pv_tv": 310.6311,
-      "ev": 415.1687,
-      "equity_value": 412.4687,
-      "share_price": 24.3029,
-      "pv_tv_share": 0.7482,
-      "ev_to_fy25_ebitda": 10.33,
-      "audit_checked_values": 1224,
+      "ev": 400.2565,
+      "equity_value": 397.5565,
+      "share_price": 23.4243,
+      "pv_tv_share": 0.7761,
+      "ev_to_fy25_ebitda": 9.96,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "a18496bdf9aa7e2174566e50e463c95e1282a81af0729b37161dbba552b781f1",
-        "answers": "ea5ed2dfeab3e26948f950c9bdf2d9503626ac757a4b1f4b94c6e87bee902990",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "f5f60c11046ecd7ac672678e0a16b7ca7a8410ff6a49c843c77546914e2d0614",
+        "answers": "29cd4b11fe11c07af5eeaf40920cdf08ac2fd712bf1b98ff0e5b35ddd57ba1ad",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "b9748ae619ccbc0c9fee4873d1c16d7a435c0f27b231aa094e1adafe968723fe"
       }
     },
@@ -341,6 +373,10 @@
         "treasury_note.md": "0ee078e0c46f2604ba668ae99e4708966ea0882757b990c41ada112b0c39cfe0",
         "valuation_policy.md": "01f87b59904f9e39b5aa4d9c6a9d5123b62aed82fb33949bc9d8d08f093078aa"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "c7f79c06d7da46fd727d02f2e2685b1cd3f91045d33839c956f66575c8ab7a58",
+        "phase3_md_review.md": "8a842462d09dda79d0a0a08314934b4b291c78967a5ddaba1637487849797c64"
+      },
       "wave": 1,
       "company": "SeaChord Audio (海弦音频)",
       "slug": "royalty",
@@ -351,18 +387,18 @@
       "fy25_revenue": 173.9,
       "fy25_ebitda": 64.4,
       "wacc": 0.105217,
-      "tv": 778.3409,
-      "pv_tv": 471.9894,
-      "ev": 650.1235,
-      "equity_value": 647.1235,
-      "share_price": 56.5667,
-      "pv_tv_share": 0.726,
-      "ev_to_fy25_ebitda": 10.1,
-      "audit_checked_values": 1224,
+      "tv": 781.9511,
+      "pv_tv": 474.1787,
+      "ev": 637.1743,
+      "equity_value": 634.1743,
+      "share_price": 55.4348,
+      "pv_tv_share": 0.7442,
+      "ev_to_fy25_ebitda": 9.89,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "b81814ecd81a172f87784f809bacd76c4fb4af3859cb15ad66b255caeb9ed984",
-        "answers": "536510731d8ab501253cdb1476bea8b430c636360b8ec200ee0e0ebb8470a7ea",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "d91a05e8c833d22cae86bce0a4bc08c76c2ddf6d62197a3c18d2ca77cd07abf0",
+        "answers": "85cd29b10dcf77419511a28f838c985f5b93908c98c578d5e25060e2f13eb3e1",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "f1758dbe85a075f43dddd33d0ffea01bd5b1a6a3e9d2cfea2ca251d261c08115"
       }
     },
@@ -380,6 +416,10 @@
         "treasury_note.md": "cc9b8c7b138db1f5846d32e8bdc36620b7ddef52d5b280fb826ec6b4807bd78a",
         "valuation_policy.md": "81ec8977f08e9a90b731d65f16b18e11c4fe6c1af6ae175d78bc4a0dcc4872fe"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "dce824a9173fbc69c4bd576520d5dd1b12bc2b3a3094febcb82f5359e0fd52ce",
+        "phase3_md_review.md": "bb1d194247f9a69148f6e4fc677c8485e86626098f8af2f335b0decd5fe29d25"
+      },
       "wave": 1,
       "company": "SwiftBoat Care (凌舟维保)",
       "slug": "returns",
@@ -392,16 +432,16 @@
       "wacc": 0.067281,
       "tv": 519.9878,
       "pv_tv": 375.4911,
-      "ev": 557.18,
-      "equity_value": 546.28,
-      "share_price": 42.5419,
-      "pv_tv_share": 0.6739,
-      "ev_to_fy25_ebitda": 9.43,
-      "audit_checked_values": 1224,
+      "ev": 548.6659,
+      "equity_value": 537.7659,
+      "share_price": 41.8788,
+      "pv_tv_share": 0.6844,
+      "ev_to_fy25_ebitda": 9.28,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "dbc944190dca7a8fa7e86a76187083bded642689b97a28403517a0752a8a3e66",
-        "answers": "26b565ad4c7b9afcfa24af1329f998d4ae8b46409b2a84e9e8fa481432601a52",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "fb778cfab307f670cfbad0ebe1c8f51a4e56a51106a08dc899f2e6468a8df4ce",
+        "answers": "4870b09cdc61031096a61e3ec14e9ef7b83e41d76db80f2613b29123891bbd65",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "2d5f761845e3a3b5464caed22927ed21254a6447fbc70caba37fa8a439b92289"
       }
     },
@@ -420,6 +460,10 @@
         "treasury_note.md": "370154322872b1e97f75cd423ed9263aad142a603c318a0c92e2bc95c3e1ae6f",
         "valuation_policy.md": "0bfd2c0e40a2aa228af9ec644104047dd6248d01e21795083b2b013d50940670"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "6426c6123a0928dc513620ac3b14f188bf6ca6dd832c48bce391f7f7f90eb10f",
+        "phase3_md_review.md": "bb1d194247f9a69148f6e4fc677c8485e86626098f8af2f335b0decd5fe29d25"
+      },
       "wave": 2,
       "company": "BambooCloud Ops (竹序算务)",
       "slug": "saas",
@@ -432,16 +476,16 @@
       "wacc": 0.081737,
       "tv": 834.9782,
       "pv_tv": 563.7234,
-      "ev": 825.6376,
-      "equity_value": 800.2376,
-      "share_price": 74.4892,
-      "pv_tv_share": 0.6828,
-      "ev_to_fy25_ebitda": 10.12,
-      "audit_checked_values": 1224,
+      "ev": 811.473,
+      "equity_value": 786.073,
+      "share_price": 73.1707,
+      "pv_tv_share": 0.6947,
+      "ev_to_fy25_ebitda": 9.94,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "05c1c359d9aa512e219cd1a0d6cf8756525c93ec09697b1dc040eabbcda394b3",
-        "answers": "1ccd8cc4fc3d9683bb152a90593c4436ea3dca9c1800f4b1c1608e5f2daa0030",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "a65081dc5d3a1888dd7aabe3712ce4b9ebdea7465a8d6f460a2f3294229a091b",
+        "answers": "e8d30ba80dee6351038c965194105358863d88e467878d93b0f8bea473212378",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "be1b64a061f08159b70b8b64c3654652070a6f87a567f7ee3184590f2753b407"
       }
     },
@@ -459,6 +503,10 @@
         "treasury_note.md": "082fe57d5180c8d268f367f15cac31d271490a36b0c360f46747f40b362d6548",
         "valuation_policy.md": "2ee04f078e64efdc3e7ad0a1c9cc07f26533f3e44dea1fac421420edaa45a782"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "c14ebe6c3f677fe9a32d5eb36b139eb28de4fbc1336e0a97305c218e3f4e7977",
+        "phase3_md_review.md": "8a842462d09dda79d0a0a08314934b4b291c78967a5ddaba1637487849797c64"
+      },
       "wave": 2,
       "company": "HarborCreek Fab (泊川晶圆)",
       "slug": "foundry",
@@ -469,18 +517,18 @@
       "fy25_revenue": 216.8,
       "fy25_ebitda": 87.3,
       "wacc": 0.083438,
-      "tv": 1084.5643,
-      "pv_tv": 726.4973,
-      "ev": 963.6403,
-      "equity_value": 937.5403,
-      "share_price": 81.3908,
-      "pv_tv_share": 0.7539,
-      "ev_to_fy25_ebitda": 11.04,
-      "audit_checked_values": 1224,
+      "tv": 1088.7156,
+      "pv_tv": 729.2781,
+      "ev": 951.9916,
+      "equity_value": 925.8916,
+      "share_price": 80.3795,
+      "pv_tv_share": 0.7661,
+      "ev_to_fy25_ebitda": 10.9,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "a121590bd16015b9297b1fc288c6a5daa6528b583c2825e6914a4002df81d51d",
-        "answers": "cc92ebd087172472f1545f14c92e21d71cb976aa34397ad38f7f5178c64c4e3f",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "4fe4d6f48f17e6a4296a85050912992174c4c45ae3a2021143be0268be45b334",
+        "answers": "9555c1894282222184de48c45492e5ea85ff38ac7edc7c46e06cfb32f7491d52",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "e761bf13e9b0ecd1509b0a2d778222c00dfb4eea28d2af2b69243ec63c9e07b6"
       }
     },
@@ -498,6 +546,10 @@
         "treasury_note.md": "b3caa42de37c583a166added4941d7c87ad84d761f08476d9fec0c8e835875fb",
         "valuation_policy.md": "7fd817bdba853e3a7c9146fdf0cefccdcb196ee3ea7cf7278570e59e7308c0b4"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "e7b0880dde78a6b5b113c76c6974893022f43810c8d5c53f3b15c14a941bcc5b",
+        "phase3_md_review.md": "bb1d194247f9a69148f6e4fc677c8485e86626098f8af2f335b0decd5fe29d25"
+      },
       "wave": 2,
       "company": "Langstone Pumps (朗石泵业)",
       "slug": "orders",
@@ -510,16 +562,16 @@
       "wacc": 0.093515,
       "tv": 503.604,
       "pv_tv": 322.081,
-      "ev": 510.7585,
-      "equity_value": 509.0585,
-      "share_price": 28.6503,
-      "pv_tv_share": 0.6306,
-      "ev_to_fy25_ebitda": 8.37,
-      "audit_checked_values": 1224,
+      "ev": 496.8912,
+      "equity_value": 495.1912,
+      "share_price": 27.8698,
+      "pv_tv_share": 0.6482,
+      "ev_to_fy25_ebitda": 8.15,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "38afea4cd60c301c3909e077e09d440b82b4d2115fd67d3ce1b51e14b38abf00",
-        "answers": "d1eab19bf8660f9fd24ea142f32f3f439de3396fa508afc8371f15178529514a",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "f58135cfb1690b90926d66f3cbae61877c87a392317d678cc3b22413b4807eef",
+        "answers": "c7f49a6d0b34f1499fcba261bdfcb19b9e3823b7ca9346eccab9f5afe930859e",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "ceaefb67adacaa9eaaae5aab5ee18648751e91c6a0697b8a9bf41b61e0706da8"
       }
     },
@@ -538,6 +590,10 @@
         "treasury_note.md": "a3f9945ea6ba0602d09ad722854edc9b3e2c7e9dc68792ed5c7be92fe8bbbb61",
         "valuation_policy.md": "992492fde20cc72e9e51924b96b2a9caaaeb6346440b55d6217ba487b40b938f"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "44e7414685720f587df056e1e7e44420ffa8214fceb576fa37b242bbddd9c0e3",
+        "phase3_md_review.md": "8a842462d09dda79d0a0a08314934b4b291c78967a5ddaba1637487849797c64"
+      },
       "wave": 2,
       "company": "ReedBay Thermal (芦湾恒温)",
       "slug": "storage",
@@ -548,18 +604,18 @@
       "fy25_revenue": 180.1,
       "fy25_ebitda": 61.5,
       "wacc": 0.076317,
-      "tv": 657.693,
-      "pv_tv": 455.3248,
-      "ev": 648.1972,
-      "equity_value": 634.5972,
-      "share_price": 51.1731,
-      "pv_tv_share": 0.7024,
-      "ev_to_fy25_ebitda": 10.54,
-      "audit_checked_values": 1224,
+      "tv": 660.2625,
+      "pv_tv": 457.1037,
+      "ev": 641.3961,
+      "equity_value": 627.7961,
+      "share_price": 50.6246,
+      "pv_tv_share": 0.7127,
+      "ev_to_fy25_ebitda": 10.43,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "8f6cb74658e09a70a759cff01b043dfb1ee6017c7870d716c3c2f959c06accb9",
-        "answers": "59a2053a5fa3e59adb3ffe59ac36c89817ca12044264d3087b9923b5e7142d61",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "38c5d8053523df622789d1aa615a22433932bb24c0e08c7da7c6181a076c7f3d",
+        "answers": "60926ca27e80218b3287e69dcd4cf101dcce31e7256df9d979709d8e8a06a6c5",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "b4cd7131ddb22d456bbed5e426dacecf257a150be105858c3cdcca188464a0f4"
       }
     },
@@ -577,6 +633,10 @@
         "treasury_note.md": "273864d5cc0465f2ea28946e014f7e5f90dab41df32c57b2f514168cd66ef61c",
         "valuation_policy.md": "a34bd74929d3e93f070278398e12fa1f96a1275b6be6040d60305b19d840ee0a"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "22e89a8243ff13ac300418700b98149d60441534e500a6996e5f15d483dcc4b5",
+        "phase3_md_review.md": "bb1d194247f9a69148f6e4fc677c8485e86626098f8af2f335b0decd5fe29d25"
+      },
       "wave": 2,
       "company": "Greenfield Equip (青浦工装)",
       "slug": "fleet",
@@ -589,16 +649,16 @@
       "wacc": 0.090864,
       "tv": 789.5339,
       "pv_tv": 511.114,
-      "ev": 717.8796,
-      "equity_value": 712.8796,
-      "share_price": 42.5498,
-      "pv_tv_share": 0.712,
-      "ev_to_fy25_ebitda": 9.53,
-      "audit_checked_values": 1224,
+      "ev": 705.566,
+      "equity_value": 700.566,
+      "share_price": 41.8148,
+      "pv_tv_share": 0.7244,
+      "ev_to_fy25_ebitda": 9.37,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "f8d842a26805049314b714c1b280aa300a71f4b930c949970546177f4c9da810",
-        "answers": "0743f1d1bd96bceb60e76b61544fa0f143c452019dffdf98fb9d5f5ffd7191a0",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "2da82cad844e77648aa531c664f4a04a461457549d4b19d13b4e44eded1188dd",
+        "answers": "e4497de9025bcd9aef0dac29b9322465c9d78adb5c2f8d77126c0b63b2f69caa",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "cc434b1b63f9dfff46fcda2fb11764cdccfef50718bc0ca4a3fb345a4ea6ed88"
       }
     },
@@ -616,6 +676,10 @@
         "treasury_note.md": "87e4cefa2269799c86dd6b2971b419b3ff1f9511dac721562b313e778d08c9b1",
         "valuation_policy.md": "127671a146b4f5527a57c9067a39323e4962b6aaf9df4da5cf978e471a11b0d4"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "1482f88dfde22c5f2e641b6c5f4a11b3dc9960458576f34454bd9c7119965b1c",
+        "phase3_md_review.md": "8a842462d09dda79d0a0a08314934b4b291c78967a5ddaba1637487849797c64"
+      },
       "wave": 2,
       "company": "Shoreline Design (岸禾设计)",
       "slug": "license",
@@ -626,18 +690,18 @@
       "fy25_revenue": 209.0,
       "fy25_ebitda": 89.9,
       "wacc": 0.072297,
-      "tv": 1106.0015,
-      "pv_tv": 780.1538,
-      "ev": 1022.6683,
-      "equity_value": 993.3683,
-      "share_price": 58.6404,
-      "pv_tv_share": 0.7629,
-      "ev_to_fy25_ebitda": 11.38,
-      "audit_checked_values": 1224,
+      "tv": 1108.8852,
+      "pv_tv": 782.1879,
+      "ev": 1015.147,
+      "equity_value": 985.847,
+      "share_price": 58.1964,
+      "pv_tv_share": 0.7705,
+      "ev_to_fy25_ebitda": 11.29,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "7b85c1f1ae14333a9db7c0c03d7653bb0e0e002524e59f0b47fdb9174b845fb2",
-        "answers": "189d3bac994283941449071454faa498c2ecf99665f8f39d883c28cfbc96e30b",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "94d3874882f114746bbebd292ceaac613e6db5a58f4aaf67155e5853fb6e455b",
+        "answers": "aa4851282046ec6227bc088109edba7e2bda3bfa6ff6f7880f1cacb1ba098ed7",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "5c2fb193f2248274d224f06a0588156b6cc218b1ac767c6f981b5c6256fa303b"
       }
     },
@@ -655,6 +719,10 @@
         "treasury_note.md": "252b70174e496eeb4d8de4b904e546e6ff19660e4ad543db56b482c2ae5d2200",
         "valuation_policy.md": "04ab02be1df866f0f18fdf8780af251927d8163251bd3dc743484d0b837353ab"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "b7d60bb5ef8b652cd42a0bd355e137176aa6c2d65fde31283e9bda1044d88c2a",
+        "phase3_md_review.md": "bb1d194247f9a69148f6e4fc677c8485e86626098f8af2f335b0decd5fe29d25"
+      },
       "wave": 2,
       "company": "RidgeSpring Zinc (岭泉锌业)",
       "slug": "mine",
@@ -667,16 +735,16 @@
       "wacc": 0.080687,
       "tv": 317.8953,
       "pv_tv": 215.6673,
-      "ev": 377.3573,
-      "equity_value": 366.5573,
-      "share_price": 37.6497,
-      "pv_tv_share": 0.5715,
-      "ev_to_fy25_ebitda": 6.96,
-      "audit_checked_values": 1224,
+      "ev": 362.7365,
+      "equity_value": 351.9365,
+      "share_price": 36.148,
+      "pv_tv_share": 0.5946,
+      "ev_to_fy25_ebitda": 6.69,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "45eccc05ebd8f68b0cc99a3b12bd4eceff4cc1cb0a4488d6a863d029dc979b2b",
-        "answers": "99aeacfb51b7c237688e31d07827977d62f693790fed30ef6b9474e22e75ff9b",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "8fd7fcfa1e6451f49ea486d2dadd9fa061c1c06940f1537149f9f99a0055e049",
+        "answers": "a205620a3ad13d249b52ec4a13ff086d880c40f19995b9884a58d0d98173dbb5",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "ccfad692c7e70d548eca16cd09fb55ed73fe88838bdd050a9e3e0a232bb0b4a2"
       }
     },
@@ -695,6 +763,10 @@
         "treasury_note.md": "b2db4768613ee68ee0b967a02a29dd9fcc8eb24d51258754db14f527a327bc5a",
         "valuation_policy.md": "c68b49ae2859262dbb169b7d8c7867415a38d0c3d783befce47b3d5af485282f"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "1311e1af88c0bd15d15b3fece19af1f98ed3df591b0c2a67137b1d6f52c18abf",
+        "phase3_md_review.md": "8a842462d09dda79d0a0a08314934b4b291c78967a5ddaba1637487849797c64"
+      },
       "wave": 2,
       "company": "EastIsle Home (东屿家居)",
       "slug": "retail",
@@ -705,18 +777,18 @@
       "fy25_revenue": 208.4,
       "fy25_ebitda": 87.2,
       "wacc": 0.080768,
-      "tv": 1240.9884,
-      "pv_tv": 841.5983,
-      "ev": 1079.0135,
-      "equity_value": 1049.8135,
-      "share_price": 61.5113,
-      "pv_tv_share": 0.78,
-      "ev_to_fy25_ebitda": 12.37,
-      "audit_checked_values": 1224,
+      "tv": 1244.5602,
+      "pv_tv": 844.0206,
+      "ev": 1072.1665,
+      "equity_value": 1042.9665,
+      "share_price": 61.1101,
+      "pv_tv_share": 0.7872,
+      "ev_to_fy25_ebitda": 12.3,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "645579aec01bc854b702660c9cfa0f3292f0d4af270dadf3891d95bec4bed5c8",
-        "answers": "e55bf87666f7b0e9c26643afac69292f68b5d2145c90db1251020def26963f50",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "1ec0d431fb75baf7c8823c48812cecdbd92c67aefb33236d54f6cf94dfb06d5f",
+        "answers": "abc951fcb17c18fe3d8aa43fc52a0b3cc7a0e7193aa31a76a7b52adc1e34945b",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "4f1f08a65452b15c45921a361a9a49c9bc369e48b1efcae46fff815a419411e5"
       }
     },
@@ -734,6 +806,10 @@
         "treasury_note.md": "77449bc53c4db594210674e103201b94d84e80606d319226d42da5caffbbe6f9",
         "valuation_policy.md": "33b34c4a23416fb77e615f168401e5d23325c596a2ccbf7de00c7c824cda010d"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "7b024510f24f29d21a4ac2b6c20cb56812ec32f8b999232e118df51a7c724e5a",
+        "phase3_md_review.md": "bb1d194247f9a69148f6e4fc677c8485e86626098f8af2f335b0decd5fe29d25"
+      },
       "wave": 2,
       "company": "SpringStone Media (泉石影像)",
       "slug": "royalty",
@@ -746,16 +822,16 @@
       "wacc": 0.097526,
       "tv": 624.9039,
       "pv_tv": 392.4085,
-      "ev": 516.706,
-      "equity_value": 511.606,
-      "share_price": 34.9315,
-      "pv_tv_share": 0.7594,
-      "ev_to_fy25_ebitda": 14.04,
-      "audit_checked_values": 1224,
+      "ev": 502.6799,
+      "equity_value": 497.5799,
+      "share_price": 33.9738,
+      "pv_tv_share": 0.7806,
+      "ev_to_fy25_ebitda": 13.66,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "98c734bf4b1f67d2d876267b8604c29172fdb18a978e7bd75a52277228c74bfc",
-        "answers": "bc67414899f0724cbaf4f6fea0bff7d9de86ba7e877ef76990cbf6f031cb8702",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "1f220b4eb63dca6e5d2bf7679f5fa34fc38bab14171760e4f4bcb36e591cb227",
+        "answers": "fe25d4c3f4a3fdc082cfcefeafc0f6d7343e13d5803a7a07a3ee48f865c5f81c",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "34c58e62d9774b017b1ec9837fd5410e832b6961fff5486d52bcaf80191125cc"
       }
     },
@@ -773,6 +849,10 @@
         "treasury_note.md": "ebd39ef40ad4a5358b1c1e80bfa4487b6604bb26d27eab4f558fdbb82b0858f4",
         "valuation_policy.md": "0a5540ccb2518259d5350b7e425665499c6791b274cac96d37b49bf5efa33eb1"
       },
+      "mentor_memos": {
+        "phase2_revision.md": "565c920c69680463bf460b1c50b88daf2ac562e3b4cf28832eec0bd1797ff3ba",
+        "phase3_md_review.md": "8a842462d09dda79d0a0a08314934b4b291c78967a5ddaba1637487849797c64"
+      },
       "wave": 2,
       "company": "SilverDock Service (银栈售服)",
       "slug": "returns",
@@ -783,18 +863,18 @@
       "fy25_revenue": 141.7,
       "fy25_ebitda": 56.9,
       "wacc": 0.091974,
-      "tv": 654.1209,
-      "pv_tv": 421.3053,
-      "ev": 589.6523,
-      "equity_value": 579.4523,
-      "share_price": 43.8249,
-      "pv_tv_share": 0.7145,
-      "ev_to_fy25_ebitda": 10.36,
-      "audit_checked_values": 1224,
+      "tv": 657.9017,
+      "pv_tv": 423.7405,
+      "ev": 580.3944,
+      "equity_value": 570.1944,
+      "share_price": 43.1247,
+      "pv_tv_share": 0.7301,
+      "ev_to_fy25_ebitda": 10.2,
+      "audit_checked_values": 3714,
       "sha256": {
-        "instruction": "46997216f6313d34b2a824b3d6daab434c40c4fb7db747548cb08b7d265aaf9a",
-        "answers": "72a1a55133666e2d09f5cdb146871707b78bf261cddcbfc45e5d569b64af0c50",
-        "grade": "b0ce6f57244f2549af0307d8868f2f012b704c52c17a3c5a0a93378895ca32ef",
+        "instruction": "6c2e2ee7e55113266ca4c4ac6fcc2e80fd65de8f0146309027515afaf3499f9d",
+        "answers": "98fd7f8870a2e40ae215fc78374346629a9b704932c61d33a633dac8ea45c853",
+        "grade": "062c97278f09e1fd313045db0b53b106d8bfbfdb49a97bf82769a13c1768eb72",
         "operations_memo": "252af611cbc23f995d867e44cbf4e9193ddd62a385017d6b61962ef3e2d9f2e3"
       }
     }

@@ -10,9 +10,27 @@ from statistics import median
 from filings import read_ledger, plan_and_peers
 from model import calculate
 from forward import forward
+from dcf_gate import MEMOS
 
 
-def reconstruct(p: Path):
+def read_revision(memos):
+    text = (memos / MEMOS[0]).read_text()
+    bump = re.search(r"by (\d+) days in FY2027 and FY2028 only", text)
+    capex = re.search(r"Add EUR (\d+\.\d) million to FY2026 CapEx only", text)
+    if not bump or not capex:
+        raise ValueError("Incomplete signed budget revision")
+    return dict(dso_bump_fy27_28=int(bump[1]), capex_add_fy26=float(capex[1]))
+
+
+def read_review(memos, primary):
+    text = (memos / MEMOS[1]).read_text()
+    method = re.search(r"^Complementary terminal method: (exit EBITDA|perpetuity)\.", text, re.M)
+    if not method or method[1] == primary or not all(re.search(fr"\bB{r}\b", text) for r in range(18, 25)):
+        raise ValueError("Invalid complementary valuation mandate")
+    return method[1]
+
+
+def reconstruct(p: Path, phase=1):
     read = lambda f: (p / f).read_text()
     numbers = r"([\d.]+)"
 
@@ -95,6 +113,10 @@ def reconstruct(p: Path):
         terminal=re.search("Terminal method is (.+?);", vp)[1],
         timing=re.search(r"Timing: (\S+)", vp)[1],
     )
+    if phase >= 2:
+        case["phase2"] = read_revision(p.parent / "mentor_memos")
+    if phase >= 3:
+        case["complementary"] = read_review(p.parent / "mentor_memos", case["terminal"])
     return case, asset, dilution
 
 
@@ -123,32 +145,40 @@ def audit_filings(pub, evidence):
 
 
 def audit(task: Path):
-    case, asset, inc = reconstruct(task / "environment/data")
+    case, asset, inc = reconstruct(task / "environment/data", phase=3)
     root = task / "tests"
     gold = json.loads((root / "answers.json").read_text())
     canon = json.loads((task / "solution/canonical.json").read_text())
     audit_filings(task / "environment/data", gold["filing_evidence"])
-    eq = lambda a, b: math.isclose(a, b, abs_tol=1e-8, rel_tol=1e-10)
+    eq = lambda a, b: abs(a - b) < 1e-8
+    assert case["phase2"] == canon["phase2"] == gold["phases"]["phase2"]["phase2_params"]
+    assert all(gold[k] == v for k, v in gold["phases"]["phase3"].items())
 
     for k, v in canon["scalar"].items():
         assert eq(case["scalar"][k], v), (task, k, case["scalar"][k], v)
     for k, v in canon["series"].items():
         assert len(case["series"][k]) == len(v) and all(eq(a, b) for a, b in zip(case["series"][k], v)), (task, k)
 
+    n = sum(audit_phase(task, case, asset, inc, gold["phases"][f"phase{i}"], i) for i in (1, 2, 3))
+    (task / "solution/reference_financials.json").write_text(json.dumps(forward(case, phase=3), ensure_ascii=False, indent=2) + "\n")
+    return n
+
+
+def audit_phase(task, case, asset, inc, gold, phase):
     n = 0
     for mode, target, override in [("base", gold["base"], {})] + [
         (key, data["expected"], {{"B3": "scenario", "B4": "price_multiplier", "B5": "dso_shift", "B6": "risk_free"}[cell]: v for cell, v in data["changes"].items()})
         for key, data in (gold["shocks"] | gold["scenarios"]).items()
     ]:
-        computed = calculate(case, override)
-        assert eq(computed["Sensitivity"]["G7"], computed["DCF"]["B9"])
+        computed = calculate(case, override, phase)
+        assert abs(computed["Sensitivity"]["G7"] - computed["DCF"]["B9"]) < 1e-8
         computed["DCF"].update(B12=case["scalar"]["beta"], B13=case["scalar"]["shares"], B14=asset, B15=inc)
         for sh, values in target.items():
+            assert values.keys() == computed[sh].keys()
             for cell, v in values.items():
-                assert eq(computed[sh][cell], v), (task, mode, sh, cell, computed[sh][cell], v)
+                assert abs(computed[sh][cell] - v) < 1e-8, (task, phase, mode, sh, cell, computed[sh][cell], v)
                 n += 1
 
-    (task / "solution/reference_financials.json").write_text(json.dumps(forward(canon), ensure_ascii=False, indent=2) + "\n")
     return n
 
 

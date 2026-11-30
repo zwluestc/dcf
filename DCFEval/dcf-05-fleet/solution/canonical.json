@@ -90,6 +90,10 @@
       8.096062
     ]
   },
+  "phase2": {
+    "dso_bump_fy27_28": 13,
+    "capex_add_fy26": 9.9
+  },
   "scalar": {
     "price_multiplier": 1.0,
     "dso_shift": 0.0,

@@ -9,8 +9,10 @@ from model import CASES, ROWS, VAL, HIST, generate, calculate, branches_covered
 
 HERE = Path(__file__).resolve().parent
 
-INLINE_DOCKERFILE = """FROM debian:12-slim
+INLINE_DOCKERFILE = """ARG DCF_BASE=debian:12-slim
+FROM ${DCF_BASE}
 RUN set -eu; \\
+    if command -v soffice >/dev/null && /usr/bin/python3 -c 'import openpyxl'; then exit 0; fi; \\
     if [ -f /etc/apt/sources.list.d/debian.sources ]; then \\
       cp /etc/apt/sources.list.d/debian.sources /tmp/debian.sources.bak; \\
       sed -i 's|deb.debian.org|mirrors.aliyun.com|g' /etc/apt/sources.list.d/debian.sources; \\
@@ -27,6 +29,13 @@ RUN set -eu; \\
     rm -rf /var/lib/apt/lists/*
 WORKDIR /work
 COPY data /work/data
+COPY mentor_memos /opt/mentor_memos
+COPY dcf_gate.py /usr/local/bin/dcf_gate
+RUN useradd -m -s /bin/bash analyst && mkdir -p /work/deliverables /logs/agent /logs/verifier && \\
+    chmod 1777 /work && chmod 700 /opt/mentor_memos && chmod 755 /usr/local/bin/dcf_gate && \\
+    chown -R analyst:analyst /logs
+ENTRYPOINT ["/usr/local/bin/dcf_gate", "--start"]
+CMD ["sleep", "infinity"]
 """
 
 
@@ -82,6 +91,19 @@ Numeric tolerance: greater of EUR million (or native-unit) absolute 0.000001 and
 """
 
 
+def revised_case_passes(d):
+    bear, base, bull = [calculate(d, {"scenario": n}, phase=3) for n in (1, 2, 3)]
+    for case in (bear, base):
+        dc, st = case["DCF"], case["Statements"]
+        if min(dc[k] for k in ("B9", "B18", "B20", "B22", "B23")) <= 0:
+            return False
+        if not 0.40 <= dc["B19"] / dc["B20"] <= 0.88:
+            return False
+        if min(st[c+"22"] for c in "CDEFG") < 0 or min(st[c+"19"] for c in "CDEFG") <= 0:
+            return False
+    return all(bear["DCF"][k] < base["DCF"][k] < bull["DCF"][k] for k in ("B7", "B20"))
+
+
 def build(out, seed, waves=2):
     if out.exists():
         shutil.rmtree(out)
@@ -117,6 +139,7 @@ def build(out, seed, waves=2):
                     and 0.50 <= pv_share <= 0.85
                     and 4.5 <= ev_mult <= 22.0
                     and branches_covered(d)
+                    and revised_case_passes(d)
                 ):
                     break
             else:
@@ -129,12 +152,13 @@ def build(out, seed, waves=2):
             (task / "instruction.md").write_text(instruction(d))
             (task / "task.toml").write_text(
                 f'''schema_version = "1.4"
-artifacts = ["/work/output.xlsx"]
+artifacts = ["/work/output.xlsx", "/work/deliverables/phase1_initial.xlsx", "/work/deliverables/phase2_revised.xlsx", "/work/deliverables/phase3_final.xlsx"]
 [task]
 name = "dcfeval/{task.name}"
 description = "From-blank integrated 3-statement forecast and FCFF valuation: {slug} (wave {wave + 1})"
 [agent]
-timeout_sec = 900
+timeout_sec = 1800
+user = "analyst"
 [environment]
 build_timeout_sec = 1200
 cpus = 1
@@ -143,7 +167,7 @@ storage_mb = 4096
 network_mode = "no-network"
 workdir = "/work"
 [verifier]
-timeout_sec = 180
+timeout_sec = 300
 environment_mode = "separate"
 [verifier.environment]
 build_timeout_sec = 1200
@@ -154,9 +178,13 @@ workdir = "/tests"
 '''
             )
             (task / "environment/Dockerfile").write_text(INLINE_DOCKERFILE)
-            (task / "solution/solve.sh").write_text("#!/bin/sh\nset -eu\ncp /solution/reference.xlsx /work/output.xlsx\n")
+            (task / "solution/solve.sh").write_text(
+                "#!/bin/sh\nset -eu\n"
+                "for file in /solution/phase[123]_*.xlsx; do\n"
+                "  phase=${file#/solution/phase}; phase=${phase%%_*}\n"
+                "  cp \"$file\" /work/model.xlsx\n  dcf_gate submit \"$phase\" /work/model.xlsx\ndone\n")
             (task / "tests/test.sh").write_text(
-                "#!/bin/sh\nset -eu\npython3 /tests/grade.py /work/output.xlsx /tests/answers.json /logs/verifier/details.json\n"
+                "#!/bin/sh\nset -eu\npython3 /tests/grade.py /work/deliverables /tests/answers.json /logs/verifier/details.json\n"
             )
             for f in ("solution/solve.sh", "tests/test.sh"):
                 (task / f).chmod(0o755)
@@ -170,15 +198,20 @@ workdir = "/tests"
                 s["dso_shift"] + rng.randint(6, 15),
                 round(s["risk_free"] + rng.uniform(0.006, 0.015), 6),
             ]
-            tar = {"base": baseline, "controls": {f"B{i + 4}": s[key] for i, key in enumerate(keys)}, "shocks": {}}
-            tar["controls"]["B3"] = s["scenario"]
-            tar["scalar"] = s
-            tar["terminal"] = d["terminal"]
-            tar["scenarios"] = {"bear": {"changes": {"B3": 1}, "expected": bear},
-                                "bull": {"changes": {"B3": 3}, "expected": bull}}
-            for i, (key, new, kind) in enumerate(zip(keys, vs, ["operations", "collection", "discount"])):
-                tar["shocks"][kind] = {"changes": {f"B{i + 4}": new}, "expected": calculate(d, {key: new})}
-            save(task / "tests/answers.json", tar)
+            phases = {}
+            for phase in (1, 2, 3):
+                spec = dict(base=calculate(d, phase=phase), controls=dict(zip(("B4", "B5", "B6"), map(s.get, keys))),
+                            scalar=s, terminal=d["terminal"], scenarios={}, shocks={})
+                spec["controls"]["B3"] = s["scenario"]
+                if phase >= 2:
+                    spec["phase2_params"] = d["phase2"]
+                for scenario, value in (("bear", 1), ("bull", 3)):
+                    spec["scenarios"][scenario] = dict(changes={"B3": value},
+                        expected=calculate(d, {"scenario": value}, phase))
+                for i, (key, new, kind) in enumerate(zip(keys, vs, ("operations", "collection", "discount"))):
+                    spec["shocks"][kind] = dict(changes={f"B{i + 4}": new}, expected=calculate(d, {key: new}, phase))
+                phases[f"phase{phase}"] = spec
+            save(task / "tests/answers.json", dict(schema="v3-long-horizon", phases=phases, **phases["phase3"]))
 
 
 if __name__ == "__main__":

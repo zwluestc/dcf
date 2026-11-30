@@ -13,6 +13,12 @@ from pathlib import Path
 from openpyxl import load_workbook
 from openpyxl.formula import Tokenizer
 from openpyxl.formula.tokenizer import TokenizerError
+from openpyxl.utils.exceptions import InvalidFileException
+
+# This verifier is copied into each Harbor task as a standalone script.
+PHASE_FILES = ("phase1_initial.xlsx", "phase2_revised.xlsx", "phase3_final.xlsx")
+CROSSCHECK = tuple(f"B{r}" for r in range(18, 25))
+PHASE_WEIGHTS = (0.35, 0.35, 0.30)
 
 CELL_REF_RE = re.compile(r"(?:(?:'[^']+'|[A-Za-z0-9_]+)!)?\$?[A-Za-z]{1,3}\$?\d+")
 BARE_LINK_RE = re.compile(r"^=\s*(?:(?:'([^']+)'|([A-Za-z0-9_]+))!)?\$?([A-Za-z]{1,3})\$?(\d+)\s*$")
@@ -203,15 +209,22 @@ def run_soffice_recalc(src_dir: Path, out_dir: Path, timeout: int = 125):
 def defined_name_entries(wb):
     names = wb.defined_names
     entries = names.values() if hasattr(names,"values") else names.definedName
-    return sorted([n.name, re.sub(r"'([A-Za-z0-9_]+)'!", r"\1!", n.attr_text or "")] for n in entries)
+    def entry(n, scope):
+        return [f"{scope}!{n.name}" if scope else n.name,
+                re.sub(r"'([A-Za-z0-9_]+)'!", r"\1!", n.attr_text or "")]
+    result = [entry(n, wb.sheetnames[n.localSheetId] if n.localSheetId is not None else "") for n in entries]
+    for ws in wb:
+        result.extend(entry(n, ws.title) for n in getattr(ws, "defined_names", {}).values())
+    return sorted(result)
 
 
 def evaluate_inherited_preservation(wb, contract):
     if not contract:
         return {}, 1.0
     names = defined_name_entries(wb)
+    req_titles = [title for title, _ in contract["sheets"]]
     checks = {
-        "sheets": wb.sheetnames == [title for title, _ in contract["sheets"]],
+        "sheets": wb.sheetnames[:len(req_titles)] == req_titles,
         "visibility": all(s in wb.sheetnames and wb[s].sheet_state == state for s, state in contract["sheets"]),
         "defined_names": all(entry in names for entry in contract["defined_names"]),
         "unaffected_formulas": all(s in wb.sheetnames and wb[s][addr].data_type == "f"
@@ -280,14 +293,63 @@ def build_filing_probe(src,dst,spec):
     wb.close()
 
 
-def grade(path, spec, recalc_fn=None):
+def validate_submission(path):
     if not path.is_file():
-        return {"reward": 0.0, "pass_strict": False, "reason": "missing output.xlsx"}
+        raise ValueError("Missing phase workbook")
     with zipfile.ZipFile(path) as z:
         if sum(i.file_size for i in z.infolist()) > 30_000_000 or any(
             "vbaProject" in i.filename or "externalLinks/" in i.filename for i in z.infolist()
         ):
-            return {"reward": 0.0, "pass_strict": False, "reason": "not a self-contained xlsx"}
+            raise ValueError("Expected a self-contained xlsx")
+
+    wb = load_workbook(path, read_only=True, keep_links=False)
+    try:
+        if not {"DCF", "Statements", "Inputs"}.issubset(wb.sheetnames):
+            raise ValueError("Missing required sheet(s)")
+    finally:
+        wb.close()
+
+
+def stage_variants(path, spec, directory, prefix):
+    def variant(name):
+        return directory / (prefix + name + ".xlsx")
+
+    shutil.copyfile(path, variant("base"))
+    build_leaf_probe_workbook(path, variant("leaf_probe"))
+    if spec.get("filing_evidence"):
+        build_filing_probe(path, variant("filing_probe"), spec)
+    if spec.get("phase2_params"):
+        # Probe each possible input individually: a tranche strike, for example,
+        # can have the same numeric value as the signed equipment outlay.
+        wb = load_workbook(path, keep_links=False)
+        amount = spec["phase2_params"]["capex_add_fy26"]
+        candidates = []
+        for ws in wb:
+            for row in ws.iter_rows():
+                for cell in row:
+                    if is_num(cell.value) and any(math.isclose(abs(cell.value), amount * units, rel_tol=1e-12)
+                                                  for units in (1, 1000, 1_000_000)):
+                        candidates.append((cell, cell.value))
+        # Bound the batch size even when an input is repeated throughout a sheet.
+        for index in range(min(len(candidates), 12)):
+            group = candidates[index::12]
+            for cell, original in group:
+                cell.value = original * (1 + 1.731 / amount)
+            wb.save(variant(f"capex_probe_{index}"))
+            for cell, original in group:
+                cell.value = original
+        wb.close()
+    for k, v in (spec["shocks"] | spec.get("scenarios", {})).items():
+        w = load_workbook(path, keep_links=False)
+        for addr, n in v["changes"].items():
+            w["Inputs"][addr] = n
+        w.save(variant(k))
+        w.close()
+
+
+def score_variants(path, spec, directory, prefix):
+    def result(name):
+        return directory / (prefix + name + ".xlsx")
 
     groups = {}
     weighted_pts = {}
@@ -305,187 +367,213 @@ def grade(path, spec, recalc_fn=None):
         if not ok and len(examples.setdefault(group, [])) < 8:
             examples[group].append([address, actual, expected])
 
-    with tempfile.TemporaryDirectory() as td:
-        p = Path(td)
-        out = p / "results"
-        out.mkdir()
-        base = spec["base"]
-        wb = load_workbook(path, keep_links=False)
-        structure_checks, structure_gate = evaluate_inherited_preservation(wb, spec.get("inherited"))
-        if not {"DCF", "Statements", "Inputs"}.issubset(wb.sheetnames):
-            wb.close()
-            return {"reward": 0.0, "pass_strict": False, "reason": "missing required sheet(s)",
-                    "structure_gate": structure_gate, "structure_checks": structure_checks}
-        records = list(filing_records(wb, spec)) if "filing_evidence" in spec else []
-        filing_formulas = {r for _, r, _, _, eur in records if wb["Ledger"].cell(r, eur).data_type == "f"}
-        for cell, v in spec["controls"].items():
-            audit("controls", "Inputs!" + cell, wb["Inputs"][cell].value, v)
+    base = spec["base"]
+    wb = load_workbook(path, keep_links=False)
+    structure_checks, structure_gate = evaluate_inherited_preservation(wb, spec.get("inherited"))
+    records = list(filing_records(wb, spec)) if "filing_evidence" in spec else []
+    filing_formulas = {r for _, r, _, _, eur in records if wb["Ledger"].cell(r, eur).data_type == "f"}
+    for cell, v in spec["controls"].items():
+        audit("controls", "Inputs!" + cell, wb["Inputs"][cell].value, v)
 
-        # Statements row 8 is the exogenous operating budget.
-        static_formula_ok = {}
-        for section, cells in base.items():
-            sheet = "DCF" if section == "Sensitivity" else section
-            for cell in cells:
-                if sheet == "DCF" or (cell[0] != "B" and int(cell[1:]) != 8):
-                    static_formula_ok[(sheet, cell)] = resolves_to_computation(
-                        wb, sheet, cell, scalar=spec.get("scalar")
-                    )
-        axes = {}
-        if "Sensitivity" in base:
-            growth = spec["terminal"] == "perpetuity"
-            param = spec["scalar"]["g" if growth else "exit_multiple"]
-            for i, step in enumerate(range(-2, 3)):
-                axes[f"D{5+i}"] = base["DCF"]["B4"] + step * 0.005
-                axes["EFGHI"[i] + "4"] = param + step * (0.005 if growth else 0.5)
-            axis_live = {c: wb["DCF"][c].data_type == "f" and resolves_to_computation(wb, "DCF", c, True, scalar=spec.get("scalar"))
-                         for c in axes}
-            audit("sensitivity", "DCF!D4", wb["DCF"]["D4"].value, "Sensitivity (EUR/sh)",
-                  ok=wb["DCF"]["D4"].value == "Sensitivity (EUR/sh)")
-        wb.close()
-
-        shutil.copyfile(path, p / "base.xlsx")
-        build_leaf_probe_workbook(path, p / "leaf_probe.xlsx")
-        if spec.get("filing_evidence"):
-            build_filing_probe(path,p/"filing_probe.xlsx",spec)
-        for k, v in (spec["shocks"] | spec.get("scenarios", {})).items():
-            w = load_workbook(path, keep_links=False)
-            for addr, n in v["changes"].items():
-                w["Inputs"][addr] = n
-            w.save(p / (k + ".xlsx"))
-            w.close()
-
-        if recalc_fn is not None:
-            recalc_fn(p, out)
-        else:
-            run_soffice_recalc(p, out, timeout=125)
-
-        # 1. Read recalculated base and leaf_probe workbooks
-        w_base = load_workbook(out / "base.xlsx", data_only=True, read_only=False)
-        w_probe = load_workbook(out / "leaf_probe.xlsx", data_only=True, read_only=False)
-
-        actual_base = {"Statements": {}, "DCF": {}}
-        for c, target in axes.items():
-            value = w_base["DCF"][c].value
-            audit("sensitivity", f"DCF!{c}", value, target, ok=axis_live[c] and close(value, target))
-        for section, cs in base.items():
-            sh = "DCF" if section == "Sensitivity" else section
-            for c, v in cs.items():
-                aval = w_base[sh][c].value
-                actual_base[sh][c] = aval
-                if is_excel_error(aval) and len(excel_errors) < 20:
-                    excel_errors.append([sh + "!" + c, aval])
-                r = int(c[1:])
-                if section == "Sensitivity":
-                    audit("sensitivity", f"DCF!{c}", aval, v)
-                elif sh == "DCF":
-                    audit("valuation", f"DCF!{c}", aval, v, weight=DCF_CELL_WEIGHTS.get(c, 1.25))
-                elif c[0] == "B":
-                    audit("history", f"Statements!{c}", aval, v)
-                elif r >= 30:
-                    audit("fcff", f"Statements!{c}", aval, v)
-                else:
-                    audit("forecast", f"Statements!{c}", aval, v)
-
-        # Combine static checks with the live leaf perturbation.
-        for (sh, c), ast_ok in static_formula_ok.items():
-            bval = actual_base[sh][c]
-            pval = w_probe[sh][c].value
-            if not ast_ok:
-                audit("formulas", f"{sh}!{c}", "non_formula_or_static_alias", "live_formula", ok=False)
-            elif is_num(bval) and abs(bval) > 1e-9:
-                moved = is_num(pval) and abs(pval - bval) > max(1e-9, abs(bval) * 1e-8)
-                audit(
-                    "formulas",
-                    f"{sh}!{c}",
-                    bval if not moved else "live_formula",
-                    "live_formula_sensitive_to_inputs",
-                    ok=moved,
+    # Statements row 8 is the exogenous operating budget.
+    business = spec.get("scalar", {}) | spec.get("phase2_params", {})
+    static_formula_ok = {}
+    for section, cells in base.items():
+        sheet = "DCF" if section == "Sensitivity" else section
+        for cell in cells:
+            if sheet == "DCF" or (cell[0] != "B" and int(cell[1:]) != 8):
+                static_formula_ok[(sheet, cell)] = resolves_to_computation(
+                    wb, sheet, cell, scalar=business
                 )
+    axes = {}
+    if "Sensitivity" in base:
+        growth = spec["terminal"] == "perpetuity"
+        param = spec["scalar"]["g" if growth else "exit_multiple"]
+        for i, step in enumerate(range(-2, 3)):
+            axes[f"D{5+i}"] = base["DCF"]["B4"] + step * 0.005
+            axes["EFGHI"[i] + "4"] = param + step * (0.005 if growth else 0.5)
+        axis_live = {c: wb["DCF"][c].data_type == "f" and resolves_to_computation(wb, "DCF", c, True, scalar=business)
+                     for c in axes}
+        audit("sensitivity", "DCF!D4", wb["DCF"]["D4"].value, "Sensitivity (EUR/sh)",
+              ok=wb["DCF"]["D4"].value == "Sensitivity (EUR/sh)")
+    anchors = {}
+    for sh, coords in (
+        ("Statements", [f"A{r}" for r in range(4, 34)] + [f"{c}3" for c in "BCDEFG"]),
+        ("DCF", [f"A{r}" for r in range(4, 10)] + (["D4"] if "Sensitivity" in base else [])),
+    ):
+        if sh in wb.sheetnames:
+            anchors[sh] = {c: wb[sh][c].value for c in coords if wb[sh][c].value is not None}
+    live_formulas = sorted([sh, c] for (sh, c), ok in static_formula_ok.items() if ok)
+    layout = {
+        "sheets": [(ws.title, ws.sheet_state) for ws in wb],
+        "names": defined_name_entries(wb),
+        "anchors": anchors,
+        "live_formulas": live_formulas,
+    }
+    wb.close()
+
+    # 1. Read recalculated base and leaf_probe workbooks
+    w_base = load_workbook(result("base"), data_only=True, read_only=False)
+    w_probe = load_workbook(result("leaf_probe"), data_only=True, read_only=False)
+    if "inherited" in spec:
+        def schedule_value(sheet, addr):
+            if addr[1:] == "3":
+                return 2025 + ord(addr[0]) - ord("B")
+            if sheet == "Checks":
+                return 0
+            return w_base["Statements"][addr].value
+
+        structure_checks["unaffected_schedule_values"] = all(
+            sheet in w_base.sheetnames and is_num(schedule_value(sheet, addr))
+            and close(w_base[sheet][addr].value, schedule_value(sheet, addr))
+            for sheet, addr in spec["inherited"]["unaffected_formulas"])
+        if not structure_checks["unaffected_schedule_values"]:
+            structure_gate = min(structure_gate, 0.9)
+    if spec.get("phase2_params"):
+        linked = False
+        for probe_path in directory.glob(prefix + "capex_probe_*.xlsx"):
+            probe = load_workbook(probe_path, data_only=True)
+            before, after = w_base["Statements"], probe["Statements"]
+            b, a = before["C18"].value, after["C18"].value
+            linked = (is_num(b) and is_num(a) and close(a - b, 1.731) and
+                      all(is_num(before[c].value) and close(after[c].value, before[c].value)
+                          for c in ("C6", "D18", "E18", "F18", "G18")))
+            probe.close()
+            if linked:
+                break
+        audit("controls", "FY2026 editable CapEx increment", linked, True, ok=linked)
+
+    actual_base = {"Statements": {}, "DCF": {}}
+    for c, target in axes.items():
+        value = w_base["DCF"][c].value
+        audit("sensitivity", f"DCF!{c}", value, target, ok=axis_live[c] and close(value, target))
+    for section, cs in base.items():
+        sh = "DCF" if section == "Sensitivity" else section
+        for c, v in cs.items():
+            aval = w_base[sh][c].value
+            actual_base[sh][c] = aval
+            if is_excel_error(aval) and len(excel_errors) < 20:
+                excel_errors.append([sh + "!" + c, aval])
+            r = int(c[1:])
+            if section == "Sensitivity":
+                audit("sensitivity", f"DCF!{c}", aval, v)
+            elif sh == "DCF":
+                audit("valuation", f"DCF!{c}", aval, v, weight=DCF_CELL_WEIGHTS.get(c, 1.25))
+            elif c[0] == "B":
+                audit("history", f"Statements!{c}", aval, v)
+            elif r >= 30:
+                audit("fcff", f"Statements!{c}", aval, v)
             else:
-                audit("formulas", f"{sh}!{c}", "live_formula", "live_formula", ok=True)
+                audit("forecast", f"Statements!{c}", aval, v)
 
-        if spec.get("filing_evidence"):
-            filing_probe=load_workbook(out/"filing_probe.xlsx",data_only=True)
-            by_source = {}
-            deltas = {}
-            for ref in spec["filing_evidence"]:
-                hist_row=FILING_HISTORY_ROWS[ref.split("#")[1]]
-                deltas[hist_row]=deltas.get(hist_row,0)+filing_increment(ref)
-            if "Ledger" in w_base.sheetnames:
-                ledger=w_base["Ledger"]
-                for ref, r, native, scale, eur in records:
-                    values = [ledger.cell(r, col).value for col in (native, scale, eur)]
-                    by_source.setdefault(ref, []).append((r, values, eur))
-            for ref,expected in spec["filing_evidence"].items():
-                found=by_source.get(ref,[])
-                ok=(len(found)==1 and found[0][0] in filing_formulas and
-                    all(close(v,target) for v,target in zip(found[0][1],expected)))
-                if ok:
-                    changed = filing_probe["Ledger"].cell(found[0][0], found[0][2]).value
-                    ok=close(changed,expected[2]+filing_increment(ref))
-                audit("filings",ref,found,expected,ok=ok)
-            for hist_row,delta in deltas.items():
-                addr=f"B{hist_row}"
-                old=w_base["Statements"][addr].value
-                new=filing_probe["Statements"][addr].value
-                measured=new-old if is_num(new) and is_num(old) else None
-                audit("filing_links","Statements!"+addr,measured,delta)
-            filing_probe.close()
-        ws_base = w_base["Statements"]
-        for j, cc in enumerate("BCDEFG"):
-            audit("controls", cc + "3", ws_base[cc + "3"].value, 2025 + j)
-        audit("controls", "Workbook!zero_excel_errors", len(excel_errors), 0, ok=(len(excel_errors) == 0))
+    # Combine static checks with the live leaf perturbation.
+    for (sh, c), ast_ok in static_formula_ok.items():
+        bval = actual_base[sh][c]
+        pval = w_probe[sh][c].value
+        if not ast_ok:
+            audit("formulas", f"{sh}!{c}", "non_formula_or_static_alias", "live_formula", ok=False)
+        elif is_num(bval) and (abs(bval) > 1e-9 or (sh == "DCF" and c in CROSSCHECK)):
+            moved = is_num(pval) and abs(pval - bval) > max(1e-9, abs(bval) * 1e-8)
+            audit(
+                "formulas",
+                f"{sh}!{c}",
+                bval if not moved else "live_formula",
+                "live_formula_sensitive_to_inputs",
+                ok=moved,
+            )
+        else:
+            audit("formulas", f"{sh}!{c}", "live_formula", "live_formula", ok=True)
+        if sh == "DCF" and c in CROSSCHECK:
+            live = (ast_ok and is_num(bval) and is_num(pval) and
+                    abs(pval - bval) > max(1e-9, abs(bval) * 1e-8))
+            audit("crosscheck_base", c, bval, base[sh][c], ok=live and close(bval, base[sh][c]))
 
-        base_ties = check_accounting_ties(ws_base)
-        base_bs_by_col = {}
-        for label, err, bs_sig in base_ties:
-            base_bs_by_col[label.split(":")[0]] = bs_sig
-            audit("ties", label, err, 0)
+    if spec.get("filing_evidence"):
+        filing_probe=load_workbook(result("filing_probe"),data_only=True)
+        by_source = {}
+        deltas = {}
+        for ref in spec["filing_evidence"]:
+            hist_row=FILING_HISTORY_ROWS[ref.split("#")[1]]
+            deltas[hist_row]=deltas.get(hist_row,0)+filing_increment(ref)
+        if "Ledger" in w_base.sheetnames:
+            ledger=w_base["Ledger"]
+            for ref, r, native, scale, eur in records:
+                values = [ledger.cell(r, col).value for col in (native, scale, eur)]
+                by_source.setdefault(ref, []).append((r, values, eur))
+        for ref,expected in spec["filing_evidence"].items():
+            found=by_source.get(ref,[])
+            ok=(len(found)==1 and found[0][0] in filing_formulas and
+                all(close(v,target) for v,target in zip(found[0][1],expected)))
+            if ok:
+                changed = filing_probe["Ledger"].cell(found[0][0], found[0][2]).value
+                ok=close(changed,expected[2]+filing_increment(ref))
+            audit("filings",ref,found,expected,ok=ok)
+        for hist_row,delta in deltas.items():
+            addr=f"B{hist_row}"
+            old=w_base["Statements"][addr].value
+            new=filing_probe["Statements"][addr].value
+            measured=new-old if is_num(new) and is_num(old) else None
+            audit("filing_links","Statements!"+addr,measured,delta)
+        filing_probe.close()
+    ws_base = w_base["Statements"]
+    for j, cc in enumerate("BCDEFG"):
+        audit("controls", cc + "3", ws_base[cc + "3"].value, 2025 + j)
+    audit("controls", "Workbook!zero_excel_errors", len(excel_errors), 0, ok=(len(excel_errors) == 0))
 
-        w_base.close()
-        w_probe.close()
+    base_ties = check_accounting_ties(ws_base)
+    base_bs_by_col = {}
+    for label, err, bs_sig in base_ties:
+        base_bs_by_col[label.split(":")[0]] = bs_sig
+        audit("ties", label, err, 0)
 
-        # 2. Evaluate the 3 shocks using Delta (shock - base) + post-shock accounting ties + responsiveness
-        responsive_moves = 0
-        responsive_total = 0
-        for k, v in spec["shocks"].items():
-            w_sh = load_workbook(out / (k + ".xlsx"), data_only=True, read_only=False)
-            for section, cs in v["expected"].items():
-                sh = "DCF" if section == "Sensitivity" else section
-                for c, exp_sh in cs.items():
-                    exp_b = base[section][c]
-                    if abs(exp_sh - exp_b) <= max(1e-5, abs(exp_b) * 1e-5):
-                        continue
-                    act_sh = w_sh[sh][c].value
-                    act_b = actual_base[sh][c]
-                    responsive_total += 1
-                    if is_num(act_sh) and is_num(act_b) and abs(act_sh - act_b) > 1e-9:
-                        responsive_moves += 1
-                    ok_d, act_d, exp_d = close_delta(act_sh, act_b, exp_sh, exp_b)
-                    audit("shock_" + k, f"{sh}!{c}(Δ)", act_d, exp_d, ok=ok_d)
+    w_base.close()
+    w_probe.close()
 
-            # Operations and collection shocks directly alter BS/CFS; verify post-shock accounting ties hold
-            if k in ("operations", "collection"):
-                for label, err, sh_bs in check_accounting_ties(w_sh["Statements"]):
-                    col_let = label.split(":")[0]
-                    b_bs = base_bs_by_col.get(col_let, (None, None, None))
-                    bs_moved = any(
-                        is_num(sv) and is_num(bv) and abs(sv - bv) > 1e-6 for sv, bv in zip(sh_bs, b_bs)
-                    )
-                    tie_ok = close(err, 0) and bs_moved
-                    audit("ties_shock", f"{k}:{label}", err if bs_moved else "static_unmoved_bs", 0, ok=tie_ok)
-            w_sh.close()
+    # 2. Evaluate the 3 shocks using Delta (shock - base) + post-shock accounting ties + responsiveness
+    responsive_moves = 0
+    responsive_total = 0
+    for k, v in spec["shocks"].items():
+        w_sh = load_workbook(result(k), data_only=True, read_only=False)
+        for section, cs in v["expected"].items():
+            sh = "DCF" if section == "Sensitivity" else section
+            for c, exp_sh in cs.items():
+                exp_b = base[section][c]
+                if section == "DCF" and c in CROSSCHECK:
+                    audit("crosscheck_shocks", f"{k}:DCF!{c}", w_sh[sh][c].value, exp_sh)
+                if abs(exp_sh - exp_b) <= max(1e-5, abs(exp_b) * 1e-5):
+                    continue
+                act_sh = w_sh[sh][c].value
+                act_b = actual_base[sh][c]
+                responsive_total += 1
+                if is_num(act_sh) and is_num(act_b) and abs(act_sh - act_b) > 1e-9:
+                    responsive_moves += 1
+                ok_d, act_d, exp_d = close_delta(act_sh, act_b, exp_sh, exp_b)
+                audit("shock_" + k, f"{sh}!{c}(Δ)", act_d, exp_d, ok=ok_d)
 
-        for k, scenario in spec.get("scenarios", {}).items():
-            w = load_workbook(out / (k + ".xlsx"), data_only=True)
-            for sh, cells in (("Statements", [c + r for c in "CDEFG" for r in ("6", "32")]),
-                              ("DCF", ["B7", "B8", "B9"])):
-                for c in cells:
-                    audit("scenarios", f"{k}:{sh}!{c}", w[sh][c].value, scenario["expected"][sh][c])
-            for label, err, _ in check_accounting_ties(w["Statements"]):
-                if label.endswith((":balance", ":cash")):
-                    audit("scenarios", f"{k}:{label}", err, 0)
-            w.close()
+        # Operations and collection shocks directly alter BS/CFS; verify post-shock accounting ties hold
+        if k in ("operations", "collection"):
+            for label, err, sh_bs in check_accounting_ties(w_sh["Statements"]):
+                col_let = label.split(":")[0]
+                b_bs = base_bs_by_col.get(col_let, (None, None, None))
+                bs_moved = any(
+                    is_num(sv) and is_num(bv) and abs(sv - bv) > 1e-6 for sv, bv in zip(sh_bs, b_bs)
+                )
+                tie_ok = close(err, 0) and bs_moved
+                audit("ties_shock", f"{k}:{label}", err if bs_moved else "static_unmoved_bs", 0, ok=tie_ok)
+        w_sh.close()
+
+    for k, scenario in spec.get("scenarios", {}).items():
+        w = load_workbook(result(k), data_only=True)
+        for sh, cells in (("Statements", [c + r for c in "CDEFG" for r in ("6", "32")]),
+                          ("DCF", ["B7", "B8", "B9"] + [c for c in CROSSCHECK if c in base["DCF"]])):
+            for c in cells:
+                audit("scenarios", f"{k}:{sh}!{c}", w[sh][c].value, scenario["expected"][sh][c])
+                if sh == "DCF" and c in CROSSCHECK:
+                    audit("crosscheck_scenarios", f"{k}:{c}", w[sh][c].value, scenario["expected"][sh][c])
+        for label, err, _ in check_accounting_ties(w["Statements"]):
+            if label.endswith((":balance", ":cash")):
+                audit("scenarios", f"{k}:{label}", err, 0)
+        w.close()
 
     # Practitioner Four-Pillar Weights (Total = 100.0 points; `formulas` acts strictly via `dynamic_gate`)
     weights = dict(
@@ -527,6 +615,10 @@ def grade(path, spec, recalc_fn=None):
         linked,links=groups["filing_links"]
         filing_factor=0.80+0.20*(correct+linked)/(total+links)
     reward = round(raw_score * dynamic_gate * filing_factor * structure_gate, 9)
+    if "crosscheck_base" in groups:
+        counts = [groups[k] for k in ("crosscheck_base", "crosscheck_scenarios", "crosscheck_shocks")]
+        bridge_ratio = sum(passed for passed, _ in counts) / sum(total for _, total in counts)
+        reward = round(reward * (0.5 + 0.5 * bridge_ratio), 9)
     pass_strict = (reward == 1.0) and (len(excel_errors) == 0)
 
     pillar_scores = {
@@ -566,7 +658,116 @@ def grade(path, spec, recalc_fn=None):
         excel_errors=excel_errors,
         groups=groups,
         examples=examples,
+    ), (layout, actual_base)
+
+
+def evaluate_batch(jobs, recalc_fn=None):
+    """Stage each distinct submission and calculate all variants in one Calc process."""
+    results = {}
+    invalid = (ValueError, KeyError, TypeError, IndexError, SyntaxError, zipfile.BadZipFile, InvalidFileException)
+    with tempfile.TemporaryDirectory() as tmp:
+        src, out = Path(tmp) / "variants", Path(tmp) / "results"
+        src.mkdir()
+        out.mkdir()
+        for tag, (path, spec) in jobs.items():
+            try:
+                validate_submission(path)
+                stage_variants(path, spec, src, tag)
+            except invalid as exc:
+                results[tag] = (dict(reward=0.0, pass_strict=False, reason=str(exc)[:200]), None)
+                for staged in src.glob(tag + "*.xlsx"):
+                    staged.unlink()
+        if len(results) < len(jobs):
+            (recalc_fn or run_soffice_recalc)(src, out)
+        for tag, (path, spec) in jobs.items():
+            if tag in results:
+                continue
+            try:
+                results[tag] = score_variants(path, spec, out, tag)
+            except (FileNotFoundError, *invalid):
+                results[tag] = (dict(reward=0.0, pass_strict=False, reason="Unreadable recalculated workbook"), None)
+    return results
+
+
+def grade_single_phase(workbook_path, phase_spec, recalc_fn=None):
+    return evaluate_batch({"": (Path(workbook_path), phase_spec)}, recalc_fn)[""][0]
+
+
+def continuity(previous, current, phase, revision):
+    before, old = previous
+    after, new = current
+    prior_n = len(before["sheets"])
+    after_live = {tuple(x) for x in after.get("live_formulas", ())}
+    checks = dict(
+        worksheets=after["sheets"][:prior_n] == before["sheets"],
+        defined_names=all(name in after["names"] for name in before["names"]),
+        anchor_labels=all(
+            after.get("anchors", {}).get(sh, {}).get(c) == val
+            for sh, mapping in before.get("anchors", {}).items()
+            for c, val in mapping.items()
+        ),
+        preserved_live_formulas=all(tuple(pair) in after_live for pair in before.get("live_formulas", ())),
     )
+    if phase == 2:
+        def days(st, col):
+            ar, sales = st[col+"14"], st[col+"6"]
+            return 365 * ar / sales if is_num(ar) and is_num(sales) and sales else None
+        st1, st2 = old["Statements"], new["Statements"]
+        def delta(a, b, expected):
+            return is_num(a) and is_num(b) and close(b-a, expected)
+        checks["fy26_capex_revision"] = delta(st1["C18"], st2["C18"], revision["capex_add_fy26"])
+        checks["annual_collection_days"] = all(delta(days(st1, c), days(st2, c),
+            revision["dso_bump_fy27_28"] if c in "DE" else 0) for c in "CDEFG")
+    else:
+        checks["retained_outputs"] = all(is_num(value) and close(new[sh].get(c), value)
+                                         for sh, cells in old.items() for c, value in cells.items())
+    return checks
+
+
+def combine_phases(evaluations, spec, mirror_matches=None):
+    phases = {}
+    for i, (report, state) in enumerate(evaluations, 1):
+        report = dict(report)
+        checks = {}
+        if i > 1 and evaluations[i-2][1] and state:
+            checks = continuity(evaluations[i-2][1], state, i, spec["phases"]["phase2"]["phase2_params"])
+            if report["structure_checks"]:
+                checks["inherited_model"] = all(report["structure_checks"].values())
+        if i == 3 and mirror_matches is not None:
+            checks["final_copy_matches"] = mirror_matches
+        if i > 1:
+            report[f"p{i-1}_to_p{i}_gate"] = checks or None
+        if not all(checks.values()):
+            report.update(reward=round(report["reward"] * 0.5, 9), pass_strict=False)
+        phases[f"phase{i}"] = report
+    scores = {key: p["reward"] for key, p in phases.items()}
+    return dict(phases=phases, phase_scores=scores,
+                reward=round(sum(w * s for w, s in zip(PHASE_WEIGHTS, scores.values())), 9),
+                pass_strict=all(p["pass_strict"] for p in phases.values()))
+
+
+def grade_engagement(target_path, spec, recalc_fn=None):
+    target = Path(target_path)
+    folder = target.parent / "deliverables" if target.suffix == ".xlsx" else target
+    if (folder / "deliverables").is_dir():
+        folder = folder / "deliverables"
+    paths = [folder / filename for filename in PHASE_FILES]
+    output = target if target.suffix == ".xlsx" else (
+        folder.parent / "output.xlsx" if folder.name == "deliverables" else folder / "output.xlsx")
+    mirror = None
+    if not any(p.is_file() for p in paths) and output.is_file():
+        paths[2] = output
+    elif paths[2].is_file() and (output.exists() or folder.name == "deliverables"):
+        mirror = output.is_file() and paths[2].read_bytes() == output.read_bytes()
+    jobs = {f"p{i}__": (path, spec["phases"][f"phase{i}"]) for i, path in enumerate(paths, 1)}
+    results = evaluate_batch(jobs, recalc_fn)
+    return combine_phases([results[tag] for tag in jobs], spec, mirror)
+
+
+def grade(path, spec, recalc_fn=None):
+    if spec.get("schema") == "v3-long-horizon":
+        return grade_engagement(path, spec, recalc_fn)
+    return grade_single_phase(path, spec, recalc_fn)
 
 
 if __name__ == "__main__":

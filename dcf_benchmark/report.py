@@ -63,6 +63,10 @@ def extract_trial(task_name: str, tdir: Path):
     res = read_json(res_file) if res_file.exists() else {}
     traj_file = tdir / "agent/trajectory.json"
     traj = read_json(traj_file) if traj_file.exists() else {}
+    if not traj and (tdir / "status.json").is_file():
+        state = read_json(tdir / "status.json")
+        traj = dict(turns=state.get("total_turns"), total_elapsed_sec=state.get("solve_time_s"),
+                    delivered=state.get("p3_submitted"), last_error=state.get("error"))
     det_file = tdir / "verifier/details.json"
     detail = read_json(det_file) if det_file.exists() else None
     rew_file = tdir / "verifier/reward.txt"
@@ -118,6 +122,14 @@ def extract_trial(task_name: str, tdir: Path):
     if detail:
         dp = detail.get("pillars") or {}
         gs = detail.get("groups") or {}
+        phases = detail.get("phases", {})
+        if phases:
+            weighted = [(phases[f"phase{i}"], w) for i, w in enumerate((0.35, 0.35, 0.30), 1)]
+            dp = {k: sum(w * p.get("pillars", {}).get(k, 0) for p, w in weighted)
+                  for k in ("statements_and_fcff_40", "valuation_bridge_25",
+                            "accounting_integrity_15", "sensitivity_delta_20")}
+            gs = {g: [sum(p.get("groups", {}).get(g, (0, 0))[j] for p, _ in weighted) for j in (0, 1)]
+                  for p, _ in weighted for g in p.get("groups", {})}
 
         def ratio(grp):
             pair = gs.get(grp)
@@ -152,6 +164,8 @@ def extract_trial(task_name: str, tdir: Path):
             2,
         )
         gate = detail.get("dynamic_gate")
+        if phases:
+            gate = sum(w * p.get("dynamic_gate", 0) for p, w in weighted)
         formulas = gs.get("formulas")
 
     # Classify failure modes
@@ -160,10 +174,8 @@ def extract_trial(task_name: str, tdir: Path):
         if not delivered or (detail and detail.get("reason")):
             tags.append("未交付/执行崩溃")
         else:
-            gs = (detail or {}).get("groups") or {}
-
             def missed(grp):
-                pair = gs.get(grp)
+                pair = gs.get(grp) if detail else None
                 return isinstance(pair, list) and len(pair) == 2 and pair[0] < pair[1]
 
             if gate is not None and gate < 0.90:
@@ -190,7 +202,8 @@ def extract_trial(task_name: str, tdir: Path):
         "task": task_name,
         "dir": str(tdir),
         "reward": round(reward, 4),
-        "pass_strict": reward >= 1.0 - 1e-12,
+        "pass_strict": detail.get("pass_strict", reward == 1) if detail else reward == 1,
+        **({"phase_scores": detail["phase_scores"]} if detail and "phase_scores" in detail else {}),
         "delivered": delivered,
         "elapsed_sec": elapsed,
         "input_tokens": in_tok,
@@ -242,6 +255,9 @@ def summarize_model(label: str, root: Path):
         "avg_output_tokens": round(mean(out_toks), 1) if out_toks else None,
         "avg_total_tokens": round(mean(tot_toks), 1) if tot_toks else None,
         "avg_turns": round(mean(turns_list), 2) if turns_list else None,
+        **({"avg_phase_scores": {k: mean(t["phase_scores"][k] for t in vals)
+                                 for k in ("phase1", "phase2", "phase3")}}
+           if all("phase_scores" in t for t in vals) else {}),
         "avg_gate": round(mean(gates), 4) if gates else None,
         "avg_pillars": {
             "three_stmt_fcff": round(mean(t["pillars"]["three_stmt_fcff"] for t in vals), 2),
@@ -390,7 +406,7 @@ def main():
         args.json_out.write_text(
             json.dumps(
                 {
-                    "schema_version": "3.0",
+                    "schema_version": "v3-long-horizon" if any("avg_phase_scores" in s for s in summaries) else "3.0",
                     "models": summaries,
                 },
                 indent=2,

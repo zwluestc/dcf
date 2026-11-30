@@ -9,8 +9,8 @@ else:
     from model import calculate, ROWS, VAL
 
 
-def forward(case, overrides=None):
-    cells = calculate(case, overrides)
+def forward(case, overrides=None, phase=1):
+    cells = calculate(case, overrides, phase)
     stat = cells["Statements"]
     groups = {
         "operations": [4, 5],
@@ -40,6 +40,7 @@ def forward(case, overrides=None):
         "valuation_date": "2025-12-31",
         "years": years,
         "valuation": {name: cells["DCF"]["B" + str(row)] for row, name in VAL.items()},
+        **({"complementary_bridge": {f"B{r}": cells["DCF"][f"B{r}"] for r in range(18, 25)}} if phase == 3 else {}),
         "equity_bridge": {
             "FY2025 cash": stat["B22"],
             "FY2025 debt": stat["B20"],

@@ -5,7 +5,6 @@ import json
 import tempfile
 from pathlib import Path
 
-from takeover import install
 from audit_sources import audit
 from generate import build as build_structured
 from raw import build as build_raw
@@ -32,6 +31,7 @@ def write_manifest(dataset_dir: Path, manifest_path: Path, seed: int, waves: int
                 "task": task.name,
                 "mode":"repair" if "inherited" in ans else "build",
                 "public_files":{p.name:sha256_file(p) for p in sorted((task/"environment/data").iterdir())},
+                "mentor_memos": {p.name:sha256_file(p) for p in sorted((task/"environment/mentor_memos").iterdir())},
                 "wave": canon.get("wave", 0) + 1,
                 "company": canon.get("company", ""),
                 "slug": canon["slug"],
@@ -59,7 +59,7 @@ def write_manifest(dataset_dir: Path, manifest_path: Path, seed: int, waves: int
             }
         )
     manifest = {
-        "schema_version": "v2",
+        "schema_version": "v3-long-horizon",
         "repair_tasks":sum(t["mode"]=="repair" for t in tasks),
         "seed": seed,
         "waves": waves,
@@ -91,12 +91,11 @@ def main():
         build_raw(staged, args.out, all_takeover=args.all_takeover)
 
     print("[3/4] Generating dynamic-formula Excel reference workbooks strictly from public exhibits (openpyxl)...")
-    build_reference(args.out)
+    build_reference(args.out, all_takeover=args.all_takeover)
 
     print("[4/4] Auditing independent round-trip reconstruction strictly from public exhibits...")
     totals = {}
     for task in sorted(args.out.glob("dcf-*")):
-        install(task, all_takeover=args.all_takeover)
         totals[task.name] = audit(task)
     manifest = write_manifest(args.out, args.manifest, args.seed, args.waves, totals)
     print(

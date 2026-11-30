@@ -1,87 +1,305 @@
 {
+  "phases": {
+    "phase1": {
+      "reward": 1.0,
+      "pass_strict": true,
+      "raw_score": 1.0,
+      "dynamic_gate": 1.0,
+      "structure_gate": 1.0,
+      "structure_checks": {
+        "sheets": true,
+        "visibility": true,
+        "defined_names": true,
+        "unaffected_formulas": true,
+        "preserved_labels": true,
+        "unaffected_schedule_values": true
+      },
+      "formula_ratio": 1.0,
+      "responsiveness_ratio": 1.0,
+      "shock_ratio": 1.0,
+      "pillars": {
+        "statements_and_fcff_40": 40.0,
+        "valuation_bridge_25": 25.0,
+        "accounting_integrity_15": 15.0,
+        "sensitivity_delta_20": 20.0
+      },
+      "excel_errors": [],
+      "groups": {
+        "controls": [
+          11,
+          11
+        ],
+        "sensitivity": [
+          36,
+          36
+        ],
+        "history": [
+          19,
+          19
+        ],
+        "forecast": [
+          130,
+          130
+        ],
+        "fcff": [
+          20,
+          20
+        ],
+        "valuation": [
+          10,
+          10
+        ],
+        "formulas": [
+          180,
+          180
+        ],
+        "filings": [
+          28,
+          28
+        ],
+        "filing_links": [
+          13,
+          13
+        ],
+        "ties": [
+          20,
+          20
+        ],
+        "shock_operations": [
+          145,
+          145
+        ],
+        "ties_shock": [
+          40,
+          40
+        ],
+        "shock_collection": [
+          70,
+          70
+        ],
+        "shock_discount": [
+          36,
+          36
+        ],
+        "scenarios": [
+          46,
+          46
+        ]
+      },
+      "examples": {}
+    },
+    "phase2": {
+      "reward": 1.0,
+      "pass_strict": true,
+      "raw_score": 1.0,
+      "dynamic_gate": 1.0,
+      "structure_gate": 1.0,
+      "structure_checks": {
+        "sheets": true,
+        "visibility": true,
+        "defined_names": true,
+        "unaffected_formulas": true,
+        "preserved_labels": true,
+        "unaffected_schedule_values": true
+      },
+      "formula_ratio": 1.0,
+      "responsiveness_ratio": 1.0,
+      "shock_ratio": 1.0,
+      "pillars": {
+        "statements_and_fcff_40": 40.0,
+        "valuation_bridge_25": 25.0,
+        "accounting_integrity_15": 15.0,
+        "sensitivity_delta_20": 20.0
+      },
+      "excel_errors": [],
+      "groups": {
+        "controls": [
+          12,
+          12
+        ],
+        "sensitivity": [
+          36,
+          36
+        ],
+        "history": [
+          19,
+          19
+        ],
+        "forecast": [
+          130,
+          130
+        ],
+        "fcff": [
+          20,
+          20
+        ],
+        "valuation": [
+          10,
+          10
+        ],
+        "formulas": [
+          180,
+          180
+        ],
+        "filings": [
+          28,
+          28
+        ],
+        "filing_links": [
+          13,
+          13
+        ],
+        "ties": [
+          20,
+          20
+        ],
+        "shock_operations": [
+          145,
+          145
+        ],
+        "ties_shock": [
+          40,
+          40
+        ],
+        "shock_collection": [
+          70,
+          70
+        ],
+        "shock_discount": [
+          36,
+          36
+        ],
+        "scenarios": [
+          46,
+          46
+        ]
+      },
+      "examples": {},
+      "p1_to_p2_gate": {
+        "worksheets": true,
+        "defined_names": true,
+        "anchor_labels": true,
+        "preserved_live_formulas": true,
+        "fy26_capex_revision": true,
+        "annual_collection_days": true,
+        "inherited_model": true
+      }
+    },
+    "phase3": {
+      "reward": 1.0,
+      "pass_strict": true,
+      "raw_score": 1.0,
+      "dynamic_gate": 1.0,
+      "structure_gate": 1.0,
+      "structure_checks": {
+        "sheets": true,
+        "visibility": true,
+        "defined_names": true,
+        "unaffected_formulas": true,
+        "preserved_labels": true,
+        "unaffected_schedule_values": true
+      },
+      "formula_ratio": 1.0,
+      "responsiveness_ratio": 1.0,
+      "shock_ratio": 1.0,
+      "pillars": {
+        "statements_and_fcff_40": 40.0,
+        "valuation_bridge_25": 25.0,
+        "accounting_integrity_15": 15.0,
+        "sensitivity_delta_20": 20.0
+      },
+      "excel_errors": [],
+      "groups": {
+        "controls": [
+          12,
+          12
+        ],
+        "sensitivity": [
+          36,
+          36
+        ],
+        "history": [
+          19,
+          19
+        ],
+        "forecast": [
+          130,
+          130
+        ],
+        "fcff": [
+          20,
+          20
+        ],
+        "valuation": [
+          17,
+          17
+        ],
+        "formulas": [
+          187,
+          187
+        ],
+        "crosscheck_base": [
+          7,
+          7
+        ],
+        "filings": [
+          28,
+          28
+        ],
+        "filing_links": [
+          13,
+          13
+        ],
+        "ties": [
+          20,
+          20
+        ],
+        "shock_operations": [
+          152,
+          152
+        ],
+        "crosscheck_shocks": [
+          21,
+          21
+        ],
+        "ties_shock": [
+          40,
+          40
+        ],
+        "shock_collection": [
+          75,
+          75
+        ],
+        "shock_discount": [
+          42,
+          42
+        ],
+        "scenarios": [
+          60,
+          60
+        ],
+        "crosscheck_scenarios": [
+          14,
+          14
+        ]
+      },
+      "examples": {},
+      "p2_to_p3_gate": {
+        "worksheets": true,
+        "defined_names": true,
+        "anchor_labels": true,
+        "preserved_live_formulas": true,
+        "retained_outputs": true,
+        "inherited_model": true,
+        "final_copy_matches": true
+      }
+    }
+  },
+  "phase_scores": {
+    "phase1": 1.0,
+    "phase2": 1.0,
+    "phase3": 1.0
+  },
   "reward": 1.0,
-  "pass_strict": true,
-  "raw_score": 1.0,
-  "dynamic_gate": 1.0,
-  "structure_gate": 1.0,
-  "structure_checks": {
-    "sheets": true,
-    "visibility": true,
-    "defined_names": true,
-    "unaffected_formulas": true,
-    "preserved_labels": true
-  },
-  "formula_ratio": 1.0,
-  "responsiveness_ratio": 1.0,
-  "shock_ratio": 1.0,
-  "pillars": {
-    "statements_and_fcff_40": 40.0,
-    "valuation_bridge_25": 25.0,
-    "accounting_integrity_15": 15.0,
-    "sensitivity_delta_20": 20.0
-  },
-  "excel_errors": [],
-  "groups": {
-    "controls": [
-      11,
-      11
-    ],
-    "sensitivity": [
-      36,
-      36
-    ],
-    "history": [
-      19,
-      19
-    ],
-    "forecast": [
-      130,
-      130
-    ],
-    "fcff": [
-      20,
-      20
-    ],
-    "valuation": [
-      10,
-      10
-    ],
-    "formulas": [
-      180,
-      180
-    ],
-    "filings": [
-      28,
-      28
-    ],
-    "filing_links": [
-      13,
-      13
-    ],
-    "ties": [
-      20,
-      20
-    ],
-    "shock_operations": [
-      145,
-      145
-    ],
-    "ties_shock": [
-      40,
-      40
-    ],
-    "shock_collection": [
-      70,
-      70
-    ],
-    "shock_discount": [
-      36,
-      36
-    ],
-    "scenarios": [
-      46,
-      46
-    ]
-  },
-  "examples": {}
+  "pass_strict": true
 }

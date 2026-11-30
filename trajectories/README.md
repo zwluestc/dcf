@@ -9,9 +9,9 @@ trajectories/
 ├── README.md                                 # 本说明文件
 ├── oracle/                                   # Oracle 20/20 全量验收轨迹（已归档）
 │   ├── dcf-01-saas/
-│   │   ├── agent/trajectory.json             # 执行元信息（轮次、耗时、Token、交付状态）
+│   │   ├── agent/trajectory.json             # 三次提交的快照哈希、解锁的备忘录及分阶段得分
 │   │   └── verifier/
-│   │       ├── details.json                  # DCFEval v2 逐项评分、结构检查与抽样明细
+│   │       ├── details.json                  # DCFEval v3 三阶段逐项评分、连续性检查与错误示例
 │   │       └── reward.txt                    # 最终得分（1.0）
 │   └── ... (dcf-02-foundry ~ dcf-20-returns)
 └── <model_slug>/                             # 各 Frontier Model 完整解题轨迹（评测完成后归档推送）
@@ -27,6 +27,8 @@ trajectories/
 ```
 
 ## 一键脱敏导入与聚合命令
+
+独立交互式评测器的试验保存在所选 `--jobs-dir` 下。每题的 `turns.jsonl` 记录模型回复和工具调用，`status.json` 保存提交标志、耗时、推理 token 和阶段得分，`deliverables/` 保存冻结快照。上面的 Oracle 轨迹来自确定性参考提交。
 
 每次使用 `harbor run` 完成一个或多个 Frontier Model 的 20 题评测后，直接运行以下命令即可完成**路径/密钥脱敏归档**、**多模型对比表生成（平均得分、平均时间、平均 Token、平均调用轮次）**与**逐模型失败 Case 归纳**：
 

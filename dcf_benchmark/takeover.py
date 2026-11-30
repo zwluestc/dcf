@@ -7,6 +7,7 @@ from openpyxl.workbook.defined_name import DefinedName
 
 from grade import defined_name_entries
 from reference import save_workbook
+from dcf_gate import PHASE_FILES
 
 # Three assignments per wave. Rotate industry mechanisms between successive waves.
 SETS = ((2,5,9),(1,4,8))
@@ -23,7 +24,7 @@ SCHEDULES = {"Operations":(4,5,6),"Margins":(7,8,10),"FixedAssets":(9,18,19),
              "CashFlow":(26,27,28,29,32),"BalanceSheet":(22,23,24,25),"Discounting":(33,)}
 TASK_CONTRACT = """
 ## Inherited analyst model
-Open prior_model.xlsx, update its previous close from the two signed filings, replace its Q3 draft assumptions with the signed CFO and treasury assumptions, and save the repaired model as /work/output.xlsx. Preserve all 15 tabs, their order and visibility, named ranges and report labels. Retain unaffected formulas, inputs and links. Correct the faulty formulas on their owning schedules. Equivalent formulas and changes to display formatting or column width are acceptable. The existing Ledger rows specify the site and line item. Update their native amounts and source references from the current filings. Deliver an editable model that recalculates after subsequent input changes.
+Open prior_model.xlsx, update its previous close from the two signed filings, replace its Q3 draft assumptions with the signed CFO and treasury assumptions, and save the repaired working copy as /work/model.xlsx. Preserve all 15 tabs, their order and visibility, named ranges and report labels. Retain unaffected formulas, inputs and links. Correct the faulty formulas on their owning schedules. Equivalent formulas and changes to display formatting or column width are acceptable. The existing Ledger rows specify the site and line item. Update their native amounts and source references from the current filings. Deliver an editable model that recalculates after subsequent input changes.
 """
 
 
@@ -52,7 +53,8 @@ def add_name(wb,name,dest):
 
 def install(task, all_takeover=False):
     if not (all_takeover or is_takeover(task.name)): return
-    wb=load_workbook(task/"solution/reference.xlsx")
+    phase1 = task / "solution" / PHASE_FILES[0]
+    wb=load_workbook(phase1)
     st=wb["Statements"]
     for name,rows in SCHEDULES.items():
         ws=wb.create_sheet(name)
@@ -83,7 +85,7 @@ def install(task, all_takeover=False):
     wb["Discounting"].sheet_state="hidden"
     add_name(wb,"PriceMultiplier","'Inputs'!$B$4")
     add_name(wb,"EquityValue","'DCF'!$B$8")
-    save_workbook(wb, task/"solution/reference.xlsx")
+    save_workbook(wb, phase1)
     idx=case_index(task.name)
     slots=SETS[(idx//10)%2]
     variant = ((idx//10*3 + slots.index(idx%10+1)) if is_takeover(task.name) else idx) % len(BUGS)
@@ -118,7 +120,18 @@ def install(task, all_takeover=False):
                     contract["unaffected_formulas"].append([ws.title, cell.coordinate])
     save_workbook(wb, starter)
     wb.close()
+    # Apply the public corrections to the actual starter, preserving unrelated cells.
+    repaired = load_workbook(starter)
+    signed = load_workbook(phase1)
+    for name, cells in editable.items():
+        for addr in cells:
+            repaired[name][addr] = signed[name][addr].value
+    save_workbook(repaired, phase1)
+    repaired.close()
+    signed.close()
     spec_path=task/"tests/answers.json"
     spec=json.loads(spec_path.read_text())
     spec["inherited"]=contract
+    for phase in spec["phases"].values():
+        phase["inherited"] = contract
     spec_path.write_text(json.dumps(spec,indent=2)+"\n")

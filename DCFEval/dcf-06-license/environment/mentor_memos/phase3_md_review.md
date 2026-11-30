@@ -1,0 +1,5 @@
+# Phase 3 | Managing director review
+Continue in place from the submitted Phase 2 workbook (/work/model.xlsx). Keep EVERY Phase 2 worksheet (prefix order & visibility), defined name, anchor label, Ledger source, statement, primary DCF output (B4:B15), and 5x5 sensitivity matrix (D4:I9) completely unchanged in place.
+Complementary terminal method: perpetuity. Use its signed parameter in valuation_policy.md. An exit uses FY2030 EBITDA times the multiple. A perpetuity uses FY2030 FCFF times (1+g) divided by (WACC-g).
+Append the cross-check bridge strictly in DCF!B18:B24 with live formulas (never overwrite B4:B15). B18 is the complementary terminal value at FY2030 close. B19 discounts B18 for five full years. B20 adds B19 to the five PVs of FCFF. B21 adds FY2025 cash and subtracts FY2025 debt. B22 divides B21 by diluted shares. B23 averages B9 and B22. B24 is the relative spread (B22-B9)/B9, stored as a decimal fraction.
+Link to editable assumptions (no magic numbers). Check both valuations in Bear, Base and Bull. Submit phase 3 to freeze the final model and publish /work/output.xlsx.

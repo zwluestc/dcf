@@ -333,6 +333,7 @@ def generate(k, seed, wave=0):
         driver_labels=dict(zip("ABC", (aa, bb, cc))),
         unit=unit,
         series=inp,
+        phase2=dict(dso_bump_fy27_28=r.randint(10, 18), capex_add_fy26=round(r.uniform(8, 18), 1)),
         scalar=draws,
         ledger=ledger,
         terminal=["perpetuity", "exit EBITDA"][(k + wave) % 2],
@@ -406,7 +407,9 @@ def branches_covered(d):
     return hits_a >= 1 and hits_b >= 1
 
 
-def calculate(d, override=None):
+def calculate(d, override=None, phase=1):
+    if phase not in (1, 2, 3):
+        raise ValueError("phase must be 1, 2 or 3")
     s = d["scalar"] | (override or {})
     scenario = {1: "bear", 2: None, 3: "bull"}[s.get("scenario", 2)]
     price = s["price_multiplier"] + (s[scenario + "_price_delta"] if scenario else 0)
@@ -450,12 +453,16 @@ def calculate(d, override=None):
     for t in range(5):
         p = cols[-1]
         i = {k: v[t] for k, v in series.items()}
+        if phase >= 2 and t in (1, 2):
+            i["dso"] += d["phase2"]["dso_bump_fy27_28"]
         x = {}
         x[4], x[5] = operating(d["slug"], p[4], i["A"], i["B"], i["C"])
         x[6] = x[5] * i["unit_price"] * price
         x[7] = x[6] * i["cogs_pct"]
         x[8] = i["opex_fixed"]
         x[18] = x[6] * i["capex_pct"]
+        if phase >= 2 and t == 0:
+            x[18] += d["phase2"]["capex_add_fy26"]
         x[9] = (p[19] + x[18] / 2) * s["dep_rate"]
         x[10] = x[6] - x[7] - x[8] - x[9]
         x[21] = min(p[20], i["repay"])
@@ -487,6 +494,16 @@ def calculate(d, override=None):
     ev = pvt + sum(col[33] for col in cols[1:])
     eq = ev + h["cash"] - h["debt"]
     vals = [w, tv, pvt, ev, eq, eq / s["shares"]]
+    dcf = dict(zip(("B" + str(r) for r in VAL), vals))
+    if phase == 3:
+        alt = ((x[10] + x[9]) * s["exit_multiple"] if d["terminal"] == "perpetuity"
+               else x[32] * (1 + s["g"]) / (w - s["g"]))
+        pv_alt = alt / (1 + w)**5
+        ev_alt = sum(col[33] for col in cols[1:]) + pv_alt
+        equity_alt = ev_alt + h["cash"] - h["debt"]
+        price_alt = equity_alt / s["shares"]
+        dcf.update(B18=alt, B19=pv_alt, B20=ev_alt, B21=equity_alt, B22=price_alt,
+                   B23=(price_alt + dcf["B9"]) / 2, B24=(price_alt - dcf["B9"]) / dcf["B9"])
     sensitivity = {}
     growth = d["terminal"] == "perpetuity"
     for row, offset in enumerate(range(-2, 3), 5):
@@ -501,6 +518,6 @@ def calculate(d, override=None):
     assert s["g"] < w and all(abs(c[24] - c[25]) < 1e-8 for c in cols)
     return {
         "Statements": {f"{chr(66 + t)}{row}": v for t, c in enumerate(cols) for row, v in c.items()},
-        "DCF": dict(zip(("B" + str(r) for r in VAL), vals)),
+        "DCF": dcf,
         "Sensitivity": sensitivity,
     }

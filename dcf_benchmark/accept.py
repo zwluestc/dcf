@@ -1,4 +1,5 @@
 """Verify every build and repair oracle, equivalent implementation, and negative fixture with Calc."""
+import hashlib
 import json
 import re
 import shutil
@@ -12,7 +13,8 @@ from openpyxl import Workbook, load_workbook
 from audit_sources import reconstruct
 from filings import plan_and_peers, read_ledger
 from reference import CHART_TO_KEY
-from grade import build_filing_probe, build_leaf_probe_workbook, grade, run_soffice_recalc
+from dcf_gate import MEMOS, submit
+from grade import CROSSCHECK, PHASE_FILES, combine_phases, evaluate_batch, run_soffice_recalc
 
 
 def find_otm_row(ws_cap):
@@ -223,229 +225,243 @@ def build_alt_layout_workbook(task: Path, out_path: Path):
     wb.save(out_path)
 
 
-def stage_for_batch(tag: str, wb_path: Path, spec: dict, batch_in: Path):
-    shutil.copyfile(wb_path, batch_in / f"{tag}__base.xlsx")
-    build_leaf_probe_workbook(wb_path, batch_in / f"{tag}__leaf_probe.xlsx")
-    if "filing_evidence" in spec:
-        build_filing_probe(wb_path,batch_in/f"{tag}__filing_probe.xlsx",spec)
-    for k, v in (spec["shocks"] | spec["scenarios"]).items():
-        w = load_workbook(wb_path, keep_links=False)
-        for addr, n in v["changes"].items():
-            w["Inputs"][addr] = n
-        w.save(batch_in / f"{tag}__{k}.xlsx")
-        w.close()
+def build_negatives(task, spec, ref, tp):
+    """Phase 1 controls inherited from the original four-pillar acceptance suite."""
+    dep_bug_path = tp / "single_dep_bug.xlsx"
+    w_bug = load_workbook(ref)
+    for idx_c, col_c in enumerate("CDEFG"):
+        prev_c = "BCDEF"[idx_c]
+        w_bug["Statements"][f"{col_c}9"] = f"=Inputs!$B$16*{prev_c}19+{col_c}18/2"
+    w_bug.save(dep_bug_path)
+    w_bug.close()
+
+    staged_paths = {"single_dep_bug": dep_bug_path}
+    formula_neg_modes = ["terminal", "fake_formula", "alias_hardcode", "zero_mul_cheat",
+                         "magic_number_cheat", "scenario_dead", "matrix_hardcoded", "wrong_source"] + (
+        ["itm_filter"] if "B15" in spec["base"]["DCF"] else []
+    )
+    for mode in formula_neg_modes:
+        p = tp / f"{mode}.xlsx"
+        if mode in ("magic_number_cheat", "scenario_dead", "matrix_hardcoded", "wrong_source"):
+            w = load_workbook(ref)
+            if mode == "magic_number_cheat":
+                for col in "CDEFG":
+                    for row in (12, 30):
+                        cell = w["Statements"][f"{col}{row}"]
+                        cell.value = cell.value.replace("Inputs!$B$11", str(spec["scalar"]["tax_rate"]))
+            elif mode == "scenario_dead":
+                w["Inputs"]["B17"] = "=B4"
+                w["Inputs"]["B18"] = "=B5"
+            elif mode == "matrix_hardcoded":
+                for addr, value in spec["base"]["Sensitivity"].items():
+                    w["DCF"][addr] = value
+            else:
+                w["Ledger"]["G4"] = "Superseded filing#IS01"
+            w.save(p)
+            w.close()
+        elif mode == "terminal":
+            w = load_workbook(ref)
+            w["DCF"]["B6"] = "=B5/(1+B4)^4"
+            w.save(p)
+            w.close()
+        elif mode == "fake_formula":
+            w = load_workbook(ref)
+            for cell in ("B12", "B13", "B14", "B15"):
+                if cell in spec["base"]["DCF"]:
+                    w["DCF"][cell] = f"={spec['base']['DCF'][cell]}"
+            w.save(p)
+            w.close()
+        elif mode == "alias_hardcode":
+            w = load_workbook(ref)
+            helper = w.create_sheet("Helper")
+            for idx, cell in enumerate(("B12", "B13", "B14", "B15"), start=1):
+                if cell in spec["base"]["DCF"]:
+                    helper[f"A{idx}"] = spec["base"]["DCF"][cell]
+                    w["DCF"][cell] = f"=Helper!A{idx}"
+            w.save(p)
+            w.close()
+        elif mode == "zero_mul_cheat":
+            w = load_workbook(ref)
+            for col_c in "CDEFG":
+                for row_r in (4, 5):
+                    addr = f"{col_c}{row_r}"
+                    w["Statements"][addr] = f"={spec['base']['Statements'][addr]}+0*Inputs!$B$4"
+            for cell in ("B12", "B13", "B14", "B15"):
+                if cell in spec["base"]["DCF"]:
+                    w["DCF"][cell] = f"={spec['base']['DCF'][cell]}+0*Inputs!$B$4"
+            w.save(p)
+            w.close()
+        elif mode == "itm_filter":
+            w = load_workbook(ref)
+            otm_r = find_otm_row(w["Capital"])
+            quote_r = next(
+                r for r in range(1, w["Capital"].max_row + 1) if w["Capital"].cell(row=r, column=1).value == "Market quote (EUR)"
+            )
+            w["Capital"][f"D{otm_r}"] = f"=B{otm_r}*(1-C{otm_r}/$B${quote_r})"
+            w.save(p)
+            w.close()
+        staged_paths[mode] = p
 
 
-def make_recalc_loader(tag: str, batch_out: Path):
-    def _loader(_src: Path, out: Path):
-        for suffix in ("base", "leaf_probe", "filing_probe", "bear", "bull", "operations", "collection", "discount"):
-            f = batch_out / f"{tag}__{suffix}.xlsx"
-            if f.exists():
-                shutil.copyfile(f, out / f"{suffix}.xlsx")
-    return _loader
+    return staged_paths
 
 
-def eval_repair(task,spec):
-    ref=task/"solution/reference.xlsx"
-    prior=task/"environment/data/prior_model.xlsx"
-    good=grade(ref,spec)
-    assert good["reward"]==1 and good["pass_strict"], (task.name,good)
-    unchanged=grade(prior,spec)
-    assert 0<unchanged["reward"]<1 and not unchanged["pass_strict"], (task.name,unchanged)
-    negative={"unchanged":unchanged}
-    with tempfile.TemporaryDirectory() as td:
-        temp=Path(td)/"output.xlsx"
-        w=load_workbook(ref)
-        w["Discounting"].sheet_state="visible"
-        w.save(temp); w.close()
-        broken=grade(temp,spec)
-        assert broken["structure_gate"] < 0.60 and broken["reward"] < 0.60 and not broken["pass_strict"]
-        negative["changed_visibility"]=broken
+def repair_fixtures(task, spec, ref, temp):
+    prior = task / "environment/data/prior_model.xlsx"
+    fixtures = {"unchanged": prior}
+    wb = load_workbook(prior)
+    oracle = load_workbook(ref)
+    editable = spec["inherited"]["editable"]
+    for sheet in ("Ledger", "Inputs"):
+        for addr in editable[sheet]:
+            wb[sheet][addr] = oracle[sheet][addr].value
+    fixtures["unfixed_formulas"] = temp / "unfixed.xlsx"
+    wb.save(fixtures["unfixed_formulas"])
+    for sheet, cells in editable.items():
+        for cell in cells:
+            wb[sheet][cell] = oracle[sheet][cell].value
+    for sheet in editable.keys() - {"Inputs", "Ledger", "DCF"}:
+        for addr in editable[sheet]:
+            cell = wb[sheet][addr]
+            cell.value = "=1*(" + cell.value[1:] + ")"
+    wb["Inputs"].column_dimensions["B"].width += 9
+    wb["Inputs"]["B6"].number_format = "0.000000"
+    fixed = temp / PHASE_FILES[0]
+    wb.save(fixed)
+    wb.close()
+    oracle.close()
+    for name in ("changed_visibility", "stripped_sheets"):
         w = load_workbook(ref)
-        del w["Checks"]
-        del w["Margins"]
-        w.save(temp)
+        if name == "changed_visibility":
+            w["Discounting"].sheet_state = "visible"
+        else:
+            del w["Checks"]
+            del w["Margins"]
+        fixtures[name] = temp / (name + ".xlsx")
+        w.save(fixtures[name])
         w.close()
-        stripped = grade(temp, spec)
-        assert stripped["structure_gate"] < 0.60 and stripped["reward"] < 0.60 and not stripped["pass_strict"]
-        negative["stripped_sheets"] = stripped
-        # Apply the signed controls and cleaned filing rows, leaving both code faults.
-        w=load_workbook(prior); fixed=load_workbook(ref)
-        for sheet in ("Inputs","Ledger"):
-            for addr in spec["inherited"]["editable"][sheet]:
-                w[sheet][addr]=fixed[sheet][addr].value
-        w.save(temp)
-        stale=grade(temp,spec)
-        assert stale["groups"]["filings"]==[28,28] and 0<stale["reward"]<1 and not stale["pass_strict"]
-        negative["unfixed_formulas"]=stale
-        # Fix the actual inherited model in place, then test preservation and recalculation.
-        for sheet,addrs in spec["inherited"]["editable"].items():
-            for addr in addrs:
-                value = fixed[sheet][addr].value
-                if sheet not in ("Inputs", "Ledger", "DCF"):
-                    assert value != w[sheet][addr].value
-                    value = "=1*(" + value[1:] + ")"
-                w[sheet][addr] = value
-        for addr in ("B4", "B5", "B6"):
-            w["Inputs"][addr].number_format = "0.000000"
-        w["Inputs"].column_dimensions["B"].width += 9
-        w.save(temp); w.close(); fixed.close()
-        repaired=grade(temp,spec)
-        assert repaired["pass_strict"] and repaired["reward"]==1
-    print("checked inherited",task.name,flush=True)
-    return task.name,dict(oracle_local=good,repaired_with_reformat=repaired,negative=negative)
+    return fixtures
 
 
-def eval_task(task: Path):
+def alternate_later_phases(temp, task, repair):
+    p1, p2, p3 = (temp / name for name in PHASE_FILES)
+    case, _, _ = reconstruct(task / "environment/data", phase=3)
+    revision = case["phase2"]
+    w = load_workbook(p1)
+    schedule = w["Inputs" if repair else "Ops_Budget"]
+    for addr in (("D28", "E28") if repair else ("I3", "I4")):
+        schedule[addr].value += revision["dso_bump_fy27_28"]
+    schedule["N2"] = revision["capex_add_fy26"]
+    capex = w["FixedAssets" if repair else "Statements"]["C18"]
+    capex.value = f"={schedule.title}!N2+(" + capex.value[1:] + ")"
+    w.save(p2)
+    w.close()
+    w = load_workbook(p2)
+    g, multiple = ("Inputs!B12", "Inputs!B13") if repair else ("WACC_TSM!B6", "WACC_TSM!B7")
+    terminal = (f"{multiple}*SUM(Statements!G9:G10)" if case["complementary"] == "exit EBITDA"
+                else f"(1+{g})/(B4-{g})*Statements!G32")
+    for r, formula in enumerate((terminal, "B18*(1+B4)^(-5)", "B19+SUM(Statements!C33:G33)",
+        "Statements!B22+B20-Statements!B20", "B21/B13", "(B9+B22)/2", "B22/B9-1"), 18):
+        w["DCF"][f"B{r}"] = "=" + formula
+    w.save(p3)
+    w.close()
+
+
+def eval_task(task):
     spec = json.loads((task / "tests/answers.json").read_text())
-    if "inherited" in spec:
-        return eval_repair(task,spec)
-    ref = task / "solution/reference.xlsx"
-    result = {"oracle_local": None, "alt_layout": None, "single_dep_bug": None, "negative": {}}
-
+    phases = [spec["phases"][f"phase{i}"] for i in (1, 2, 3)]
+    refs = [task / "solution" / name for name in PHASE_FILES]
+    repair = "inherited" in spec
     with tempfile.TemporaryDirectory() as tmp:
-        tp = Path(tmp)
-        batch_in = tp / "batch_in"
-        batch_out = tp / "batch_out"
-        batch_in.mkdir()
-        batch_out.mkdir()
-
-        # Build positive alt_layout + fairness single_dep_bug + formula-based negative workbooks
-        alt_path = tp / "alt_layout.xlsx"
-        build_alt_layout_workbook(task, alt_path)
-
-        dep_bug_path = tp / "single_dep_bug.xlsx"
-        w_bug = load_workbook(ref)
-        for idx_c, col_c in enumerate("CDEFG"):
-            prev_c = "BCDEF"[idx_c]
-            w_bug["Statements"][f"{col_c}9"] = f"=Inputs!$B$16*{prev_c}19+{col_c}18/2"
-        w_bug.save(dep_bug_path)
-        w_bug.close()
-
-        staged_paths = {"oracle": ref, "alt_layout": alt_path, "single_dep_bug": dep_bug_path}
-        formula_neg_modes = ["terminal", "fake_formula", "alias_hardcode", "zero_mul_cheat",
-                             "magic_number_cheat", "scenario_dead", "matrix_hardcoded", "wrong_source"] + (
-            ["itm_filter"] if "B15" in spec["base"]["DCF"] else []
-        )
-        for mode in formula_neg_modes:
-            p = tp / f"{mode}.xlsx"
-            if mode in ("magic_number_cheat", "scenario_dead", "matrix_hardcoded", "wrong_source"):
-                w = load_workbook(ref)
-                if mode == "magic_number_cheat":
-                    for col in "CDEFG":
-                        for row in (12, 30):
-                            cell = w["Statements"][f"{col}{row}"]
-                            cell.value = cell.value.replace("Inputs!$B$11", str(spec["scalar"]["tax_rate"]))
-                elif mode == "scenario_dead":
-                    w["Inputs"]["B17"] = "=B4"
-                    w["Inputs"]["B18"] = "=B5"
-                elif mode == "matrix_hardcoded":
-                    for addr, value in spec["base"]["Sensitivity"].items():
-                        w["DCF"][addr] = value
-                else:
-                    w["Ledger"]["G4"] = "Superseded filing#IS01"
-                w.save(p)
-                w.close()
-            elif mode == "terminal":
-                w = load_workbook(ref)
-                w["DCF"]["B6"] = "=B5/(1+B4)^4"
-                w.save(p)
-                w.close()
-            elif mode == "fake_formula":
-                w = load_workbook(ref)
-                for cell in ("B12", "B13", "B14", "B15"):
-                    if cell in spec["base"]["DCF"]:
-                        w["DCF"][cell] = f"={spec['base']['DCF'][cell]}"
-                w.save(p)
-                w.close()
-            elif mode == "alias_hardcode":
-                w = load_workbook(ref)
-                helper = w.create_sheet("Helper")
-                for idx, cell in enumerate(("B12", "B13", "B14", "B15"), start=1):
-                    if cell in spec["base"]["DCF"]:
-                        helper[f"A{idx}"] = spec["base"]["DCF"][cell]
-                        w["DCF"][cell] = f"=Helper!A{idx}"
-                w.save(p)
-                w.close()
-            elif mode == "zero_mul_cheat":
-                w = load_workbook(ref)
-                for col_c in "CDEFG":
-                    for row_r in (4, 5):
-                        addr = f"{col_c}{row_r}"
-                        w["Statements"][addr] = f"={spec['base']['Statements'][addr]}+0*Inputs!$B$4"
-                for cell in ("B12", "B13", "B14", "B15"):
-                    if cell in spec["base"]["DCF"]:
-                        w["DCF"][cell] = f"={spec['base']['DCF'][cell]}+0*Inputs!$B$4"
-                w.save(p)
-                w.close()
-            elif mode == "itm_filter":
-                w = load_workbook(ref)
-                otm_r = find_otm_row(w["Capital"])
-                quote_r = next(
-                    r for r in range(1, w["Capital"].max_row + 1) if w["Capital"].cell(row=r, column=1).value == "Market quote (EUR)"
-                )
-                w["Capital"][f"D{otm_r}"] = f"=B{otm_r}*(1-C{otm_r}/$B${quote_r})"
-                w.save(p)
-                w.close()
-            staged_paths[mode] = p
-
-        # One Calc profile per task amortizes startup over its workbooks and probes.
-        for tag, wb_p in staged_paths.items():
-            stage_for_batch(tag, wb_p, spec, batch_in)
-        run_soffice_recalc(batch_in, batch_out, timeout=600)
-
-        # On dcf-01-saas, also exercise standalone `grade(ref, spec)` without recalc_fn to verify CLI path
-        good = grade(ref, spec) if task.name == "dcf-01-saas" else grade(ref, spec, recalc_fn=make_recalc_loader("oracle", batch_out))
-        assert good["reward"] == 1.0 and good["pass_strict"], (task.name, good)
-        result["oracle_local"] = good
-
-        alt_res = grade(alt_path, spec, recalc_fn=make_recalc_loader("alt_layout", batch_out))
-        assert alt_res["reward"] == 1.0 and alt_res["pass_strict"], (task.name, "alt_layout", alt_res)
-        result["alt_layout"] = alt_res
-
-        dep_res = grade(dep_bug_path, spec, recalc_fn=make_recalc_loader("single_dep_bug", batch_out))
-        assert dep_res["dynamic_gate"] == 1.0, (task.name, "single_dep_bug gate penalized!", dep_res)
-        assert dep_res["groups"]["ties"] == [20, 20], (task.name, "single_dep_bug base ties", dep_res)
-        assert dep_res["groups"]["ties_shock"] == [40, 40], (task.name, "single_dep_bug shock ties", dep_res)
-        sc_ok, sc_tot = dep_res["groups"]["shock_collection"]
-        assert sc_ok == sc_tot, (task.name, "single_dep_bug collection delta double-penalized", dep_res)
-        assert 0.50 < dep_res["reward"] < 1.0 and not dep_res["pass_strict"], (task.name, "single_dep_bug reward out of range", dep_res)
-        result["single_dep_bug"] = dep_res
-
-        # Build `frozen` from LibreOffice-recalculated oracle__base.xlsx and grade directly via standalone soffice
-        frozen_path = tp / "frozen.xlsx"
-        w_frz = load_workbook(batch_out / "oracle__base.xlsx", data_only=True)
-        w_frz.save(frozen_path)
-        w_frz.close()
-
-        all_neg = [("frozen", frozen_path, None), ("missing", tp / "missing.xlsx", None)] + [
-            (m, staged_paths[m], make_recalc_loader(m, batch_out)) for m in formula_neg_modes
-        ]
-        for mode, p, loader in all_neg:
-            r = grade(p, spec, recalc_fn=loader)
-            assert r["reward"] < 1.0 and not r["pass_strict"], (task.name, mode, r)
-            if mode == "frozen":
-                assert r["reward"] < 0.25, f"frozen hardcoding score too high: {r['reward']}"
-                assert all(r["groups"]["shock_" + g][0] == 0 for g in ["operations", "collection", "discount"])
-            if mode in ("fake_formula", "alias_hardcode", "zero_mul_cheat"):
-                ok_f, tot_f = r["groups"]["formulas"]
-                assert ok_f < tot_f, (mode, ok_f, tot_f)
-            if mode == "zero_mul_cheat":
-                assert r["reward"] < 0.97, f"zero_mul_cheat score too high: {r['reward']}"
-            if mode in ("terminal", "itm_filter"):
-                ok_v, tot_v = r["groups"]["valuation"]
-                assert ok_v < tot_v
-            if mode == "itm_filter":
-                assert any(t[0] == "DCF!B9" for t in r["examples"]["valuation"])
-            if mode in ("magic_number_cheat", "matrix_hardcoded"):
-                passed, total = r["groups"]["formulas"]
-                assert total - passed == (10 if mode == "magic_number_cheat" else 25) and r["dynamic_gate"] < 1
-            if mode == "scenario_dead":
-                assert r["groups"]["scenarios"][0] < r["groups"]["scenarios"][1]
-            if mode == "wrong_source":
-                assert r["groups"]["filings"] == [27, 28]
-            result["negative"][mode] = r
-    print(f"checked {task.name}: oracle={good['reward']} alt={alt_res['reward']} dep_bug={dep_res['reward']}", flush=True)
+        temp = Path(tmp)
+        trial = temp / "work"
+        snapshots = trial / "deliverables"
+        snapshots.mkdir(parents=True)
+        public = trial / "data"
+        shutil.copytree(task / "environment/data", public)
+        events = []
+        for i, ref in enumerate(refs, 1):
+            payload = ref.read_bytes()
+            assert [f for f in MEMOS if (public / ("mentor_"+f)).exists()] == list(MEMOS[:i-1])
+            reply = submit(i, payload, snapshots, public, task / "environment/mentor_memos", trial/"output.xlsx")
+            if i < 3:
+                assert reply == (public / ("mentor_"+MEMOS[i-1])).read_text()
+            assert not (snapshots / ref.name).stat().st_mode & 0o222
+            events.append(dict(phase=i, snapshot=ref.name, sha256=hashlib.sha256(payload).hexdigest(),
+                               released_memo=MEMOS[i-1] if i < 3 else None))
+        assert (trial / "output.xlsx").read_bytes() == refs[2].read_bytes()
+        def oracle_calc(src, out):
+            run_soffice_recalc(src, out)
+            shutil.copyfile(out / "p1__base.xlsx", temp / "calculated.xlsx")
+        tags = [f"p{i}__" for i in (1, 2, 3)]
+        evaluations = evaluate_batch(dict(zip(tags, zip([snapshots / p.name for p in refs], phases))), oracle_calc)
+        baseline = [evaluations[t] for t in tags]
+        oracle = combine_phases(baseline, spec, refs[2].read_bytes() == (task/"solution/reference.xlsx").read_bytes())
+        assert oracle["pass_strict"] and oracle["reward"] == 1, (task.name, oracle)
+        if repair:
+            fixtures = repair_fixtures(task, phases[0], refs[0], temp)
+        else:
+            fixtures = build_negatives(task, phases[0], refs[0], temp)
+            build_alt_layout_workbook(task, temp / PHASE_FILES[0])
+            w = load_workbook(temp / "calculated.xlsx", data_only=True)
+            fixtures["frozen"] = temp / "frozen.xlsx"
+            w.save(fixtures["frozen"])
+            w.close()
+        alternate_later_phases(temp, task, repair)
+        cases = {name: (1, path) for name, path in fixtures.items()}
+        cases["phase2_ignored"] = (2, refs[0])
+        for name, phase in (("phase2_capex_hardcoded", 2), ("phase2_broke_structure", 2),
+                            ("phase3_overwrote_primary", 3), ("phase3_static_crosscheck", 3)):
+            w = load_workbook(refs[phase-1])
+            if name == "phase2_capex_hardcoded":
+                capex = w["FixedAssets" if repair else "Statements"]["C18"]
+                capex.value = capex.value.replace("Inputs!$B$19", str(phases[1]["phase2_params"]["capex_add_fy26"]))
+            elif name == "phase2_broke_structure":
+                del w["Checks" if repair else "Ledger"]
+            elif name == "phase3_overwrote_primary":
+                for row in range(5, 10):
+                    w["DCF"][f"B{row}"] = f"=B{row+13}"
+            else:
+                for addr in CROSSCHECK:
+                    w["DCF"][addr] = phases[2]["base"]["DCF"][addr]
+            path = temp / (name + ".xlsx")
+            w.save(path)
+            w.close()
+            cases[name] = (phase, path)
+        jobs = {name+"__": (path, phases[phase-1]) for name, (phase, path) in cases.items()}
+        jobs.update({f"alt{i}__": (temp / name, phases[i-1]) for i, name in enumerate(PHASE_FILES, 1)})
+        # Every distinct workbook and probe goes through Calc. Shared unmodified
+        # snapshots reuse the oracle evaluation in the corresponding engagement.
+        tested = evaluate_batch(jobs, lambda src, out: run_soffice_recalc(src, out, timeout=600))
+        alt = combine_phases([tested[f"alt{i}__"] for i in (1, 2, 3)], spec)
+        assert alt["pass_strict"] and alt["reward"] == 1, (task.name, alt)
+        result = {"oracle_local": oracle, "submissions": events,
+                  "repaired_with_reformat" if repair else "alt_layout": alt, "negative": {}}
+        for name, (phase, _) in cases.items():
+            combo = baseline.copy()
+            combo[phase-1] = tested[name+"__"]
+            report = combine_phases(combo, spec)
+            detail = report["phases"][f"phase{phase}"]
+            assert not report["pass_strict"] and report["reward"] < 1 and not detail["pass_strict"], (task.name, name, detail)
+            if name in ("phase2_capex_hardcoded", "magic_number_cheat", "zero_mul_cheat", "phase3_static_crosscheck"):
+                assert detail["formula_ratio"] < 1, (task.name, name)
+            if name == "phase2_capex_hardcoded":
+                assert any(x[0] == "Statements!C18" for x in detail["examples"]["formulas"])
+                assert any(x[0] == "FY2026 editable CapEx increment" for x in detail["examples"]["controls"])
+            if name == "phase2_broke_structure":
+                assert not detail["p1_to_p2_gate"]["worksheets"]
+            if name == "phase2_ignored":
+                assert not detail["p1_to_p2_gate"]["fy26_capex_revision"]
+            if name == "phase3_overwrote_primary":
+                assert not detail["p2_to_p3_gate"]["retained_outputs"]
+            if name == "single_dep_bug":
+                assert detail["groups"]["ties"] == [20, 20] and detail["groups"]["ties_shock"] == [40, 40]
+                assert detail["dynamic_gate"] == 1 and 0.50 < detail["reward"] < 1
+            # Store detailed diagnostics for the changed phase; the other phases
+            # reuse the task's already recorded oracle snapshots.
+            result["negative"][name] = dict(reward=report["reward"], pass_strict=report["pass_strict"],
+                phase_scores=report["phase_scores"], changed_phase=phase, details=detail)
+    print(f"checked {task.name}: three-phase oracle, equivalent submission and {len(cases)} negatives", flush=True)
     return task.name, result
 
 
@@ -463,11 +479,12 @@ def export_oracle_trajectories(result: dict, out_dir: Path):
             json.dumps(
                 {
                     "model": "oracle",
-                    "agent": "oracle (solution/solve.sh -> cp reference.xlsx)",
+                    "agent": "oracle (three reference submissions)",
                     "task": task_name,
                     "delivered": True,
-                    "turns": 1,
-                    "total_elapsed_sec": 0.0,
+                    "turns": 3,
+                    "phase_scores": good["phase_scores"],
+                    "submissions": entry["submissions"],
                     "input_tokens": 0,
                     "output_tokens": 0,
                     "total_tokens": 0,
