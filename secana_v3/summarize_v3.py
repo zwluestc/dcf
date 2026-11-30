@@ -5,6 +5,13 @@ import argparse
 from datetime import datetime
 import json
 from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+from verifier_v3 import grade_submission_v3
 
 MODEL_LABELS = {
     "sol": "GPT-6.2-Sol",
@@ -34,7 +41,7 @@ def _tag_from_job(name: str) -> str | None:
     return None
 
 
-def summarize(jobs_dir: Path, prefix: str, save_path: Path | None) -> dict:
+def summarize(jobs_dir: Path, prefix: str, save_path: Path | None, regrade_tasks_dir: Path | None = None) -> dict:
     best: dict[tuple[str, str], dict] = {}
     retried = 0
     for jdir in sorted(jobs_dir.iterdir()):
@@ -63,6 +70,17 @@ def summarize(jobs_dir: Path, prefix: str, save_path: Path | None) -> dict:
                     retried += 1
                 continue
             d = json.loads(det_p.read_text(encoding="utf-8"))
+            harbor_raw_reward = round(float(d["reward"]), 6)
+            if regrade_tasks_dir is not None:
+                gt_p = regrade_tasks_dir / task_name.split("/")[-1] / "tests" / "gt.json"
+                work_dir = tdir / "artifacts" / "work"
+                gt = json.loads(gt_p.read_text(encoding="utf-8"))
+                _, d = grade_submission_v3(
+                    work_dir / "output.xlsx",
+                    work_dir / "report_facts.json",
+                    work_dir / "report.md",
+                    gt,
+                )
             turns = len(list((tdir / "agent").glob("turn-*")))
             ar = r.get("agent_result") or {}
             toks = int(ar.get("n_input_tokens") or 0) + int(ar.get("n_output_tokens") or 0)
@@ -77,9 +95,12 @@ def summarize(jobs_dir: Path, prefix: str, save_path: Path | None) -> dict:
                 "error": False,
                 "ts": r.get("finished_at") or "",
                 "reward": round(float(d["reward"]), 6),
+                "harbor_raw_reward": harbor_raw_reward,
                 "layers": d["layers"],
                 "inconsistency_penalty": round(float(d["penalties"]["inconsistency_penalty"]), 6),
                 "hallucination_penalty": round(float(d["penalties"]["hallucination_penalty"]), 6),
+                "inconsistency_events": d["penalties"]["inconsistency_events"],
+                "hallucination_events": d["penalties"]["hallucination_events"],
                 "metrics_ok": metrics_ok,
                 "metrics_total": len(d["metrics"]),
                 "misses": [k for k, v in d["metrics"].items() if not v["ok"]],
@@ -142,8 +163,9 @@ def main() -> None:
     p.add_argument("jobs_dir", type=Path)
     p.add_argument("--prefix", default="v3eval")
     p.add_argument("--save", type=Path, default=None)
+    p.add_argument("--regrade", type=Path, default=None, help="Re-score saved Harbor artifacts uniformly with canonical verifier_v3.py")
     args = p.parse_args()
-    summarize(args.jobs_dir, args.prefix, args.save)
+    summarize(args.jobs_dir, args.prefix, args.save, args.regrade)
 
 
 if __name__ == "__main__":

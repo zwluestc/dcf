@@ -35,7 +35,33 @@ $$\text{Reward} = \max\Big(0,\; 0.20\,S_{L1} + 0.30\,S_{L2} + 0.20\,S_{L3} + 0.1
 
 ---
 
-## 三、160/160 对抗验收 & 复现命令
+## 三、160/160 对抗验收 & Harbor 真容器 24/24（`v3-01`–`v3-06`）四模型实测结果
+
+### 1. Harbor 0.24.0 真容器 Oracle 与四模型 L1–L5 分层雷达总表（`v3-01`–`v3-06`）
+
+全部 24 份模型交卷均在隔离 Harbor 0.24.0 Docker 容器内执行（`0 Exceptions`），并用最终固化版 `verifier_v3.py`（160/160 回归通过、零误杀）统一重算（完整原始明细见 [`results/scores_v3_6tasks_4models.json`](results/scores_v3_6tasks_4models.json) 与 [`results/harbor-oracle10.json`](results/harbor-oracle10.json)）：
+
+| 模型 | 综合均分 | 满分题 | 指标命中 | **L1 原生/一致** | **L2 复合建模** | **L3 极性/溯源** | **L4 归因桥梁** | **L5 Tornado 驱动** | 矛盾扣分 | 幻觉扣分 | 平均轮次 | 总 Token |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Oracle（Harbor 10/10）** | **100.00** | 10/10 | 100.0% | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 0.00 | 0.00 | 1.00 | 0 |
+| **`GPT-6.2-Sol`** | **93.79** | **2/6** | **114/122** | **97.78** | **94.07** | **97.30** | **94.33** | **99.38** | **0.00** | **2.50** | **1.00** | 199,491 |
+| **`Qwen4-Max`** | **83.93** | **2/6** | **109/122** | 88.69 | 88.57 | 86.85 | 77.67 | 96.25 | **0.00** | 3.83 | 1.50 | 340,822 |
+| **`DeepSeek V4.1 Flash`** | **80.40** | **1/6** | **108/122** | 87.68 | 89.47 | 85.12 | 81.00 | 84.58 | 0.67 | 5.17 | 1.17 | 384,151 |
+| **`GLM-5.3`** | **61.31** | **0/6** | **77/122** | 72.35 | 62.35 | 72.88 | 70.00 | 67.04 | 0.67 | 6.33 | 1.67 | 189,661 |
+
+### 2. 逐题得分矩阵（`v3-01`–`v3-06`，百分制，括号内为 Excel 指标命中数）
+
+| 任务 ID | `GPT-6.2-Sol` | `Qwen4-Max` | `DeepSeek Flash` | `GLM-5.3` | L1–L5 核心实战发现 |
+|---|---:|---:|---:|---:|---|
+| `v3-01-cloud-dcf-forensic` | **69.68** (14/21) | 40.34 (11/21) | 42.43 (12/21) | 25.78 (7/21) | Sol 漏计租赁/担保 `165.5M`；其余三家误剔非关联方代销且 **L4 归因均崩至 `0.20`** |
+| `v3-02-separator-supply-cost-curve` | **100.00** (20/20) | **100.00** (20/20) | 98.42 (20/20) | 98.50 (19/20) | 四家均成功通过数学 Tornado 算出隔膜行业 Rank #1 = `unit_cash_cost_usd` |
+| `v3-03-medtech-forensic-qoe-credit` | 98.88 (19/20) | **100.00** (20/20) | 75.77 (15/20) | 87.87 (18/20) | 反事实句与转折句零误杀；DeepSeek 2,400 行账龄坏账与 DSO 算偏 |
+| `v3-04-industrial-comps-calendar-split` | **94.90** (21/21) | **94.90** (21/21) | 93.33 (21/21) | 0.00 (0/21) | GLM 未交付；前三家 L1/L2/L5 全满，一致用上年同行中位数 `16.20x` 做 L4 基准（`L4=0.66`） |
+| `v3-05-conglom-sotp-ma-swap-credit` | **100.00** (20/20) | 83.75 (20/20†) | **100.00** (20/20) | 86.31 (18/20) | 口径校准后 Sol & DeepSeek 双双 `100.00`；†Qwen 漏交 `report.md` 致 L3/正文覆盖失分 |
+| `v3-06-saas-cohort-unit-econ` | **99.30** (20/20) | 84.60 (17/20) | 72.47 (20/20) | 69.40 (15/20) | **L5 经典立功**：DeepSeek Excel 20/20 全对，但 **L5 把 SaaS NRR 估值弹性算成 `0.0`**（`L5=0.15`）且 L3 极性冲突！ |
+| **6 题综合均分** | **93.79** | **83.93** | **80.40** | **61.31** | — |
+
+### 3. 复现命令
 
 ```bash
 # 1. 一键生成 10 道 Harbor 1.4 任务 + 跑通 160 项 L1-L5 对抗验收
@@ -45,7 +71,7 @@ python3 -B secana_v3/accept_v3.py secana_v3/tasks --save secana_v3/results/accep
 # 2. Harbor 真容器 Oracle 10/10 验证
 harbor run -p secana_v3/tasks -a oracle -n 4 --jobs-dir "$PWD/build/v3-oracle" --job-name oracle10
 
-# 3. 4 模型 x 10 题（40 份）Harbor 真容器实测与 L1-L5 雷达汇总
-python3 secana_v3/pilot_v3.py --tasks secana_v3/tasks --jobs build/v3-eval --workers 2
-python3 secana_v3/summarize_v3.py build/v3-eval --prefix v3eval --save secana_v3/results/scores_v3_4models.json
+# 3. 4 模型 Harbor 真容器实测与 L1-L5 雷达汇总
+python3 secana_v3/pilot_v3.py --tasks secana_v3/tasks --jobs build/v3-eval --workers 2 --prefix v3s6
+python3 secana_v3/summarize_v3.py build/v3-eval --prefix v3s6 --regrade secana_v3/tasks --save secana_v3/results/scores_v3_6tasks_4models.json
 ```

@@ -104,14 +104,22 @@ def run_acceptance_v3(tasks_dir: Path, save_path: Path | None = None) -> dict[st
             s_verb, _ = grade_submission_v3(ref_xlsx, ref_facts, vm, gt)
             assert s_verb == 1.0 and abs(s_verb - s_orc) == 0.0, (v3_id, s_verb)
 
-            # 4. Policy Threshold + Sell-Side Rebuttal Prose -> MUST still score 1.0000!
+            # 4. Policy Threshold + Sell-Side Rebuttal + Tornado Rank Table + Contrastive Transition Prose -> MUST still score 1.0000!
             reb_md = td / "rebuttal.md"
+            vd0 = gt["value_drivers"][0]["ranked_drivers"]
+            tr0_id = gt["trends"][0]["metric_id"]
             reb_note = (
-                "\n\n## Policy Thresholds & Sell-Side Rebuttal\n"
+                "\n\n## Policy Thresholds, Tornado Table & Sell-Side Rebuttal\n"
                 "Per IC policy, OVERWEIGHT applies if upside >= 15%, UNDERWEIGHT if <= -15%, otherwise NEUTRAL; "
                 "COVENANT_BREACH applies when leverage exceeds threshold, otherwise COVENANT_COMPLIANT.\n"
                 "The sell-side broker note erroneously claimed COVENANT_COMPLIANT and CYCLICAL_RECOVERY and "
                 "mistakenly asserted growth accelerated sharply, whereas our audited primary ledger proves the opposite.\n"
+                f"For `{tr0_id}`, where applicable we explicitly distinguish positive growth with decelerating momentum, "
+                "not accelerating growth, and cases that swung from positive growth to an outright cash outflow.\n\n"
+                "| Rank | Variable | ±1σ Impact | Sign |\n"
+                "|---:|---|---:|---|\n"
+                f"| 1 | `{vd0[0]['variable']}` | {vd0[0]['abs_impact']:.2f} | {vd0[0]['sign']} |\n"
+                f"| 2 | `{vd0[1]['variable']}` | {vd0[1]['abs_impact']:.2f} | {vd0[1]['sign']} |\n"
             )
             reb_md.write_text(ref_txt + reb_note, encoding="utf-8")
             s_reb, reb_det = grade_submission_v3(ref_xlsx, ref_facts, reb_md, gt)

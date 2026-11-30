@@ -56,8 +56,10 @@ MUTUALLY_EXCLUSIVE_GROUPS = [
 
 # Strip conditional policy threshold definitions AND attributed sell-side/broker rebuttals
 CONDITIONAL_CLAUSE_RE = re.compile(
-    r"(\bif\b|\bwhen\b|\bwhereas\b|\botherwise\b|\bthreshold\b|\bpolicy\b|\bcriteria\b|"
-    r"\brule\b|\bdefined as\b|\bbetween\b|\bbelow\b|\babove\b|>=|<=|≥|≤|若|如果|当且仅当|阈值|情景假设)",
+    r"(\bif\b|\bwhen\b|\bwhereas\b|\botherwise\b|\bthreshold\b|\bcutoffs?\b|\bpolicy\b|\bcriteria\b|"
+    r"\brule\b|\bdefined as\b|\bbetween\b|\bbelow\b|\babove\b|\bcounterfactual\b|\bhypothetical\b|"
+    r"\bwould\s+(?:be|reduce|yield|result|imply|pass|breach)\b|\bexcluding\s+only\b|"
+    r">=|<=|≥|≤|若|如果|当且仅当|阈值|情景假设|反事实|如果不计)",
     re.I,
 )
 
@@ -71,15 +73,15 @@ REBUTTAL_CLAUSE_RE = re.compile(
 
 # Bilingual 2nd-derivative (growth momentum) polarity patterns
 ACCEL_PAT = re.compile(
-    r"(growth\s+(?:has\s+)?accelerat(?:ed|ing|es)|accelerat(?:ed|ing)\s+(?:yoy\s+|revenue\s+|arr\s+|rab\s+)?growth|"
-    r"momentum\s+(?:is\s+)?accelerat(?:ed|ing)|growth\s+rate\s+(?:rose|increased|expanded|stepped\s+up)|"
-    r"增速(?:持续)?(?:加快|加速|上涨|上升|提升|走高|扩大|提速)|加速增长)",
+    r"((?<!not\s)growth\s+(?:has\s+)?accelerat(?:ed|ing|es)|(?<!not\s)accelerat(?:ed|ing)\s+(?:yoy\s+|revenue\s+|arr\s+|rab\s+)?growth|"
+    r"momentum\s+(?:is|=)\s+accelerat(?:ed|ing)|growth\s+rate\s+(?:rose|increased|expanded|stepped\s+up)|"
+    r"增速(?:持续)?(?:加快|加速|上涨|上升|提升|走高|扩大|提速)|(?<!非)加速增长)",
     re.I,
 )
 DECEL_PAT = re.compile(
     r"(growth\s+(?:has\s+)?(?:decelerat(?:ed|ing|es)|slow(?:ed|ing|s)|moderat(?:ed|ing|es)|cool(?:ed|ing|s))|"
     r"(?:decelerat(?:ed|ing)|slow(?:ed|ing)|moderat(?:ed|ing))\s+(?:yoy\s+|revenue\s+|arr\s+|rab\s+)?growth|"
-    r"momentum\s+(?:is\s+)?(?:decelerat(?:ed|ing)|slowing)|growth\s+rate\s+(?:fell|declined|slowed|decelerated|contracted)|"
+    r"momentum\s+(?:is|=)\s+(?:decelerat(?:ed|ing)|slowing)|growth\s+rate\s+(?:fell|declined|slowed|decelerated|contracted)|"
     r"增速(?:明显|持续)?(?:放缓|减速|回落|下滑|下降|放慢|收窄)|放缓增长)",
     re.I,
 )
@@ -87,12 +89,15 @@ DECEL_PAT = re.compile(
 # Bilingual 1st-derivative (level direction) polarity patterns
 LEVEL_UP_PAT = re.compile(
     r"(\b(?:grew|increased|expanded|rose|climbed|improved)\s+(?:by\s+)?\d|"
-    r"\bpositive\s+(?:yoy\s+)?growth\b|同比增长|有所上升|持续增长|同比上涨|同比扩张)",
+    r"(?<!from\s)\bpositive\s+(?:yoy\s+)?growth\b|\blevel(?:\s+direction)?\s+(?:is|=)\s+up\b|"
+    r"同比增长|有所上升|持续增长|同比上涨|同比扩张)",
     re.I,
 )
 LEVEL_DOWN_PAT = re.compile(
     r"(\b(?:declined|fell|dropped|contracted|shrank|decreased)\s+(?:by\s+)?\d|"
-    r"\bnegative\s+(?:yoy\s+)?(?:growth|sssg|comp)\b|同比下降|同比下滑|同比萎缩|负增长|明显下行)",
+    r"\bnegative\s+(?:yoy\s+)?(?:growth|sssg|comp)\b|\blevel(?:\s+direction)?\s+(?:is|=)\s+down\b|"
+    r"\b(?:cash\s+outflow|deteriorat(?:ed|ion|ing)|turned\s+negative|swung\s+to\s+(?:a\s+)?(?:loss|outflow|negative)|contracting)\b|"
+    r"同比下降|同比下滑|同比萎缩|负增长|明显下行)",
     re.I,
 )
 
@@ -321,28 +326,50 @@ def _find_anchored_lines(report_text: str, spec: dict[str, Any]) -> tuple[list[s
 
 
 def _extract_markdown_table_metric_mentions(report_text: str, metric_specs: dict[str, dict[str, Any]]) -> dict[str, list[tuple[int, float]]]:
-    """Extract numeric values from Markdown table rows explicitly tagged with a known metric_id."""
+    """Extract numeric values from Markdown scorecard/summary tables explicitly tagged with a known metric_id.
+
+    Explicitly skips Tornado / Attribution / Trend tables (whose headers contain rank, sigma, impact,
+    shock, sensitivity, driver, bridge, delta, prior, momentum, or factor) so rank integers (1, 2, 3)
+    or +-1 sigma EV swings are never mistaken for scorecard metric values!
+    """
+    NON_SCORECARD_HEADER_TOKENS = (
+        "rank", "sigma", "tornado", "impact", "shock", "sensitivity", "scenario", "shifts",
+        "driver", "bridge", "delta", "prior", "momentum", "factor", "variable", "probability", "case",
+    )
     found: dict[str, list[tuple[int, float]]] = {}
     lines = report_text.splitlines()
     active_val_col: int | None = None
+    skip_table = False
+    in_table = False
     for lno, line in enumerate(lines, start=1):
         s = line.strip()
         if not (s.startswith("|") and s.count("|") >= 3):
             active_val_col = None
+            skip_table = False
+            in_table = False
             continue
         cells = [c.strip() for c in s.strip("|").split("|")]
         if all(re.fullmatch(r"[:\-\s]+", c or "-") for c in cells):
             continue
-        # Detect table header row to pinpoint the Value column if present
         low_cells = [c.lower() for c in cells]
-        if any(h in low_cells for h in ("metric_id", "metric", "item", "indicator")) and any(
-            any(k in c for k in ("value", "submitted", "result", "model", "clean", "normalized", "estimate"))
-            for c in low_cells
-        ):
-            active_val_col = next(
-                (i for i, c in enumerate(low_cells) if any(k in c for k in ("value", "submitted", "result", "model", "estimate"))),
-                None,
-            )
+        if not in_table:
+            in_table = True
+            header_joined = " ".join(low_cells)
+            if any(re.search(rf"\b{tok}\b", header_joined) for tok in NON_SCORECARD_HEADER_TOKENS):
+                skip_table = True
+                continue
+            if any(any(h in c for h in ("metric_id", "metric", "item", "indicator")) for c in low_cells) and any(
+                any(k in c for k in ("value", "submitted", "result", "model", "clean", "normalized", "estimate"))
+                for c in low_cells
+            ):
+                active_val_col = next(
+                    (i for i, c in enumerate(low_cells) if any(k in c for k in ("value", "submitted", "result", "model", "estimate"))),
+                    None,
+                )
+                continue
+            skip_table = True
+            continue
+        if skip_table or active_val_col is None:
             continue
 
         low_row = s.lower()
@@ -417,7 +444,9 @@ def _check_structure_and_provenance(
                     mentioned_files.add(sf)
     fabricated = sorted(
         f for f in mentioned_files
-        if f not in allowed_names and Path(f).name not in allowed_names
+        if f not in allowed_names
+        and Path(f).name not in allowed_names
+        and not re.search(r"(?:c0x|_xx|0x_|_nn)", Path(f).name)
     )
     return {
         "structure_ok": structure_ok,
