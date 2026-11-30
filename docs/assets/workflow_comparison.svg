@@ -33,7 +33,7 @@
     <text x="130" y="151" text-anchor="middle" class="label">main v1 · 20 题</text>
     <text x="218" y="154" class="section">旧版单阶段范式</text>
     <rect x="771" y="129" width="449" height="32" rx="8" fill="#e2e8f0"/>
-    <text x="995.5" y="151" text-anchor="middle" class="strong">实测 1.05–1.65 轮 · 3–17 min · 100% 饱和</text>
+    <text x="995.5" y="151" text-anchor="middle" class="strong">实测 1.05–1.65 轮 · 9–17 min · 100% 饱和</text>
 
     <path d="M331 215H354" class="flow"/>
     <path d="M627 215H650" class="flow"/>

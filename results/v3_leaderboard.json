@@ -19,7 +19,7 @@
       "perpetuity / year-end": 10
     }
   },
-  "note": "Reports strictly the 40 industry-balanced from-scratch Build tasks across 4 frontier models (all 4 models 40/40 complete). True Build Strict@1 requires 100% accuracy across all 3 phases on financial statements, FCFF, WACC/EV bridge/convertible, 5x5 sensitivity, shocks, scenarios, dynamic formula liveness, multi-turn structural governance locks, and cross-artifact IC memos with zero Excel errors, excluding legacy grade.py parser false flags on Excel Named Ranges (e.g., =ExitMultiple-1, =TermGrowth-0.01). Raw pre-fix Core Strict@1 is also recorded alongside.",
+  "note": "Reports strictly the 40 industry-balanced from-scratch Build tasks across 3 frontier models (all 3 models 40/40 complete). True Build Strict@1 requires 100% accuracy across all 3 phases on financial statements, FCFF, WACC/EV bridge/convertible, 5x5 sensitivity, shocks, scenarios, dynamic formula liveness, multi-turn structural governance locks, and cross-artifact IC memos with zero Excel errors, excluding legacy grade.py parser false flags on Excel Named Ranges (e.g., =ExitMultiple-1, =TermGrowth-0.01). Raw pre-fix Core Strict@1 is also recorded alongside.",
   "models": [
     {
       "model": "GPT-6.2 Sol",
@@ -108,42 +108,6 @@
         "lock_violation_anchor_labels": 1,
         "history_extraction_or_formula_wrong": 1,
         "wacc_wrong": 1
-      }
-    },
-    {
-      "model": "GLM 5.3 (thinking)",
-      "model_id": "dashscope.glm-5.3",
-      "completed_tasks": 40,
-      "total_tasks": 40,
-      "mean_reward": 0.6429,
-      "true_build_strict_pass": 10,
-      "true_build_strict_rate": 0.25,
-      "raw_core_strict_pass": 9,
-      "raw_core_strict_rate": 0.225,
-      "pure_grader_false_flags": 1,
-      "phase_means": {
-        "phase1": 0.691,
-        "phase2": 0.684,
-        "phase3": 0.539
-      },
-      "avg_turns": 33.4,
-      "avg_tool_calls": 38.6,
-      "avg_solve_time_s": 3036.0,
-      "avg_api_time_s": 528.0,
-      "avg_reasoning_tokens": 15136,
-      "real_failure_tasks": 30,
-      "primary_failure_taxonomy": {
-        "dep_formula_missing_parens": 18,
-        "convertible_dynamic_flip_wrong": 20,
-        "ev_to_equity_bridge_wrong": 5,
-        "forecast_or_fcff_other_wrong": 5,
-        "balance_sheet_tie_broken": 2,
-        "wacc_wrong": 2,
-        "lock_violation_p3_defined_names": 1,
-        "lock_violation_p2_collection_days": 1,
-        "shares_or_tsm_wrong": 1,
-        "memo_not_synced_to_phase": 1,
-        "history_extraction_or_formula_wrong": 1
       }
     }
   ]
