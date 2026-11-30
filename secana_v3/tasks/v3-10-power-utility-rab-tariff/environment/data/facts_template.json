@@ -1,0 +1,162 @@
+{
+  "schema_version": "3.0",
+  "task_id": "v3-10-power-utility-rab-tariff",
+  "instructions": "Populate all sections below and save to `/work/report_facts.json`. All values, directions, rankings, and cited filenames must be strictly consistent with `/work/output.xlsx` and `/work/report.md`.",
+  "claims": [
+    {
+      "metric_id": "fy25_allowed_grid_capex_m",
+      "label": "FY2025 Prudence-Approved Grid RAB CapEx",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_disallowed_grid_capex_m",
+      "label": "FY2025 Disallowed Cost-Overrun CapEx (Order #2026-04)",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_ending_allowed_rab_m",
+      "label": "FY2025 Ending Allowed Regulated Asset Base (RAB)",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_merchant_hydro_gwh",
+      "label": "FY2025 Actual Merchant Hydro Generation",
+      "expected_unit": "GWH",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_consolidated_ebitda_m",
+      "label": "FY2025 Consolidated Actual EBITDA",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_weather_norm_ebitda_m",
+      "label": "FY2025 Weather-Normalized Consolidated EBITDA",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "ffo_to_net_debt_pct",
+      "label": "Funds From Operations (FFO) / Consolidated Net Debt",
+      "expected_unit": "PCT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "utility_sotp_ev_m",
+      "label": "Regulated Grid + Normalized Hydro Implied EV",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "implied_share_price_usd",
+      "label": "Implied Equity Value per Share",
+      "expected_unit": "USD",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "implied_upside_pct",
+      "label": "Implied Upside / (Downside)",
+      "expected_unit": "PCT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "utility_rating_verdict",
+      "label": "Utility Regulatory Valuation Verdict",
+      "expected_unit": "ENUM",
+      "value": null,
+      "source_file": ""
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "regulated_rab_yoy_growth",
+      "label": "Allowed Regulated Asset Base (RAB) YoY Growth",
+      "prior_pct": null,
+      "current_pct": null,
+      "level_direction": "UP | DOWN | FLAT",
+      "momentum_direction": "ACCELERATING | DECELERATING | STABLE"
+    },
+    {
+      "metric_id": "consolidated_ebitda_yoy",
+      "label": "Consolidated GAAP EBITDA YoY Change",
+      "prior_pct": null,
+      "current_pct": null,
+      "level_direction": "UP | DOWN | FLAT",
+      "momentum_direction": "ACCELERATING | DECELERATING | STABLE"
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "fy25_vs_fy24_consolidated_ebitda_bridge_m",
+      "label": "FY2025 vs FY2024 Consolidated Utility EBITDA Bridge",
+      "unit": "USD_M",
+      "candidate_factors_alphabetical": [
+        "grid_om_inflation_drag",
+        "merchant_hydro_normalization",
+        "regulated_rab_tariff_stepup"
+      ],
+      "top_drivers": [
+        {
+          "rank": 1,
+          "factor": "",
+          "delta": null,
+          "direction": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "factor": "",
+          "delta": null,
+          "direction": "POSITIVE | NEGATIVE"
+        }
+      ]
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "utility_sotp_ev_m",
+      "label": "Regulated Grid + Weather-Normalized Hydro Enterprise Value (+-1 Sigma Tornado)",
+      "unit": "USD_M",
+      "shock_definition": "+/- 1 historical standard deviation (sigma) from historical KPI dispersion file",
+      "candidate_variables_alphabetical": [
+        "allowed_real_wacc_pct",
+        "grid_om_opex_m",
+        "merchant_hydro_price_usd_mwh",
+        "regulated_rab_capex_m"
+      ],
+      "ranked_drivers": [
+        {
+          "rank": 1,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 3,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        }
+      ]
+    }
+  ]
+}

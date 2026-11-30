@@ -1,0 +1,425 @@
+{
+  "task_id": "v3-03-medtech-forensic-qoe-credit",
+  "company_name": "Vanguard Industrial Components Corp.",
+  "ticker": "VICC",
+  "sector": "Precision Industrial Distribution",
+  "valuation_date": "2026-03-25",
+  "valid_sources": [
+    "broker/credit_desk_flash.txt",
+    "credit/credit_agreement_2023.txt",
+    "credit/credit_agreement_amendment_2026_01.txt",
+    "facts_template.json",
+    "filings/auditor_letter_asc606.txt",
+    "filings/form_10k_fy2024.txt",
+    "filings/form_10k_fy2025.txt",
+    "filings/form_8k_q4_2025_earnings.txt",
+    "market/historical_kpi_dispersion.csv",
+    "scorecard_template.xlsx",
+    "vdr/ar_invoice_aging_fy25.csv"
+  ],
+  "authoritative_sources": [
+    "ar_invoice_aging_fy25.csv",
+    "form_10k_fy2025.txt",
+    "form_8k_q4_2025_earnings.txt",
+    "auditor_letter_asc606.txt",
+    "credit_agreement_amendment_2026_01.txt",
+    "historical_kpi_dispersion.csv"
+  ],
+  "metrics": [
+    {
+      "metric_id": "fy25_normalized_revenue_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Normalized Earned Revenue",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 1127.150843,
+      "headline": true,
+      "anchors": [
+        "normalized earned revenue",
+        "normalized revenue"
+      ]
+    },
+    {
+      "metric_id": "bill_and_hold_reversal_m",
+      "pillar": "P1_reconciliation",
+      "label": "Q4 Bill-and-Hold Revenue Reversal",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 40.849157,
+      "headline": true,
+      "anchors": [
+        "bill-and-hold",
+        "revenue reversal"
+      ]
+    },
+    {
+      "metric_id": "normalized_bad_debt_allowance_m",
+      "pillar": "P1_reconciliation",
+      "label": "Normalized Ending Bad-Debt Allowance",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 29.827451,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "bad_debt_allowance_delta_m",
+      "pillar": "P2_forensics_ops",
+      "label": "Incremental Bad-Debt Provision Adjustment",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 16.106896,
+      "headline": true,
+      "anchors": [
+        "bad-debt",
+        "allowance",
+        "provision adjustment"
+      ]
+    },
+    {
+      "metric_id": "fy25_normalized_ebit_m",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Normalized Core EBIT",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 128.0,
+      "headline": true,
+      "anchors": [
+        "normalized core ebit",
+        "core ebit"
+      ]
+    },
+    {
+      "metric_id": "fy25_normalized_ebitda_m",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Normalized Core EBITDA",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 182.0,
+      "headline": true,
+      "anchors": [
+        "normalized core ebitda",
+        "core ebitda"
+      ]
+    },
+    {
+      "metric_id": "sloan_accrual_ratio_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Sloan Accrual Ratio",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 6.36835,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "sbc_adjusted_fcf_m",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 SBC-Adjusted Free Cash Flow",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": -84.67,
+      "headline": true,
+      "anchors": [
+        "sbc-adjusted",
+        "free cash flow"
+      ]
+    },
+    {
+      "metric_id": "clean_dso_days",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Normalized DSO",
+      "unit": "DAYS",
+      "kind": "derived_ratio",
+      "value": 77.009869,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "dso_change_days",
+      "pillar": "P2_forensics_ops",
+      "label": "YoY Normalized DSO Change",
+      "unit": "DAYS",
+      "kind": "derived_ratio",
+      "value": 20.123113,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "fy25_ccc_days",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Cash Conversion Cycle",
+      "unit": "DAYS",
+      "kind": "derived_ratio",
+      "value": 111.1238,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "bank_permitted_addback_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Covenant-Permitted EBITDA Add-Back",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 18.2,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "bank_covenant_ebitda_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Governing Credit-Agreement EBITDA",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 200.2,
+      "headline": true,
+      "anchors": [
+        "credit-agreement ebitda",
+        "covenant ebitda"
+      ]
+    },
+    {
+      "metric_id": "bank_covenant_net_debt_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Governing Credit-Agreement Net Debt",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 674.0,
+      "headline": true,
+      "anchors": [
+        "credit-agreement net debt",
+        "covenant net debt"
+      ]
+    },
+    {
+      "metric_id": "bank_net_leverage_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Governing Credit-Agreement Net Leverage",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 3.366633,
+      "headline": true,
+      "anchors": [
+        "net leverage",
+        "leverage ratio"
+      ]
+    },
+    {
+      "metric_id": "clean_interest_coverage_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Normalized Interest Coverage Ratio",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 3.333333,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "covenant_verdict",
+      "pillar": "P4_diagnostics",
+      "label": "Governing Covenant Compliance Verdict",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "COVENANT_BREACH",
+      "headline": true,
+      "anchors": [
+        "covenant",
+        "compliance verdict",
+        "verdict"
+      ]
+    },
+    {
+      "metric_id": "amendment_3_governs",
+      "pillar": "P4_diagnostics",
+      "label": "Amendment #3 Supersedes 2023 Leverage Covenant",
+      "unit": "BOOL",
+      "kind": "boolean",
+      "value": true,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "parent_guarantee_triggers_breach",
+      "pillar": "P4_diagnostics",
+      "label": "Off-Balance-Sheet Parent Guarantees Included in Net Debt",
+      "unit": "BOOL",
+      "kind": "boolean",
+      "value": true,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "has_goodwill_impairment",
+      "pillar": "P4_diagnostics",
+      "label": "Goodwill Impairment Recorded in FY2025",
+      "unit": "BOOL",
+      "kind": "boolean",
+      "value": false,
+      "headline": false,
+      "anchors": []
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "clean_revenue_yoy_growth",
+      "label": "Normalized Continuing Revenue YoY Growth",
+      "prior_pct": 15.4,
+      "current_pct": 8.1719,
+      "level_direction": "UP",
+      "momentum_direction": "DECELERATING",
+      "anchors": [
+        "normalized revenue",
+        "clean revenue",
+        "clean_revenue_yoy_growth"
+      ]
+    },
+    {
+      "metric_id": "sbc_adjusted_fcf_yoy",
+      "label": "SBC-Adjusted Free Cash Flow YoY Change",
+      "prior_pct": 12.5,
+      "current_pct": -301.5952,
+      "level_direction": "DOWN",
+      "momentum_direction": "DECELERATING",
+      "anchors": [
+        "sbc-adjusted",
+        "free cash flow",
+        "sbc_adjusted_fcf_yoy"
+      ]
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "mgmt_to_clean_ebitda_bridge_m",
+      "label": "Management Adjusted EBITDA to Normalized Core EBITDA Forensic Bridge",
+      "unit": "USD_M",
+      "total_delta": -119.1296,
+      "candidate_factors": [
+        "bad_debt_allowance_catchup",
+        "bill_and_hold_ebitda_reversal",
+        "disallowed_sbc_and_restructuring",
+        "non_recurring_disposal_gain"
+      ],
+      "top_drivers": [
+        {
+          "factor": "disallowed_sbc_and_restructuring",
+          "label": "Recurring Restructuring & SBC Add-Back Removal",
+          "delta": -66.1,
+          "direction": "NEGATIVE",
+          "rank": 1,
+          "anchors": [
+            "sbc",
+            "restructuring",
+            "disallowed_sbc_and_restructuring"
+          ]
+        },
+        {
+          "factor": "non_recurring_disposal_gain",
+          "label": "Non-Recurring Asset Disposal Gain Removal",
+          "delta": -21.4,
+          "direction": "NEGATIVE",
+          "rank": 2,
+          "anchors": [
+            "disposal gain",
+            "non_recurring_disposal_gain"
+          ]
+        },
+        {
+          "factor": "bad_debt_allowance_catchup",
+          "label": "Normalized Historical Bad-Debt Allowance Catch-Up",
+          "delta": -16.1069,
+          "direction": "NEGATIVE",
+          "rank": 3,
+          "anchors": [
+            "bad-debt",
+            "bad debt",
+            "allowance",
+            "bad_debt_allowance_catchup"
+          ]
+        },
+        {
+          "factor": "bill_and_hold_ebitda_reversal",
+          "label": "Unpassed-Title Bill-and-Hold Channel Stuffing Reversal",
+          "delta": -15.5227,
+          "direction": "NEGATIVE",
+          "rank": 4,
+          "anchors": [
+            "bill-and-hold",
+            "bill and hold",
+            "bill_and_hold_ebitda_reversal"
+          ]
+        }
+      ],
+      "top1_to_top2_ratio": 3.0888
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "bank_net_leverage_x",
+      "label": "Amendment #3 Bank Covenant Net Leverage Ratio (+-1 Sigma Tornado)",
+      "unit": "X",
+      "base_output": 3.3666,
+      "candidate_variables": [
+        "clean_ebitda_margin_pct",
+        "clean_revenue_m",
+        "parent_guarantee_debt_m",
+        "unrestricted_cash_m"
+      ],
+      "ranked_drivers": [
+        {
+          "variable": "clean_ebitda_margin_pct",
+          "label": "Normalized Core EBITDA Margin (%)",
+          "sigma": 2.8,
+          "signed_impact": -0.6019,
+          "abs_impact": 0.6019,
+          "sign": "NEGATIVE",
+          "anchors": [
+            "ebitda margin",
+            "clean_ebitda_margin_pct"
+          ],
+          "rank": 1
+        },
+        {
+          "variable": "clean_revenue_m",
+          "label": "Normalized FY2025 Revenue (USD M)",
+          "sigma": 78.0,
+          "signed_impact": -0.2341,
+          "abs_impact": 0.2341,
+          "sign": "NEGATIVE",
+          "anchors": [
+            "normalized revenue",
+            "clean_revenue_m"
+          ],
+          "rank": 2
+        },
+        {
+          "variable": "parent_guarantee_debt_m",
+          "label": "Off-Balance-Sheet Parent Debt Guarantee (USD M)",
+          "sigma": 32.0,
+          "signed_impact": 0.1598,
+          "abs_impact": 0.1598,
+          "sign": "POSITIVE",
+          "anchors": [
+            "parent guarantee",
+            "parent_guarantee_debt_m"
+          ],
+          "rank": 3
+        },
+        {
+          "variable": "unrestricted_cash_m",
+          "label": "Unrestricted Cash Balance (USD M)",
+          "sigma": 18.0,
+          "signed_impact": -0.0899,
+          "abs_impact": 0.0899,
+          "sign": "NEGATIVE",
+          "anchors": [
+            "unrestricted cash",
+            "unrestricted_cash_m"
+          ],
+          "rank": 4
+        }
+      ],
+      "gap_12_ratio": 2.5711,
+      "gap_23_ratio": 1.465
+    }
+  ]
+}

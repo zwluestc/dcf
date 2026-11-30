@@ -1,0 +1,8 @@
+record_type,key,value,unit,description
+META,target_fy25_rev_yoy_pct,14.8,PCT,Target FY2025 revenue YoY growth
+META,prior_peer_median_ev_ebitda_x,16.2,X,Prior-year clean peer median EV/EBITDA multiple
+META,prior_peer_mult_yoy_pct,8.4,PCT,Prior-year peer median EV/EBITDA YoY change
+SIGMA,peer_median_ev_ebitda_x,2.85,X,5-year clean peer median EV/EBITDA 1-sigma
+SIGMA,peer_median_ev_rev_x,0.42,X,5-year clean peer median EV/Revenue 1-sigma
+SIGMA,target_ebitda_margin_pct,1.7,PCT,5-year target EBITDA margin 1-sigma
+SIGMA,target_net_debt_m,48.0,USD_M,5-year target net debt 1-sigma

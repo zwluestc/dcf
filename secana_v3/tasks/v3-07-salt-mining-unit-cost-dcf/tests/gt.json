@@ -1,0 +1,431 @@
+{
+  "task_id": "v3-07-salt-mining-unit-cost-dcf",
+  "company_name": "Salina Brine & Minerals Corp.",
+  "ticker": "SBMC",
+  "sector": "Industrial Salt & Evaporite Mining",
+  "valuation_date": "2026-03-31",
+  "valid_sources": [
+    "broker/commodity_desk_note.txt",
+    "facts_template.json",
+    "filings/form_10k_fy2025_notes.txt",
+    "market/historical_kpi_dispersion.csv",
+    "market/ic_mining_boundaries.txt",
+    "scorecard_template.xlsx",
+    "vdr/mine_accounting_manual.txt",
+    "vdr/mine_ops_energy_ledger_fy24_25.csv"
+  ],
+  "authoritative_sources": [
+    "mine_ops_energy_ledger_fy24_25.csv",
+    "mine_accounting_manual.txt",
+    "form_10k_fy2025_notes.txt",
+    "ic_mining_boundaries.txt",
+    "historical_kpi_dispersion.csv"
+  ],
+  "metrics": [
+    {
+      "metric_id": "fy25_commercial_volume_kt",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Commercial Shipped Volume",
+      "unit": "KT",
+      "kind": "raw_accounting",
+      "value": 3751.28667,
+      "headline": true,
+      "anchors": [
+        "commercial shipped volume",
+        "fy25_commercial_volume_kt"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_freight_passthrough_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Pass-Through Rail Freight Excluded",
+      "unit": "USD_M",
+      "kind": "raw_accounting",
+      "value": 34.633578,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_net_fob_revenue_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Net FOB Salt Revenue",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 465.273414,
+      "headline": true,
+      "anchors": [
+        "net fob",
+        "fob revenue",
+        "fy25_net_fob_revenue_m"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_total_cash_cost_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Commercial Mining & Energy Cash Cost",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 341.100265,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_fob_asp_usd_t",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Net FOB Realized ASP per Ton",
+      "unit": "USD",
+      "kind": "derived_ratio",
+      "value": 124.030354,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_unit_cash_cost_usd_t",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Blended Unit Cash Cost per Ton",
+      "unit": "USD",
+      "kind": "derived_ratio",
+      "value": 90.928872,
+      "headline": true,
+      "anchors": [
+        "unit cash cost",
+        "fy25_unit_cash_cost_usd_t"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_unit_cash_margin_usd_t",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Unit Cash Margin per Ton",
+      "unit": "USD",
+      "kind": "derived_ratio",
+      "value": 33.101482,
+      "headline": true,
+      "anchors": [
+        "unit cash margin",
+        "fy25_unit_cash_margin_usd_t"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_energy_cost_share_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "Energy Cost Share of Total Cash Cost",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 30.126471,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_mining_ebitda_m",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Clean Mining EBITDA",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 90.173149,
+      "headline": true,
+      "anchors": [
+        "mining ebitda",
+        "fy25_mining_ebitda_m"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_steady_fcff_m",
+      "pillar": "P3_valuation_credit",
+      "label": "FY2025 Steady-State Unlevered FCFF",
+      "unit": "USD_M",
+      "kind": "valuation_dcf",
+      "value": 37.629862,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "economic_net_debt_incl_aro_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Economic Net Debt (Incl. ARO & Leases)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 414.0,
+      "headline": true,
+      "anchors": [
+        "economic net debt",
+        "aro",
+        "economic_net_debt_incl_aro_m"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "mining_dcf_implied_ev_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Capacity-Capped DCF Implied Enterprise Value",
+      "unit": "USD_M",
+      "kind": "valuation_dcf",
+      "value": 490.317151,
+      "headline": true,
+      "anchors": [
+        "implied enterprise value",
+        "mining_dcf_implied_ev_m"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "implied_share_price_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "DCF Implied Share Price",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 1.734481,
+      "headline": true,
+      "anchors": [
+        "implied share price",
+        "target price",
+        "implied_share_price_usd"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "implied_upside_pct",
+      "pillar": "P3_valuation_credit",
+      "label": "Implied Upside / (Downside)",
+      "unit": "PCT",
+      "kind": "valuation_dcf",
+      "value": -95.494855,
+      "headline": true,
+      "anchors": [
+        "implied upside",
+        "downside",
+        "implied_upside_pct"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "commodity_rating_verdict",
+      "pillar": "P4_diagnostics",
+      "label": "Commodity Investment Verdict",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "COST_PRESSURE_DOWNSIDE",
+      "headline": true,
+      "anchors": [
+        "verdict",
+        "commodity_rating_verdict"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "within_mining_quota_cap",
+      "pillar": "P4_diagnostics",
+      "label": "FY2025 Commercial Volume Within Permit Quota",
+      "unit": "BOOL",
+      "kind": "boolean",
+      "value": true,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "fob_revenue_yoy_growth",
+      "label": "Net FOB Commercial Salt Revenue YoY Growth",
+      "prior_pct": 18.4,
+      "current_pct": 6.3709,
+      "level_direction": "UP",
+      "momentum_direction": "DECELERATING",
+      "anchors": [
+        "fob revenue",
+        "commercial salt revenue",
+        "fob_revenue_yoy_growth"
+      ]
+    },
+    {
+      "metric_id": "unit_cash_margin_yoy",
+      "label": "FOB Unit Cash Margin per Ton YoY Change",
+      "prior_pct": 9.2,
+      "current_pct": -18.7878,
+      "level_direction": "DOWN",
+      "momentum_direction": "DECELERATING",
+      "anchors": [
+        "unit cash margin",
+        "unit_cash_margin_yoy"
+      ]
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "fy25_vs_fy24_gross_profit_bridge_m",
+      "label": "FY2025 vs FY2024 Mining Gross Profit Bridge (Volume / Price / Unit Cash Cost)",
+      "unit": "USD_M",
+      "total_delta": -26.2621,
+      "candidate_factors": [
+        "commercial_volume_change",
+        "fob_asp_price_realization",
+        "unit_cash_cost_inflation"
+      ],
+      "top_drivers": [
+        {
+          "factor": "unit_cash_cost_inflation",
+          "label": "Energy & Mining Unit Cash Cost Inflation",
+          "delta": -49.428,
+          "direction": "NEGATIVE",
+          "rank": 1,
+          "anchors": [
+            "unit cash cost",
+            "energy",
+            "unit_cash_cost_inflation"
+          ]
+        },
+        {
+          "factor": "fob_asp_price_realization",
+          "label": "Net FOB ASP Realization Increase",
+          "delta": 20.7016,
+          "direction": "POSITIVE",
+          "rank": 2,
+          "anchors": [
+            "asp",
+            "price",
+            "fob_asp_price_realization"
+          ]
+        },
+        {
+          "factor": "commercial_volume_change",
+          "label": "Quota-Capped Commercial Volume Change",
+          "delta": 2.4643,
+          "direction": "POSITIVE",
+          "rank": 3,
+          "anchors": [
+            "volume",
+            "commercial_volume_change"
+          ]
+        }
+      ],
+      "top1_to_top2_ratio": 2.3876
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "mining_dcf_implied_ev_m",
+      "label": "Capacity-Capped Salt Mine DCF Enterprise Value (+-1 Sigma Tornado)",
+      "unit": "USD_M",
+      "base_output": 490.3172,
+      "candidate_variables": [
+        "commercial_volume_kt",
+        "fob_asp_usd_t",
+        "sustaining_capex_m",
+        "unit_cash_cost_usd_t",
+        "wacc_pct"
+      ],
+      "ranked_drivers": [
+        {
+          "variable": "unit_cash_cost_usd_t",
+          "label": "FOB Unit Cash Cost (USD/MT)",
+          "sigma": 16.5,
+          "signed_impact": -604.881,
+          "abs_impact": 604.881,
+          "sign": "NEGATIVE",
+          "anchors": [
+            "unit cash cost",
+            "unit_cash_cost_usd_t"
+          ],
+          "rank": 1
+        },
+        {
+          "variable": "fob_asp_usd_t",
+          "label": "Net FOB Realized ASP (USD/MT)",
+          "sigma": 8.8,
+          "signed_impact": 322.6032,
+          "abs_impact": 322.6032,
+          "sign": "POSITIVE",
+          "anchors": [
+            "fob asp",
+            "asp",
+            "fob_asp_usd_t"
+          ],
+          "rank": 2
+        },
+        {
+          "variable": "sustaining_capex_m",
+          "label": "Annual Sustaining CapEx (USD M)",
+          "sigma": 6.5,
+          "signed_impact": -84.695,
+          "abs_impact": 84.695,
+          "sign": "NEGATIVE",
+          "anchors": [
+            "capex",
+            "sustaining_capex_m"
+          ],
+          "rank": 3
+        },
+        {
+          "variable": "wacc_pct",
+          "label": "Mining WACC (%)",
+          "sigma": 0.72,
+          "signed_impact": -48.4319,
+          "abs_impact": 48.4319,
+          "sign": "NEGATIVE",
+          "anchors": [
+            "wacc",
+            "wacc_pct"
+          ],
+          "rank": 4
+        },
+        {
+          "variable": "commercial_volume_kt",
+          "label": "Commercial Shipped Volume (kt)",
+          "sigma": 85.0,
+          "signed_impact": 27.4962,
+          "abs_impact": 27.4962,
+          "sign": "POSITIVE",
+          "anchors": [
+            "volume",
+            "commercial_volume_kt"
+          ],
+          "rank": 5
+        }
+      ],
+      "gap_12_ratio": 1.875,
+      "gap_23_ratio": 3.809
+    }
+  ]
+}

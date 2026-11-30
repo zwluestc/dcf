@@ -1,0 +1,3 @@
+INVESTMENT COMMITTEE RETAIL MANDATE — ALHR
+- Include 100% of ASC 842 Operating Lease Liabilities in Economic Net Debt (exclude Restricted Cash).
+- Classification Verdict: `EXPANSION_MASKED_DECLINE` if Mature SSSG <= -1.5% while Total Clean Revenue grew YoY; `HEALTHY_COMP_GROWTH` if Mature SSSG >= +2.0%; else `MIXED_RETAIL`.

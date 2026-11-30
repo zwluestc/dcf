@@ -1,0 +1,401 @@
+{
+  "task_id": "v3-09-semi-cycle-inventory-fab",
+  "company_name": "Helios Analog & Power Semi, Inc.",
+  "ticker": "HAPS",
+  "sector": "Analog & Power Semiconductors (Industry Cycle)",
+  "valuation_date": "2026-03-31",
+  "valid_sources": [
+    "broker/semi_cycle_flash.txt",
+    "facts_template.json",
+    "industry/analog_semi_peers_2025.csv",
+    "market/historical_kpi_dispersion.csv",
+    "scorecard_template.xlsx",
+    "vdr/channel_sellin_sellthrough_fy25.csv",
+    "vdr/fab_utilization_schedule.csv",
+    "vdr/semi_channel_rules.txt"
+  ],
+  "authoritative_sources": [
+    "channel_sellin_sellthrough_fy25.csv",
+    "fab_utilization_schedule.csv",
+    "analog_semi_peers_2025.csv",
+    "semi_channel_rules.txt",
+    "historical_kpi_dispersion.csv"
+  ],
+  "metrics": [
+    {
+      "metric_id": "fy25_gaap_sellin_rev_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 GAAP Distributor Sell-In Revenue",
+      "unit": "USD_M",
+      "kind": "raw_accounting",
+      "value": 853.398802,
+      "headline": true,
+      "anchors": [
+        "sell-in revenue",
+        "fy25_gaap_sellin_rev_m"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_endmarket_sellthrough_rev_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 End-Market Sell-Through Revenue",
+      "unit": "USD_M",
+      "kind": "raw_accounting",
+      "value": 745.769307,
+      "headline": true,
+      "anchors": [
+        "sell-through revenue",
+        "fy25_endmarket_sellthrough_rev_m"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_channel_overbuild_rev_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Channel Inventory Build (Sell-In Minus Sell-Through)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 107.629496,
+      "headline": true,
+      "anchors": [
+        "channel inventory build",
+        "fy25_channel_overbuild_rev_m"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_auto_sellthrough_share_pct",
+      "pillar": "P1_reconciliation",
+      "label": "Automotive Share of End-Market Sell-Through",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 43.335395,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_channel_doi_days",
+      "pillar": "P2_forensics_ops",
+      "label": "Year-End Distributor Channel Inventory DOI",
+      "unit": "DAYS",
+      "kind": "derived_ratio",
+      "value": 107.687155,
+      "headline": true,
+      "anchors": [
+        "channel inventory doi",
+        "doi",
+        "fy25_channel_doi_days"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy24_fab_gross_margin_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2024 Wafer Fab Gross Margin",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 51.496704,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_fab_gross_margin_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Wafer Fab Gross Margin",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 42.30977,
+      "headline": true,
+      "anchors": [
+        "fab gross margin",
+        "fy25_fab_gross_margin_pct"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_gm_change_bps",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 vs FY2024 Fab Gross Margin Change",
+      "unit": "BPS",
+      "kind": "rate_bps",
+      "value": -918.693392,
+      "headline": true,
+      "anchors": [
+        "gross margin change",
+        "fy25_gm_change_bps"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_idle_fab_charge_m",
+      "pillar": "P2_forensics_ops",
+      "label": "Unabsorbed Idle Fab Depreciation Impact vs FY24",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 60.45,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_fab_ebit_m",
+      "pillar": "P3_valuation_credit",
+      "label": "FY2025 Wafer Fab Operating Income (EBIT)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 201.648,
+      "headline": true,
+      "anchors": [
+        "operating income",
+        "fab ebit",
+        "fy25_fab_ebit_m"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "industry_total_analog_rev_m",
+      "pillar": "P3_valuation_credit",
+      "label": "6-Peer Analog Industry Total Revenue",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 13433.4,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "industry_cr3_pct",
+      "pillar": "P3_valuation_credit",
+      "label": "Analog Industry CR3 Revenue Concentration",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 74.962407,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "industry_median_doi_days",
+      "pillar": "P3_valuation_credit",
+      "label": "6-Peer Analog Industry Median Channel DOI",
+      "unit": "DAYS",
+      "kind": "derived_ratio",
+      "value": 102.85,
+      "headline": true,
+      "anchors": [
+        "industry median",
+        "industry_median_doi_days"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "cycle_positioning_verdict",
+      "pillar": "P4_diagnostics",
+      "label": "Semiconductor Inventory Cycle Verdict",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "CHANNEL_DESTUCK_RISK",
+      "headline": true,
+      "anchors": [
+        "verdict",
+        "cycle_positioning_verdict"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "channel_stuffing_detected",
+      "pillar": "P4_diagnostics",
+      "label": "Sell-In Exceeded Sell-Through by > USD 50M",
+      "unit": "BOOL",
+      "kind": "boolean",
+      "value": true,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "gaap_sellin_rev_yoy",
+      "label": "GAAP Distributor Sell-In Revenue YoY Growth",
+      "prior_pct": 21.4,
+      "current_pct": 5.7023,
+      "level_direction": "UP",
+      "momentum_direction": "DECELERATING",
+      "anchors": [
+        "sell-in",
+        "sell_in",
+        "gaap_sellin_rev_yoy"
+      ]
+    },
+    {
+      "metric_id": "endmarket_sellthrough_rev_yoy",
+      "label": "End-Market Distributor Sell-Through Revenue YoY Growth",
+      "prior_pct": 18.2,
+      "current_pct": -6.1765,
+      "level_direction": "DOWN",
+      "momentum_direction": "DECELERATING",
+      "anchors": [
+        "sell-through",
+        "sell_through",
+        "endmarket_sellthrough_rev_yoy"
+      ]
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "fy25_vs_fy24_gm_bps_bridge",
+      "label": "FY2025 vs FY2024 Wafer Fab Gross Margin Bridge (bps)",
+      "unit": "BPS",
+      "total_delta": -918.6934,
+      "candidate_factors": [
+        "asp_endmarket_mix",
+        "fab_underutilization_absorption",
+        "wafer_substrate_var_cost"
+      ],
+      "top_drivers": [
+        {
+          "factor": "fab_underutilization_absorption",
+          "label": "Fab Utilization Drop Fixed-Depreciation Absorption",
+          "delta": -678.3145,
+          "direction": "NEGATIVE",
+          "rank": 1,
+          "anchors": [
+            "utilization",
+            "fixed",
+            "fab_underutilization_absorption"
+          ]
+        },
+        {
+          "factor": "asp_endmarket_mix",
+          "label": "Wafer ASP & End-Market Mix Change",
+          "delta": -156.9064,
+          "direction": "NEGATIVE",
+          "rank": 2,
+          "anchors": [
+            "asp",
+            "mix",
+            "asp_endmarket_mix"
+          ]
+        },
+        {
+          "factor": "wafer_substrate_var_cost",
+          "label": "Wafer Substrate & Chemicals Variable Cost",
+          "delta": -83.4725,
+          "direction": "NEGATIVE",
+          "rank": 3,
+          "anchors": [
+            "substrate",
+            "variable cost",
+            "wafer_substrate_var_cost"
+          ]
+        }
+      ],
+      "top1_to_top2_ratio": 4.3231
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "semi_fab_ebit_m",
+      "label": "Analog Semiconductor Fab Operating Income / EBIT (+-1 Sigma Tornado)",
+      "unit": "USD_M",
+      "base_output": 201.648,
+      "candidate_variables": [
+        "fab_utilization_pct",
+        "rd_sga_opex_m",
+        "wafer_asp_usd",
+        "wafer_var_cost_usd"
+      ],
+      "ranked_drivers": [
+        {
+          "variable": "fab_utilization_pct",
+          "label": "Wafer Fab Utilization Rate (%)",
+          "sigma": 11.5,
+          "signed_impact": 121.992,
+          "abs_impact": 121.992,
+          "sign": "POSITIVE",
+          "anchors": [
+            "fab utilization",
+            "utilization",
+            "fab_utilization_pct"
+          ],
+          "rank": 1
+        },
+        {
+          "variable": "wafer_asp_usd",
+          "label": "Blended Revenue per Wafer (USD)",
+          "sigma": 195.0,
+          "signed_impact": 64.116,
+          "abs_impact": 64.116,
+          "sign": "POSITIVE",
+          "anchors": [
+            "wafer asp",
+            "wafer_asp_usd"
+          ],
+          "rank": 2
+        },
+        {
+          "variable": "wafer_var_cost_usd",
+          "label": "Variable Cost per Wafer (USD)",
+          "sigma": 62.0,
+          "signed_impact": -20.3856,
+          "abs_impact": 20.3856,
+          "sign": "NEGATIVE",
+          "anchors": [
+            "variable cost",
+            "wafer_var_cost_usd"
+          ],
+          "rank": 3
+        },
+        {
+          "variable": "rd_sga_opex_m",
+          "label": "R&D & SG&A OpEx (USD M)",
+          "sigma": 14.0,
+          "signed_impact": -14.0,
+          "abs_impact": 14.0,
+          "sign": "NEGATIVE",
+          "anchors": [
+            "r&d",
+            "rd_sga_opex_m"
+          ],
+          "rank": 4
+        }
+      ],
+      "gap_12_ratio": 1.9027,
+      "gap_23_ratio": 3.1452
+    }
+  ]
+}

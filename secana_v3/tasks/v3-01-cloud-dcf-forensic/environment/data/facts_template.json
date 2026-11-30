@@ -1,0 +1,170 @@
+{
+  "schema_version": "3.0",
+  "task_id": "v3-01-cloud-dcf-forensic",
+  "instructions": "Populate all sections below and save to `/work/report_facts.json`. All values, directions, rankings, and cited filenames must be strictly consistent with `/work/output.xlsx` and `/work/report.md`.",
+  "claims": [
+    {
+      "metric_id": "fy24_continuing_revenue_m",
+      "label": "FY2024 Continuing Operations Revenue",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "h1_2026_normalized_revenue_m",
+      "label": "1H FY2026 Normalized Earned Revenue",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "affiliate_revenue_adjustment_m",
+      "label": "1H FY2026 Unrecognized Affiliate Consignment Adjustment",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "ltm_normalized_revenue_m",
+      "label": "LTM Normalized Revenue",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "ltm_normalized_ebitda_m",
+      "label": "LTM Normalized EBITDA",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fully_diluted_shares_m",
+      "label": "Fully Diluted Share Count",
+      "expected_unit": "SHARES_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "economic_net_debt_m",
+      "label": "Economic Net Debt",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "split_adjusted_beta_2y",
+      "label": "2-Year Weekly Equity Beta",
+      "expected_unit": "RATIO",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "wacc_pct",
+      "label": "Weighted Average Cost of Capital (WACC)",
+      "expected_unit": "PCT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "implied_share_price_usd",
+      "label": "DCF Implied Share Price",
+      "expected_unit": "USD",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "implied_upside_pct",
+      "label": "Implied Upside / (Downside)",
+      "expected_unit": "PCT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "investment_rating",
+      "label": "Investment Rating",
+      "expected_unit": "ENUM",
+      "value": null,
+      "source_file": ""
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "ltm_revenue_yoy_growth",
+      "label": "LTM Normalized Revenue Step-Up vs FY25 Continuing YoY Growth",
+      "prior_pct": null,
+      "current_pct": null,
+      "level_direction": "UP | DOWN | FLAT",
+      "momentum_direction": "ACCELERATING | DECELERATING | STABLE"
+    },
+    {
+      "metric_id": "h1_2026_organic_revenue_yoy",
+      "label": "1H FY2026 Organic YoY Revenue Growth vs FY25 Continuing YoY",
+      "prior_pct": null,
+      "current_pct": null,
+      "level_direction": "UP | DOWN | FLAT",
+      "momentum_direction": "ACCELERATING | DECELERATING | STABLE"
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "ltm_vs_fy25_ebit_bridge_m",
+      "label": "LTM Normalized EBIT vs FY2025 GAAP EBIT Bridge",
+      "unit": "USD_M",
+      "candidate_factors_alphabetical": [
+        "affiliate_consignment_ebit_reversal",
+        "one_time_litigation_addback",
+        "reported_h1_gaap_ebit_change"
+      ],
+      "top_drivers": [
+        {
+          "rank": 1,
+          "factor": "",
+          "delta": null,
+          "direction": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "factor": "",
+          "delta": null,
+          "direction": "POSITIVE | NEGATIVE"
+        }
+      ]
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "dcf_implied_ev_m",
+      "label": "5-Year FCFF DCF Implied Enterprise Value (+-1 Sigma Tornado)",
+      "unit": "USD_M",
+      "shock_definition": "+/- 1 historical standard deviation (sigma) from historical KPI dispersion file",
+      "candidate_variables_alphabetical": [
+        "capex_margin_pct",
+        "ebit_margin_pct",
+        "ltm_organic_growth_pct",
+        "nwc_pct_rev",
+        "wacc_pct"
+      ],
+      "ranked_drivers": [
+        {
+          "rank": 1,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 3,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        }
+      ]
+    }
+  ]
+}

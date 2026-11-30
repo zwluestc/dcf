@@ -1,0 +1,434 @@
+{
+  "task_id": "v3-04-industrial-comps-calendar-split",
+  "company_name": "Borealis Factory Automation Corp.",
+  "ticker": "BFAC",
+  "sector": "Global Industrial Automation & Motion Controls",
+  "valuation_date": "2026-07-31",
+  "valid_sources": [
+    "broker/sector_comp_sheet_summary.txt",
+    "facts_template.json",
+    "filings/BFAC_filings_pack.txt",
+    "market/fx_rates_2026.csv",
+    "market/historical_kpi_dispersion.csv",
+    "market/ic_comps_boundaries.txt",
+    "peers/8k_archive/8k_01_2026_05_04.txt",
+    "peers/8k_archive/8k_02_2026_05_11.txt",
+    "peers/8k_archive/8k_03_2026_05_19.txt",
+    "peers/8k_archive/8k_04_2026_05_26.txt",
+    "peers/8k_archive/8k_05_2026_06_03.txt",
+    "peers/8k_archive/8k_06_2026_06_09.txt",
+    "peers/8k_archive/8k_07_2026_06_15.txt",
+    "peers/8k_archive/8k_08_2026_06_22.txt",
+    "peers/8k_archive/8k_09_2026_06_29.txt",
+    "peers/8k_archive/8k_10_2026_07_06.txt",
+    "peers/8k_archive/8k_11_2026_07_14.txt",
+    "peers/8k_archive/8k_12_2026_07_20.txt",
+    "peers/8k_archive/8k_13_2026_07_24.txt",
+    "peers/8k_archive/8k_14_2026_07_28.txt",
+    "peers/company_c01_financials.txt",
+    "peers/company_c02_financials.txt",
+    "peers/company_c03_financials.txt",
+    "peers/company_c04_financials.txt",
+    "peers/company_c05_financials.txt",
+    "peers/company_c06_financials.txt",
+    "peers/company_c07_financials.txt",
+    "peers/company_c08_financials.txt",
+    "scorecard_template.xlsx"
+  ],
+  "authoritative_sources": [
+    "BFAC_filings_pack.txt",
+    "fx_rates_2026.csv",
+    "ic_comps_boundaries.txt",
+    "8k_04_2026_05_26.txt",
+    "8k_07_2026_06_15.txt",
+    "8k_11_2026_07_14.txt",
+    "historical_kpi_dispersion.csv"
+  ],
+  "metrics": [
+    {
+      "metric_id": "target_ltm_revenue_m",
+      "pillar": "P1_reconciliation",
+      "label": "Target Calendarized LTM Revenue",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 1208.0,
+      "headline": true,
+      "anchors": [
+        "target calendarized ltm revenue",
+        "target ltm revenue"
+      ]
+    },
+    {
+      "metric_id": "target_ltm_ebitda_m",
+      "pillar": "P1_reconciliation",
+      "label": "Target Calendarized LTM EBITDA",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 271.0,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "split_peer_market_cap_m",
+      "pillar": "P1_reconciliation",
+      "label": "Vortech Robotics Corp. Valuation-Date Market Cap",
+      "unit": "USD_M",
+      "kind": "derived_ratio",
+      "value": 4860.2703,
+      "headline": true,
+      "anchors": [
+        "vortech",
+        "market cap"
+      ]
+    },
+    {
+      "metric_id": "split_peer_ev_ebitda_x",
+      "pillar": "P1_reconciliation",
+      "label": "Vortech Robotics Corp. EV / LTM EBITDA",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 15.72517,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "gbp_peer_ltm_rev_usd_m",
+      "pillar": "P1_reconciliation",
+      "label": "ThamesServo plc LTM Revenue (USD)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 1134.1594,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "gbp_peer_ev_usd_m",
+      "pillar": "P1_reconciliation",
+      "label": "ThamesServo plc Enterprise Value (USD)",
+      "unit": "USD_M",
+      "kind": "derived_ratio",
+      "value": 4236.733925,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "eur_peer_ev_ebitda_x",
+      "pillar": "P2_forensics_ops",
+      "label": "AlpenAntrieb GmbH EV / LTM EBITDA",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 14.040224,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "eligible_peer_count",
+      "pillar": "P2_forensics_ops",
+      "label": "Eligible Standalone Peer Count",
+      "unit": "COUNT",
+      "kind": "integer_count",
+      "value": 6,
+      "headline": true,
+      "anchors": [
+        "eligible",
+        "peer count"
+      ]
+    },
+    {
+      "metric_id": "industry_total_ltm_rev_m",
+      "pillar": "P2_forensics_ops",
+      "label": "9-Company Industry Total LTM Revenue",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 12569.727,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "industry_cr4_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "Industry Top-4 Revenue Share (CR4)",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 52.439484,
+      "headline": true,
+      "anchors": [
+        "cr4",
+        "top-4"
+      ]
+    },
+    {
+      "metric_id": "industry_hhi",
+      "pillar": "P2_forensics_ops",
+      "label": "9-Company Industry HHI",
+      "unit": "RATIO",
+      "kind": "derived_ratio",
+      "value": 1146.148573,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "peer_median_ev_ebitda_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Eligible Peer Median EV / LTM EBITDA",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 13.894445,
+      "headline": true,
+      "anchors": [
+        "median ev / ltm ebitda",
+        "median ev/ebitda"
+      ]
+    },
+    {
+      "metric_id": "peer_median_ev_rev_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Eligible Peer Median EV / LTM Revenue",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 3.037426,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "target_current_ev_ebitda_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Target Current EV / LTM EBITDA",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 11.06452,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "implied_price_ebitda_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Target Implied Share Price (EV/EBITDA)",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 53.82007,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "blended_target_price_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Blended 50/50 Comps Implied Share Price",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 53.074456,
+      "headline": true,
+      "anchors": [
+        "blended",
+        "target share price",
+        "implied share price"
+      ]
+    },
+    {
+      "metric_id": "blended_upside_pct",
+      "pillar": "P3_valuation_credit",
+      "label": "Implied Upside / (Downside)",
+      "unit": "PCT",
+      "kind": "valuation_dcf",
+      "value": 26.578718,
+      "headline": true,
+      "anchors": [
+        "upside",
+        "downside"
+      ]
+    },
+    {
+      "metric_id": "relative_valuation_verdict",
+      "pillar": "P4_diagnostics",
+      "label": "Relative Valuation Verdict",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "DISCOUNT_TO_PEERS",
+      "headline": true,
+      "anchors": [
+        "relative valuation",
+        "verdict"
+      ]
+    },
+    {
+      "metric_id": "buyout_excluded_peer",
+      "pillar": "P4_diagnostics",
+      "label": "Peer Excluded Due to Pending Buyout",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "GraniteActuator Holdings",
+      "headline": true,
+      "anchors": [
+        "buyout",
+        "excluded"
+      ]
+    },
+    {
+      "metric_id": "distressed_excluded_peer",
+      "pillar": "P4_diagnostics",
+      "label": "Peer Excluded Due to Distress / Negative EBITDA",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "Rustbelt Hydraulics Corp.",
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "highest_margin_clean_peer",
+      "pillar": "P4_diagnostics",
+      "label": "Highest EBITDA Margin Eligible Peer",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "Pacifica Drives Corp.",
+      "headline": false,
+      "anchors": []
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "target_ltm_revenue_step_yoy",
+      "label": "Target LTM Revenue Step-Up vs FY2025 YoY Growth",
+      "prior_pct": 14.8,
+      "current_pct": 5.9649,
+      "level_direction": "UP",
+      "momentum_direction": "DECELERATING",
+      "anchors": [
+        "target ltm revenue",
+        "target_ltm_revenue_step_yoy"
+      ]
+    },
+    {
+      "metric_id": "peer_median_ev_ebitda_yoy",
+      "label": "Clean Peer Median EV/EBITDA Multiple YoY Change",
+      "prior_pct": 8.4,
+      "current_pct": -14.2318,
+      "level_direction": "DOWN",
+      "momentum_direction": "DECELERATING",
+      "anchors": [
+        "peer median ev/ebitda",
+        "multiple",
+        "peer_median_ev_ebitda_yoy"
+      ]
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "target_implied_ev_rerating_bridge_m",
+      "label": "Target Implied EV (Peer Median) vs FY2025 Base EV Bridge",
+      "unit": "USD_M",
+      "total_delta": 990.413,
+      "candidate_factors": [
+        "ltm_ebitda_expansion",
+        "multiple_ebitda_interaction",
+        "peer_multiple_rerating"
+      ],
+      "top_drivers": [
+        {
+          "factor": "peer_multiple_rerating",
+          "label": "Peer EV/EBITDA Multiple Re-Rating on FY25 Base",
+          "delta": 709.7452,
+          "direction": "POSITIVE",
+          "rank": 1,
+          "anchors": [
+            "multiple re-rating",
+            "multiple rerating",
+            "peer_multiple_rerating"
+          ]
+        },
+        {
+          "factor": "ltm_ebitda_expansion",
+          "label": "LTM EBITDA Expansion at Current Multiple",
+          "delta": 223.5033,
+          "direction": "POSITIVE",
+          "rank": 2,
+          "anchors": [
+            "ebitda expansion",
+            "ltm_ebitda_expansion"
+          ]
+        },
+        {
+          "factor": "multiple_ebitda_interaction",
+          "label": "Multiple x EBITDA Growth Interaction",
+          "delta": 57.1645,
+          "direction": "POSITIVE",
+          "rank": 3,
+          "anchors": [
+            "interaction",
+            "multiple_ebitda_interaction"
+          ]
+        }
+      ],
+      "top1_to_top2_ratio": 3.1755
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "blended_target_price_usd",
+      "label": "Blended 50/50 Relative Valuation Target Price (+-1 Sigma Tornado)",
+      "unit": "USD",
+      "base_output": 53.0745,
+      "candidate_variables": [
+        "peer_median_ev_ebitda_x",
+        "peer_median_ev_rev_x",
+        "target_ebitda_margin_pct",
+        "target_net_debt_m"
+      ],
+      "ranked_drivers": [
+        {
+          "variable": "peer_median_ev_ebitda_x",
+          "label": "Clean Peer Median EV/EBITDA (x)",
+          "sigma": 2.85,
+          "signed_impact": 5.9872,
+          "abs_impact": 5.9872,
+          "sign": "POSITIVE",
+          "anchors": [
+            "ev/ebitda",
+            "peer_median_ev_ebitda_x"
+          ],
+          "rank": 1
+        },
+        {
+          "variable": "peer_median_ev_rev_x",
+          "label": "Clean Peer Median EV/Revenue (x)",
+          "sigma": 0.42,
+          "signed_impact": 3.933,
+          "abs_impact": 3.933,
+          "sign": "POSITIVE",
+          "anchors": [
+            "ev/revenue",
+            "peer_median_ev_rev_x"
+          ],
+          "rank": 2
+        },
+        {
+          "variable": "target_ebitda_margin_pct",
+          "label": "Target LTM EBITDA Margin (%)",
+          "sigma": 1.7,
+          "signed_impact": 2.2119,
+          "abs_impact": 2.2119,
+          "sign": "POSITIVE",
+          "anchors": [
+            "ebitda margin",
+            "target_ebitda_margin_pct"
+          ],
+          "rank": 3
+        },
+        {
+          "variable": "target_net_debt_m",
+          "label": "Target Net Debt (USD M)",
+          "sigma": 48.0,
+          "signed_impact": -0.7442,
+          "abs_impact": 0.7442,
+          "sign": "NEGATIVE",
+          "anchors": [
+            "net debt",
+            "target_net_debt_m"
+          ],
+          "rank": 4
+        }
+      ],
+      "gap_12_ratio": 1.5223,
+      "gap_23_ratio": 1.7781
+    }
+  ]
+}

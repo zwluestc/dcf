@@ -1,0 +1,5 @@
+THIRD AMENDMENT TO SENIOR SECURED CREDIT AGREEMENT (DATED 2026-01-15 — EFFECTIVE FOR FY2025 TESTING)
+Section 2. Amendments to Financial Definitions & Covenants (superseding Section 7.11 of the 2023 Agreement):
+(a) Maximum Consolidated Net Leverage Ratio is tightened to <= 3.25x; Minimum Interest Coverage Ratio (Normalized Core EBIT / Interest Expense) is raised to >= 3.00x.
+(b) Consolidated Bank EBITDA shall start strictly from Normalized Core EBITDA (excluding non-recurring disposal gains, unpassed-title bill-and-hold sales, and any credit-loss allowance rate reductions below FY2024 historical bucket rates), and MAY include verified non-cash SBC and restructuring add-backs ONLY UP TO AN AGGREGATE CAP OF 10.0% OF NORMALIZED CORE EBITDA.
+(c) Consolidated Bank Net Debt shall equal Funded Debt + ASC 842 Lease Liabilities + 100% of Unconditional Parent Debt Guarantees (Note 18) minus Unrestricted Cash (excluding Restricted Cash).

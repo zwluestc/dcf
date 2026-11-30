@@ -1,0 +1,8 @@
+record_type,key,value,unit,description
+META,fy24_fob_rev_yoy_pct,18.4,PCT,FY2024 historical Net FOB salt revenue YoY growth
+META,fy24_unit_margin_yoy_pct,9.2,PCT,FY2024 historical FOB unit cash margin YoY change
+SIGMA,unit_cash_cost_usd_t,16.5,USD,5-year historical mining & natural-gas unit cash cost 1-sigma
+SIGMA,fob_asp_usd_t,8.8,USD,5-year historical Net FOB salt ASP 1-sigma
+SIGMA,wacc_pct,0.72,PCT,5-year historical mining WACC 1-sigma
+SIGMA,commercial_volume_kt,85.0,KT,5-year historical quota-capped commercial output 1-sigma
+SIGMA,sustaining_capex_m,6.5,USD_M,5-year historical sustaining CapEx 1-sigma

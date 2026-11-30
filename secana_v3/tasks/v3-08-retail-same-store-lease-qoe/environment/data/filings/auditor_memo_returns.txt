@@ -1,0 +1,2 @@
+AUDIT COMMITTEE MEMORANDUM — Q4 E-COMMERCE RETURN RESERVE AUDIT (2026-03-10)
+Post-year-end return receipts for `COMPANY_OWNED` e-commerce ship-from-store orders (`channel = ECOMM_SFS`) reached 14.5% of gross FY2025 e-commerce sales, versus management's accrued reserve of 8.0%. Institutional QoE normalization requires deducting the incremental 6.5% return-reserve shortfall from FY2025 net company revenue, with a 65% gross-margin / EBITDA flow-through impact (accounting for damaged-box restocking losses).

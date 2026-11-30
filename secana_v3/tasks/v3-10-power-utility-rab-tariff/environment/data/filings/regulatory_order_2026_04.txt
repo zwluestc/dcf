@@ -1,0 +1,4 @@
+PUBLIC UTILITY COMMISSION — FINAL TARIFF & PRUDENCE ORDER #2026-04 (Cascadia Grid & Hydro Holdings, CGHH)
+Effective Date: 2026-04-15 (Governing FY2025 Rate Base Reset)
+1. Capital Prudence Audit Disallowance: Projects `PRJ-138` through `PRJ-145` (inclusive) incurred unapproved subcontractor cost overruns and are STRICTLY DISALLOWED from entering the Regulated Asset Base (RAB). All other `REGULATED_GRID_CAPEX` projects (`PRJ-101`..`PRJ-137`) are approved into Ending RAB (`Ending RAB = Beginning RAB + Approved CapEx - Regulatory Depreciation`).
+2. Allowed Real WACC Return: Set strictly at 6.85% real (rejecting management's requested 7.25%).

@@ -1,0 +1,7 @@
+FORM 10-K — FISCAL YEAR ENDED DECEMBER 31, 2024
+Registrant: Kestrel Cloud Infrastructure, Inc. (KCLI) | Filing Date: 2025-02-27
+CONSOLIDATED STATEMENTS OF OPERATIONS (USD in millions):
+| Line Item | FY2023 | FY2024 |
+|---|---:|---:|
+| Total Consolidated Revenue | 806.6 | 912.8 |
+| Operating Income (GAAP) | 146.3 | 160.8 |

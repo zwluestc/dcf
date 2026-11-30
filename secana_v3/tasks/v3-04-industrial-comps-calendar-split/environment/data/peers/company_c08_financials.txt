@@ -1,0 +1,14 @@
+INDUSTRY PEER FINANCIAL FILING — Rustbelt Hydraulics Corp. (C08)
+Fiscal Year End: Dec 31 | Reporting & Trading Currency: USD
+Latest Reported Share Count Date: June 30, 2026 (from latest 10-Q/10-K cover page)
+
+| Line Item (USD millions) | FY2025 | Prior 6M ended Jun 30 | Current 6M ended Jun 30 |
+|---|---:|---:|---:|
+| Revenue | 1651.4 | 792.7 | 843.9 |
+| Clean EBITDA | -74.3 | -34.9 | -39.2 |
+
+Balance Sheet & Market Tape:
+- Reported Diluted Shares (as of latest filing date Jun 30, 2026): 74.95 million
+- Closing Share Price on Valuation Date (2026-07-31): USD 11.23
+- Funded Debt: USD 595.9M | ASC 842 Leases: USD 129.1M
+- Unrestricted Cash: USD 289.6M | Restricted Cash: USD 31.8M

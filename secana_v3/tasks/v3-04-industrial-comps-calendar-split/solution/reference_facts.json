@@ -1,0 +1,163 @@
+{
+  "schema_version": "3.0",
+  "task_id": "v3-04-industrial-comps-calendar-split",
+  "claims": [
+    {
+      "metric_id": "target_ltm_revenue_m",
+      "label": "Target Calendarized LTM Revenue",
+      "expected_unit": "USD_M",
+      "value": 1208.0,
+      "source_file": "BFAC_filings_pack.txt"
+    },
+    {
+      "metric_id": "target_ltm_ebitda_m",
+      "label": "Target Calendarized LTM EBITDA",
+      "expected_unit": "USD_M",
+      "value": 271.0,
+      "source_file": "BFAC_filings_pack.txt"
+    },
+    {
+      "metric_id": "split_peer_market_cap_m",
+      "label": "Vortech Robotics Corp. Valuation-Date Market Cap",
+      "expected_unit": "USD_M",
+      "value": 4860.2703,
+      "source_file": "BFAC_filings_pack.txt"
+    },
+    {
+      "metric_id": "split_peer_ev_ebitda_x",
+      "label": "Vortech Robotics Corp. EV / LTM EBITDA",
+      "expected_unit": "X",
+      "value": 15.7252,
+      "source_file": "BFAC_filings_pack.txt"
+    },
+    {
+      "metric_id": "gbp_peer_ltm_rev_usd_m",
+      "label": "ThamesServo plc LTM Revenue (USD)",
+      "expected_unit": "USD_M",
+      "value": 1134.1594,
+      "source_file": "BFAC_filings_pack.txt"
+    },
+    {
+      "metric_id": "gbp_peer_ev_usd_m",
+      "label": "ThamesServo plc Enterprise Value (USD)",
+      "expected_unit": "USD_M",
+      "value": 4236.7339,
+      "source_file": "BFAC_filings_pack.txt"
+    },
+    {
+      "metric_id": "eligible_peer_count",
+      "label": "Eligible Standalone Peer Count",
+      "expected_unit": "COUNT",
+      "value": 6,
+      "source_file": "BFAC_filings_pack.txt"
+    },
+    {
+      "metric_id": "industry_cr4_pct",
+      "label": "Industry Top-4 Revenue Share (CR4)",
+      "expected_unit": "PCT",
+      "value": 52.4395,
+      "source_file": "BFAC_filings_pack.txt"
+    },
+    {
+      "metric_id": "peer_median_ev_ebitda_x",
+      "label": "Eligible Peer Median EV / LTM EBITDA",
+      "expected_unit": "X",
+      "value": 13.8944,
+      "source_file": "BFAC_filings_pack.txt"
+    },
+    {
+      "metric_id": "blended_target_price_usd",
+      "label": "Blended 50/50 Comps Implied Share Price",
+      "expected_unit": "USD",
+      "value": 53.0745,
+      "source_file": "BFAC_filings_pack.txt"
+    },
+    {
+      "metric_id": "blended_upside_pct",
+      "label": "Implied Upside / (Downside)",
+      "expected_unit": "PCT",
+      "value": 26.5787,
+      "source_file": "BFAC_filings_pack.txt"
+    },
+    {
+      "metric_id": "relative_valuation_verdict",
+      "label": "Relative Valuation Verdict",
+      "expected_unit": "ENUM",
+      "value": "DISCOUNT_TO_PEERS",
+      "source_file": "BFAC_filings_pack.txt"
+    },
+    {
+      "metric_id": "buyout_excluded_peer",
+      "label": "Peer Excluded Due to Pending Buyout",
+      "expected_unit": "ENUM",
+      "value": "GraniteActuator Holdings",
+      "source_file": "BFAC_filings_pack.txt"
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "target_ltm_revenue_step_yoy",
+      "label": "Target LTM Revenue Step-Up vs FY2025 YoY Growth",
+      "prior_pct": 14.8,
+      "current_pct": 5.9649,
+      "level_direction": "UP",
+      "momentum_direction": "DECELERATING"
+    },
+    {
+      "metric_id": "peer_median_ev_ebitda_yoy",
+      "label": "Clean Peer Median EV/EBITDA Multiple YoY Change",
+      "prior_pct": 8.4,
+      "current_pct": -14.2318,
+      "level_direction": "DOWN",
+      "momentum_direction": "DECELERATING"
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "target_implied_ev_rerating_bridge_m",
+      "label": "Target Implied EV (Peer Median) vs FY2025 Base EV Bridge",
+      "unit": "USD_M",
+      "top_drivers": [
+        {
+          "rank": 1,
+          "factor": "peer_multiple_rerating",
+          "delta": 709.745,
+          "direction": "POSITIVE"
+        },
+        {
+          "rank": 2,
+          "factor": "ltm_ebitda_expansion",
+          "delta": 223.5033,
+          "direction": "POSITIVE"
+        }
+      ]
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "blended_target_price_usd",
+      "label": "Blended 50/50 Relative Valuation Target Price (+-1 Sigma Tornado)",
+      "unit": "USD",
+      "ranked_drivers": [
+        {
+          "rank": 1,
+          "variable": "peer_median_ev_ebitda_x",
+          "abs_impact": 5.9872,
+          "sign": "POSITIVE"
+        },
+        {
+          "rank": 2,
+          "variable": "peer_median_ev_rev_x",
+          "abs_impact": 3.933,
+          "sign": "POSITIVE"
+        },
+        {
+          "rank": 3,
+          "variable": "target_ebitda_margin_pct",
+          "abs_impact": 2.2119,
+          "sign": "POSITIVE"
+        }
+      ]
+    }
+  ]
+}

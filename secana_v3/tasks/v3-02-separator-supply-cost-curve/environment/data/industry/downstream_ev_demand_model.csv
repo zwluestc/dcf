@@ -1,0 +1,9 @@
+region,battery_chemistry,funded_base_gwh,temporary_subsidy_gwh
+China,LFP,640.0,85.0
+China,NMC,260.0,25.0
+Europe,LFP,95.0,40.0
+Europe,NMC,185.0,55.0
+North_America,LFP,70.0,35.0
+North_America,NMC,175.0,60.0
+Rest_of_World,LFP,55.0,10.0
+Rest_of_World,NMC,90.0,15.0

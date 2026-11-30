@@ -1,0 +1,176 @@
+{
+  "schema_version": "3.0",
+  "task_id": "v3-04-industrial-comps-calendar-split",
+  "instructions": "Populate all sections below and save to `/work/report_facts.json`. All values, directions, rankings, and cited filenames must be strictly consistent with `/work/output.xlsx` and `/work/report.md`.",
+  "claims": [
+    {
+      "metric_id": "target_ltm_revenue_m",
+      "label": "Target Calendarized LTM Revenue",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "target_ltm_ebitda_m",
+      "label": "Target Calendarized LTM EBITDA",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "split_peer_market_cap_m",
+      "label": "Vortech Robotics Corp. Valuation-Date Market Cap",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "split_peer_ev_ebitda_x",
+      "label": "Vortech Robotics Corp. EV / LTM EBITDA",
+      "expected_unit": "X",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "gbp_peer_ltm_rev_usd_m",
+      "label": "ThamesServo plc LTM Revenue (USD)",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "gbp_peer_ev_usd_m",
+      "label": "ThamesServo plc Enterprise Value (USD)",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "eligible_peer_count",
+      "label": "Eligible Standalone Peer Count",
+      "expected_unit": "COUNT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "industry_cr4_pct",
+      "label": "Industry Top-4 Revenue Share (CR4)",
+      "expected_unit": "PCT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "peer_median_ev_ebitda_x",
+      "label": "Eligible Peer Median EV / LTM EBITDA",
+      "expected_unit": "X",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "blended_target_price_usd",
+      "label": "Blended 50/50 Comps Implied Share Price",
+      "expected_unit": "USD",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "blended_upside_pct",
+      "label": "Implied Upside / (Downside)",
+      "expected_unit": "PCT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "relative_valuation_verdict",
+      "label": "Relative Valuation Verdict",
+      "expected_unit": "ENUM",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "buyout_excluded_peer",
+      "label": "Peer Excluded Due to Pending Buyout",
+      "expected_unit": "ENUM",
+      "value": null,
+      "source_file": ""
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "target_ltm_revenue_step_yoy",
+      "label": "Target LTM Revenue Step-Up vs FY2025 YoY Growth",
+      "prior_pct": null,
+      "current_pct": null,
+      "level_direction": "UP | DOWN | FLAT",
+      "momentum_direction": "ACCELERATING | DECELERATING | STABLE"
+    },
+    {
+      "metric_id": "peer_median_ev_ebitda_yoy",
+      "label": "Clean Peer Median EV/EBITDA Multiple YoY Change",
+      "prior_pct": null,
+      "current_pct": null,
+      "level_direction": "UP | DOWN | FLAT",
+      "momentum_direction": "ACCELERATING | DECELERATING | STABLE"
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "target_implied_ev_rerating_bridge_m",
+      "label": "Target Implied EV (Peer Median) vs FY2025 Base EV Bridge",
+      "unit": "USD_M",
+      "candidate_factors_alphabetical": [
+        "ltm_ebitda_expansion",
+        "multiple_ebitda_interaction",
+        "peer_multiple_rerating"
+      ],
+      "top_drivers": [
+        {
+          "rank": 1,
+          "factor": "",
+          "delta": null,
+          "direction": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "factor": "",
+          "delta": null,
+          "direction": "POSITIVE | NEGATIVE"
+        }
+      ]
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "blended_target_price_usd",
+      "label": "Blended 50/50 Relative Valuation Target Price (+-1 Sigma Tornado)",
+      "unit": "USD",
+      "shock_definition": "+/- 1 historical standard deviation (sigma) from historical KPI dispersion file",
+      "candidate_variables_alphabetical": [
+        "peer_median_ev_ebitda_x",
+        "peer_median_ev_rev_x",
+        "target_ebitda_margin_pct",
+        "target_net_debt_m"
+      ],
+      "ranked_drivers": [
+        {
+          "rank": 1,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 3,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        }
+      ]
+    }
+  ]
+}

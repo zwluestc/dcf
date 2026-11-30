@@ -1,0 +1,142 @@
+{
+  "schema_version": "3.0",
+  "task_id": "v3-09-semi-cycle-inventory-fab",
+  "claims": [
+    {
+      "metric_id": "fy25_gaap_sellin_rev_m",
+      "label": "FY2025 GAAP Distributor Sell-In Revenue",
+      "expected_unit": "USD_M",
+      "value": 853.3988,
+      "source_file": "channel_sellin_sellthrough_fy25.csv"
+    },
+    {
+      "metric_id": "fy25_endmarket_sellthrough_rev_m",
+      "label": "FY2025 End-Market Sell-Through Revenue",
+      "expected_unit": "USD_M",
+      "value": 745.7693,
+      "source_file": "channel_sellin_sellthrough_fy25.csv"
+    },
+    {
+      "metric_id": "fy25_channel_overbuild_rev_m",
+      "label": "FY2025 Channel Inventory Build (Sell-In Minus Sell-Through)",
+      "expected_unit": "USD_M",
+      "value": 107.6295,
+      "source_file": "channel_sellin_sellthrough_fy25.csv"
+    },
+    {
+      "metric_id": "fy25_auto_sellthrough_share_pct",
+      "label": "Automotive Share of End-Market Sell-Through",
+      "expected_unit": "PCT",
+      "value": 43.3354,
+      "source_file": "channel_sellin_sellthrough_fy25.csv"
+    },
+    {
+      "metric_id": "fy25_channel_doi_days",
+      "label": "Year-End Distributor Channel Inventory DOI",
+      "expected_unit": "DAYS",
+      "value": 107.6872,
+      "source_file": "channel_sellin_sellthrough_fy25.csv"
+    },
+    {
+      "metric_id": "fy25_fab_gross_margin_pct",
+      "label": "FY2025 Wafer Fab Gross Margin",
+      "expected_unit": "PCT",
+      "value": 42.3098,
+      "source_file": "channel_sellin_sellthrough_fy25.csv"
+    },
+    {
+      "metric_id": "fy25_gm_change_bps",
+      "label": "FY2025 vs FY2024 Fab Gross Margin Change",
+      "expected_unit": "BPS",
+      "value": -918.6934,
+      "source_file": "channel_sellin_sellthrough_fy25.csv"
+    },
+    {
+      "metric_id": "fy25_fab_ebit_m",
+      "label": "FY2025 Wafer Fab Operating Income (EBIT)",
+      "expected_unit": "USD_M",
+      "value": 201.648,
+      "source_file": "channel_sellin_sellthrough_fy25.csv"
+    },
+    {
+      "metric_id": "industry_median_doi_days",
+      "label": "6-Peer Analog Industry Median Channel DOI",
+      "expected_unit": "DAYS",
+      "value": 102.85,
+      "source_file": "channel_sellin_sellthrough_fy25.csv"
+    },
+    {
+      "metric_id": "cycle_positioning_verdict",
+      "label": "Semiconductor Inventory Cycle Verdict",
+      "expected_unit": "ENUM",
+      "value": "CHANNEL_DESTUCK_RISK",
+      "source_file": "channel_sellin_sellthrough_fy25.csv"
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "gaap_sellin_rev_yoy",
+      "label": "GAAP Distributor Sell-In Revenue YoY Growth",
+      "prior_pct": 21.4,
+      "current_pct": 5.7023,
+      "level_direction": "UP",
+      "momentum_direction": "DECELERATING"
+    },
+    {
+      "metric_id": "endmarket_sellthrough_rev_yoy",
+      "label": "End-Market Distributor Sell-Through Revenue YoY Growth",
+      "prior_pct": 18.2,
+      "current_pct": -6.1765,
+      "level_direction": "DOWN",
+      "momentum_direction": "DECELERATING"
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "fy25_vs_fy24_gm_bps_bridge",
+      "label": "FY2025 vs FY2024 Wafer Fab Gross Margin Bridge (bps)",
+      "unit": "BPS",
+      "top_drivers": [
+        {
+          "rank": 1,
+          "factor": "fab_underutilization_absorption",
+          "delta": -678.3145,
+          "direction": "NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "factor": "asp_endmarket_mix",
+          "delta": -156.9064,
+          "direction": "NEGATIVE"
+        }
+      ]
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "semi_fab_ebit_m",
+      "label": "Analog Semiconductor Fab Operating Income / EBIT (+-1 Sigma Tornado)",
+      "unit": "USD_M",
+      "ranked_drivers": [
+        {
+          "rank": 1,
+          "variable": "fab_utilization_pct",
+          "abs_impact": 121.992,
+          "sign": "POSITIVE"
+        },
+        {
+          "rank": 2,
+          "variable": "wafer_asp_usd",
+          "abs_impact": 64.116,
+          "sign": "POSITIVE"
+        },
+        {
+          "rank": 3,
+          "variable": "wafer_var_cost_usd",
+          "abs_impact": 20.3856,
+          "sign": "NEGATIVE"
+        }
+      ]
+    }
+  ]
+}

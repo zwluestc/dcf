@@ -1,0 +1,403 @@
+{
+  "task_id": "v3-10-power-utility-rab-tariff",
+  "company_name": "Cascadia Grid & Hydro Holdings",
+  "ticker": "CGHH",
+  "sector": "Regulated Electric Grid & Hydropower Utility",
+  "valuation_date": "2026-04-30",
+  "valid_sources": [
+    "broker/utility_yield_note.txt",
+    "facts_template.json",
+    "filings/form_10k_fy2025_utility.txt",
+    "filings/regulatory_order_2026_04.txt",
+    "market/historical_kpi_dispersion.csv",
+    "scorecard_template.xlsx",
+    "vdr/grid_capex_hydro_ledger_fy25.csv"
+  ],
+  "authoritative_sources": [
+    "grid_capex_hydro_ledger_fy25.csv",
+    "regulatory_order_2026_04.txt",
+    "form_10k_fy2025_utility.txt",
+    "historical_kpi_dispersion.csv"
+  ],
+  "metrics": [
+    {
+      "metric_id": "fy25_allowed_grid_capex_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Prudence-Approved Grid RAB CapEx",
+      "unit": "USD_M",
+      "kind": "raw_accounting",
+      "value": 429.32976,
+      "headline": true,
+      "anchors": [
+        "approved grid",
+        "fy25_allowed_grid_capex_m"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_disallowed_grid_capex_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Disallowed Cost-Overrun CapEx (Order #2026-04)",
+      "unit": "USD_M",
+      "kind": "raw_accounting",
+      "value": 70.36342,
+      "headline": true,
+      "anchors": [
+        "disallowed",
+        "fy25_disallowed_grid_capex_m"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_ending_allowed_rab_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Ending Allowed Regulated Asset Base (RAB)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 4384.32976,
+      "headline": true,
+      "anchors": [
+        "ending allowed",
+        "ending rab",
+        "fy25_ending_allowed_rab_m"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_merchant_hydro_gwh",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Actual Merchant Hydro Generation",
+      "unit": "GWH",
+      "kind": "raw_accounting",
+      "value": 3091.194,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_regulated_ebitda_m",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Regulated Transmission EBITDA",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 432.106589,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_actual_hydro_ebitda_m",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Actual Merchant Hydro EBITDA",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 150.070383,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_consolidated_ebitda_m",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Consolidated Actual EBITDA",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 582.176971,
+      "headline": true,
+      "anchors": [
+        "consolidated actual ebitda",
+        "fy25_consolidated_ebitda_m"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_weather_norm_ebitda_m",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Weather-Normalized Consolidated EBITDA",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 587.306589,
+      "headline": true,
+      "anchors": [
+        "weather-normalized",
+        "fy25_weather_norm_ebitda_m"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "consolidated_net_debt_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Consolidated Net Debt (Holdco + Project Debt)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 2725.0,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "ffo_to_net_debt_pct",
+      "pillar": "P3_valuation_credit",
+      "label": "Funds From Operations (FFO) / Consolidated Net Debt",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 14.611999,
+      "headline": true,
+      "anchors": [
+        "ffo",
+        "ffo_to_net_debt_pct"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "utility_sotp_ev_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Regulated Grid + Normalized Hydro Implied EV",
+      "unit": "USD_M",
+      "kind": "valuation_dcf",
+      "value": 5934.202946,
+      "headline": true,
+      "anchors": [
+        "implied ev",
+        "utility_sotp_ev_m"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "implied_share_price_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Implied Equity Value per Share",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 36.468215,
+      "headline": true,
+      "anchors": [
+        "implied equity value",
+        "target price",
+        "implied_share_price_usd"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "implied_upside_pct",
+      "pillar": "P3_valuation_credit",
+      "label": "Implied Upside / (Downside)",
+      "unit": "PCT",
+      "kind": "valuation_dcf",
+      "value": 0.740926,
+      "headline": true,
+      "anchors": [
+        "implied upside",
+        "downside",
+        "implied_upside_pct"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "utility_rating_verdict",
+      "pillar": "P4_diagnostics",
+      "label": "Utility Regulatory Valuation Verdict",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "NEUTRAL_UTILITY",
+      "headline": true,
+      "anchors": [
+        "verdict",
+        "utility_rating_verdict"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "prudence_disallowance_material",
+      "pillar": "P4_diagnostics",
+      "label": "Regulatory Order Disallowed > USD 50M CapEx",
+      "unit": "BOOL",
+      "kind": "boolean",
+      "value": true,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "regulated_rab_yoy_growth",
+      "label": "Allowed Regulated Asset Base (RAB) YoY Growth",
+      "prior_pct": 5.4,
+      "current_pct": 6.4158,
+      "level_direction": "UP",
+      "momentum_direction": "ACCELERATING",
+      "anchors": [
+        "regulated asset base",
+        "rab",
+        "regulated_rab_yoy_growth"
+      ]
+    },
+    {
+      "metric_id": "consolidated_ebitda_yoy",
+      "label": "Consolidated GAAP EBITDA YoY Change",
+      "prior_pct": 14.5,
+      "current_pct": -11.1988,
+      "level_direction": "DOWN",
+      "momentum_direction": "DECELERATING",
+      "anchors": [
+        "consolidated ebitda",
+        "consolidated_ebitda_yoy"
+      ]
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "fy25_vs_fy24_consolidated_ebitda_bridge_m",
+      "label": "FY2025 vs FY2024 Consolidated Utility EBITDA Bridge",
+      "unit": "USD_M",
+      "total_delta": -73.4191,
+      "candidate_factors": [
+        "grid_om_inflation_drag",
+        "merchant_hydro_normalization",
+        "regulated_rab_tariff_stepup"
+      ],
+      "top_drivers": [
+        {
+          "factor": "merchant_hydro_normalization",
+          "label": "Merchant Hydro Wet-to-Normal Hydrology Drop",
+          "delta": -77.5256,
+          "direction": "NEGATIVE",
+          "rank": 1,
+          "anchors": [
+            "hydro",
+            "hydrology",
+            "merchant_hydro_normalization"
+          ]
+        },
+        {
+          "factor": "regulated_rab_tariff_stepup",
+          "label": "Allowed Regulated RAB Tariff Return Step-Up",
+          "delta": 18.1066,
+          "direction": "POSITIVE",
+          "rank": 2,
+          "anchors": [
+            "rab",
+            "tariff",
+            "regulated_rab_tariff_stepup"
+          ]
+        },
+        {
+          "factor": "grid_om_inflation_drag",
+          "label": "Transmission Grid O&M Inflation",
+          "delta": -14.0,
+          "direction": "NEGATIVE",
+          "rank": 3,
+          "anchors": [
+            "o&m",
+            "inflation",
+            "grid_om_inflation_drag"
+          ]
+        }
+      ],
+      "top1_to_top2_ratio": 4.2816
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "utility_sotp_ev_m",
+      "label": "Regulated Grid + Weather-Normalized Hydro Enterprise Value (+-1 Sigma Tornado)",
+      "unit": "USD_M",
+      "base_output": 5934.2029,
+      "candidate_variables": [
+        "allowed_real_wacc_pct",
+        "grid_om_opex_m",
+        "merchant_hydro_price_usd_mwh",
+        "regulated_rab_capex_m"
+      ],
+      "ranked_drivers": [
+        {
+          "variable": "allowed_real_wacc_pct",
+          "label": "Regulatory Allowed Real WACC (%)",
+          "sigma": 0.65,
+          "signed_impact": 445.2835,
+          "abs_impact": 445.2835,
+          "sign": "POSITIVE",
+          "anchors": [
+            "allowed",
+            "wacc",
+            "allowed_real_wacc_pct"
+          ],
+          "rank": 1
+        },
+        {
+          "variable": "regulated_rab_capex_m",
+          "label": "Approved Annual Grid RAB CapEx (USD M)",
+          "sigma": 195.0,
+          "signed_impact": 208.7109,
+          "abs_impact": 208.7109,
+          "sign": "POSITIVE",
+          "anchors": [
+            "capex",
+            "rab",
+            "regulated_rab_capex_m"
+          ],
+          "rank": 2
+        },
+        {
+          "variable": "merchant_hydro_price_usd_mwh",
+          "label": "Normalized Merchant Hydro Power Price (USD/MWh)",
+          "sigma": 5.2,
+          "signed_impact": 133.12,
+          "abs_impact": 133.12,
+          "sign": "POSITIVE",
+          "anchors": [
+            "hydro price",
+            "merchant_hydro_price_usd_mwh"
+          ],
+          "rank": 3
+        },
+        {
+          "variable": "grid_om_opex_m",
+          "label": "Regulated Grid O&M OpEx (USD M)",
+          "sigma": 10.5,
+          "signed_impact": -63.0,
+          "abs_impact": 63.0,
+          "sign": "NEGATIVE",
+          "anchors": [
+            "o&m",
+            "grid_om_opex_m"
+          ],
+          "rank": 4
+        }
+      ],
+      "gap_12_ratio": 2.1335,
+      "gap_23_ratio": 1.5678
+    }
+  ]
+}

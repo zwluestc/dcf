@@ -1,0 +1,398 @@
+{
+  "task_id": "v3-08-retail-same-store-lease-qoe",
+  "company_name": "Alder & Loom Home Retail, Inc.",
+  "ticker": "ALHR",
+  "sector": "Omnichannel Specialty Home Retail",
+  "valuation_date": "2026-03-31",
+  "valid_sources": [
+    "broker/retail_growth_note.txt",
+    "facts_template.json",
+    "filings/auditor_memo_returns.txt",
+    "filings/form_10k_fy2025.txt",
+    "market/historical_kpi_dispersion.csv",
+    "market/ic_retail_boundaries.txt",
+    "scorecard_template.xlsx",
+    "vdr/store_pos_lease_ledger_fy24_25.csv"
+  ],
+  "authoritative_sources": [
+    "store_pos_lease_ledger_fy24_25.csv",
+    "form_10k_fy2025.txt",
+    "auditor_memo_returns.txt",
+    "ic_retail_boundaries.txt",
+    "historical_kpi_dispersion.csv"
+  ],
+  "metrics": [
+    {
+      "metric_id": "fy25_company_gross_store_sales_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Company-Owned Gross Store Sales",
+      "unit": "USD_M",
+      "kind": "raw_accounting",
+      "value": 1057.87894,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_franchise_royalty_rev_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Franchise Royalty Revenue",
+      "unit": "USD_M",
+      "kind": "raw_accounting",
+      "value": 16.427309,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_return_reserve_rev_adj_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 E-Commerce Return Reserve Revenue Deduction",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 13.752426,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_total_clean_revenue_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Total Clean Company Revenue",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 1060.553824,
+      "headline": true,
+      "anchors": [
+        "total clean",
+        "fy25_total_clean_revenue_m"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_mature_sssg_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Mature Same-Store Sales Growth (SSSG)",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": -3.050534,
+      "headline": true,
+      "anchors": [
+        "sssg",
+        "same-store",
+        "fy25_mature_sssg_pct"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_clean_merch_gm_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Clean Merchandise Gross Margin",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 50.783176,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_clean_ebitda_m",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Clean Adjusted EBITDA",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 102.455523,
+      "headline": true,
+      "anchors": [
+        "clean adjusted ebitda",
+        "fy25_clean_ebitda_m"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "fy25_clean_ebitdar_m",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Clean EBITDAR (Pre-Rent)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 239.525363,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "economic_net_debt_incl_leases_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Economic Net Debt (Incl. ASC 842 Leases)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 409.0,
+      "headline": true,
+      "anchors": [
+        "economic net debt",
+        "economic_net_debt_incl_leases_m"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "economic_net_leverage_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Lease-Adjusted Net Debt / Clean EBITDA",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 3.991976,
+      "headline": true,
+      "anchors": [
+        "net leverage",
+        "economic_net_leverage_x"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "retail_implied_ev_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Peer-Multiple Implied Enterprise Value",
+      "unit": "USD_M",
+      "kind": "valuation_dcf",
+      "value": 870.871943,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "implied_share_price_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Implied Equity Value per Share",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 8.882153,
+      "headline": true,
+      "anchors": [
+        "implied equity value",
+        "target price",
+        "implied_share_price_usd"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "implied_upside_pct",
+      "pillar": "P3_valuation_credit",
+      "label": "Implied Upside / (Downside)",
+      "unit": "PCT",
+      "kind": "valuation_dcf",
+      "value": -72.068702,
+      "headline": true,
+      "anchors": [
+        "implied upside",
+        "downside",
+        "implied_upside_pct"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "retail_quality_verdict",
+      "pillar": "P4_diagnostics",
+      "label": "Retail Expansion Quality Verdict",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "EXPANSION_MASKED_DECLINE",
+      "headline": true,
+      "anchors": [
+        "verdict",
+        "retail_quality_verdict"
+      ],
+      "entity": "",
+      "period": "",
+      "source": ""
+    },
+    {
+      "metric_id": "mature_sssg_negative",
+      "pillar": "P4_diagnostics",
+      "label": "Mature Same-Store Sales Growth Is Negative",
+      "unit": "BOOL",
+      "kind": "boolean",
+      "value": true,
+      "headline": false,
+      "anchors": [],
+      "entity": "",
+      "period": "",
+      "source": ""
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "total_company_rev_yoy",
+      "label": "Total Clean Company Revenue YoY Growth",
+      "prior_pct": 17.6,
+      "current_pct": 12.0586,
+      "level_direction": "UP",
+      "momentum_direction": "DECELERATING",
+      "anchors": [
+        "total clean",
+        "company revenue",
+        "total_company_rev_yoy"
+      ]
+    },
+    {
+      "metric_id": "mature_sssg_yoy",
+      "label": "Mature Same-Store Sales Growth (SSSG)",
+      "prior_pct": 4.2,
+      "current_pct": -3.0505,
+      "level_direction": "DOWN",
+      "momentum_direction": "DECELERATING",
+      "anchors": [
+        "same-store",
+        "sssg",
+        "mature_sssg_yoy"
+      ]
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "fy25_company_store_rev_bridge_m",
+      "label": "FY2025 vs FY2024 Company-Owned Store Sales Bridge",
+      "unit": "USD_M",
+      "total_delta": 127.8782,
+      "candidate_factors": [
+        "closed_store_sales_drag",
+        "mature_store_sssg_change",
+        "new_store_opening_revenue"
+      ],
+      "top_drivers": [
+        {
+          "factor": "new_store_opening_revenue",
+          "label": "FY2025 New Store Cohort Openings",
+          "delta": 208.1866,
+          "direction": "POSITIVE",
+          "rank": 1,
+          "anchors": [
+            "new store",
+            "new_store_opening_revenue"
+          ]
+        },
+        {
+          "factor": "closed_store_sales_drag",
+          "label": "Closed Store Cohort Revenue Attrition",
+          "delta": -54.1079,
+          "direction": "NEGATIVE",
+          "rank": 2,
+          "anchors": [
+            "closed store",
+            "closed_store_sales_drag"
+          ]
+        },
+        {
+          "factor": "mature_store_sssg_change",
+          "label": "Mature Continuously-Open Store SSSG Change",
+          "delta": -26.2005,
+          "direction": "NEGATIVE",
+          "rank": 3,
+          "anchors": [
+            "mature",
+            "sssg",
+            "mature_store_sssg_change"
+          ]
+        }
+      ],
+      "top1_to_top2_ratio": 3.8476
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "retail_implied_ev_m",
+      "label": "Specialty Retail Peer-Multiple Implied Enterprise Value (+-1 Sigma Tornado)",
+      "unit": "USD_M",
+      "base_output": 870.8719,
+      "candidate_variables": [
+        "mature_sssg_pct",
+        "merchandise_gm_pct",
+        "new_store_count",
+        "store_opex_and_rent_m"
+      ],
+      "ranked_drivers": [
+        {
+          "variable": "mature_sssg_pct",
+          "label": "Mature Same-Store Sales Growth (%)",
+          "sigma": 5.8,
+          "signed_impact": 215.0307,
+          "abs_impact": 215.0307,
+          "sign": "POSITIVE",
+          "anchors": [
+            "sssg",
+            "same-store",
+            "mature_sssg_pct"
+          ],
+          "rank": 1
+        },
+        {
+          "variable": "merchandise_gm_pct",
+          "label": "Clean Merchandise Gross Margin (%)",
+          "sigma": 1.55,
+          "signed_impact": 137.5637,
+          "abs_impact": 137.5637,
+          "sign": "POSITIVE",
+          "anchors": [
+            "merchandise gross margin",
+            "gross margin",
+            "merchandise_gm_pct"
+          ],
+          "rank": 2
+        },
+        {
+          "variable": "store_opex_and_rent_m",
+          "label": "Store Rent & Labor OpEx (USD M)",
+          "sigma": 11.5,
+          "signed_impact": -97.75,
+          "abs_impact": 97.75,
+          "sign": "NEGATIVE",
+          "anchors": [
+            "store rent",
+            "store_opex_and_rent_m"
+          ],
+          "rank": 3
+        },
+        {
+          "variable": "new_store_count",
+          "label": "Annual New Store Openings (Count)",
+          "sigma": 6.0,
+          "signed_impact": 77.0273,
+          "abs_impact": 77.0273,
+          "sign": "POSITIVE",
+          "anchors": [
+            "new store",
+            "new_store_count"
+          ],
+          "rank": 4
+        }
+      ],
+      "gap_12_ratio": 1.5631,
+      "gap_23_ratio": 1.4073
+    }
+  ]
+}

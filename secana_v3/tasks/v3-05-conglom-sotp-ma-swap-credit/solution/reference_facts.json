@@ -1,0 +1,156 @@
+{
+  "schema_version": "3.0",
+  "task_id": "v3-05-conglom-sotp-ma-swap-credit",
+  "claims": [
+    {
+      "metric_id": "fy24_recast_cloud_rev_m",
+      "label": "FY2024 Realigned Cloud Platform Revenue",
+      "expected_unit": "USD_M",
+      "value": 1186.9432,
+      "source_file": "segment_gl_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "fy25_consolidated_rev_m",
+      "label": "FY2025 Consolidated External Revenue",
+      "expected_unit": "USD_M",
+      "value": 3683.7918,
+      "source_file": "segment_gl_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "fy25_consolidated_ebit_m",
+      "label": "FY2025 Consolidated GAAP EBIT",
+      "expected_unit": "USD_M",
+      "value": 675.91,
+      "source_file": "segment_gl_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "legacy_drawn_debt_face_m",
+      "label": "Pre-Deal Drawn Debt Principal Face Value",
+      "expected_unit": "USD_M",
+      "value": 1216.6,
+      "source_file": "segment_gl_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "jv_lookthrough_equity_m",
+      "label": "40% Unconsolidated JV Look-Through Equity Value",
+      "expected_unit": "USD_M",
+      "value": 597.0,
+      "source_file": "segment_gl_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "sotp_value_per_share_usd",
+      "label": "Standalone SOTP Intrinsic Value per Share",
+      "expected_unit": "USD",
+      "value": 171.5351,
+      "source_file": "segment_gl_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "conglomerate_discount_pct",
+      "label": "Trading Premium / (Discount) vs SOTP",
+      "expected_unit": "PCT",
+      "value": -23.0012,
+      "source_file": "segment_gl_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "pf_adj_ebitda_m",
+      "label": "Pro-Forma Year-1 Adjusted EBITDA",
+      "expected_unit": "USD_M",
+      "value": 956.3669,
+      "source_file": "segment_gl_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "pf_diluted_eps_usd",
+      "label": "Pro-Forma Year-1 Adjusted Diluted EPS",
+      "expected_unit": "USD",
+      "value": 5.6822,
+      "source_file": "segment_gl_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "eps_accretion_dilution_pct",
+      "label": "Year-1 EPS Accretion / (Dilution)",
+      "expected_unit": "PCT",
+      "value": -2.3489,
+      "source_file": "segment_gl_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "rate_shock_exposed_debt_m",
+      "label": "Unhedged Floating & 24M Maturing Rate-Exposed Debt",
+      "expected_unit": "USD_M",
+      "value": 923.5,
+      "source_file": "segment_gl_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "deal_eps_verdict",
+      "label": "Year-1 M&A EPS Impact Verdict",
+      "expected_unit": "ENUM",
+      "value": "DILUTIVE",
+      "source_file": "segment_gl_ledger_fy24_25.csv"
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "recast_cloud_revenue_yoy",
+      "label": "Realigned Cloud Platform Segment Revenue YoY Growth",
+      "prior_pct": 10.5,
+      "current_pct": 42.6245,
+      "level_direction": "UP",
+      "momentum_direction": "ACCELERATING"
+    },
+    {
+      "metric_id": "pf_eps_accretion_yoy",
+      "label": "Pro-Forma Year-1 Diluted EPS Impact vs Standalone EPS Trend",
+      "prior_pct": 9.8,
+      "current_pct": -2.3489,
+      "level_direction": "DOWN",
+      "momentum_direction": "DECELERATING"
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "pf_net_income_bridge_m",
+      "label": "Year-1 Pro-Forma vs Standalone Net Income Bridge",
+      "unit": "USD_M",
+      "top_drivers": [
+        {
+          "rank": 1,
+          "factor": "target_standalone_ebit_after_tax",
+          "delta": 54.72,
+          "direction": "POSITIVE"
+        },
+        {
+          "rank": 2,
+          "factor": "new_debt_interest_after_tax",
+          "delta": -39.71,
+          "direction": "NEGATIVE"
+        }
+      ]
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "sotp_value_per_share_usd",
+      "label": "Standalone SOTP Intrinsic Value per Share (+-1 Sigma Tornado)",
+      "unit": "USD",
+      "ranked_drivers": [
+        {
+          "rank": 1,
+          "variable": "cloud_ev_rev_x",
+          "abs_impact": 27.2335,
+          "sign": "POSITIVE"
+        },
+        {
+          "rank": 2,
+          "variable": "hardware_ev_ebitda_x",
+          "abs_impact": 4.2743,
+          "sign": "POSITIVE"
+        },
+        {
+          "rank": 3,
+          "variable": "legacy_net_debt_m",
+          "abs_impact": 1.7834,
+          "sign": "NEGATIVE"
+        }
+      ]
+    }
+  ]
+}

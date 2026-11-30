@@ -1,0 +1,6 @@
+record_type,key,value,unit,description
+SIGMA,ltm_organic_growth_pct,6.8,PCT,5-year historical organic revenue growth 1-sigma dispersion
+SIGMA,wacc_pct,0.52,PCT,5-year historical WACC 1-sigma dispersion
+SIGMA,ebit_margin_pct,1.05,PCT,5-year historical normalized EBIT margin 1-sigma dispersion
+SIGMA,capex_margin_pct,0.65,PCT,5-year historical CapEx % revenue 1-sigma dispersion
+SIGMA,nwc_pct_rev,1.5,PCT,5-year historical incremental NWC % delta-rev 1-sigma dispersion

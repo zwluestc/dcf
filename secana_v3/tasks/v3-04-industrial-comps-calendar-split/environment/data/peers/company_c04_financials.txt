@@ -1,0 +1,14 @@
+INDUSTRY PEER FINANCIAL FILING — AlpenAntrieb GmbH (C04)
+Fiscal Year End: Jun 30 | Reporting & Trading Currency: EUR
+Latest Reported Share Count Date: June 30, 2026 (from latest 10-Q/10-K cover page)
+
+| Line Item (EUR millions) | FY2026 (ended Jun 30, 2026) |
+|---|---:|
+| Revenue | 1213.9 |
+| Clean EBITDA | 237.1 |
+
+Balance Sheet & Market Tape:
+- Reported Diluted Shares (as of latest filing date Jun 30, 2026): 54.50 million
+- Closing Share Price on Valuation Date (2026-07-31): EUR 49.67
+- Funded Debt: EUR 631.0M | ASC 842 Leases: EUR 108.0M
+- Unrestricted Cash: EUR 200.9M | Restricted Cash: EUR 27.4M

@@ -1,0 +1,6 @@
+FORM 10-K — FY2025 SELECTED OPERATING & BALANCE SHEET NOTES (Salina Brine & Minerals Corp., SBMC)
+Valuation Date: 2026-03-31 | Annual State Mining Permit Quota Ceiling: 3850.0 kt/year.
+- Annual Fixed Corporate & Mine SG&A: USD 34.0M | Annual Mine D&A: USD 48.0M | Annual Sustaining CapEx: USD 42.0M.
+- Capitalization: Funded Debt = USD 320.0M | ASC 842 Leases = USD 28.0M | Unrestricted Cash = USD 76.0M | Restricted Reclamation Escrow Cash = USD 22.0M.
+- Diluted Shares Outstanding: 44.00M | Current Share Price: USD 38.50.
+- NOTE 15 (ENVIRONMENTAL RECLAMATION ARO): Present value of legally binding brine-cavity plugging and surface reclamation Asset Retirement Obligation (ARO) is USD 142.0M (unfunded debt-like liability; restricted escrow cash is NOT netted against debt).

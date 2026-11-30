@@ -1,0 +1,46 @@
+FORM 10-K — FISCAL YEAR ENDED DECEMBER 31, 2025
+Registrant: Vanguard Industrial Components Corp. (VICC) | Sector: Precision Industrial Distribution | HQ: Pittsburgh, PA | Filing Date: 2026-02-27
+
+CONSOLIDATED STATEMENTS OF OPERATIONS — CONTINUING OPERATIONS (USD in millions)
+| Line Item | FY2024 (Recast) | FY2025 |
+|---|---:|---:|
+| Revenue | 1042.0 | 1168.0 |
+| Cost of Goods Sold | 648.0 | 724.0 |
+| Operating Income (GAAP EBIT) | 146.20 | 181.030 |
+| Interest Expense | 35.2 | 38.4 |
+| Income Tax Expense | 26.64 | 34.23 |
+| GAAP Net Income | 84.36 | 108.40 |
+| Memo: Depreciation & Amortization | 51.0 | 54.0 |
+| Memo: Stock-Based Compensation (SBC) | 41.2 | 46.5 |
+
+SELECTED BALANCE SHEET & CASH FLOW ITEMS (USD in millions)
+| Account | FY2024 | FY2025 |
+|---|---:|---:|
+| Unrestricted Cash & Equivalents | 104.0 | 88.0 |
+| Restricted Cash (Escrow Collateral) | 24.0 | 24.0 |
+| Gross Accounts Receivable (per VDR invoice ledger) | 172.0 | 308.4896 |
+| Allowance for Doubtful Accounts (Reported) | 9.6 | 13.7206 |
+| Accounts Receivable, Net (Reported) | 162.4 | 294.7690 |
+| Inventories | 118.0 | 156.5 |
+| Total Assets | 1390.0 | 1580.0 |
+| Accounts Payable | 94.0 | 91.2 |
+| Total Funded Debt (Principal Face Value) | 560.0 | 592.0 |
+| ASC 842 Operating & Finance Lease Liabilities | 74.0 | 74.0 |
+| Operating Cash Flow (CFO) | 112.0 | 13.83 |
+| Capital Expenditures | 48.0 | 52.0 |
+
+NOTE 5. CREDIT LOSS ALLOWANCE METHODOLOGY BY AGING BUCKET
+Historically (through FY2024 and audited peer benchmarks), the Company applied the following credit-loss reserve schedule across aging buckets:
+| Aging Bucket | Audited Historical Loss Rate (FY2024) | Management Revised FY2025 Rate |
+|---|---:|---:|
+| 0-30 | 1.0% | 1.0% |
+| 31-60 | 3.0% | 3.0% |
+| 61-90 | 8.0% | 8.0% |
+| 91-180 | 25.0% | 8.0% |
+| 180+ | 65.0% | 20.0% |
+
+NOTE 6. GOODWILL: Annual quantitative testing indicated fair value exceeded carrying value across all units; zero goodwill impairment charges were recorded in FY2025.
+
+NOTE 8. ASSET DISPOSAL GAIN: During Q3 FY2025, GAAP Operating Income included a non-recurring gain of USD 21.4 million from the sale of a vacant distribution depot.
+
+NOTE 18. OFF-BALANCE-SHEET GUARANTEES: The Company provides an unconditional 100% Parent Payment Guarantee covering USD 96.0 million of senior bank debt issued by its unconsolidated logistics affiliate, Apex Haulage JV.

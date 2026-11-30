@@ -1,0 +1,169 @@
+{
+  "schema_version": "3.0",
+  "task_id": "v3-02-separator-supply-cost-curve",
+  "instructions": "Populate all sections below and save to `/work/report_facts.json`. All values, directions, rankings, and cited filenames must be strictly consistent with `/work/output.xlsx` and `/work/report.md`.",
+  "claims": [
+    {
+      "metric_id": "base_industry_demand_msqm",
+      "label": "Base-Case Global Separator Demand",
+      "expected_unit": "MSQM",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "ex_subsidy_demand_msqm",
+      "label": "Ex-Subsidy Global Separator Demand",
+      "expected_unit": "MSQM",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "effective_qualified_supply_msqm",
+      "label": "Effective Qualified Global Supply",
+      "expected_unit": "MSQM",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "pre_cutoff_upgraded_count",
+      "label": "Newly Qualified Lines Included Prior to Cutoff",
+      "expected_unit": "COUNT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "base_supply_demand_balance_msqm",
+      "label": "Base-Case Supply-Demand Balance",
+      "expected_unit": "MSQM",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "industry_utilization_pct",
+      "label": "Implied Industry Capacity Utilization",
+      "expected_unit": "PCT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "cr3_market_share_pct",
+      "label": "Industry Top-3 Concentration (CR3)",
+      "expected_unit": "PCT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "p90_marginal_cash_cost_usd",
+      "label": "Industry 90th-Percentile Marginal Cash Cost per sqm",
+      "expected_unit": "USD",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "underwater_supply_at_bear_pct",
+      "label": "Share of Effective Supply Underwater at Bear ASP",
+      "expected_unit": "PCT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "market_share_leader",
+      "label": "Global Effective Supply Share Leader",
+      "expected_unit": "ENUM",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "most_defensive_listed_pick",
+      "label": "Highest Bear-Cycle Cash Margin Listed Producer",
+      "expected_unit": "ENUM",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "market_balance_verdict",
+      "label": "Industry Supply-Demand Regime Verdict",
+      "expected_unit": "ENUM",
+      "value": null,
+      "source_file": ""
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "industry_demand_yoy_growth",
+      "label": "Global Wet Separator Base Demand YoY Growth",
+      "prior_pct": null,
+      "current_pct": null,
+      "level_direction": "UP | DOWN | FLAT",
+      "momentum_direction": "ACCELERATING | DECELERATING | STABLE"
+    },
+    {
+      "metric_id": "industry_utilization_change_pp",
+      "label": "Global Wet Separator Utilization Change (YoY pp)",
+      "prior_pct": null,
+      "current_pct": null,
+      "level_direction": "UP | DOWN | FLAT",
+      "momentum_direction": "ACCELERATING | DECELERATING | STABLE"
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "fy26_vs_fy25_surplus_bridge_msqm",
+      "label": "FY2026 vs FY2025 Qualified Supply-Demand Surplus Bridge",
+      "unit": "MSQM",
+      "candidate_factors_alphabetical": [
+        "incremental_base_demand_absorption",
+        "incumbent_qualified_capacity_additions",
+        "pre_cutoff_certified_line_upgrades"
+      ],
+      "top_drivers": [
+        {
+          "rank": 1,
+          "factor": "",
+          "delta": null,
+          "direction": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "factor": "",
+          "delta": null,
+          "direction": "POSITIVE | NEGATIVE"
+        }
+      ]
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "leader_spot_ebitda_m",
+      "label": "Market Share Leader Annual Spot EBITDA (+-1 Sigma Tornado)",
+      "unit": "USD_M",
+      "shock_definition": "+/- 1 historical standard deviation (sigma) from historical KPI dispersion file",
+      "candidate_variables_alphabetical": [
+        "fixed_overhead_m",
+        "qualified_supply_msqm",
+        "spot_asp_usd",
+        "unit_cash_cost_usd"
+      ],
+      "ranked_drivers": [
+        {
+          "rank": 1,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 3,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        }
+      ]
+    }
+  ]
+}

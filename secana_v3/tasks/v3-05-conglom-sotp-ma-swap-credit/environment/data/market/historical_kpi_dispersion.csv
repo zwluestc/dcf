@@ -1,0 +1,7 @@
+record_type,key,value,unit,description
+META,fy24_cloud_yoy_pct,10.5,PCT,FY2024 realigned Cloud Platform YoY growth
+META,fy25_standalone_eps_yoy_pct,9.8,PCT,FY2025 standalone diluted EPS YoY growth
+SIGMA,cloud_ev_rev_x,1.35,X,5-year pure-play cloud peer EV/Revenue 1-sigma
+SIGMA,hardware_ev_ebitda_x,1.45,X,5-year industrial hardware EV/EBITDA 1-sigma
+SIGMA,jv_ev_ebitda_x,1.9,X,5-year photonics JV peer EV/EBITDA 1-sigma
+SIGMA,legacy_net_debt_m,140.0,USD_M,5-year conglomerate net debt 1-sigma

@@ -1,0 +1,14 @@
+INDUSTRY PEER FINANCIAL FILING — GraniteActuator Holdings (C07)
+Fiscal Year End: Dec 31 | Reporting & Trading Currency: USD
+Latest Reported Share Count Date: June 30, 2026 (from latest 10-Q/10-K cover page)
+
+| Line Item (USD millions) | FY2025 | Prior 6M ended Jun 30 | Current 6M ended Jun 30 |
+|---|---:|---:|---:|
+| Revenue | 1388.7 | 666.6 | 732.7 |
+| Clean EBITDA | 283.2 | 133.1 | 151.5 |
+
+Balance Sheet & Market Tape:
+- Reported Diluted Shares (as of latest filing date Jun 30, 2026): 43.65 million
+- Closing Share Price on Valuation Date (2026-07-31): USD 188.24
+- Funded Debt: USD 533.0M | ASC 842 Leases: USD 133.0M
+- Unrestricted Cash: USD 287.0M | Restricted Cash: USD 22.4M

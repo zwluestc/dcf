@@ -1,0 +1,8 @@
+record_type,key,value,unit,description
+META,fy24_rev_yoy_pct,15.4,PCT,FY2024 continuing revenue YoY growth
+META,fy24_sbc_fcf_m,42.0,USD_M,FY2024 SBC-adjusted free cash flow
+META,fy24_sbc_fcf_yoy_pct,12.5,PCT,FY2024 SBC-adjusted FCF YoY growth
+SIGMA,clean_ebitda_margin_pct,2.8,PCT,5-year historical clean EBITDA margin 1-sigma
+SIGMA,clean_revenue_m,78.0,USD_M,5-year historical normalized revenue 1-sigma
+SIGMA,parent_guarantee_debt_m,32.0,USD_M,5-year historical contingent guarantee balance 1-sigma
+SIGMA,unrestricted_cash_m,18.0,USD_M,5-year historical unrestricted cash balance 1-sigma

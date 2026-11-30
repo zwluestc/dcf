@@ -1,0 +1,149 @@
+{
+  "schema_version": "3.0",
+  "task_id": "v3-03-medtech-forensic-qoe-credit",
+  "claims": [
+    {
+      "metric_id": "fy25_normalized_revenue_m",
+      "label": "FY2025 Normalized Earned Revenue",
+      "expected_unit": "USD_M",
+      "value": 1127.1508,
+      "source_file": "ar_invoice_aging_fy25.csv"
+    },
+    {
+      "metric_id": "bill_and_hold_reversal_m",
+      "label": "Q4 Bill-and-Hold Revenue Reversal",
+      "expected_unit": "USD_M",
+      "value": 40.8492,
+      "source_file": "ar_invoice_aging_fy25.csv"
+    },
+    {
+      "metric_id": "normalized_bad_debt_allowance_m",
+      "label": "Normalized Ending Bad-Debt Allowance",
+      "expected_unit": "USD_M",
+      "value": 29.8275,
+      "source_file": "ar_invoice_aging_fy25.csv"
+    },
+    {
+      "metric_id": "bad_debt_allowance_delta_m",
+      "label": "Incremental Bad-Debt Provision Adjustment",
+      "expected_unit": "USD_M",
+      "value": 16.1069,
+      "source_file": "ar_invoice_aging_fy25.csv"
+    },
+    {
+      "metric_id": "fy25_normalized_ebit_m",
+      "label": "FY2025 Normalized Core EBIT",
+      "expected_unit": "USD_M",
+      "value": 128.0005,
+      "source_file": "ar_invoice_aging_fy25.csv"
+    },
+    {
+      "metric_id": "fy25_normalized_ebitda_m",
+      "label": "FY2025 Normalized Core EBITDA",
+      "expected_unit": "USD_M",
+      "value": 182.0005,
+      "source_file": "ar_invoice_aging_fy25.csv"
+    },
+    {
+      "metric_id": "sbc_adjusted_fcf_m",
+      "label": "FY2025 SBC-Adjusted Free Cash Flow",
+      "expected_unit": "USD_M",
+      "value": -84.67,
+      "source_file": "ar_invoice_aging_fy25.csv"
+    },
+    {
+      "metric_id": "bank_covenant_ebitda_m",
+      "label": "Governing Credit-Agreement EBITDA",
+      "expected_unit": "USD_M",
+      "value": 200.2005,
+      "source_file": "ar_invoice_aging_fy25.csv"
+    },
+    {
+      "metric_id": "bank_covenant_net_debt_m",
+      "label": "Governing Credit-Agreement Net Debt",
+      "expected_unit": "USD_M",
+      "value": 674.0,
+      "source_file": "ar_invoice_aging_fy25.csv"
+    },
+    {
+      "metric_id": "bank_net_leverage_x",
+      "label": "Governing Credit-Agreement Net Leverage",
+      "expected_unit": "X",
+      "value": 3.3666,
+      "source_file": "ar_invoice_aging_fy25.csv"
+    },
+    {
+      "metric_id": "covenant_verdict",
+      "label": "Governing Covenant Compliance Verdict",
+      "expected_unit": "ENUM",
+      "value": "COVENANT_BREACH",
+      "source_file": "ar_invoice_aging_fy25.csv"
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "clean_revenue_yoy_growth",
+      "label": "Normalized Continuing Revenue YoY Growth",
+      "prior_pct": 15.4,
+      "current_pct": 8.1719,
+      "level_direction": "UP",
+      "momentum_direction": "DECELERATING"
+    },
+    {
+      "metric_id": "sbc_adjusted_fcf_yoy",
+      "label": "SBC-Adjusted Free Cash Flow YoY Change",
+      "prior_pct": 12.5,
+      "current_pct": -301.5952,
+      "level_direction": "DOWN",
+      "momentum_direction": "DECELERATING"
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "mgmt_to_clean_ebitda_bridge_m",
+      "label": "Management Adjusted EBITDA to Normalized Core EBITDA Forensic Bridge",
+      "unit": "USD_M",
+      "top_drivers": [
+        {
+          "rank": 1,
+          "factor": "disallowed_sbc_and_restructuring",
+          "delta": -66.1,
+          "direction": "NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "factor": "non_recurring_disposal_gain",
+          "delta": -21.4,
+          "direction": "NEGATIVE"
+        }
+      ]
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "bank_net_leverage_x",
+      "label": "Amendment #3 Bank Covenant Net Leverage Ratio (+-1 Sigma Tornado)",
+      "unit": "X",
+      "ranked_drivers": [
+        {
+          "rank": 1,
+          "variable": "clean_ebitda_margin_pct",
+          "abs_impact": 0.6019,
+          "sign": "NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "variable": "clean_revenue_m",
+          "abs_impact": 0.2341,
+          "sign": "NEGATIVE"
+        },
+        {
+          "rank": 3,
+          "variable": "parent_guarantee_debt_m",
+          "abs_impact": 0.1598,
+          "sign": "POSITIVE"
+        }
+      ]
+    }
+  ]
+}

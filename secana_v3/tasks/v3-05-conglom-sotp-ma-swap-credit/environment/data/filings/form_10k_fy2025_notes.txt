@@ -1,0 +1,22 @@
+FORM 10-K — FY2025 SELECTED NOTES & CAPITALIZATION
+Registrant: Helios Diversified Systems, Inc. (HDSI) | Sector: Diversified Industrial & Cloud Systems | Valuation Date: 2026-06-15
+
+NOTE 14. SEGMENT REALIGNMENT & SUBSIDIARY REGISTRY
+Effective January 1, 2025, operating subsidiary `SUB-04` (Embedded Telemetry Software), previously grouped under `Precision Hardware` in FY2024 filings, was permanently realigned into the `Cloud Platform` operating segment. Comparative FY2024 segment analysis must reclassify `SUB-04` into `Cloud Platform`. Entries tagged `IC_ELIM` in `vdr/segment_gl_ledger_fy24_25.csv` represent intercompany revenue eliminations deducted to arrive at consolidated external revenue.
+
+NOTE 15. UNCONSOLIDATED EQUITY-METHOD JOINT VENTURE
+The Company holds a 40% equity interest in **NordicGrid Photonics JV** (unconsolidated under the equity method; zero revenue or EBITDA included in the GL ledger). Standalone FY2025 JV financial disclosures:
+- JV Standalone FY2025 EBITDA: USD 165.0 million
+- JV Standalone Non-Recourse Net Debt: USD 240.0 million
+- Clean Pure-Play Photonics Peer Median Multiple: 10.5x EV/EBITDA
+
+PURE-PLAY SEGMENT BENCHMARK MULTIPLES (Clean Screened Medians):
+- Cloud Platform: 6.40x EV / FY2025 Revenue
+- Precision Hardware: 8.80x EV / FY2025 EBITDA
+- Managed Services: 11.40x EV / FY2025 EBITDA
+
+STANDALONE CAPITALIZATION & MARKET DATA AS OF 2026-06-15:
+- Diluted Shares Outstanding: 78.50 million | Current Share Price: USD 132.08
+- ASC 842 Lease Liabilities: USD 86.0M | Unrestricted Cash: USD 340.0M | Restricted Cash: USD 32.0M
+- Statutory Marginal Tax Rate: 24.00% | Benchmark SOFR: 4.40%
+- Interest Rate Swaps (IRS): Floating debt tranches linked to an active `irs_swap_id` in `vdr/debt_and_swap_register.csv` are pay-fixed/receive-floating hedges locking interest at `swap_allin_fixed_pct` through maturity.

@@ -1,0 +1,20 @@
+tranche_id,facility_name,rate_type,principal_face_usd_m,fixed_rate_or_sofr_spread_pct,maturity_date,irs_swap_id,swap_allin_fixed_pct
+D-17,Sub-Facility 10,FLOATING,27.8,2.44,2031-03-15,IRS-11,6.15
+D-11,Sub-Facility 4,FIXED,17.0,5.55,2030-03-15,NONE,0.0
+D-14,Sub-Facility 7,FLOATING,12.2,2.32,2028-03-15,NONE,0.0
+D-19,Sub-Facility 12,FIXED,25.5,6.25,2028-03-15,NONE,0.0
+D-13,Sub-Facility 6,FLOATING,26.6,2.73,2027-03-15,IRS-07,6.25
+D-04,Fixed Notes 2032,FIXED,180.0,6.35,2032-06-15,NONE,0.0
+D-15,Sub-Facility 8,FIXED,19.0,6.31,2029-03-15,NONE,0.0
+D-02,Fixed Notes 2028,FIXED,135.0,5.75,2028-04-01,NONE,0.0
+D-09,Sub-Facility 2,FLOATING,22.5,2.38,2028-03-15,IRS-03,6.12
+D-16,Sub-Facility 9,FIXED,24.7,6.37,2030-03-15,NONE,0.0
+D-03,Fixed Notes 2030,FIXED,210.0,6.1,2030-09-15,NONE,0.0
+D-10,Sub-Facility 3,FLOATING,14.9,2.28,2029-03-15,NONE,0.0
+D-07,Undrawn Revolving Credit Line,UNDRAWN,200.0,2.4,2029-06-15,NONE,0.0
+D-08,Sub-Facility 1,FIXED,29.6,6.03,2027-03-15,NONE,0.0
+D-01,Fixed Notes 2027,FIXED,115.0,5.4,2027-03-15,NONE,0.0
+D-12,Sub-Facility 5,FIXED,25.5,6.35,2031-03-15,NONE,0.0
+D-18,Sub-Facility 11,FLOATING,31.3,2.22,2027-03-15,NONE,0.0
+D-06,Floating Term Loan B (Unhedged),FLOATING,140.0,2.6,2030-06-30,NONE,0.0
+D-05,Floating Term Loan A (Swapped),FLOATING,160.0,2.2,2029-12-31,IRS-01,5.95

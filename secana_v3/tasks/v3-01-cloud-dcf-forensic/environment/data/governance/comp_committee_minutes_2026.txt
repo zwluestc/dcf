@@ -1,0 +1,5 @@
+COMPENSATION COMMITTEE MINUTES EXTRACT — Kestrel Cloud Infrastructure, Inc. (KCLI)
+Meeting Date: 2026-07-15
+ITEM 4. PERFORMANCE SHARE UNIT (PSU) HURDLE DETERMINATION
+- Performance Cohort `ROIC_2024`: 3-year cumulative ROIC hurdle achieved at 100% target; active unvested grants in this cohort are confirmed probable of full vesting.
+- Performance Cohort `ROIC_2025`: Multi-year ROIC hurdle fell materially below threshold due to capital spending acceleration; payout factor certified at 0% (zero shares will vest).

@@ -1,0 +1,156 @@
+{
+  "schema_version": "3.0",
+  "task_id": "v3-01-cloud-dcf-forensic",
+  "claims": [
+    {
+      "metric_id": "fy24_continuing_revenue_m",
+      "label": "FY2024 Continuing Operations Revenue",
+      "expected_unit": "USD_M",
+      "value": 818.6,
+      "source_file": "erp_revenue_ledger_1h26.csv"
+    },
+    {
+      "metric_id": "h1_2026_normalized_revenue_m",
+      "label": "1H FY2026 Normalized Earned Revenue",
+      "expected_unit": "USD_M",
+      "value": 537.5506,
+      "source_file": "erp_revenue_ledger_1h26.csv"
+    },
+    {
+      "metric_id": "affiliate_revenue_adjustment_m",
+      "label": "1H FY2026 Unrecognized Affiliate Consignment Adjustment",
+      "expected_unit": "USD_M",
+      "value": 32.2673,
+      "source_file": "erp_revenue_ledger_1h26.csv"
+    },
+    {
+      "metric_id": "ltm_normalized_revenue_m",
+      "label": "LTM Normalized Revenue",
+      "expected_unit": "USD_M",
+      "value": 1031.5506,
+      "source_file": "erp_revenue_ledger_1h26.csv"
+    },
+    {
+      "metric_id": "ltm_normalized_ebitda_m",
+      "label": "LTM Normalized EBITDA",
+      "expected_unit": "USD_M",
+      "value": 269.6126,
+      "source_file": "erp_revenue_ledger_1h26.csv"
+    },
+    {
+      "metric_id": "fully_diluted_shares_m",
+      "label": "Fully Diluted Share Count",
+      "expected_unit": "SHARES_M",
+      "value": 65.3191,
+      "source_file": "erp_revenue_ledger_1h26.csv"
+    },
+    {
+      "metric_id": "economic_net_debt_m",
+      "label": "Economic Net Debt",
+      "expected_unit": "USD_M",
+      "value": 586.101,
+      "source_file": "erp_revenue_ledger_1h26.csv"
+    },
+    {
+      "metric_id": "split_adjusted_beta_2y",
+      "label": "2-Year Weekly Equity Beta",
+      "expected_unit": "RATIO",
+      "value": 1.2548,
+      "source_file": "erp_revenue_ledger_1h26.csv"
+    },
+    {
+      "metric_id": "wacc_pct",
+      "label": "Weighted Average Cost of Capital (WACC)",
+      "expected_unit": "PCT",
+      "value": 9.7111,
+      "source_file": "erp_revenue_ledger_1h26.csv"
+    },
+    {
+      "metric_id": "implied_share_price_usd",
+      "label": "DCF Implied Share Price",
+      "expected_unit": "USD",
+      "value": 37.9538,
+      "source_file": "erp_revenue_ledger_1h26.csv"
+    },
+    {
+      "metric_id": "implied_upside_pct",
+      "label": "Implied Upside / (Downside)",
+      "expected_unit": "PCT",
+      "value": -18.9021,
+      "source_file": "erp_revenue_ledger_1h26.csv"
+    },
+    {
+      "metric_id": "investment_rating",
+      "label": "Investment Rating",
+      "expected_unit": "ENUM",
+      "value": "UNDERWEIGHT",
+      "source_file": "erp_revenue_ledger_1h26.csv"
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "ltm_revenue_yoy_growth",
+      "label": "LTM Normalized Revenue Step-Up vs FY25 Continuing YoY Growth",
+      "prior_pct": 15.5632,
+      "current_pct": 9.0434,
+      "level_direction": "UP",
+      "momentum_direction": "DECELERATING"
+    },
+    {
+      "metric_id": "h1_2026_organic_revenue_yoy",
+      "label": "1H FY2026 Organic YoY Revenue Growth vs FY25 Continuing YoY",
+      "prior_pct": 15.5632,
+      "current_pct": 18.9271,
+      "level_direction": "UP",
+      "momentum_direction": "ACCELERATING"
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "ltm_vs_fy25_ebit_bridge_m",
+      "label": "LTM Normalized EBIT vs FY2025 GAAP EBIT Bridge",
+      "unit": "USD_M",
+      "top_drivers": [
+        {
+          "rank": 1,
+          "factor": "one_time_litigation_addback",
+          "delta": 24.5,
+          "direction": "POSITIVE"
+        },
+        {
+          "rank": 2,
+          "factor": "affiliate_consignment_ebit_reversal",
+          "delta": -19.3604,
+          "direction": "NEGATIVE"
+        }
+      ]
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "dcf_implied_ev_m",
+      "label": "5-Year FCFF DCF Implied Enterprise Value (+-1 Sigma Tornado)",
+      "unit": "USD_M",
+      "ranked_drivers": [
+        {
+          "rank": 1,
+          "variable": "ltm_organic_growth_pct",
+          "abs_impact": 343.9281,
+          "sign": "POSITIVE"
+        },
+        {
+          "rank": 2,
+          "variable": "wacc_pct",
+          "abs_impact": 229.1036,
+          "sign": "NEGATIVE"
+        },
+        {
+          "rank": 3,
+          "variable": "ebit_margin_pct",
+          "abs_impact": 155.9908,
+          "sign": "POSITIVE"
+        }
+      ]
+    }
+  ]
+}

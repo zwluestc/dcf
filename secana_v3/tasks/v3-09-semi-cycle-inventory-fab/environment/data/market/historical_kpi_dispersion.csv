@@ -1,0 +1,7 @@
+record_type,key,value,unit,description
+META,fy24_sellin_yoy_pct,21.4,PCT,FY2024 historical GAAP sell-in revenue YoY growth
+META,fy24_sellthrough_yoy_pct,18.2,PCT,FY2024 historical end-market sell-through YoY growth
+SIGMA,fab_utilization_pct,11.5,PCT,5-year analog wafer fab utilization 1-sigma
+SIGMA,wafer_asp_usd,195.0,USD,5-year blended 200mm-eq wafer ASP 1-sigma
+SIGMA,wafer_var_cost_usd,62.0,USD,5-year wafer variable substrate/chemical cost 1-sigma
+SIGMA,rd_sga_opex_m,14.0,USD_M,5-year R&D and SG&A operating expense 1-sigma

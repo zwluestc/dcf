@@ -1,0 +1,7 @@
+record_type,key,value,unit,description
+META,fy24_rab_yoy_pct,5.4,PCT,FY2024 historical Regulated Asset Base YoY growth
+META,fy24_cons_ebitda_yoy_pct,14.5,PCT,FY2024 historical Consolidated EBITDA YoY growth
+SIGMA,allowed_real_wacc_pct,0.65,PCT,10-year regulatory allowed real WACC 1-sigma
+SIGMA,regulated_rab_capex_m,195.0,USD_M,10-year annual approved grid CapEx 1-sigma
+SIGMA,merchant_hydro_price_usd_mwh,5.2,USD,10-year normalized wholesale hydro price 1-sigma
+SIGMA,grid_om_opex_m,10.5,USD_M,10-year regulated grid O&M cost 1-sigma

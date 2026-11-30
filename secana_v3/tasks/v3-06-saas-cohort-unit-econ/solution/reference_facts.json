@@ -1,0 +1,170 @@
+{
+  "schema_version": "3.0",
+  "task_id": "v3-06-saas-cohort-unit-econ",
+  "claims": [
+    {
+      "metric_id": "fy25_beginning_arr_m",
+      "label": "FY2025 Beginning ARR",
+      "expected_unit": "USD_M",
+      "value": 340.6907,
+      "source_file": "customer_contracts_fy24_25.csv"
+    },
+    {
+      "metric_id": "fy25_ending_arr_m",
+      "label": "FY2025 Ending ARR",
+      "expected_unit": "USD_M",
+      "value": 442.9303,
+      "source_file": "customer_contracts_fy24_25.csv"
+    },
+    {
+      "metric_id": "fy25_churned_logos",
+      "label": "FY2025 Churned Enterprise Logos",
+      "expected_unit": "COUNT",
+      "value": 68,
+      "source_file": "customer_contracts_fy24_25.csv"
+    },
+    {
+      "metric_id": "fy25_new_logos",
+      "label": "FY2025 New Enterprise Logo Additions",
+      "expected_unit": "COUNT",
+      "value": 190,
+      "source_file": "customer_contracts_fy24_25.csv"
+    },
+    {
+      "metric_id": "fy25_contraction_arr_m",
+      "label": "FY2025 Existing-Customer Contraction ARR",
+      "expected_unit": "USD_M",
+      "value": 14.5404,
+      "source_file": "customer_contracts_fy24_25.csv"
+    },
+    {
+      "metric_id": "gdr_pct",
+      "label": "FY2025 Gross Dollar Retention (GDR)",
+      "expected_unit": "PCT",
+      "value": 86.1624,
+      "source_file": "customer_contracts_fy24_25.csv"
+    },
+    {
+      "metric_id": "nrr_pct",
+      "label": "FY2025 Net Dollar Retention (NRR)",
+      "expected_unit": "PCT",
+      "value": 103.357,
+      "source_file": "customer_contracts_fy24_25.csv"
+    },
+    {
+      "metric_id": "sub_gross_margin_pct",
+      "label": "Pure Subscription Gross Margin",
+      "expected_unit": "PCT",
+      "value": 78.9997,
+      "source_file": "customer_contracts_fy24_25.csv"
+    },
+    {
+      "metric_id": "new_logo_cac_k",
+      "label": "New-Logo Customer Acquisition Cost (CAC)",
+      "expected_unit": "USD_K",
+      "value": 611.7367,
+      "source_file": "customer_contracts_fy24_25.csv"
+    },
+    {
+      "metric_id": "cac_payback_months",
+      "label": "CAC Payback Period",
+      "expected_unit": "MONTHS",
+      "value": 19.4435,
+      "source_file": "customer_contracts_fy24_25.csv"
+    },
+    {
+      "metric_id": "rule_of_40_score",
+      "label": "FY2025 Rule of 40 Score",
+      "expected_unit": "PCT",
+      "value": 35.2863,
+      "source_file": "customer_contracts_fy24_25.csv"
+    },
+    {
+      "metric_id": "prob_weighted_price_usd",
+      "label": "Probability-Weighted Target Share Price",
+      "expected_unit": "USD",
+      "value": 58.7159,
+      "source_file": "customer_contracts_fy24_25.csv"
+    },
+    {
+      "metric_id": "risk_reward_ratio_x",
+      "label": "Risk / Reward Asymmetry Ratio",
+      "expected_unit": "X",
+      "value": 8.7651,
+      "source_file": "customer_contracts_fy24_25.csv"
+    },
+    {
+      "metric_id": "risk_reward_verdict",
+      "label": "Risk / Reward Positioning Verdict",
+      "expected_unit": "ENUM",
+      "value": "ASYMMETRIC_LONG",
+      "source_file": "customer_contracts_fy24_25.csv"
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "ending_arr_yoy_growth",
+      "label": "Annual Recurring Revenue (ARR) YoY Growth",
+      "prior_pct": 38.4,
+      "current_pct": 30.0095,
+      "level_direction": "UP",
+      "momentum_direction": "DECELERATING"
+    },
+    {
+      "metric_id": "nrr_change_pp",
+      "label": "Net Revenue Retention (NRR) YoY Change (pp)",
+      "prior_pct": 2.1,
+      "current_pct": -11.143,
+      "level_direction": "DOWN",
+      "momentum_direction": "DECELERATING"
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "fy25_net_new_arr_bridge_m",
+      "label": "FY2025 Net New ARR Waterfall Bridge (Customer-Level Cohort)",
+      "unit": "USD_M",
+      "top_drivers": [
+        {
+          "rank": 1,
+          "factor": "new_logo_arr",
+          "delta": 90.8026,
+          "direction": "POSITIVE"
+        },
+        {
+          "rank": 2,
+          "factor": "existing_customer_expansion_arr",
+          "delta": 58.5804,
+          "direction": "POSITIVE"
+        }
+      ]
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "base_target_price_usd",
+      "label": "SaaS Base Scenario Target Share Price (+-1 Sigma Tornado)",
+      "unit": "USD",
+      "ranked_drivers": [
+        {
+          "rank": 1,
+          "variable": "nrr_pct",
+          "abs_impact": 5.8981,
+          "sign": "POSITIVE"
+        },
+        {
+          "rank": 2,
+          "variable": "ev_arr_multiple_x",
+          "abs_impact": 4.1097,
+          "sign": "POSITIVE"
+        },
+        {
+          "rank": 3,
+          "variable": "net_cash_m",
+          "abs_impact": 0.4124,
+          "sign": "POSITIVE"
+        }
+      ]
+    }
+  ]
+}

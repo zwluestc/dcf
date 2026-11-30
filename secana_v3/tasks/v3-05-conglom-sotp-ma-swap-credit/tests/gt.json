@@ -1,0 +1,435 @@
+{
+  "task_id": "v3-05-conglom-sotp-ma-swap-credit",
+  "company_name": "Helios Diversified Systems, Inc.",
+  "ticker": "HDSI",
+  "sector": "Diversified Industrial & Cloud Systems",
+  "valuation_date": "2026-06-15",
+  "valid_sources": [
+    "broker/ma_flash_note.txt",
+    "facts_template.json",
+    "filings/form_10k_fy2025_notes.txt",
+    "filings/form_8k_2026_06_12_acquisition.txt",
+    "market/historical_kpi_dispersion.csv",
+    "market/ic_sotp_ma_boundaries.txt",
+    "scorecard_template.xlsx",
+    "vdr/debt_and_swap_register.csv",
+    "vdr/segment_gl_ledger_fy24_25.csv"
+  ],
+  "authoritative_sources": [
+    "segment_gl_ledger_fy24_25.csv",
+    "debt_and_swap_register.csv",
+    "form_10k_fy2025_notes.txt",
+    "form_8k_2026_06_12_acquisition.txt",
+    "ic_sotp_ma_boundaries.txt",
+    "historical_kpi_dispersion.csv"
+  ],
+  "metrics": [
+    {
+      "metric_id": "fy24_recast_cloud_rev_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2024 Realigned Cloud Platform Revenue",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 1186.94319,
+      "headline": true,
+      "anchors": [
+        "fy2024 realigned cloud",
+        "recast cloud"
+      ]
+    },
+    {
+      "metric_id": "fy25_consolidated_rev_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Consolidated External Revenue",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 3683.79178,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "fy25_consolidated_ebit_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Consolidated GAAP EBIT",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 675.90999,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "legacy_drawn_debt_face_m",
+      "pillar": "P1_reconciliation",
+      "label": "Pre-Deal Drawn Debt Principal Face Value",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 1216.6,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "jv_lookthrough_equity_m",
+      "pillar": "P2_forensics_ops",
+      "label": "40% Unconsolidated JV Look-Through Equity Value",
+      "unit": "USD_M",
+      "kind": "valuation_dcf",
+      "value": 597.0,
+      "headline": true,
+      "anchors": [
+        "look-through",
+        "joint venture",
+        "jv equity"
+      ]
+    },
+    {
+      "metric_id": "capitalized_corp_overhead_m",
+      "pillar": "P2_forensics_ops",
+      "label": "Capitalized Corporate Overhead EV",
+      "unit": "USD_M",
+      "kind": "valuation_dcf",
+      "value": -954.598267,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "sotp_value_per_share_usd",
+      "pillar": "P2_forensics_ops",
+      "label": "Standalone SOTP Intrinsic Value per Share",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 171.535082,
+      "headline": true,
+      "anchors": [
+        "sotp",
+        "intrinsic value per share"
+      ]
+    },
+    {
+      "metric_id": "conglomerate_discount_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "Trading Premium / (Discount) vs SOTP",
+      "unit": "PCT",
+      "kind": "valuation_dcf",
+      "value": -23.001173,
+      "headline": true,
+      "anchors": [
+        "conglomerate discount",
+        "discount vs sotp"
+      ]
+    },
+    {
+      "metric_id": "new_shares_issued_ma_m",
+      "pillar": "P3_valuation_credit",
+      "label": "New Acquirer Shares Issued as Stock Consideration",
+      "unit": "SHARES_M",
+      "kind": "derived_ratio",
+      "value": 1.968504,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "goodwill_created_ppa_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Goodwill Created in Acquisition PPA",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 440.0,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "standalone_diluted_eps_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Standalone Diluted EPS",
+      "unit": "USD",
+      "kind": "derived_ratio",
+      "value": 5.818864,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "pf_adj_ebitda_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Pro-Forma Year-1 Adjusted EBITDA",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 956.36687,
+      "headline": true,
+      "anchors": [
+        "pro-forma",
+        "adjusted ebitda"
+      ]
+    },
+    {
+      "metric_id": "pf_diluted_eps_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Pro-Forma Year-1 Adjusted Diluted EPS",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 5.682184,
+      "headline": true,
+      "anchors": [
+        "pro-forma",
+        "diluted eps"
+      ]
+    },
+    {
+      "metric_id": "eps_accretion_dilution_pct",
+      "pillar": "P3_valuation_credit",
+      "label": "Year-1 EPS Accretion / (Dilution)",
+      "unit": "PCT",
+      "kind": "valuation_dcf",
+      "value": -2.348917,
+      "headline": true,
+      "anchors": [
+        "accretion",
+        "dilution"
+      ]
+    },
+    {
+      "metric_id": "rate_shock_exposed_debt_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Unhedged Floating & 24M Maturing Rate-Exposed Debt",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 923.5,
+      "headline": true,
+      "anchors": [
+        "rate-exposed",
+        "unhedged"
+      ]
+    },
+    {
+      "metric_id": "stressed_interest_exp_m",
+      "pillar": "P3_valuation_credit",
+      "label": "Stressed PF Interest Expense (+250 bps)",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 156.37009,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "stressed_interest_coverage_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Stressed PF Interest Coverage Ratio",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 4.699812,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "pf_net_leverage_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Pro-Forma Net Leverage Ratio",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 1.926666,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "deal_eps_verdict",
+      "pillar": "P4_diagnostics",
+      "label": "Year-1 M&A EPS Impact Verdict",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "DILUTIVE",
+      "headline": true,
+      "anchors": [
+        "verdict",
+        "accretive",
+        "dilutive"
+      ]
+    },
+    {
+      "metric_id": "sotp_verdict",
+      "pillar": "P4_diagnostics",
+      "label": "Standalone SOTP Valuation Verdict",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "DISCOUNT_OVER_15PCT",
+      "headline": false,
+      "anchors": []
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "recast_cloud_revenue_yoy",
+      "label": "Realigned Cloud Platform Segment Revenue YoY Growth",
+      "prior_pct": 10.5,
+      "current_pct": 42.6245,
+      "level_direction": "UP",
+      "momentum_direction": "ACCELERATING",
+      "anchors": [
+        "cloud platform",
+        "recast cloud",
+        "recast_cloud_revenue_yoy"
+      ]
+    },
+    {
+      "metric_id": "pf_eps_accretion_yoy",
+      "label": "Pro-Forma Year-1 Diluted EPS Impact vs Standalone EPS Trend",
+      "prior_pct": 9.8,
+      "current_pct": -2.3489,
+      "level_direction": "DOWN",
+      "momentum_direction": "DECELERATING",
+      "anchors": [
+        "diluted eps",
+        "accretion",
+        "dilution",
+        "pf_eps_accretion_yoy"
+      ]
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "pf_net_income_bridge_m",
+      "label": "Year-1 Pro-Forma vs Standalone Net Income Bridge",
+      "unit": "USD_M",
+      "total_delta": 0.456,
+      "candidate_factors": [
+        "foregone_cash_yield_after_tax",
+        "new_debt_interest_after_tax",
+        "ppa_intangible_amortization_after_tax",
+        "target_standalone_ebit_after_tax",
+        "year1_cost_synergies_after_tax"
+      ],
+      "top_drivers": [
+        {
+          "factor": "target_standalone_ebit_after_tax",
+          "label": "Acquired Target Standalone After-Tax EBIT",
+          "delta": 54.72,
+          "direction": "POSITIVE",
+          "rank": 1,
+          "anchors": [
+            "target",
+            "standalone ebit",
+            "target_standalone_ebit_after_tax"
+          ]
+        },
+        {
+          "factor": "new_debt_interest_after_tax",
+          "label": "New TLB & Senior Notes After-Tax Interest",
+          "delta": -39.71,
+          "direction": "NEGATIVE",
+          "rank": 2,
+          "anchors": [
+            "new debt",
+            "interest",
+            "new_debt_interest_after_tax"
+          ]
+        },
+        {
+          "factor": "ppa_intangible_amortization_after_tax",
+          "label": "PPA Identifiable Intangible After-Tax Amortization",
+          "delta": -22.04,
+          "direction": "NEGATIVE",
+          "rank": 3,
+          "anchors": [
+            "ppa",
+            "amortization",
+            "ppa_intangible_amortization_after_tax"
+          ]
+        },
+        {
+          "factor": "year1_cost_synergies_after_tax",
+          "label": "Year-1 Realized Cost Synergies (After-Tax)",
+          "delta": 12.16,
+          "direction": "POSITIVE",
+          "rank": 4,
+          "anchors": [
+            "synerg",
+            "year1_cost_synergies_after_tax"
+          ]
+        },
+        {
+          "factor": "foregone_cash_yield_after_tax",
+          "label": "Foregone Cash Yield on Cash Used (After-Tax)",
+          "delta": -4.674,
+          "direction": "NEGATIVE",
+          "rank": 5,
+          "anchors": [
+            "foregone",
+            "cash yield",
+            "foregone_cash_yield_after_tax"
+          ]
+        }
+      ],
+      "top1_to_top2_ratio": 1.378
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "sotp_value_per_share_usd",
+      "label": "Standalone SOTP Intrinsic Value per Share (+-1 Sigma Tornado)",
+      "unit": "USD",
+      "base_output": 171.5351,
+      "candidate_variables": [
+        "cloud_ev_rev_x",
+        "hardware_ev_ebitda_x",
+        "jv_ev_ebitda_x",
+        "legacy_net_debt_m"
+      ],
+      "ranked_drivers": [
+        {
+          "variable": "cloud_ev_rev_x",
+          "label": "Cloud Platform EV/Revenue Multiple (x)",
+          "sigma": 1.35,
+          "signed_impact": 27.2335,
+          "abs_impact": 27.2335,
+          "sign": "POSITIVE",
+          "anchors": [
+            "cloud",
+            "ev/revenue",
+            "cloud_ev_rev_x"
+          ],
+          "rank": 1
+        },
+        {
+          "variable": "hardware_ev_ebitda_x",
+          "label": "Precision Hardware EV/EBITDA Multiple (x)",
+          "sigma": 1.45,
+          "signed_impact": 4.2743,
+          "abs_impact": 4.2743,
+          "sign": "POSITIVE",
+          "anchors": [
+            "hardware",
+            "hardware_ev_ebitda_x"
+          ],
+          "rank": 2
+        },
+        {
+          "variable": "legacy_net_debt_m",
+          "label": "Standalone Pre-Deal Net Debt (USD M)",
+          "sigma": 140.0,
+          "signed_impact": -1.7834,
+          "abs_impact": 1.7834,
+          "sign": "NEGATIVE",
+          "anchors": [
+            "net debt",
+            "legacy_net_debt_m"
+          ],
+          "rank": 3
+        },
+        {
+          "variable": "jv_ev_ebitda_x",
+          "label": "40% Unconsolidated JV EV/EBITDA Multiple (x)",
+          "sigma": 1.9,
+          "signed_impact": 1.5975,
+          "abs_impact": 1.5975,
+          "sign": "POSITIVE",
+          "anchors": [
+            "joint venture",
+            "jv",
+            "jv_ev_ebitda_x"
+          ],
+          "rank": 4
+        }
+      ],
+      "gap_12_ratio": 6.3715,
+      "gap_23_ratio": 2.3967
+    }
+  ]
+}

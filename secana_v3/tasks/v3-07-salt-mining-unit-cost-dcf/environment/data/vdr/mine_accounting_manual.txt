@@ -1,0 +1,6 @@
+SALINA BRINE & MINERALS CORP. (SBMC) — MINE LEDGER ACCOUNTING RULES
+1. Commercial Shipments: Only lots with `lot_status = COMMERCIAL_SHIPPED` represent earned revenue and commercial cost of sales. Exclude `INTERNAL_BACKFILL` and `STOCKPILE_UNSOLD`.
+2. Volume Units: `MT` = metric tons (`1,000 MT = 1 KT`); `KT` = kilotons.
+3. Pass-Through Rail Freight: Under `DELIVERED_CIF` contracts, `rail_freight_local_per_t` is billed to customers at zero margin and passed directly to rail carriers. Institutional Net FOB Revenue deducts pass-through freight (`Net FOB Price = billed_price_local_per_t - rail_freight_local_per_t`).
+4. FX Translation (constant period-average USD per 1 local unit): USD = 1.000, CAD = 0.735.
+5. Unit Cash Cost per ton equals `mining_labor_local_per_t + energy_gas_local_per_t + royalty_local_per_t` translated to USD.

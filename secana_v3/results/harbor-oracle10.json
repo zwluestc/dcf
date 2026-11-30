@@ -1,0 +1,48 @@
+{
+    "id": "18e673c3-ae26-404a-8a9f-3cfd94191596",
+    "started_at": "2026-11-30T11:32:53.996290",
+    "updated_at": "2026-11-30T11:58:32.649432",
+    "finished_at": "2026-11-30T11:58:32.649432",
+    "n_total_trials": 10,
+    "stats": {
+        "n_completed_trials": 10,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "oracle__v3-local-tasks": {
+                "n_trials": 10,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "v3-01-cloud-dcf-forensic__t5P5jG3",
+                            "v3-02-separator-supply-cost-curv__ufUPQds",
+                            "v3-03-medtech-forensic-qoe-credi__jaoPpQj",
+                            "v3-04-industrial-comps-calendar__MrS5Vpt",
+                            "v3-05-conglom-sotp-ma-swap-credi__8eTJmB9",
+                            "v3-06-saas-cohort-unit-econ__wyGawxv",
+                            "v3-07-salt-mining-unit-cost-dcf__YC35rKc",
+                            "v3-08-retail-same-store-lease-qo__iw9hUJz",
+                            "v3-09-semi-cycle-inventory-fab__aucqZa2",
+                            "v3-10-power-utility-rab-tariff__neMrcjc"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

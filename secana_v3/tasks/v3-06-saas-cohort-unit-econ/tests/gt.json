@@ -1,0 +1,419 @@
+{
+  "task_id": "v3-06-saas-cohort-unit-econ",
+  "company_name": "StrataOps Connected Cloud, Inc.",
+  "ticker": "SOCC",
+  "sector": "Enterprise Industrial SaaS & Telemetry",
+  "valuation_date": "2026-03-31",
+  "valid_sources": [
+    "broker/saas_desk_brief.txt",
+    "facts_template.json",
+    "filings/form_10k_fy2025_summary.txt",
+    "industry/saas_scenario_framework.txt",
+    "market/historical_kpi_dispersion.csv",
+    "scorecard_template.xlsx",
+    "vdr/cost_center_and_contract_rules.txt",
+    "vdr/customer_contracts_fy24_25.csv",
+    "vdr/opex_cost_center_ledger_fy25.csv"
+  ],
+  "authoritative_sources": [
+    "customer_contracts_fy24_25.csv",
+    "opex_cost_center_ledger_fy25.csv",
+    "cost_center_and_contract_rules.txt",
+    "form_10k_fy2025_summary.txt",
+    "saas_scenario_framework.txt",
+    "historical_kpi_dispersion.csv"
+  ],
+  "metrics": [
+    {
+      "metric_id": "fy25_beginning_arr_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Beginning ARR",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 340.690668,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "fy25_ending_arr_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Ending ARR",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 442.930274,
+      "headline": true,
+      "anchors": [
+        "ending arr",
+        "fy2025 ending arr"
+      ]
+    },
+    {
+      "metric_id": "fy25_churned_logos",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Churned Enterprise Logos",
+      "unit": "COUNT",
+      "kind": "integer_count",
+      "value": 68,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "fy25_new_logos",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 New Enterprise Logo Additions",
+      "unit": "COUNT",
+      "kind": "integer_count",
+      "value": 190,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "fy25_contraction_arr_m",
+      "pillar": "P1_reconciliation",
+      "label": "FY2025 Existing-Customer Contraction ARR",
+      "unit": "USD_M",
+      "kind": "bridge_ltm",
+      "value": 14.540436,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "gdr_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Gross Dollar Retention (GDR)",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 86.162395,
+      "headline": true,
+      "anchors": [
+        "gross dollar retention",
+        "gdr"
+      ]
+    },
+    {
+      "metric_id": "nrr_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Net Dollar Retention (NRR)",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 103.356992,
+      "headline": true,
+      "anchors": [
+        "net dollar retention",
+        "nrr"
+      ]
+    },
+    {
+      "metric_id": "sub_gross_margin_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "Pure Subscription Gross Margin",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 78.999705,
+      "headline": true,
+      "anchors": [
+        "subscription gross margin"
+      ]
+    },
+    {
+      "metric_id": "blended_gross_margin_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "Consolidated Blended Gross Margin",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 72.556844,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "new_logo_cac_k",
+      "pillar": "P2_forensics_ops",
+      "label": "New-Logo Customer Acquisition Cost (CAC)",
+      "unit": "USD_K",
+      "kind": "derived_ratio",
+      "value": 611.736684,
+      "headline": true,
+      "anchors": [
+        "new-logo",
+        "cac"
+      ]
+    },
+    {
+      "metric_id": "cac_payback_months",
+      "pillar": "P2_forensics_ops",
+      "label": "CAC Payback Period",
+      "unit": "MONTHS",
+      "kind": "derived_ratio",
+      "value": 19.443542,
+      "headline": true,
+      "anchors": [
+        "cac payback",
+        "payback period"
+      ]
+    },
+    {
+      "metric_id": "ltv_cac_ratio_x",
+      "pillar": "P2_forensics_ops",
+      "label": "Unit LTV / CAC Ratio",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 6.171715,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "rule_of_40_score",
+      "pillar": "P2_forensics_ops",
+      "label": "FY2025 Rule of 40 Score",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 35.286278,
+      "headline": true,
+      "anchors": [
+        "rule of 40"
+      ]
+    },
+    {
+      "metric_id": "breakeven_sub_rev_m",
+      "pillar": "P3_valuation_credit",
+      "label": "EBIT Break-Even Subscription Revenue",
+      "unit": "USD_M",
+      "kind": "valuation_dcf",
+      "value": 365.7861,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "base_target_price_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Base-Case Target Share Price",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 58.030949,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "bull_target_price_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Bull-Case Target Share Price",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 84.51544,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "bear_target_price_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Bear-Case Target Share Price",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 34.286233,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "prob_weighted_price_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Probability-Weighted Target Share Price",
+      "unit": "USD",
+      "kind": "valuation_dcf",
+      "value": 58.715893,
+      "headline": true,
+      "anchors": [
+        "probability-weighted",
+        "target share price"
+      ]
+    },
+    {
+      "metric_id": "risk_reward_ratio_x",
+      "pillar": "P3_valuation_credit",
+      "label": "Risk / Reward Asymmetry Ratio",
+      "unit": "X",
+      "kind": "derived_ratio",
+      "value": 8.765063,
+      "headline": true,
+      "anchors": [
+        "risk / reward",
+        "asymmetry ratio",
+        "risk-reward"
+      ]
+    },
+    {
+      "metric_id": "risk_reward_verdict",
+      "pillar": "P4_diagnostics",
+      "label": "Risk / Reward Positioning Verdict",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "ASYMMETRIC_LONG",
+      "headline": true,
+      "anchors": [
+        "verdict",
+        "asymmetric"
+      ]
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "ending_arr_yoy_growth",
+      "label": "Annual Recurring Revenue (ARR) YoY Growth",
+      "prior_pct": 38.4,
+      "current_pct": 30.0095,
+      "level_direction": "UP",
+      "momentum_direction": "DECELERATING",
+      "anchors": [
+        "ending arr",
+        "arr growth",
+        "ending_arr_yoy_growth"
+      ]
+    },
+    {
+      "metric_id": "nrr_change_pp",
+      "label": "Net Revenue Retention (NRR) YoY Change (pp)",
+      "prior_pct": 2.1,
+      "current_pct": -11.143,
+      "level_direction": "DOWN",
+      "momentum_direction": "DECELERATING",
+      "anchors": [
+        "nrr",
+        "net revenue retention",
+        "nrr_change_pp"
+      ]
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "fy25_net_new_arr_bridge_m",
+      "label": "FY2025 Net New ARR Waterfall Bridge (Customer-Level Cohort)",
+      "unit": "USD_M",
+      "total_delta": 102.2396,
+      "candidate_factors": [
+        "churned_logo_arr",
+        "existing_customer_expansion_arr",
+        "new_logo_arr",
+        "partial_contraction_arr"
+      ],
+      "top_drivers": [
+        {
+          "factor": "new_logo_arr",
+          "label": "New Logo ARR Additions",
+          "delta": 90.8026,
+          "direction": "POSITIVE",
+          "rank": 1,
+          "anchors": [
+            "new logo",
+            "new_logo_arr"
+          ]
+        },
+        {
+          "factor": "existing_customer_expansion_arr",
+          "label": "Existing Customer Seat/Module Expansion ARR",
+          "delta": 58.5804,
+          "direction": "POSITIVE",
+          "rank": 2,
+          "anchors": [
+            "expansion",
+            "existing_customer_expansion_arr"
+          ]
+        },
+        {
+          "factor": "churned_logo_arr",
+          "label": "Full Customer Logo Churn ARR",
+          "delta": -32.603,
+          "direction": "NEGATIVE",
+          "rank": 3,
+          "anchors": [
+            "churn",
+            "churned_logo_arr"
+          ]
+        },
+        {
+          "factor": "partial_contraction_arr",
+          "label": "Retained Customer Module Contraction ARR",
+          "delta": -14.5404,
+          "direction": "NEGATIVE",
+          "rank": 4,
+          "anchors": [
+            "contraction",
+            "partial_contraction_arr"
+          ]
+        }
+      ],
+      "top1_to_top2_ratio": 1.5501
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "base_target_price_usd",
+      "label": "SaaS Base Scenario Target Share Price (+-1 Sigma Tornado)",
+      "unit": "USD",
+      "base_output": 58.0309,
+      "candidate_variables": [
+        "ev_arr_multiple_x",
+        "net_cash_m",
+        "nrr_pct",
+        "sub_gross_margin_pct"
+      ],
+      "ranked_drivers": [
+        {
+          "variable": "nrr_pct",
+          "label": "Net Revenue Retention Rate (%)",
+          "sigma": 12.5,
+          "signed_impact": 5.8981,
+          "abs_impact": 5.8981,
+          "sign": "POSITIVE",
+          "anchors": [
+            "nrr",
+            "net revenue retention",
+            "nrr_pct"
+          ],
+          "rank": 1
+        },
+        {
+          "variable": "ev_arr_multiple_x",
+          "label": "Forward EV/ARR Valuation Multiple (x)",
+          "sigma": 0.45,
+          "signed_impact": 4.1097,
+          "abs_impact": 4.1097,
+          "sign": "POSITIVE",
+          "anchors": [
+            "ev/arr",
+            "multiple",
+            "ev_arr_multiple_x"
+          ],
+          "rank": 2
+        },
+        {
+          "variable": "net_cash_m",
+          "label": "Unrestricted Net Cash Position (USD M)",
+          "sigma": 24.0,
+          "signed_impact": 0.4124,
+          "abs_impact": 0.4124,
+          "sign": "POSITIVE",
+          "anchors": [
+            "net cash",
+            "net_cash_m"
+          ],
+          "rank": 3
+        },
+        {
+          "variable": "sub_gross_margin_pct",
+          "label": "Pure Subscription Gross Margin (%)",
+          "sigma": 0.85,
+          "signed_impact": 0.3881,
+          "abs_impact": 0.3881,
+          "sign": "POSITIVE",
+          "anchors": [
+            "subscription gross margin",
+            "gross margin",
+            "sub_gross_margin_pct"
+          ],
+          "rank": 4
+        }
+      ],
+      "gap_12_ratio": 1.4352,
+      "gap_23_ratio": 9.9653
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+FORM 10-K — FY2025 UTILITY RATE BASE, HYDROLOGY & DEBT DISCLOSURES (Cascadia Grid & Hydro Holdings, CGHH)
+Valuation Date: 2026-04-30
+- Regulated Transmission Parameters (USD millions): Beginning FY2025 RAB = USD 4120.0M | FY2025 Regulatory Depreciation = USD 165.0M | FY2024 Regulated EBITDA = USD 428.0M | Grid O&M: FY2024 = USD 104.0M, FY2025 = USD 118.0M.
+- Regulated EBITDA Tariff Formula: `FY25 Regulated EBITDA = FY24 Regulated EBITDA + (Ending Allowed RAB - Beginning RAB) * Allowed Real WACC - (FY25 Grid O&M - FY24 Grid O&M)`.
+- 10-Year Median Hydrology Normalization: Long-term median Merchant Hydro output = 3200.0 GWh/year; FY2025 Normalized Wholesale Power Price = USD 58.00/MWh; Variable O&M = USD 9.50/MWh.
+- Consolidated Debt & Cash Flow (USD millions): Holdco Debt = USD 2180.0M | Non-Recourse Hydro Project Debt = USD 740.0M | Unrestricted Cash = USD 195.0M | Restricted Debt-Service Reserve Cash = USD 45.0M | Cash Interest = USD 132.0M | Cash Taxes = USD 52.0M.
+- Market & SOTP Valuation Boundaries: Diluted Shares = 88.00M | Current Share Price = USD 36.20 | Market Real WACC = 6.40% | Clean Merchant Hydro Multiple = 8.0x EV/EBITDA.
+- SOTP Valuation Mandate: `Utility SOTP EV = Ending Allowed RAB * (Allowed Real WACC / Market Real WACC) - (Grid O&M - 118.0) * 6.0 + Weather-Normalized Hydro EBITDA * Hydro Multiple`.
+- Verdict Thresholds: `REGULATED_DISALLOWANCE_DRAG` if Disallowed CapEx > USD 50M AND Implied Upside < 0%; `REGULATED_COMPOUNDER` if Implied Upside >= +10.0%; else `NEUTRAL_UTILITY`.

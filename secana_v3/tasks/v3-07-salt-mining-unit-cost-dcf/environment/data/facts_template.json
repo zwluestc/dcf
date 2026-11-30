@@ -1,0 +1,170 @@
+{
+  "schema_version": "3.0",
+  "task_id": "v3-07-salt-mining-unit-cost-dcf",
+  "instructions": "Populate all sections below and save to `/work/report_facts.json`. All values, directions, rankings, and cited filenames must be strictly consistent with `/work/output.xlsx` and `/work/report.md`.",
+  "claims": [
+    {
+      "metric_id": "fy25_commercial_volume_kt",
+      "label": "FY2025 Commercial Shipped Volume",
+      "expected_unit": "KT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_freight_passthrough_m",
+      "label": "FY2025 Pass-Through Rail Freight Excluded",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_net_fob_revenue_m",
+      "label": "FY2025 Net FOB Salt Revenue",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_total_cash_cost_m",
+      "label": "FY2025 Commercial Mining & Energy Cash Cost",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_unit_cash_cost_usd_t",
+      "label": "FY2025 Blended Unit Cash Cost per Ton",
+      "expected_unit": "USD",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_unit_cash_margin_usd_t",
+      "label": "FY2025 Unit Cash Margin per Ton",
+      "expected_unit": "USD",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_mining_ebitda_m",
+      "label": "FY2025 Clean Mining EBITDA",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "economic_net_debt_incl_aro_m",
+      "label": "Economic Net Debt (Incl. ARO & Leases)",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "mining_dcf_implied_ev_m",
+      "label": "Capacity-Capped DCF Implied Enterprise Value",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "implied_share_price_usd",
+      "label": "DCF Implied Share Price",
+      "expected_unit": "USD",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "implied_upside_pct",
+      "label": "Implied Upside / (Downside)",
+      "expected_unit": "PCT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "commodity_rating_verdict",
+      "label": "Commodity Investment Verdict",
+      "expected_unit": "ENUM",
+      "value": null,
+      "source_file": ""
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "fob_revenue_yoy_growth",
+      "label": "Net FOB Commercial Salt Revenue YoY Growth",
+      "prior_pct": null,
+      "current_pct": null,
+      "level_direction": "UP | DOWN | FLAT",
+      "momentum_direction": "ACCELERATING | DECELERATING | STABLE"
+    },
+    {
+      "metric_id": "unit_cash_margin_yoy",
+      "label": "FOB Unit Cash Margin per Ton YoY Change",
+      "prior_pct": null,
+      "current_pct": null,
+      "level_direction": "UP | DOWN | FLAT",
+      "momentum_direction": "ACCELERATING | DECELERATING | STABLE"
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "fy25_vs_fy24_gross_profit_bridge_m",
+      "label": "FY2025 vs FY2024 Mining Gross Profit Bridge (Volume / Price / Unit Cash Cost)",
+      "unit": "USD_M",
+      "candidate_factors_alphabetical": [
+        "commercial_volume_change",
+        "fob_asp_price_realization",
+        "unit_cash_cost_inflation"
+      ],
+      "top_drivers": [
+        {
+          "rank": 1,
+          "factor": "",
+          "delta": null,
+          "direction": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "factor": "",
+          "delta": null,
+          "direction": "POSITIVE | NEGATIVE"
+        }
+      ]
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "mining_dcf_implied_ev_m",
+      "label": "Capacity-Capped Salt Mine DCF Enterprise Value (+-1 Sigma Tornado)",
+      "unit": "USD_M",
+      "shock_definition": "+/- 1 historical standard deviation (sigma) from historical KPI dispersion file",
+      "candidate_variables_alphabetical": [
+        "commercial_volume_kt",
+        "fob_asp_usd_t",
+        "sustaining_capex_m",
+        "unit_cash_cost_usd_t",
+        "wacc_pct"
+      ],
+      "ranked_drivers": [
+        {
+          "rank": 1,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 3,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        }
+      ]
+    }
+  ]
+}

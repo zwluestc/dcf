@@ -1,0 +1,171 @@
+{
+  "schema_version": "3.0",
+  "task_id": "v3-05-conglom-sotp-ma-swap-credit",
+  "instructions": "Populate all sections below and save to `/work/report_facts.json`. All values, directions, rankings, and cited filenames must be strictly consistent with `/work/output.xlsx` and `/work/report.md`.",
+  "claims": [
+    {
+      "metric_id": "fy24_recast_cloud_rev_m",
+      "label": "FY2024 Realigned Cloud Platform Revenue",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_consolidated_rev_m",
+      "label": "FY2025 Consolidated External Revenue",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_consolidated_ebit_m",
+      "label": "FY2025 Consolidated GAAP EBIT",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "legacy_drawn_debt_face_m",
+      "label": "Pre-Deal Drawn Debt Principal Face Value",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "jv_lookthrough_equity_m",
+      "label": "40% Unconsolidated JV Look-Through Equity Value",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "sotp_value_per_share_usd",
+      "label": "Standalone SOTP Intrinsic Value per Share",
+      "expected_unit": "USD",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "conglomerate_discount_pct",
+      "label": "Trading Premium / (Discount) vs SOTP",
+      "expected_unit": "PCT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "pf_adj_ebitda_m",
+      "label": "Pro-Forma Year-1 Adjusted EBITDA",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "pf_diluted_eps_usd",
+      "label": "Pro-Forma Year-1 Adjusted Diluted EPS",
+      "expected_unit": "USD",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "eps_accretion_dilution_pct",
+      "label": "Year-1 EPS Accretion / (Dilution)",
+      "expected_unit": "PCT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "rate_shock_exposed_debt_m",
+      "label": "Unhedged Floating & 24M Maturing Rate-Exposed Debt",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "deal_eps_verdict",
+      "label": "Year-1 M&A EPS Impact Verdict",
+      "expected_unit": "ENUM",
+      "value": null,
+      "source_file": ""
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "recast_cloud_revenue_yoy",
+      "label": "Realigned Cloud Platform Segment Revenue YoY Growth",
+      "prior_pct": null,
+      "current_pct": null,
+      "level_direction": "UP | DOWN | FLAT",
+      "momentum_direction": "ACCELERATING | DECELERATING | STABLE"
+    },
+    {
+      "metric_id": "pf_eps_accretion_yoy",
+      "label": "Pro-Forma Year-1 Diluted EPS Impact vs Standalone EPS Trend",
+      "prior_pct": null,
+      "current_pct": null,
+      "level_direction": "UP | DOWN | FLAT",
+      "momentum_direction": "ACCELERATING | DECELERATING | STABLE"
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "pf_net_income_bridge_m",
+      "label": "Year-1 Pro-Forma vs Standalone Net Income Bridge",
+      "unit": "USD_M",
+      "candidate_factors_alphabetical": [
+        "foregone_cash_yield_after_tax",
+        "new_debt_interest_after_tax",
+        "ppa_intangible_amortization_after_tax",
+        "target_standalone_ebit_after_tax",
+        "year1_cost_synergies_after_tax"
+      ],
+      "top_drivers": [
+        {
+          "rank": 1,
+          "factor": "",
+          "delta": null,
+          "direction": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "factor": "",
+          "delta": null,
+          "direction": "POSITIVE | NEGATIVE"
+        }
+      ]
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "sotp_value_per_share_usd",
+      "label": "Standalone SOTP Intrinsic Value per Share (+-1 Sigma Tornado)",
+      "unit": "USD",
+      "shock_definition": "+/- 1 historical standard deviation (sigma) from historical KPI dispersion file",
+      "candidate_variables_alphabetical": [
+        "cloud_ev_rev_x",
+        "hardware_ev_ebitda_x",
+        "jv_ev_ebitda_x",
+        "legacy_net_debt_m"
+      ],
+      "ranked_drivers": [
+        {
+          "rank": 1,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 3,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        }
+      ]
+    }
+  ]
+}

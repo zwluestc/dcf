@@ -1,0 +1,414 @@
+{
+  "task_id": "v3-02-separator-supply-cost-curve",
+  "company_name": "Global Wet-Process Lithium-Ion Battery Separator Industry",
+  "ticker": "IND-SEP",
+  "sector": "Battery Materials & Specialty Films",
+  "valuation_date": "2026-06-30",
+  "valid_sources": [
+    "broker/industry_flash_note.txt",
+    "companies/listed_producers_financials.txt",
+    "facts_template.json",
+    "industry/chemistry_bom_spec.txt",
+    "industry/downstream_ev_demand_model.csv",
+    "industry/qualification_docket_2026.txt",
+    "market/fx_rates_2026.csv",
+    "market/historical_kpi_dispersion.csv",
+    "scorecard_template.xlsx",
+    "vdr/global_plant_capacity_ledger.csv"
+  ],
+  "authoritative_sources": [
+    "global_plant_capacity_ledger.csv",
+    "downstream_ev_demand_model.csv",
+    "fx_rates_2026.csv",
+    "chemistry_bom_spec.txt",
+    "qualification_docket_2026.txt",
+    "listed_producers_financials.txt",
+    "historical_kpi_dispersion.csv"
+  ],
+  "metrics": [
+    {
+      "metric_id": "base_industry_demand_msqm",
+      "pillar": "P1_reconciliation",
+      "label": "Base-Case Global Separator Demand",
+      "unit": "MSQM",
+      "kind": "bridge_ltm",
+      "value": 3093.75,
+      "headline": true,
+      "anchors": [
+        "base-case global",
+        "industry demand"
+      ]
+    },
+    {
+      "metric_id": "ex_subsidy_demand_msqm",
+      "pillar": "P1_reconciliation",
+      "label": "Ex-Subsidy Global Separator Demand",
+      "unit": "MSQM",
+      "kind": "bridge_ltm",
+      "value": 2560.5,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "effective_qualified_supply_msqm",
+      "pillar": "P1_reconciliation",
+      "label": "Effective Qualified Global Supply",
+      "unit": "MSQM",
+      "kind": "bridge_ltm",
+      "value": 3835.03702,
+      "headline": true,
+      "anchors": [
+        "effective qualified",
+        "qualified global supply"
+      ]
+    },
+    {
+      "metric_id": "pre_cutoff_upgraded_count",
+      "pillar": "P1_reconciliation",
+      "label": "Newly Qualified Lines Included Prior to Cutoff",
+      "unit": "COUNT",
+      "kind": "integer_count",
+      "value": 6,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "base_supply_demand_balance_msqm",
+      "pillar": "P2_forensics_ops",
+      "label": "Base-Case Supply-Demand Balance",
+      "unit": "MSQM",
+      "kind": "bridge_ltm",
+      "value": 741.28702,
+      "headline": true,
+      "anchors": [
+        "supply-demand balance",
+        "base-case balance"
+      ]
+    },
+    {
+      "metric_id": "ex_subsidy_balance_msqm",
+      "pillar": "P2_forensics_ops",
+      "label": "Ex-Subsidy Supply-Demand Balance",
+      "unit": "MSQM",
+      "kind": "bridge_ltm",
+      "value": 1274.53702,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "testing_approved_balance_msqm",
+      "pillar": "P2_forensics_ops",
+      "label": "Upside Supply Balance (If All Testing Lines Qualify)",
+      "unit": "MSQM",
+      "kind": "bridge_ltm",
+      "value": 1007.700813,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "industry_utilization_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "Implied Industry Capacity Utilization",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 80.670668,
+      "headline": true,
+      "anchors": [
+        "capacity utilization",
+        "utilization"
+      ]
+    },
+    {
+      "metric_id": "cr3_market_share_pct",
+      "pillar": "P2_forensics_ops",
+      "label": "Industry Top-3 Concentration (CR3)",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 54.188691,
+      "headline": true,
+      "anchors": [
+        "cr3",
+        "top-3 concentration"
+      ]
+    },
+    {
+      "metric_id": "industry_hhi",
+      "pillar": "P2_forensics_ops",
+      "label": "Industry Herfindahl-Hirschman Index (HHI)",
+      "unit": "RATIO",
+      "kind": "derived_ratio",
+      "value": 1490.194056,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "p50_median_cash_cost_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Industry 50th-Percentile Cash Cost per sqm",
+      "unit": "USD",
+      "kind": "derived_ratio",
+      "value": 0.5294,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "p90_marginal_cash_cost_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Industry 90th-Percentile Marginal Cash Cost per sqm",
+      "unit": "USD",
+      "kind": "derived_ratio",
+      "value": 0.7437,
+      "headline": true,
+      "anchors": [
+        "90th-percentile",
+        "marginal cash cost"
+      ]
+    },
+    {
+      "metric_id": "underwater_supply_at_bear_pct",
+      "pillar": "P3_valuation_credit",
+      "label": "Share of Effective Supply Underwater at Bear ASP",
+      "unit": "PCT",
+      "kind": "rate_pct",
+      "value": 22.907002,
+      "headline": true,
+      "anchors": [
+        "underwater",
+        "bear asp"
+      ]
+    },
+    {
+      "metric_id": "leader_wavg_cash_cost_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "SinoFilm Energy Tech Volume-Weighted Cash Cost",
+      "unit": "USD",
+      "kind": "derived_ratio",
+      "value": 0.395959,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "highest_cost_wavg_usd",
+      "pillar": "P3_valuation_credit",
+      "label": "Highest-Cost Producer Volume-Weighted Cash Cost",
+      "unit": "USD",
+      "kind": "derived_ratio",
+      "value": 0.775365,
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "market_share_leader",
+      "pillar": "P4_diagnostics",
+      "label": "Global Effective Supply Share Leader",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "SinoFilm Energy Tech",
+      "headline": true,
+      "anchors": [
+        "share leader",
+        "market leader"
+      ]
+    },
+    {
+      "metric_id": "highest_cost_marginal_producer",
+      "pillar": "P4_diagnostics",
+      "label": "Highest-Cost Marginal Producer",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "RheinBarrier AG",
+      "headline": false,
+      "anchors": []
+    },
+    {
+      "metric_id": "most_defensive_listed_pick",
+      "pillar": "P4_diagnostics",
+      "label": "Highest Bear-Cycle Cash Margin Listed Producer",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "SinoFilm Energy Tech",
+      "headline": true,
+      "anchors": [
+        "defensive",
+        "bear-cycle",
+        "top pick"
+      ]
+    },
+    {
+      "metric_id": "market_balance_verdict",
+      "pillar": "P4_diagnostics",
+      "label": "Industry Supply-Demand Regime Verdict",
+      "unit": "ENUM",
+      "kind": "enum",
+      "value": "STRUCTURAL_OVERSUPPLY",
+      "headline": true,
+      "anchors": [
+        "regime verdict",
+        "market balance",
+        "verdict"
+      ]
+    },
+    {
+      "metric_id": "post_cutoff_lines_excluded",
+      "pillar": "P4_diagnostics",
+      "label": "July 2026 Post-Cutoff Qualifications Excluded",
+      "unit": "BOOL",
+      "kind": "boolean",
+      "value": true,
+      "headline": false,
+      "anchors": []
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "industry_demand_yoy_growth",
+      "label": "Global Wet Separator Base Demand YoY Growth",
+      "prior_pct": 24.6,
+      "current_pct": 11.8897,
+      "level_direction": "UP",
+      "momentum_direction": "DECELERATING",
+      "anchors": [
+        "industry demand",
+        "base demand",
+        "industry_demand_yoy_growth"
+      ]
+    },
+    {
+      "metric_id": "industry_utilization_change_pp",
+      "label": "Global Wet Separator Utilization Change (YoY pp)",
+      "prior_pct": 1.2,
+      "current_pct": -7.7386,
+      "level_direction": "DOWN",
+      "momentum_direction": "DECELERATING",
+      "anchors": [
+        "utilization",
+        "industry_utilization_change_pp"
+      ]
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "fy26_vs_fy25_surplus_bridge_msqm",
+      "label": "FY2026 vs FY2025 Qualified Supply-Demand Surplus Bridge",
+      "unit": "MSQM",
+      "total_delta": 378.787,
+      "candidate_factors": [
+        "incremental_base_demand_absorption",
+        "incumbent_qualified_capacity_additions",
+        "pre_cutoff_certified_line_upgrades"
+      ],
+      "top_drivers": [
+        {
+          "factor": "incumbent_qualified_capacity_additions",
+          "label": "Incumbent Qualified Line Capacity Additions",
+          "delta": 641.8464,
+          "direction": "POSITIVE",
+          "rank": 1,
+          "anchors": [
+            "incumbent",
+            "capacity additions",
+            "incumbent_qualified_capacity_additions"
+          ]
+        },
+        {
+          "factor": "incremental_base_demand_absorption",
+          "label": "Incremental FY2026 Base Demand Absorption",
+          "delta": -328.75,
+          "direction": "NEGATIVE",
+          "rank": 2,
+          "anchors": [
+            "demand absorption",
+            "demand growth",
+            "incremental_base_demand_absorption"
+          ]
+        },
+        {
+          "factor": "pre_cutoff_certified_line_upgrades",
+          "label": "Pre-Cutoff Certified Line Supply Additions",
+          "delta": 65.6906,
+          "direction": "POSITIVE",
+          "rank": 3,
+          "anchors": [
+            "pre-cutoff",
+            "pre_cutoff",
+            "certified"
+          ]
+        }
+      ],
+      "top1_to_top2_ratio": 1.9524
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "leader_spot_ebitda_m",
+      "label": "Market Share Leader Annual Spot EBITDA (+-1 Sigma Tornado)",
+      "unit": "USD_M",
+      "base_output": 368.2835,
+      "candidate_variables": [
+        "fixed_overhead_m",
+        "qualified_supply_msqm",
+        "spot_asp_usd",
+        "unit_cash_cost_usd"
+      ],
+      "ranked_drivers": [
+        {
+          "variable": "unit_cash_cost_usd",
+          "label": "Weighted-Average Unit Cash Cost (USD/sqm)",
+          "sigma": 0.088,
+          "signed_impact": -83.2163,
+          "abs_impact": 83.2163,
+          "sign": "NEGATIVE",
+          "anchors": [
+            "unit cash cost",
+            "cash cost",
+            "unit_cash_cost_usd"
+          ],
+          "rank": 1
+        },
+        {
+          "variable": "spot_asp_usd",
+          "label": "Industry Spot ASP (USD/sqm)",
+          "sigma": 0.056,
+          "signed_impact": 52.9558,
+          "abs_impact": 52.9558,
+          "sign": "POSITIVE",
+          "anchors": [
+            "spot asp",
+            "asp",
+            "spot_asp_usd"
+          ],
+          "rank": 2
+        },
+        {
+          "variable": "qualified_supply_msqm",
+          "label": "Effective Qualified Supply Volume (M sqm)",
+          "sigma": 72.0,
+          "signed_impact": 31.467,
+          "abs_impact": 31.467,
+          "sign": "POSITIVE",
+          "anchors": [
+            "qualified supply",
+            "volume",
+            "qualified_supply_msqm"
+          ],
+          "rank": 3
+        },
+        {
+          "variable": "fixed_overhead_m",
+          "label": "Fixed SG&A / Overhead (USD M)",
+          "sigma": 14.0,
+          "signed_impact": -14.0,
+          "abs_impact": 14.0,
+          "sign": "NEGATIVE",
+          "anchors": [
+            "fixed overhead",
+            "fixed_overhead_m"
+          ],
+          "rank": 4
+        }
+      ],
+      "gap_12_ratio": 1.5714,
+      "gap_23_ratio": 1.6829
+    }
+  ]
+}

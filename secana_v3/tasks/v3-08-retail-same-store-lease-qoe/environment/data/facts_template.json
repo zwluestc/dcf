@@ -1,0 +1,162 @@
+{
+  "schema_version": "3.0",
+  "task_id": "v3-08-retail-same-store-lease-qoe",
+  "instructions": "Populate all sections below and save to `/work/report_facts.json`. All values, directions, rankings, and cited filenames must be strictly consistent with `/work/output.xlsx` and `/work/report.md`.",
+  "claims": [
+    {
+      "metric_id": "fy25_company_gross_store_sales_m",
+      "label": "FY2025 Company-Owned Gross Store Sales",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_franchise_royalty_rev_m",
+      "label": "FY2025 Franchise Royalty Revenue",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_return_reserve_rev_adj_m",
+      "label": "FY2025 E-Commerce Return Reserve Revenue Deduction",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_total_clean_revenue_m",
+      "label": "FY2025 Total Clean Company Revenue",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_mature_sssg_pct",
+      "label": "FY2025 Mature Same-Store Sales Growth (SSSG)",
+      "expected_unit": "PCT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_clean_ebitda_m",
+      "label": "FY2025 Clean Adjusted EBITDA",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "economic_net_debt_incl_leases_m",
+      "label": "Economic Net Debt (Incl. ASC 842 Leases)",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "economic_net_leverage_x",
+      "label": "Lease-Adjusted Net Debt / Clean EBITDA",
+      "expected_unit": "X",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "implied_share_price_usd",
+      "label": "Implied Equity Value per Share",
+      "expected_unit": "USD",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "implied_upside_pct",
+      "label": "Implied Upside / (Downside)",
+      "expected_unit": "PCT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "retail_quality_verdict",
+      "label": "Retail Expansion Quality Verdict",
+      "expected_unit": "ENUM",
+      "value": null,
+      "source_file": ""
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "total_company_rev_yoy",
+      "label": "Total Clean Company Revenue YoY Growth",
+      "prior_pct": null,
+      "current_pct": null,
+      "level_direction": "UP | DOWN | FLAT",
+      "momentum_direction": "ACCELERATING | DECELERATING | STABLE"
+    },
+    {
+      "metric_id": "mature_sssg_yoy",
+      "label": "Mature Same-Store Sales Growth (SSSG)",
+      "prior_pct": null,
+      "current_pct": null,
+      "level_direction": "UP | DOWN | FLAT",
+      "momentum_direction": "ACCELERATING | DECELERATING | STABLE"
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "fy25_company_store_rev_bridge_m",
+      "label": "FY2025 vs FY2024 Company-Owned Store Sales Bridge",
+      "unit": "USD_M",
+      "candidate_factors_alphabetical": [
+        "closed_store_sales_drag",
+        "mature_store_sssg_change",
+        "new_store_opening_revenue"
+      ],
+      "top_drivers": [
+        {
+          "rank": 1,
+          "factor": "",
+          "delta": null,
+          "direction": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "factor": "",
+          "delta": null,
+          "direction": "POSITIVE | NEGATIVE"
+        }
+      ]
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "retail_implied_ev_m",
+      "label": "Specialty Retail Peer-Multiple Implied Enterprise Value (+-1 Sigma Tornado)",
+      "unit": "USD_M",
+      "shock_definition": "+/- 1 historical standard deviation (sigma) from historical KPI dispersion file",
+      "candidate_variables_alphabetical": [
+        "mature_sssg_pct",
+        "merchandise_gm_pct",
+        "new_store_count",
+        "store_opex_and_rent_m"
+      ],
+      "ranked_drivers": [
+        {
+          "rank": 1,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 3,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+INVESTMENT COMMITTEE VALUATION BOUNDARIES — Salina Brine & Minerals Corp. (SBMC)
+- Statutory Tax Rate: 25.0% | Mining WACC: 8.80% | Terminal Perpetual Growth Rate: 1.50%.
+- Steady-State Quota-Capped Mine DCF: 5-year explicit horizon holding FY2025 steady-state unlevered FCFF constant (volume constrained by permit ceiling), year-end discounting at WACC, Gordon terminal value at `g_term`.
+- Rating Thresholds: `COST_PRESSURE_DOWNSIDE` (<= -10.0% upside), `COST_RESILIENT_UPSIDE` (>= +10.0% upside), else `BALANCED_COMMODITY`.

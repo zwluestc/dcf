@@ -1,0 +1,14 @@
+INDUSTRY PEER FINANCIAL FILING — ThamesServo plc (C05)
+Fiscal Year End: Sep 30 | Reporting & Trading Currency: GBP
+Latest Reported Share Count Date: June 30, 2026 (from latest 10-Q/10-K cover page)
+
+| Line Item (GBP millions) | FY2025 (Sep 30) | Prior 9M ended Jun 30 | Current 9M ended Jun 30 |
+|---|---:|---:|---:|
+| Revenue | 848.3 | 619.3 | 669.7 |
+| Clean EBITDA | 198.0 | 142.5 | 158.7 |
+
+Balance Sheet & Market Tape:
+- Reported Diluted Shares (as of latest filing date Jun 30, 2026): 42.75 million
+- Closing Share Price on Valuation Date (2026-07-31): GBP 70.45
+- Funded Debt: GBP 394.8M | ASC 842 Leases: GBP 71.6M
+- Unrestricted Cash: GBP 204.0M | Restricted Cash: GBP 26.7M

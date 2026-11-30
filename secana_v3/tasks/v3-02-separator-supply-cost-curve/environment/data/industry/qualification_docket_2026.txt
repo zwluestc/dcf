@@ -1,0 +1,7 @@
+TIER-1 OEM CUSTOMER QUALIFICATION DOCKET — WET-PROCESS SEPARATOR LINES
+Research Cutoff Date: 2026-06-30
+Note: Only lines classified as OPERATING or commercially QUALIFIED_RAMP as of the cutoff date (2026-06-30) may enter base-case effective global supply (`Nameplate * Ramp% * Yield%`). Lines with status PERMIT_ONLY, IDLED_PERMANENT, or uncertified MECH_COMPLETE_TESTING cannot deliver commercial volume in the base case.
+
+CHRONOLOGICAL COMMERCIAL QUALIFICATION NOTICES:
+- 2026-06-18: Commercial qualification sign-off granted for lines: LINE-041, LINE-042, LINE-043, LINE-044, LINE-045, LINE-046 (upgraded from MECH_COMPLETE_TESTING to QUALIFIED_RAMP effective immediately).
+- 2026-07-04: Commercial qualification sign-off granted for lines: LINE-047, LINE-048, LINE-049, LINE-050 (upgraded from MECH_COMPLETE_TESTING to QUALIFIED_RAMP effective July 4, 2026).

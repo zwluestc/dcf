@@ -1,0 +1,12 @@
+StrataOps Connected Cloud, Inc. (SOCC) — REVENUE OPERATIONS & COST-CENTER DIRECTORY
+1. Contract Register Definitions (`vdr/customer_contracts_fy24_25.csv`):
+   - Recurring ARR includes strictly `contract_type = SUBSCRIPTION` with `status_code = LIVE`. Exclude `IMPL_SERVICES` (one-time implementation), `FREE_TRIAL`, `INTERNAL_SANDBOX`, and `CANCELLED_PRE_GO_LIVE`.
+   - A contract is active on snapshot date `D` iff `start_date <= D <= end_date`. Enterprise customers frequently hold multiple concurrent subscription modules (`customer_id` level aggregation defines Logo Retention, Contraction vs Churn, and Expansion).
+   - Constant-currency FX rates (USD per 1 foreign unit): USD = 1.000, EUR = 1.090, GBP = 1.270.
+2. Cost-Center Map (`vdr/opex_cost_center_ledger_fy25.csv`, amounts in USD THOUSANDS):
+   - `CC-101`: Cloud Hosting & Subscription COGS
+   - `CC-102`: Implementation & Professional Services COGS
+   - `CC-201`: New-Logo Enterprise Acquisition S&M (Direct AE, SDR, Demand Gen)
+   - `CC-202`: Existing-Customer Success & Renewal S&M
+   - `CC-301`: Research & Development (R&D)
+   - `CC-401`: General & Administrative (G&A)

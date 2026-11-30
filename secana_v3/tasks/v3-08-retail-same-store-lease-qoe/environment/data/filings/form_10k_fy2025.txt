@@ -1,0 +1,6 @@
+FORM 10-K — FY2025 RETAIL OPERATING & LEASE DISCLOSURES (Alder & Loom Home Retail, Inc., ALHR)
+Valuation Date: 2026-03-31
+1. Revenue Recognition (Company-Owned vs Franchise): The Company consolidates 100% of `COMPANY_OWNED` store POS sales, and recognizes a 6.0% royalty fee on `FRANCHISE_SYSTEMWIDE` store sales (franchise gross POS sales are NOT company revenue; franchise royalties carry 100% gross margin).
+2. True Same-Store Sales Growth (SSSG): Strictly measured on `COMPANY_OWNED` stores with `cohort_status = MATURE_OPEN_24M` (open continuously across all of FY2024 and FY2025, using gross POS sales prior to corporate Q4 e-commerce return-reserve adjustment).
+3. Corporate Overhead & Capitalization (USD millions): Corporate SG&A = USD 92.0M | D&A = USD 54.0M | Funded Debt = USD 185.0M | ASC 842 Operating Lease Liabilities = USD 318.0M | Unrestricted Cash = USD 94.0M | Restricted Cash = USD 15.0M.
+4. Market & Valuation Parameters: Diluted Shares = 52.00M | Current Share Price = USD 31.80 | Clean Specialty Retail Peer Median Multiple = 8.5x EV / Clean EBITDA.

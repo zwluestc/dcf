@@ -1,0 +1,155 @@
+{
+  "schema_version": "3.0",
+  "task_id": "v3-09-semi-cycle-inventory-fab",
+  "instructions": "Populate all sections below and save to `/work/report_facts.json`. All values, directions, rankings, and cited filenames must be strictly consistent with `/work/output.xlsx` and `/work/report.md`.",
+  "claims": [
+    {
+      "metric_id": "fy25_gaap_sellin_rev_m",
+      "label": "FY2025 GAAP Distributor Sell-In Revenue",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_endmarket_sellthrough_rev_m",
+      "label": "FY2025 End-Market Sell-Through Revenue",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_channel_overbuild_rev_m",
+      "label": "FY2025 Channel Inventory Build (Sell-In Minus Sell-Through)",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_auto_sellthrough_share_pct",
+      "label": "Automotive Share of End-Market Sell-Through",
+      "expected_unit": "PCT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_channel_doi_days",
+      "label": "Year-End Distributor Channel Inventory DOI",
+      "expected_unit": "DAYS",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_fab_gross_margin_pct",
+      "label": "FY2025 Wafer Fab Gross Margin",
+      "expected_unit": "PCT",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_gm_change_bps",
+      "label": "FY2025 vs FY2024 Fab Gross Margin Change",
+      "expected_unit": "BPS",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_fab_ebit_m",
+      "label": "FY2025 Wafer Fab Operating Income (EBIT)",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "industry_median_doi_days",
+      "label": "6-Peer Analog Industry Median Channel DOI",
+      "expected_unit": "DAYS",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "cycle_positioning_verdict",
+      "label": "Semiconductor Inventory Cycle Verdict",
+      "expected_unit": "ENUM",
+      "value": null,
+      "source_file": ""
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "gaap_sellin_rev_yoy",
+      "label": "GAAP Distributor Sell-In Revenue YoY Growth",
+      "prior_pct": null,
+      "current_pct": null,
+      "level_direction": "UP | DOWN | FLAT",
+      "momentum_direction": "ACCELERATING | DECELERATING | STABLE"
+    },
+    {
+      "metric_id": "endmarket_sellthrough_rev_yoy",
+      "label": "End-Market Distributor Sell-Through Revenue YoY Growth",
+      "prior_pct": null,
+      "current_pct": null,
+      "level_direction": "UP | DOWN | FLAT",
+      "momentum_direction": "ACCELERATING | DECELERATING | STABLE"
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "fy25_vs_fy24_gm_bps_bridge",
+      "label": "FY2025 vs FY2024 Wafer Fab Gross Margin Bridge (bps)",
+      "unit": "BPS",
+      "candidate_factors_alphabetical": [
+        "asp_endmarket_mix",
+        "fab_underutilization_absorption",
+        "wafer_substrate_var_cost"
+      ],
+      "top_drivers": [
+        {
+          "rank": 1,
+          "factor": "",
+          "delta": null,
+          "direction": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "factor": "",
+          "delta": null,
+          "direction": "POSITIVE | NEGATIVE"
+        }
+      ]
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "semi_fab_ebit_m",
+      "label": "Analog Semiconductor Fab Operating Income / EBIT (+-1 Sigma Tornado)",
+      "unit": "USD_M",
+      "shock_definition": "+/- 1 historical standard deviation (sigma) from historical KPI dispersion file",
+      "candidate_variables_alphabetical": [
+        "fab_utilization_pct",
+        "rd_sga_opex_m",
+        "wafer_asp_usd",
+        "wafer_var_cost_usd"
+      ],
+      "ranked_drivers": [
+        {
+          "rank": 1,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 3,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        }
+      ]
+    }
+  ]
+}

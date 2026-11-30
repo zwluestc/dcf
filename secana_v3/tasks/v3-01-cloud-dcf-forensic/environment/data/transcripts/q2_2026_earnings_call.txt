@@ -1,0 +1,5 @@
+Kestrel Cloud Infrastructure, Inc. (KCLI) — Q2 FY2026 EARNINGS CALL TRANSCRIPT (2026-07-30)
+Analyst Q1: "Looking at your June ERP revenue ledger, there appears to be a surge of consignment shipments to Cascade Channel Partners (CUST-8842) still sitting unsold in their warehouse. Was that booked into reported 1H26 GAAP revenue?"
+CFO: "Yes, those shipments were recorded in reported 1H26 GAAP revenue at our standard 60% affiliate gross margin, though end-customer sell-through has not yet occurred and full return rights remain open."
+Analyst Q2: "And are the USD 34.8M customer onboarding costs in your 8-K Adjusted EBITDA truly non-recurring?"
+CFO: "No, those field deployment engineers scale continuously with every new customer cohort."

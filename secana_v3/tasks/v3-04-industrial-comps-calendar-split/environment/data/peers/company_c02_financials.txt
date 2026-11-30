@@ -1,0 +1,14 @@
+INDUSTRY PEER FINANCIAL FILING — Vortech Robotics Corp. (C02)
+Fiscal Year End: Sep 30 | Reporting & Trading Currency: USD
+Latest Reported Share Count Date: June 30, 2026 (from latest 10-Q/10-K cover page)
+
+| Line Item (USD millions) | FY2025 (Sep 30) | Prior 9M ended Jun 30 | Current 9M ended Jun 30 |
+|---|---:|---:|---:|
+| Revenue | 1639.8 | 1197.1 | 1363.0 |
+| Clean EBITDA | 331.7 | 238.8 | 262.7 |
+
+Balance Sheet & Market Tape:
+- Reported Diluted Shares (as of latest filing date Jun 30, 2026): 53.77 million
+- Closing Share Price on Valuation Date (2026-07-31): USD 30.13
+- Funded Debt: USD 947.5M | ASC 842 Leases: USD 163.2M
+- Unrestricted Cash: USD 379.1M | Restricted Cash: USD 27.2M

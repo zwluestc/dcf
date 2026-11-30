@@ -1,0 +1,9 @@
+record_type,key,value,unit,description
+META,fy25_industry_demand_msqm,2765.0,MSQM,FY2025 historical global wet separator demand
+META,fy25_qualified_supply_msqm,3127.5,MSQM,FY2025 historical qualified wet separator supply
+META,fy25_demand_yoy_pct,24.6,PCT,FY2025 historical global wet separator demand YoY growth
+META,fy25_util_yoy_pp,1.2,PP,FY2025 historical industry utilization YoY change
+SIGMA,unit_cash_cost_usd,0.088,USD,5-year historical unit cash cost (energy+resin) 1-sigma
+SIGMA,spot_asp_usd,0.056,USD,5-year historical separator spot ASP 1-sigma
+SIGMA,qualified_supply_msqm,72.0,MSQM,5-year historical qualified output volume 1-sigma
+SIGMA,fixed_overhead_m,14.0,USD_M,5-year historical fixed SG&A overhead 1-sigma

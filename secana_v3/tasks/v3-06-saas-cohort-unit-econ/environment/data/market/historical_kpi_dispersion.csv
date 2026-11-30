@@ -1,0 +1,8 @@
+record_type,key,value,unit,description
+META,fy24_arr_yoy_pct,38.4,PCT,FY2024 ending ARR YoY growth
+META,fy24_nrr_pct,114.5,PCT,FY2024 customer-level Net Revenue Retention
+META,fy24_nrr_yoy_pp,2.1,PP,FY2024 NRR YoY change
+SIGMA,nrr_pct,12.5,PCT,5-year vertical SaaS NRR 1-sigma dispersion
+SIGMA,ev_arr_multiple_x,0.45,X,5-year forward EV/ARR multiple 1-sigma dispersion
+SIGMA,sub_gross_margin_pct,0.85,PCT,5-year pure subscription gross margin 1-sigma dispersion
+SIGMA,net_cash_m,24.0,USD_M,5-year unrestricted net cash 1-sigma dispersion

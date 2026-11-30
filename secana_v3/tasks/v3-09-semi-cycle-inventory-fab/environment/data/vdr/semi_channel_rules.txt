@@ -1,0 +1,6 @@
+ANALOG & POWER SEMICONDUCTOR CHANNEL & FAB ACCOUNTING RULES (HAPS)
+1. Valid Channel Shipments: Include strictly `shipment_status = SHIPPED_TO_DISTI`. Exclude `CANCELLED_RMA` and `INTERNAL_SAMPLE`.
+2. Distributor Channel DOI: Computed strictly on Q4 year-end distributor inventory cost (`sum(q4_end_inv_units_k * unit_var_cost_usd) / 1000`) divided by daily FY2025 end-market sell-through variable COGS (`annual_sell_through_var_cogs / 365`).
+3. Fab Gross Margin Bridge (bps): Sequential 3-step decomposition from FY2024 Fab GM to FY2025 Fab GM using `vdr/fab_utilization_schedule.csv`: (Step 1) Fab Utilization change holding FY24 ASP/VarCost fixed -> (Step 2) Wafer ASP mix change at FY25 wafers/FY24 VarCost -> (Step 3) Variable substrate cost change.
+4. Unabsorbed Idle Fab Impact vs FY24: `fixed_fab_depr_overhead_m * (util24 - util25) / 100`.
+5. Cycle Verdict: `CHANNEL_DESTUCK_RISK` if Channel Build > USD 50M AND Channel DOI > 85 days; else `CYCLICAL_RECOVERY`.

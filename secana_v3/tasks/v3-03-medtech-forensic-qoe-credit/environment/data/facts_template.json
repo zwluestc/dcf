@@ -1,0 +1,163 @@
+{
+  "schema_version": "3.0",
+  "task_id": "v3-03-medtech-forensic-qoe-credit",
+  "instructions": "Populate all sections below and save to `/work/report_facts.json`. All values, directions, rankings, and cited filenames must be strictly consistent with `/work/output.xlsx` and `/work/report.md`.",
+  "claims": [
+    {
+      "metric_id": "fy25_normalized_revenue_m",
+      "label": "FY2025 Normalized Earned Revenue",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "bill_and_hold_reversal_m",
+      "label": "Q4 Bill-and-Hold Revenue Reversal",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "normalized_bad_debt_allowance_m",
+      "label": "Normalized Ending Bad-Debt Allowance",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "bad_debt_allowance_delta_m",
+      "label": "Incremental Bad-Debt Provision Adjustment",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_normalized_ebit_m",
+      "label": "FY2025 Normalized Core EBIT",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "fy25_normalized_ebitda_m",
+      "label": "FY2025 Normalized Core EBITDA",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "sbc_adjusted_fcf_m",
+      "label": "FY2025 SBC-Adjusted Free Cash Flow",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "bank_covenant_ebitda_m",
+      "label": "Governing Credit-Agreement EBITDA",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "bank_covenant_net_debt_m",
+      "label": "Governing Credit-Agreement Net Debt",
+      "expected_unit": "USD_M",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "bank_net_leverage_x",
+      "label": "Governing Credit-Agreement Net Leverage",
+      "expected_unit": "X",
+      "value": null,
+      "source_file": ""
+    },
+    {
+      "metric_id": "covenant_verdict",
+      "label": "Governing Covenant Compliance Verdict",
+      "expected_unit": "ENUM",
+      "value": null,
+      "source_file": ""
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "clean_revenue_yoy_growth",
+      "label": "Normalized Continuing Revenue YoY Growth",
+      "prior_pct": null,
+      "current_pct": null,
+      "level_direction": "UP | DOWN | FLAT",
+      "momentum_direction": "ACCELERATING | DECELERATING | STABLE"
+    },
+    {
+      "metric_id": "sbc_adjusted_fcf_yoy",
+      "label": "SBC-Adjusted Free Cash Flow YoY Change",
+      "prior_pct": null,
+      "current_pct": null,
+      "level_direction": "UP | DOWN | FLAT",
+      "momentum_direction": "ACCELERATING | DECELERATING | STABLE"
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "mgmt_to_clean_ebitda_bridge_m",
+      "label": "Management Adjusted EBITDA to Normalized Core EBITDA Forensic Bridge",
+      "unit": "USD_M",
+      "candidate_factors_alphabetical": [
+        "bad_debt_allowance_catchup",
+        "bill_and_hold_ebitda_reversal",
+        "disallowed_sbc_and_restructuring",
+        "non_recurring_disposal_gain"
+      ],
+      "top_drivers": [
+        {
+          "rank": 1,
+          "factor": "",
+          "delta": null,
+          "direction": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "factor": "",
+          "delta": null,
+          "direction": "POSITIVE | NEGATIVE"
+        }
+      ]
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "bank_net_leverage_x",
+      "label": "Amendment #3 Bank Covenant Net Leverage Ratio (+-1 Sigma Tornado)",
+      "unit": "X",
+      "shock_definition": "+/- 1 historical standard deviation (sigma) from historical KPI dispersion file",
+      "candidate_variables_alphabetical": [
+        "clean_ebitda_margin_pct",
+        "clean_revenue_m",
+        "parent_guarantee_debt_m",
+        "unrestricted_cash_m"
+      ],
+      "ranked_drivers": [
+        {
+          "rank": 1,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 2,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        },
+        {
+          "rank": 3,
+          "variable": "",
+          "abs_impact": null,
+          "sign": "POSITIVE | NEGATIVE"
+        }
+      ]
+    }
+  ]
+}

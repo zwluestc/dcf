@@ -1,0 +1,2 @@
+AUDIT COMMITTEE MEMORANDUM — Q4 FY2025 REVENUE CUT-OFF REVIEW (2026-02-20)
+External auditors flagged December 2025 invoices tagged `BILL_AND_HOLD_NO_TITLE` in the FY2025 AR ledger (`vdr/ar_invoice_aging_fy25.csv`). Because legal title and risk of loss had not passed to distributors by December 31, 2025, these shipments do not represent economically earned FY2025 revenue under institutional QoE standards. Average gross margin on these shipments was 38%.

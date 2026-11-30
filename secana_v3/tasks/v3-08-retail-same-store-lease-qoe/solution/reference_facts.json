@@ -1,0 +1,149 @@
+{
+  "schema_version": "3.0",
+  "task_id": "v3-08-retail-same-store-lease-qoe",
+  "claims": [
+    {
+      "metric_id": "fy25_company_gross_store_sales_m",
+      "label": "FY2025 Company-Owned Gross Store Sales",
+      "expected_unit": "USD_M",
+      "value": 1057.8789,
+      "source_file": "store_pos_lease_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "fy25_franchise_royalty_rev_m",
+      "label": "FY2025 Franchise Royalty Revenue",
+      "expected_unit": "USD_M",
+      "value": 16.4273,
+      "source_file": "store_pos_lease_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "fy25_return_reserve_rev_adj_m",
+      "label": "FY2025 E-Commerce Return Reserve Revenue Deduction",
+      "expected_unit": "USD_M",
+      "value": 13.7524,
+      "source_file": "store_pos_lease_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "fy25_total_clean_revenue_m",
+      "label": "FY2025 Total Clean Company Revenue",
+      "expected_unit": "USD_M",
+      "value": 1060.5538,
+      "source_file": "store_pos_lease_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "fy25_mature_sssg_pct",
+      "label": "FY2025 Mature Same-Store Sales Growth (SSSG)",
+      "expected_unit": "PCT",
+      "value": -3.0505,
+      "source_file": "store_pos_lease_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "fy25_clean_ebitda_m",
+      "label": "FY2025 Clean Adjusted EBITDA",
+      "expected_unit": "USD_M",
+      "value": 102.4555,
+      "source_file": "store_pos_lease_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "economic_net_debt_incl_leases_m",
+      "label": "Economic Net Debt (Incl. ASC 842 Leases)",
+      "expected_unit": "USD_M",
+      "value": 409.0,
+      "source_file": "store_pos_lease_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "economic_net_leverage_x",
+      "label": "Lease-Adjusted Net Debt / Clean EBITDA",
+      "expected_unit": "X",
+      "value": 3.992,
+      "source_file": "store_pos_lease_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "implied_share_price_usd",
+      "label": "Implied Equity Value per Share",
+      "expected_unit": "USD",
+      "value": 8.8822,
+      "source_file": "store_pos_lease_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "implied_upside_pct",
+      "label": "Implied Upside / (Downside)",
+      "expected_unit": "PCT",
+      "value": -72.0687,
+      "source_file": "store_pos_lease_ledger_fy24_25.csv"
+    },
+    {
+      "metric_id": "retail_quality_verdict",
+      "label": "Retail Expansion Quality Verdict",
+      "expected_unit": "ENUM",
+      "value": "EXPANSION_MASKED_DECLINE",
+      "source_file": "store_pos_lease_ledger_fy24_25.csv"
+    }
+  ],
+  "trends": [
+    {
+      "metric_id": "total_company_rev_yoy",
+      "label": "Total Clean Company Revenue YoY Growth",
+      "prior_pct": 17.6,
+      "current_pct": 12.0586,
+      "level_direction": "UP",
+      "momentum_direction": "DECELERATING"
+    },
+    {
+      "metric_id": "mature_sssg_yoy",
+      "label": "Mature Same-Store Sales Growth (SSSG)",
+      "prior_pct": 4.2,
+      "current_pct": -3.0505,
+      "level_direction": "DOWN",
+      "momentum_direction": "DECELERATING"
+    }
+  ],
+  "attributions": [
+    {
+      "bridge_id": "fy25_company_store_rev_bridge_m",
+      "label": "FY2025 vs FY2024 Company-Owned Store Sales Bridge",
+      "unit": "USD_M",
+      "top_drivers": [
+        {
+          "rank": 1,
+          "factor": "new_store_opening_revenue",
+          "delta": 208.1866,
+          "direction": "POSITIVE"
+        },
+        {
+          "rank": 2,
+          "factor": "closed_store_sales_drag",
+          "delta": -54.1079,
+          "direction": "NEGATIVE"
+        }
+      ]
+    }
+  ],
+  "value_drivers": [
+    {
+      "model_id": "retail_implied_ev_m",
+      "label": "Specialty Retail Peer-Multiple Implied Enterprise Value (+-1 Sigma Tornado)",
+      "unit": "USD_M",
+      "ranked_drivers": [
+        {
+          "rank": 1,
+          "variable": "mature_sssg_pct",
+          "abs_impact": 215.0307,
+          "sign": "POSITIVE"
+        },
+        {
+          "rank": 2,
+          "variable": "merchandise_gm_pct",
+          "abs_impact": 137.5637,
+          "sign": "POSITIVE"
+        },
+        {
+          "rank": 3,
+          "variable": "store_opex_and_rent_m",
+          "abs_impact": 97.75,
+          "sign": "NEGATIVE"
+        }
+      ]
+    }
+  ]
+}
