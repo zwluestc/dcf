@@ -19,7 +19,7 @@
       "perpetuity / year-end": 10
     }
   },
-  "note": "Reports strictly the 40 industry-balanced from-scratch Build tasks across 5 frontier models (all 5 models 40/40 complete). True Build Strict@1 requires 100% accuracy across all 3 phases on financial statements, FCFF, WACC/EV bridge/convertible, 5x5 sensitivity, shocks, scenarios, dynamic formula liveness, multi-turn structural governance locks, and cross-artifact IC memos with zero Excel errors, excluding legacy grade.py parser false flags on Excel Named Ranges (e.g., =ExitMultiple-1, =TermGrowth-0.01). Raw pre-fix Core Strict@1 is also recorded alongside.",
+  "note": "Reports strictly the 40 industry-balanced from-scratch Build tasks across 4 frontier models (all 4 models 40/40 complete). True Build Strict@1 requires 100% accuracy across all 3 phases on financial statements, FCFF, WACC/EV bridge/convertible, 5x5 sensitivity, shocks, scenarios, dynamic formula liveness, multi-turn structural governance locks, and cross-artifact IC memos with zero Excel errors, excluding legacy grade.py parser false flags on Excel Named Ranges (e.g., =ExitMultiple-1, =TermGrowth-0.01). Raw pre-fix Core Strict@1 is also recorded alongside.",
   "models": [
     {
       "model": "GPT-6.2 Sol",
@@ -72,37 +72,6 @@
       "primary_failure_taxonomy": {
         "convertible_dynamic_flip_wrong": 3,
         "basic_shares_transcription_typo": 3
-      }
-    },
-    {
-      "model": "Qwen4 Max (thinking)",
-      "model_id": "qwen4-max",
-      "completed_tasks": 40,
-      "total_tasks": 40,
-      "mean_reward": 0.9374,
-      "true_build_strict_pass": 29,
-      "true_build_strict_rate": 0.725,
-      "raw_core_strict_pass": 22,
-      "raw_core_strict_rate": 0.55,
-      "pure_grader_false_flags": 7,
-      "phase_means": {
-        "phase1": 0.951,
-        "phase2": 0.95,
-        "phase3": 0.906
-      },
-      "avg_turns": 30.2,
-      "avg_tool_calls": 35.5,
-      "avg_solve_time_s": 2982.0,
-      "avg_api_time_s": 738.0,
-      "avg_reasoning_tokens": 23803,
-      "real_failure_tasks": 11,
-      "primary_failure_taxonomy": {
-        "convertible_dynamic_flip_wrong": 5,
-        "lock_violation_p3_defined_names": 3,
-        "dep_formula_missing_parens": 1,
-        "ev_to_equity_bridge_wrong": 1,
-        "history_formula_wrong": 1,
-        "hardcode_magic_number_unlinked": 1
       }
     },
     {
