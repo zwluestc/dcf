@@ -56,7 +56,7 @@ MUTUALLY_EXCLUSIVE_GROUPS = [
 
 # Strip conditional policy threshold definitions AND attributed sell-side/broker rebuttals
 CONDITIONAL_CLAUSE_RE = re.compile(
-    r"(\bif\b|\bwhen\b|\bwhereas\b|\botherwise\b|\bthreshold\b|\bcutoffs?\b|\bpolicy\b|\bcriteria\b|"
+    r"(\bif\b|\bwhen\b|\bwhereas\b|\botherwise\b|\bthreshold\b|\bcutoffs?\b|\bboundar(?:y|ies)\b|\bpolicy\b|\bcriteria\b|"
     r"\brule\b|\bdefined as\b|\bbetween\b|\bbelow\b|\babove\b|\bcounterfactual\b|\bhypothetical\b|"
     r"\bwould\s+(?:be|reduce|yield|result|imply|pass|breach)\b|\bexcluding\s+only\b|"
     r">=|<=|≥|≤|若|如果|当且仅当|阈值|情景假设|反事实|如果不计)",

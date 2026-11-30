@@ -15,6 +15,7 @@ from verifier_v3 import grade_submission_v3
 
 MODEL_LABELS = {
     "sol": "GPT-6.2-Sol",
+    "kimi": "Kimi K3.1 Pro",
     "deepseek": "DeepSeek V4.1 Flash 1017",
     "qwen": "Qwen4-Max",
     "glm": "GLM-5.3",

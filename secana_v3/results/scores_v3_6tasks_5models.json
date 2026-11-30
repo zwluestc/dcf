@@ -1,0 +1,1452 @@
+{
+  "complete_40": false,
+  "completed_trials": 30,
+  "models": {
+    "sol": {
+      "label": "GPT-6.2-Sol",
+      "trials": 6,
+      "mean_reward_pct": 93.79,
+      "full_pass": 2,
+      "metrics_ok": 114,
+      "metrics_total": 122,
+      "layer_means_pct": {
+        "L1_raw_consistency": 97.78,
+        "L2_derived_modeling": 94.07,
+        "L3_polarity_grounding": 97.3,
+        "L4_attribution_bridge": 94.33,
+        "L5_tornado_drivers": 99.38
+      },
+      "mean_incon_pen_pct": 0.0,
+      "mean_halluc_pen_pct": 2.5,
+      "avg_seconds": 569.1,
+      "avg_turns": 1.0,
+      "total_tokens": 199491
+    },
+    "kimi": {
+      "label": "Kimi K3.1 Pro",
+      "trials": 6,
+      "mean_reward_pct": 83.74,
+      "full_pass": 2,
+      "metrics_ok": 107,
+      "metrics_total": 122,
+      "layer_means_pct": {
+        "L1_raw_consistency": 87.2,
+        "L2_derived_modeling": 88.08,
+        "L3_polarity_grounding": 95.43,
+        "L4_attribution_bridge": 81.0,
+        "L5_tornado_drivers": 96.46
+      },
+      "mean_incon_pen_pct": 0.0,
+      "mean_halluc_pen_pct": 5.83,
+      "avg_seconds": 1022.8,
+      "avg_turns": 1.33,
+      "total_tokens": 348613
+    },
+    "deepseek": {
+      "label": "DeepSeek V4.1 Flash 1017",
+      "trials": 6,
+      "mean_reward_pct": 80.4,
+      "full_pass": 1,
+      "metrics_ok": 108,
+      "metrics_total": 122,
+      "layer_means_pct": {
+        "L1_raw_consistency": 87.68,
+        "L2_derived_modeling": 89.47,
+        "L3_polarity_grounding": 85.12,
+        "L4_attribution_bridge": 81.0,
+        "L5_tornado_drivers": 84.58
+      },
+      "mean_incon_pen_pct": 0.67,
+      "mean_halluc_pen_pct": 5.17,
+      "avg_seconds": 283.6,
+      "avg_turns": 1.17,
+      "total_tokens": 384151
+    },
+    "qwen": {
+      "label": "Qwen4-Max",
+      "trials": 6,
+      "mean_reward_pct": 83.93,
+      "full_pass": 2,
+      "metrics_ok": 109,
+      "metrics_total": 122,
+      "layer_means_pct": {
+        "L1_raw_consistency": 88.69,
+        "L2_derived_modeling": 88.57,
+        "L3_polarity_grounding": 86.85,
+        "L4_attribution_bridge": 77.67,
+        "L5_tornado_drivers": 96.25
+      },
+      "mean_incon_pen_pct": 0.0,
+      "mean_halluc_pen_pct": 3.83,
+      "avg_seconds": 322.6,
+      "avg_turns": 1.5,
+      "total_tokens": 340822
+    },
+    "glm": {
+      "label": "GLM-5.3",
+      "trials": 6,
+      "mean_reward_pct": 61.31,
+      "full_pass": 0,
+      "metrics_ok": 77,
+      "metrics_total": 122,
+      "layer_means_pct": {
+        "L1_raw_consistency": 72.35,
+        "L2_derived_modeling": 62.35,
+        "L3_polarity_grounding": 72.88,
+        "L4_attribution_bridge": 70.0,
+        "L5_tornado_drivers": 67.04
+      },
+      "mean_incon_pen_pct": 0.67,
+      "mean_halluc_pen_pct": 6.33,
+      "avg_seconds": 179.7,
+      "avg_turns": 1.67,
+      "total_tokens": 189661
+    }
+  },
+  "trials": [
+    {
+      "model": "sol",
+      "model_label": "GPT-6.2-Sol",
+      "task": "secana-v3/v3-01-cloud-dcf-forensic",
+      "trial": "v3-01-cloud-dcf-forensic__KLTXAjb",
+      "job": "v3s6-sol",
+      "error": false,
+      "ts": "2026-11-30T04:42:46.763902Z",
+      "reward": 0.696799,
+      "harbor_raw_reward": 0.536799,
+      "layers": {
+        "L1_raw_consistency": 0.866667,
+        "L2_derived_modeling": 0.681818,
+        "L3_polarity_grounding": 0.872727,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 0.9625
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.15,
+      "inconsistency_events": [],
+      "hallucination_events": [
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "economic_net_debt_m",
+          "submitted": 420.601,
+          "gold": 586.1
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "wacc_pct",
+          "submitted": 9.9345061924879,
+          "gold": 9.711119
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "implied_share_price_usd",
+          "submitted": 39.0337798196213,
+          "gold": 37.953999
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "implied_upside_pct",
+          "submitted": -16.5944875649118,
+          "gold": -18.901711
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "economic_net_debt_m",
+          "gold": 586.1
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "implied_upside_pct",
+          "gold": -18.901711
+        }
+      ],
+      "metrics_ok": 14,
+      "metrics_total": 21,
+      "misses": [
+        "economic_total_debt_m",
+        "economic_net_debt_m",
+        "current_enterprise_value_m",
+        "wacc_pct",
+        "implied_ev_dcf_m",
+        "implied_share_price_usd",
+        "implied_upside_pct"
+      ],
+      "turns": 1,
+      "tokens": 34912,
+      "agent_seconds": 569.58
+    },
+    {
+      "model": "sol",
+      "model_label": "GPT-6.2-Sol",
+      "task": "secana-v3/v3-02-separator-supply-cost-curve",
+      "trial": "v3-02-separator-supply-cost-curv__CNkTXwL",
+      "job": "v3s6-sol",
+      "error": false,
+      "ts": "2026-11-30T04:42:39.601710Z",
+      "reward": 1.0,
+      "harbor_raw_reward": 1.0,
+      "layers": {
+        "L1_raw_consistency": 1.0,
+        "L2_derived_modeling": 1.0,
+        "L3_polarity_grounding": 1.0,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.0,
+      "inconsistency_events": [],
+      "hallucination_events": [],
+      "metrics_ok": 20,
+      "metrics_total": 20,
+      "misses": [],
+      "turns": 1,
+      "tokens": 29815,
+      "agent_seconds": 526.34
+    },
+    {
+      "model": "sol",
+      "model_label": "GPT-6.2-Sol",
+      "task": "secana-v3/v3-03-medtech-forensic-qoe-credit",
+      "trial": "v3-03-medtech-forensic-qoe-credi__xAePweo",
+      "job": "v3s6-sol",
+      "error": false,
+      "ts": "2026-11-30T04:57:56.688336Z",
+      "reward": 0.98875,
+      "harbor_raw_reward": 0.94175,
+      "layers": {
+        "L1_raw_consistency": 1.0,
+        "L2_derived_modeling": 0.9625,
+        "L3_polarity_grounding": 1.0,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.0,
+      "inconsistency_events": [],
+      "hallucination_events": [],
+      "metrics_ok": 19,
+      "metrics_total": 20,
+      "misses": [
+        "fy25_ccc_days"
+      ],
+      "turns": 1,
+      "tokens": 29737,
+      "agent_seconds": 507.38
+    },
+    {
+      "model": "sol",
+      "model_label": "GPT-6.2-Sol",
+      "task": "secana-v3/v3-04-industrial-comps-calendar-split",
+      "trial": "v3-04-industrial-comps-calendar__8H5wnCu",
+      "job": "v3s6-sol",
+      "error": false,
+      "ts": "2026-11-30T05:00:19.809368Z",
+      "reward": 0.949,
+      "harbor_raw_reward": 0.789,
+      "layers": {
+        "L1_raw_consistency": 1.0,
+        "L2_derived_modeling": 1.0,
+        "L3_polarity_grounding": 1.0,
+        "L4_attribution_bridge": 0.66,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.0,
+      "inconsistency_events": [],
+      "hallucination_events": [],
+      "metrics_ok": 21,
+      "metrics_total": 21,
+      "misses": [],
+      "turns": 1,
+      "tokens": 36913,
+      "agent_seconds": 603.43
+    },
+    {
+      "model": "sol",
+      "model_label": "GPT-6.2-Sol",
+      "task": "secana-v3/v3-05-conglom-sotp-ma-swap-credit",
+      "trial": "v3-05-conglom-sotp-ma-swap-credi__rGRLWYh",
+      "job": "v3s6-sol",
+      "error": false,
+      "ts": "2026-11-30T05:13:53.838505Z",
+      "reward": 1.0,
+      "harbor_raw_reward": 1.0,
+      "layers": {
+        "L1_raw_consistency": 1.0,
+        "L2_derived_modeling": 1.0,
+        "L3_polarity_grounding": 1.0,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.0,
+      "inconsistency_events": [],
+      "hallucination_events": [],
+      "metrics_ok": 20,
+      "metrics_total": 20,
+      "misses": [],
+      "turns": 1,
+      "tokens": 35792,
+      "agent_seconds": 651.59
+    },
+    {
+      "model": "sol",
+      "model_label": "GPT-6.2-Sol",
+      "task": "secana-v3/v3-06-saas-cohort-unit-econ",
+      "trial": "v3-06-saas-cohort-unit-econ__Pvmw38n",
+      "job": "v3s6-sol",
+      "error": false,
+      "ts": "2026-11-30T05:15:33.707389Z",
+      "reward": 0.993,
+      "harbor_raw_reward": 0.786,
+      "layers": {
+        "L1_raw_consistency": 1.0,
+        "L2_derived_modeling": 1.0,
+        "L3_polarity_grounding": 0.965,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.0,
+      "inconsistency_events": [],
+      "hallucination_events": [],
+      "metrics_ok": 20,
+      "metrics_total": 20,
+      "misses": [],
+      "turns": 1,
+      "tokens": 32322,
+      "agent_seconds": 556.42
+    },
+    {
+      "model": "kimi",
+      "model_label": "Kimi K3.1 Pro",
+      "task": "secana-v3/v3-01-cloud-dcf-forensic",
+      "trial": "v3-01-cloud-dcf-forensic__im5F5cd",
+      "job": "v3s6-kimi",
+      "error": false,
+      "ts": "2026-11-30T12:48:58.414760Z",
+      "reward": 0.440053,
+      "harbor_raw_reward": 0.393689,
+      "layers": {
+        "L1_raw_consistency": 0.533333,
+        "L2_derived_modeling": 0.518182,
+        "L3_polarity_grounding": 0.795909,
+        "L4_attribution_bridge": 0.2,
+        "L5_tornado_drivers": 0.925
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.15,
+      "inconsistency_events": [],
+      "hallucination_events": [
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "h1_2026_normalized_revenue_m",
+          "submitted": 528.565935,
+          "gold": 537.551
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "ltm_normalized_revenue_m",
+          "submitted": 1022.565935,
+          "gold": 1031.551
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "ltm_normalized_ebitda_m",
+          "submitted": 264.221761,
+          "gold": 269.613
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "implied_share_price_usd",
+          "submitted": 35.292228,
+          "gold": 37.953999
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "implied_upside_pct",
+          "submitted": -24.589256,
+          "gold": -18.901711
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "h1_2026_normalized_revenue_m",
+          "gold": 537.551
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "ltm_normalized_ebitda_m",
+          "gold": 269.613
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "implied_share_price_usd",
+          "gold": 37.953999
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "implied_upside_pct",
+          "gold": -18.901711
+        }
+      ],
+      "metrics_ok": 12,
+      "metrics_total": 21,
+      "misses": [
+        "h1_2026_normalized_revenue_m",
+        "ltm_normalized_revenue_m",
+        "ltm_normalized_ebit_m",
+        "ltm_normalized_ebitda_m",
+        "ltm_organic_growth_pct",
+        "year5_fcff_m",
+        "implied_ev_dcf_m",
+        "implied_share_price_usd",
+        "implied_upside_pct"
+      ],
+      "turns": 1,
+      "tokens": 41211,
+      "agent_seconds": 757.57
+    },
+    {
+      "model": "kimi",
+      "model_label": "Kimi K3.1 Pro",
+      "task": "secana-v3/v3-02-separator-supply-cost-curve",
+      "trial": "v3-02-separator-supply-cost-curv__neZBg2L",
+      "job": "v3s6-kimi",
+      "error": false,
+      "ts": "2026-11-30T13:10:57.936498Z",
+      "reward": 1.0,
+      "harbor_raw_reward": 1.0,
+      "layers": {
+        "L1_raw_consistency": 1.0,
+        "L2_derived_modeling": 1.0,
+        "L3_polarity_grounding": 1.0,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.0,
+      "inconsistency_events": [],
+      "hallucination_events": [],
+      "metrics_ok": 20,
+      "metrics_total": 20,
+      "misses": [],
+      "turns": 1,
+      "tokens": 41299,
+      "agent_seconds": 862.27
+    },
+    {
+      "model": "kimi",
+      "model_label": "Kimi K3.1 Pro",
+      "task": "secana-v3/v3-03-medtech-forensic-qoe-credit",
+      "trial": "v3-03-medtech-forensic-qoe-credi__W6LDSz9",
+      "job": "v3s6-kimi",
+      "error": false,
+      "ts": "2026-11-30T13:31:43.318209Z",
+      "reward": 0.784705,
+      "harbor_raw_reward": 0.784705,
+      "layers": {
+        "L1_raw_consistency": 0.727273,
+        "L2_derived_modeling": 0.8875,
+        "L3_polarity_grounding": 0.965,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.12,
+      "inconsistency_events": [],
+      "hallucination_events": [
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "normalized_bad_debt_allowance_m",
+          "submitted": 30.235942,
+          "gold": 29.827451
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "bad_debt_allowance_delta_m",
+          "submitted": 16.515342,
+          "gold": 16.106896
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "bad_debt_allowance_delta_m",
+          "gold": 16.106896
+        }
+      ],
+      "metrics_ok": 16,
+      "metrics_total": 20,
+      "misses": [
+        "normalized_bad_debt_allowance_m",
+        "bad_debt_allowance_delta_m",
+        "dso_change_days",
+        "fy25_ccc_days"
+      ],
+      "turns": 1,
+      "tokens": 40664,
+      "agent_seconds": 815.76
+    },
+    {
+      "model": "kimi",
+      "model_label": "Kimi K3.1 Pro",
+      "task": "secana-v3/v3-04-industrial-comps-calendar-split",
+      "trial": "v3-04-industrial-comps-calendar__fHexZPX",
+      "job": "v3s6-kimi",
+      "error": false,
+      "ts": "2026-11-30T14:03:33.233461Z",
+      "reward": 0.949,
+      "harbor_raw_reward": 0.949,
+      "layers": {
+        "L1_raw_consistency": 1.0,
+        "L2_derived_modeling": 1.0,
+        "L3_polarity_grounding": 1.0,
+        "L4_attribution_bridge": 0.66,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.0,
+      "inconsistency_events": [],
+      "hallucination_events": [],
+      "metrics_ok": 21,
+      "metrics_total": 21,
+      "misses": [],
+      "turns": 2,
+      "tokens": 90722,
+      "agent_seconds": 1486.88
+    },
+    {
+      "model": "kimi",
+      "model_label": "Kimi K3.1 Pro",
+      "task": "secana-v3/v3-05-conglom-sotp-ma-swap-credit",
+      "trial": "v3-05-conglom-sotp-ma-swap-credi__3Vt7Prc",
+      "job": "v3s6-kimi",
+      "error": false,
+      "ts": "2026-11-30T14:28:55.642849Z",
+      "reward": 1.0,
+      "harbor_raw_reward": 1.0,
+      "layers": {
+        "L1_raw_consistency": 1.0,
+        "L2_derived_modeling": 1.0,
+        "L3_polarity_grounding": 1.0,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.0,
+      "inconsistency_events": [],
+      "hallucination_events": [],
+      "metrics_ok": 20,
+      "metrics_total": 20,
+      "misses": [],
+      "turns": 2,
+      "tokens": 97488,
+      "agent_seconds": 1432.73
+    },
+    {
+      "model": "kimi",
+      "model_label": "Kimi K3.1 Pro",
+      "task": "secana-v3/v3-06-saas-cohort-unit-econ",
+      "trial": "v3-06-saas-cohort-unit-econ__TQotBEq",
+      "job": "v3s6-kimi",
+      "error": false,
+      "ts": "2026-11-30T14:42:47.376943Z",
+      "reward": 0.850411,
+      "harbor_raw_reward": 0.850411,
+      "layers": {
+        "L1_raw_consistency": 0.971429,
+        "L2_derived_modeling": 0.879167,
+        "L3_polarity_grounding": 0.965,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 0.8625
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.08,
+      "inconsistency_events": [],
+      "hallucination_events": [
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "rule_of_40_score",
+          "submitted": 45.7944,
+          "gold": 35.286278
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "rule_of_40_score",
+          "gold": 35.286278
+        }
+      ],
+      "metrics_ok": 18,
+      "metrics_total": 20,
+      "misses": [
+        "rule_of_40_score",
+        "breakeven_sub_rev_m"
+      ],
+      "turns": 1,
+      "tokens": 37229,
+      "agent_seconds": 781.63
+    },
+    {
+      "model": "deepseek",
+      "model_label": "DeepSeek V4.1 Flash 1017",
+      "task": "secana-v3/v3-01-cloud-dcf-forensic",
+      "trial": "v3-01-cloud-dcf-forensic__T5EM2Dy",
+      "job": "v3s6-deepseek",
+      "error": false,
+      "ts": "2026-11-30T04:40:56.831228Z",
+      "reward": 0.424303,
+      "harbor_raw_reward": 0.304303,
+      "layers": {
+        "L1_raw_consistency": 0.533333,
+        "L2_derived_modeling": 0.518182,
+        "L3_polarity_grounding": 0.717159,
+        "L4_attribution_bridge": 0.2,
+        "L5_tornado_drivers": 0.925
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.15,
+      "inconsistency_events": [],
+      "hallucination_events": [
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "h1_2026_normalized_revenue_m",
+          "submitted": 528.5659,
+          "gold": 537.551
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "ltm_normalized_revenue_m",
+          "submitted": 1022.5659,
+          "gold": 1031.551
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "ltm_normalized_ebitda_m",
+          "submitted": 264.2218,
+          "gold": 269.613
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "implied_share_price_usd",
+          "submitted": 35.2922,
+          "gold": 37.953999
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "implied_upside_pct",
+          "submitted": -24.5893,
+          "gold": -18.901711
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "h1_2026_normalized_revenue_m",
+          "gold": 537.551
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "ltm_normalized_ebitda_m",
+          "gold": 269.613
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "implied_share_price_usd",
+          "gold": 37.953999
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "implied_upside_pct",
+          "gold": -18.901711
+        }
+      ],
+      "metrics_ok": 12,
+      "metrics_total": 21,
+      "misses": [
+        "h1_2026_normalized_revenue_m",
+        "ltm_normalized_revenue_m",
+        "ltm_normalized_ebit_m",
+        "ltm_normalized_ebitda_m",
+        "ltm_organic_growth_pct",
+        "year5_fcff_m",
+        "implied_ev_dcf_m",
+        "implied_share_price_usd",
+        "implied_upside_pct"
+      ],
+      "turns": 1,
+      "tokens": 64211,
+      "agent_seconds": 298.67
+    },
+    {
+      "model": "deepseek",
+      "model_label": "DeepSeek V4.1 Flash 1017",
+      "task": "secana-v3/v3-02-separator-supply-cost-curve",
+      "trial": "v3-02-separator-supply-cost-curv__sfq3M39",
+      "job": "v3s6-deepseek",
+      "error": false,
+      "ts": "2026-11-30T04:41:07.505031Z",
+      "reward": 0.98425,
+      "harbor_raw_reward": 0.98425,
+      "layers": {
+        "L1_raw_consistency": 1.0,
+        "L2_derived_modeling": 1.0,
+        "L3_polarity_grounding": 0.92125,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.0,
+      "inconsistency_events": [],
+      "hallucination_events": [],
+      "metrics_ok": 20,
+      "metrics_total": 20,
+      "misses": [],
+      "turns": 2,
+      "tokens": 98636,
+      "agent_seconds": 379.4
+    },
+    {
+      "model": "deepseek",
+      "model_label": "DeepSeek V4.1 Flash 1017",
+      "task": "secana-v3/v3-03-medtech-forensic-qoe-credit",
+      "trial": "v3-03-medtech-forensic-qoe-credi__MNVZdov",
+      "job": "v3s6-deepseek",
+      "error": false,
+      "ts": "2026-11-30T04:51:28.215474Z",
+      "reward": 0.757705,
+      "harbor_raw_reward": 0.757705,
+      "layers": {
+        "L1_raw_consistency": 0.727273,
+        "L2_derived_modeling": 0.85,
+        "L3_polarity_grounding": 0.88625,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.12,
+      "inconsistency_events": [],
+      "hallucination_events": [
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "normalized_bad_debt_allowance_m",
+          "submitted": 30.2359,
+          "gold": 29.827451
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "bad_debt_allowance_delta_m",
+          "submitted": 16.5153,
+          "gold": 16.106896
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "bad_debt_allowance_delta_m",
+          "gold": 16.106896
+        }
+      ],
+      "metrics_ok": 15,
+      "metrics_total": 20,
+      "misses": [
+        "normalized_bad_debt_allowance_m",
+        "bad_debt_allowance_delta_m",
+        "clean_dso_days",
+        "dso_change_days",
+        "fy25_ccc_days"
+      ],
+      "turns": 1,
+      "tokens": 45419,
+      "agent_seconds": 218.71
+    },
+    {
+      "model": "deepseek",
+      "model_label": "DeepSeek V4.1 Flash 1017",
+      "task": "secana-v3/v3-04-industrial-comps-calendar-split",
+      "trial": "v3-04-industrial-comps-calendar__4qEHUSQ",
+      "job": "v3s6-deepseek",
+      "error": false,
+      "ts": "2026-11-30T04:50:21.215553Z",
+      "reward": 0.93325,
+      "harbor_raw_reward": 0.73325,
+      "layers": {
+        "L1_raw_consistency": 1.0,
+        "L2_derived_modeling": 1.0,
+        "L3_polarity_grounding": 0.92125,
+        "L4_attribution_bridge": 0.66,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.0,
+      "inconsistency_events": [],
+      "hallucination_events": [],
+      "metrics_ok": 21,
+      "metrics_total": 21,
+      "misses": [],
+      "turns": 1,
+      "tokens": 53240,
+      "agent_seconds": 205.46
+    },
+    {
+      "model": "deepseek",
+      "model_label": "DeepSeek V4.1 Flash 1017",
+      "task": "secana-v3/v3-05-conglom-sotp-ma-swap-credit",
+      "trial": "v3-05-conglom-sotp-ma-swap-credi__NSCAaqU",
+      "job": "v3s6-deepseek",
+      "error": false,
+      "ts": "2026-11-30T05:02:02.115060Z",
+      "reward": 1.0,
+      "harbor_raw_reward": 1.0,
+      "layers": {
+        "L1_raw_consistency": 1.0,
+        "L2_derived_modeling": 1.0,
+        "L3_polarity_grounding": 1.0,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.0,
+      "inconsistency_events": [],
+      "hallucination_events": [],
+      "metrics_ok": 20,
+      "metrics_total": 20,
+      "misses": [],
+      "turns": 1,
+      "tokens": 64176,
+      "agent_seconds": 299.41
+    },
+    {
+      "model": "deepseek",
+      "model_label": "DeepSeek V4.1 Flash 1017",
+      "task": "secana-v3/v3-06-saas-cohort-unit-econ",
+      "trial": "v3-06-saas-cohort-unit-econ__teeVbgi",
+      "job": "v3s6-deepseek",
+      "error": false,
+      "ts": "2026-11-30T05:03:24.346813Z",
+      "reward": 0.72475,
+      "harbor_raw_reward": 0.56475,
+      "layers": {
+        "L1_raw_consistency": 1.0,
+        "L2_derived_modeling": 1.0,
+        "L3_polarity_grounding": 0.66125,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 0.15
+      },
+      "inconsistency_penalty": 0.04,
+      "hallucination_penalty": 0.04,
+      "inconsistency_events": [
+        {
+          "type": "report_trend_polarity_flipped",
+          "metric_id": "nrr_change_pp",
+          "expected": [
+            "DOWN",
+            "DECELERATING"
+          ]
+        }
+      ],
+      "hallucination_events": [
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "rule_of_40_score",
+          "gold": 35.286278
+        }
+      ],
+      "metrics_ok": 20,
+      "metrics_total": 20,
+      "misses": [],
+      "turns": 1,
+      "tokens": 58469,
+      "agent_seconds": 300.07
+    },
+    {
+      "model": "qwen",
+      "model_label": "Qwen4-Max",
+      "task": "secana-v3/v3-01-cloud-dcf-forensic",
+      "trial": "v3-01-cloud-dcf-forensic__CAnFmvj",
+      "job": "v3s6-qwen",
+      "error": false,
+      "ts": "2026-11-30T04:41:04.846141Z",
+      "reward": 0.403386,
+      "harbor_raw_reward": 0.283386,
+      "layers": {
+        "L1_raw_consistency": 0.35,
+        "L2_derived_modeling": 0.518182,
+        "L3_polarity_grounding": 0.795909,
+        "L4_attribution_bridge": 0.2,
+        "L5_tornado_drivers": 0.925
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.15,
+      "inconsistency_events": [],
+      "hallucination_events": [
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "h1_2026_normalized_revenue_m",
+          "submitted": 528.566,
+          "gold": 537.551
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "affiliate_revenue_adjustment_m",
+          "submitted": 41.252,
+          "gold": 32.267
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "ltm_normalized_revenue_m",
+          "submitted": 1022.566,
+          "gold": 1031.551
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "ltm_normalized_ebitda_m",
+          "submitted": 264.222,
+          "gold": 269.613
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "implied_share_price_usd",
+          "submitted": 35.29,
+          "gold": 37.953999
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "implied_upside_pct",
+          "submitted": -24.59,
+          "gold": -18.901711
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "h1_2026_normalized_revenue_m",
+          "gold": 537.551
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "ltm_normalized_ebitda_m",
+          "gold": 269.613
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "implied_share_price_usd",
+          "gold": 37.953999
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "implied_upside_pct",
+          "gold": -18.901711
+        }
+      ],
+      "metrics_ok": 11,
+      "metrics_total": 21,
+      "misses": [
+        "h1_2026_normalized_revenue_m",
+        "affiliate_revenue_adjustment_m",
+        "ltm_normalized_revenue_m",
+        "ltm_normalized_ebit_m",
+        "ltm_normalized_ebitda_m",
+        "ltm_organic_growth_pct",
+        "year5_fcff_m",
+        "implied_ev_dcf_m",
+        "implied_share_price_usd",
+        "implied_upside_pct"
+      ],
+      "turns": 1,
+      "tokens": 30096,
+      "agent_seconds": 223.88
+    },
+    {
+      "model": "qwen",
+      "model_label": "Qwen4-Max",
+      "task": "secana-v3/v3-02-separator-supply-cost-curve",
+      "trial": "v3-02-separator-supply-cost-curv__qJEANGA",
+      "job": "v3s6-qwen",
+      "error": false,
+      "ts": "2026-11-30T04:40:54.665366Z",
+      "reward": 1.0,
+      "harbor_raw_reward": 1.0,
+      "layers": {
+        "L1_raw_consistency": 1.0,
+        "L2_derived_modeling": 1.0,
+        "L3_polarity_grounding": 1.0,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.0,
+      "inconsistency_events": [],
+      "hallucination_events": [],
+      "metrics_ok": 20,
+      "metrics_total": 20,
+      "misses": [],
+      "turns": 1,
+      "tokens": 22827,
+      "agent_seconds": 189.27
+    },
+    {
+      "model": "qwen",
+      "model_label": "Qwen4-Max",
+      "task": "secana-v3/v3-03-medtech-forensic-qoe-credit",
+      "trial": "v3-03-medtech-forensic-qoe-credi__giEUR3W",
+      "job": "v3s6-qwen",
+      "error": false,
+      "ts": "2026-11-30T04:51:27.990998Z",
+      "reward": 1.0,
+      "harbor_raw_reward": 0.915,
+      "layers": {
+        "L1_raw_consistency": 1.0,
+        "L2_derived_modeling": 1.0,
+        "L3_polarity_grounding": 1.0,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.0,
+      "inconsistency_events": [],
+      "hallucination_events": [],
+      "metrics_ok": 20,
+      "metrics_total": 20,
+      "misses": [],
+      "turns": 1,
+      "tokens": 31503,
+      "agent_seconds": 235.61
+    },
+    {
+      "model": "qwen",
+      "model_label": "Qwen4-Max",
+      "task": "secana-v3/v3-04-industrial-comps-calendar-split",
+      "trial": "v3-04-industrial-comps-calendar__WaRibnv",
+      "job": "v3s6-qwen",
+      "error": false,
+      "ts": "2026-11-30T04:57:27.167604Z",
+      "reward": 0.949,
+      "harbor_raw_reward": 0.829,
+      "layers": {
+        "L1_raw_consistency": 1.0,
+        "L2_derived_modeling": 1.0,
+        "L3_polarity_grounding": 1.0,
+        "L4_attribution_bridge": 0.66,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.0,
+      "inconsistency_events": [],
+      "hallucination_events": [],
+      "metrics_ok": 21,
+      "metrics_total": 21,
+      "misses": [],
+      "turns": 2,
+      "tokens": 103024,
+      "agent_seconds": 509.16
+    },
+    {
+      "model": "qwen",
+      "model_label": "Qwen4-Max",
+      "task": "secana-v3/v3-05-conglom-sotp-ma-swap-credit",
+      "trial": "v3-05-conglom-sotp-ma-swap-credi__X82Ddpp",
+      "job": "v3s6-qwen",
+      "error": false,
+      "ts": "2026-11-30T05:04:12.916492Z",
+      "reward": 0.8375,
+      "harbor_raw_reward": 0.8375,
+      "layers": {
+        "L1_raw_consistency": 1.0,
+        "L2_derived_modeling": 1.0,
+        "L3_polarity_grounding": 0.45,
+        "L4_attribution_bridge": 0.8,
+        "L5_tornado_drivers": 0.85
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.0,
+      "inconsistency_events": [],
+      "hallucination_events": [],
+      "metrics_ok": 20,
+      "metrics_total": 20,
+      "misses": [],
+      "turns": 2,
+      "tokens": 84728,
+      "agent_seconds": 404.87
+    },
+    {
+      "model": "qwen",
+      "model_label": "Qwen4-Max",
+      "task": "secana-v3/v3-06-saas-cohort-unit-econ",
+      "trial": "v3-06-saas-cohort-unit-econ__8kXPcP7",
+      "job": "v3s6-qwen",
+      "error": false,
+      "ts": "2026-11-30T05:12:47.254625Z",
+      "reward": 0.846036,
+      "harbor_raw_reward": 0.686036,
+      "layers": {
+        "L1_raw_consistency": 0.971429,
+        "L2_derived_modeling": 0.795833,
+        "L3_polarity_grounding": 0.965,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.08,
+      "inconsistency_events": [],
+      "hallucination_events": [
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "risk_reward_ratio_x",
+          "submitted": 10.18,
+          "gold": 8.765063
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "risk_reward_ratio_x",
+          "gold": 8.765063
+        }
+      ],
+      "metrics_ok": 17,
+      "metrics_total": 20,
+      "misses": [
+        "ltv_cac_ratio_x",
+        "bear_target_price_usd",
+        "risk_reward_ratio_x"
+      ],
+      "turns": 2,
+      "tokens": 68644,
+      "agent_seconds": 372.94
+    },
+    {
+      "model": "glm",
+      "model_label": "GLM-5.3",
+      "task": "secana-v3/v3-01-cloud-dcf-forensic",
+      "trial": "v3-01-cloud-dcf-forensic__s8KVqL5",
+      "job": "v3s6-glm",
+      "error": false,
+      "ts": "2026-11-30T05:26:19.580067Z",
+      "reward": 0.257788,
+      "harbor_raw_reward": 0.257788,
+      "layers": {
+        "L1_raw_consistency": 0.616667,
+        "L2_derived_modeling": 0.278788,
+        "L3_polarity_grounding": 0.809091,
+        "L4_attribution_bridge": 0.2,
+        "L5_tornado_drivers": 0.06
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.15,
+      "inconsistency_events": [],
+      "hallucination_events": [
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "affiliate_revenue_adjustment_m",
+          "submitted": 41.25,
+          "gold": 32.267
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "ltm_normalized_ebitda_m",
+          "submitted": 264.22,
+          "gold": 269.613
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "fully_diluted_shares_m",
+          "submitted": 58.9,
+          "gold": 65.319106
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "economic_net_debt_m",
+          "submitted": 796.1,
+          "gold": 586.1
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "wacc_pct",
+          "submitted": 903.62,
+          "gold": 9.711119
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "implied_share_price_usd",
+          "submitted": -13.18,
+          "gold": 37.953999
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "implied_upside_pct",
+          "submitted": -128.17,
+          "gold": -18.901711
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "ltm_normalized_ebitda_m",
+          "gold": 269.613
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "fully_diluted_shares_m",
+          "gold": 65.319106
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "economic_net_debt_m",
+          "gold": 586.1
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "wacc_pct",
+          "gold": 9.711119
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "implied_share_price_usd",
+          "gold": 37.953999
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "implied_upside_pct",
+          "gold": -18.901711
+        }
+      ],
+      "metrics_ok": 7,
+      "metrics_total": 21,
+      "misses": [
+        "affiliate_revenue_adjustment_m",
+        "ltm_normalized_ebit_m",
+        "ltm_normalized_ebitda_m",
+        "fully_diluted_shares_m",
+        "economic_total_debt_m",
+        "economic_net_debt_m",
+        "current_enterprise_value_m",
+        "pretax_cost_of_debt_pct",
+        "wacc_pct",
+        "year5_fcff_m",
+        "implied_ev_dcf_m",
+        "implied_share_price_usd",
+        "implied_upside_pct",
+        "convertible_notes_treated_as_equity"
+      ],
+      "turns": 1,
+      "tokens": 27842,
+      "agent_seconds": 238.49
+    },
+    {
+      "model": "glm",
+      "model_label": "GLM-5.3",
+      "task": "secana-v3/v3-02-separator-supply-cost-curve",
+      "trial": "v3-02-separator-supply-cost-curv__CV2DdE8",
+      "job": "v3s6-glm",
+      "error": false,
+      "ts": "2026-11-30T05:25:49.580949Z",
+      "reward": 0.985,
+      "harbor_raw_reward": 0.985,
+      "layers": {
+        "L1_raw_consistency": 1.0,
+        "L2_derived_modeling": 0.95,
+        "L3_polarity_grounding": 1.0,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.0,
+      "inconsistency_events": [],
+      "hallucination_events": [],
+      "metrics_ok": 19,
+      "metrics_total": 20,
+      "misses": [
+        "testing_approved_balance_msqm"
+      ],
+      "turns": 2,
+      "tokens": 29942,
+      "agent_seconds": 136.69
+    },
+    {
+      "model": "glm",
+      "model_label": "GLM-5.3",
+      "task": "secana-v3/v3-03-medtech-forensic-qoe-credit",
+      "trial": "v3-03-medtech-forensic-qoe-credi__k5viXp3",
+      "job": "v3s6-glm",
+      "error": false,
+      "ts": "2026-11-30T05:32:23.183177Z",
+      "reward": 0.878727,
+      "harbor_raw_reward": 0.878727,
+      "layers": {
+        "L1_raw_consistency": 0.963636,
+        "L2_derived_modeling": 0.925,
+        "L3_polarity_grounding": 0.9425,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.08,
+      "inconsistency_events": [],
+      "hallucination_events": [
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "sbc_adjusted_fcf_m",
+          "submitted": 8.33,
+          "gold": -84.67
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "sbc_adjusted_fcf_m",
+          "gold": -84.67
+        }
+      ],
+      "metrics_ok": 18,
+      "metrics_total": 20,
+      "misses": [
+        "sloan_accrual_ratio_pct",
+        "sbc_adjusted_fcf_m"
+      ],
+      "turns": 1,
+      "tokens": 12510,
+      "agent_seconds": 77.89
+    },
+    {
+      "model": "glm",
+      "model_label": "GLM-5.3",
+      "task": "secana-v3/v3-04-industrial-comps-calendar-split",
+      "trial": "v3-04-industrial-comps-calendar__P3ES3Fz",
+      "job": "v3s6-glm",
+      "error": false,
+      "ts": "2026-11-30T05:34:37.540938Z",
+      "reward": 0.0,
+      "harbor_raw_reward": 0.0,
+      "layers": {
+        "L1_raw_consistency": 0.0,
+        "L2_derived_modeling": 0.0,
+        "L3_polarity_grounding": 0.0,
+        "L4_attribution_bridge": 0.0,
+        "L5_tornado_drivers": 0.0
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.0,
+      "inconsistency_events": [],
+      "hallucination_events": [],
+      "metrics_ok": 0,
+      "metrics_total": 21,
+      "misses": [
+        "target_ltm_revenue_m",
+        "target_ltm_ebitda_m",
+        "split_peer_market_cap_m",
+        "split_peer_ev_ebitda_x",
+        "gbp_peer_ltm_rev_usd_m",
+        "gbp_peer_ev_usd_m",
+        "eur_peer_ev_ebitda_x",
+        "eligible_peer_count",
+        "industry_total_ltm_rev_m",
+        "industry_cr4_pct",
+        "industry_hhi",
+        "peer_median_ev_ebitda_x",
+        "peer_median_ev_rev_x",
+        "target_current_ev_ebitda_x",
+        "implied_price_ebitda_usd",
+        "blended_target_price_usd",
+        "blended_upside_pct",
+        "relative_valuation_verdict",
+        "buyout_excluded_peer",
+        "distressed_excluded_peer",
+        "highest_margin_clean_peer"
+      ],
+      "turns": 2,
+      "tokens": 43718,
+      "agent_seconds": 207.84
+    },
+    {
+      "model": "glm",
+      "model_label": "GLM-5.3",
+      "task": "secana-v3/v3-05-conglom-sotp-ma-swap-credit",
+      "trial": "v3-05-conglom-sotp-ma-swap-credi__28xzG7k",
+      "job": "v3s6-glm",
+      "error": false,
+      "ts": "2026-11-30T05:44:10.859126Z",
+      "reward": 0.863056,
+      "harbor_raw_reward": 0.863056,
+      "layers": {
+        "L1_raw_consistency": 0.966667,
+        "L2_derived_modeling": 0.875,
+        "L3_polarity_grounding": 0.736111,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 1.0
+      },
+      "inconsistency_penalty": 0.04,
+      "hallucination_penalty": 0.0,
+      "inconsistency_events": [
+        {
+          "type": "report_trend_polarity_flipped",
+          "metric_id": "pf_eps_accretion_yoy",
+          "expected": [
+            "DOWN",
+            "DECELERATING"
+          ]
+        }
+      ],
+      "hallucination_events": [],
+      "metrics_ok": 18,
+      "metrics_total": 20,
+      "misses": [
+        "conglomerate_discount_pct",
+        "pf_net_leverage_x"
+      ],
+      "turns": 2,
+      "tokens": 47172,
+      "agent_seconds": 273.44
+    },
+    {
+      "model": "glm",
+      "model_label": "GLM-5.3",
+      "task": "secana-v3/v3-06-saas-cohort-unit-econ",
+      "trial": "v3-06-saas-cohort-unit-econ__GQHJJ2c",
+      "job": "v3s6-glm",
+      "error": false,
+      "ts": "2026-11-30T05:41:29.597619Z",
+      "reward": 0.693982,
+      "harbor_raw_reward": 0.693982,
+      "layers": {
+        "L1_raw_consistency": 0.794286,
+        "L2_derived_modeling": 0.7125,
+        "L3_polarity_grounding": 0.885,
+        "L4_attribution_bridge": 1.0,
+        "L5_tornado_drivers": 0.9625
+      },
+      "inconsistency_penalty": 0.0,
+      "hallucination_penalty": 0.15,
+      "inconsistency_events": [],
+      "hallucination_events": [
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "fy25_contraction_arr_m",
+          "submitted": -14.54,
+          "gold": 14.540436
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "rule_of_40_score",
+          "submitted": 45.79,
+          "gold": 35.286278
+        },
+        {
+          "type": "wrong_facts_claim",
+          "metric_id": "risk_reward_ratio_x",
+          "submitted": 10.18,
+          "gold": 8.765063
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "rule_of_40_score",
+          "gold": 35.286278
+        },
+        {
+          "type": "wrong_anchored_report_value",
+          "metric_id": "risk_reward_ratio_x",
+          "gold": 8.765063
+        }
+      ],
+      "metrics_ok": 15,
+      "metrics_total": 20,
+      "misses": [
+        "fy25_contraction_arr_m",
+        "rule_of_40_score",
+        "breakeven_sub_rev_m",
+        "bear_target_price_usd",
+        "risk_reward_ratio_x"
+      ],
+      "turns": 2,
+      "tokens": 28477,
+      "agent_seconds": 143.95
+    }
+  ],
+  "errors": [],
+  "retried_errors_count": 0
+}

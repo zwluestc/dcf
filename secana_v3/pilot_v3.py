@@ -24,6 +24,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 MODELS = {
     "sol": "openai/gpt-6.2-sol",
+    "kimi": "dashscope.kimi-k3.1-pro",
     "deepseek": "dashscope.deepseek-v4.1-flash-1017",
     "qwen": "qwen4-max",
     "glm": "dashscope.glm-5.3",
