@@ -1,0 +1,217 @@
+{
+  "suite": "DCFEval v3 (60 tasks, 3-phase long-horizon, with valuation_policy.md)",
+  "composition": {
+    "total": 60,
+    "build": 42,
+    "repair": 18,
+    "finite_life_mines": 3,
+    "going_concern_mines": 3
+  },
+  "note": "Core Strict@1 requires 100% accuracy across all 3 phases on all financial statements, FCFF, WACC/EV bridge/convertible, 5x5 sensitivity, shocks, scenarios, dynamic formula liveness, multi-turn structural governance locks, and cross-artifact IC memos with zero Excel errors.",
+  "models": [
+    {
+      "model": "GPT-6.2 Sol",
+      "model_id": "openai/gpt-6.2-sol",
+      "completed_tasks": 60,
+      "total_tasks": 60,
+      "mean_reward": 0.9266,
+      "core_strict_pass": 52,
+      "core_strict_rate": 0.8667,
+      "build_mean": 0.9283,
+      "build_core_strict": "38/42",
+      "build_core_strict_rate": 0.9048,
+      "repair_mean": 0.9226,
+      "repair_core_strict": "14/18",
+      "repair_core_strict_rate": 0.7778,
+      "phase_means": {
+        "phase1": 0.9447,
+        "phase2": 0.9222,
+        "phase3": 0.9105
+      },
+      "avg_turns": 65.2,
+      "avg_tool_calls": 65.2,
+      "avg_solve_time_s": 1601.6,
+      "avg_api_time_s": 1601.6,
+      "avg_reasoning_tokens": 0,
+      "failure_taxonomy": {
+        "sensitivity_5x5": 5,
+        "inherited_struct_lock": 3,
+        "continuity:retained_outputs": 1,
+        "ic_memo_mismatch": 1,
+        "scenarios_bear_bull": 1,
+        "valuation_bridge_or_conv": 1
+      }
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "model_id": "openai/gpt-6.1-sol",
+      "completed_tasks": 60,
+      "total_tasks": 60,
+      "mean_reward": 0.9179,
+      "core_strict_pass": 51,
+      "core_strict_rate": 0.85,
+      "build_mean": 0.9444,
+      "build_core_strict": "39/42",
+      "build_core_strict_rate": 0.9286,
+      "repair_mean": 0.8561,
+      "repair_core_strict": "12/18",
+      "repair_core_strict_rate": 0.6667,
+      "phase_means": {
+        "phase1": 0.9525,
+        "phase2": 0.906,
+        "phase3": 0.8914
+      },
+      "avg_turns": 54.2,
+      "avg_tool_calls": 54.2,
+      "avg_solve_time_s": 2008.5,
+      "avg_api_time_s": 2008.5,
+      "avg_reasoning_tokens": 0,
+      "failure_taxonomy": {
+        "inherited_struct_lock": 6,
+        "ic_memo_mismatch": 2,
+        "xlsx_corrupt": 1,
+        "sensitivity_5x5": 1
+      }
+    },
+    {
+      "model": "Kimi K3.1 Pro (thinking-only)",
+      "model_id": "dashscope.kimi-k3.1-pro",
+      "completed_tasks": 57,
+      "total_tasks": 60,
+      "mean_reward": 0.9613,
+      "core_strict_pass": 42,
+      "core_strict_rate": 0.7368,
+      "build_mean": 0.9636,
+      "build_core_strict": "26/39",
+      "build_core_strict_rate": 0.6667,
+      "repair_mean": 0.9564,
+      "repair_core_strict": "16/18",
+      "repair_core_strict_rate": 0.8889,
+      "phase_means": {
+        "phase1": 0.974,
+        "phase2": 0.9584,
+        "phase3": 0.9499
+      },
+      "avg_turns": 31.6,
+      "avg_tool_calls": 40.7,
+      "avg_solve_time_s": 3487.5,
+      "avg_api_time_s": 1420.7,
+      "avg_reasoning_tokens": 19849,
+      "failure_taxonomy": {
+        "sensitivity_5x5": 10,
+        "scenarios_bear_bull": 6,
+        "ic_memo_mismatch": 6,
+        "hardcoded_or_dead_formula": 3,
+        "valuation_bridge_or_conv": 3,
+        "inherited_struct_lock": 2
+      }
+    },
+    {
+      "model": "Qwen4 Max (thinking)",
+      "model_id": "qwen4-max",
+      "completed_tasks": 60,
+      "total_tasks": 60,
+      "mean_reward": 0.9548,
+      "core_strict_pass": 42,
+      "core_strict_rate": 0.7,
+      "build_mean": 0.9379,
+      "build_core_strict": "24/42",
+      "build_core_strict_rate": 0.5714,
+      "repair_mean": 0.9943,
+      "repair_core_strict": "18/18",
+      "repair_core_strict_rate": 1.0,
+      "phase_means": {
+        "phase1": 0.9642,
+        "phase2": 0.9634,
+        "phase3": 0.934
+      },
+      "avg_turns": 32.0,
+      "avg_tool_calls": 37.6,
+      "avg_solve_time_s": 2919.1,
+      "avg_api_time_s": 705.2,
+      "avg_reasoning_tokens": 21691,
+      "failure_taxonomy": {
+        "sensitivity_5x5": 12,
+        "scenarios_bear_bull": 6,
+        "ic_memo_mismatch": 5,
+        "valuation_bridge_or_conv": 4,
+        "hardcoded_or_dead_formula": 4,
+        "continuity:defined_names": 3,
+        "3stmt_or_fcff": 2
+      }
+    },
+    {
+      "model": "DeepSeek V4.1 Flash (thinking)",
+      "model_id": "dashscope.deepseek-v4.1-flash-1017",
+      "completed_tasks": 60,
+      "total_tasks": 60,
+      "mean_reward": 0.8798,
+      "core_strict_pass": 31,
+      "core_strict_rate": 0.5167,
+      "build_mean": 0.8701,
+      "build_core_strict": "17/42",
+      "build_core_strict_rate": 0.4048,
+      "repair_mean": 0.9024,
+      "repair_core_strict": "14/18",
+      "repair_core_strict_rate": 0.7778,
+      "phase_means": {
+        "phase1": 0.9157,
+        "phase2": 0.8858,
+        "phase3": 0.8308
+      },
+      "avg_turns": 53.5,
+      "avg_tool_calls": 58.7,
+      "avg_solve_time_s": 3252.3,
+      "avg_api_time_s": 601.0,
+      "avg_reasoning_tokens": 33930,
+      "failure_taxonomy": {
+        "scenarios_bear_bull": 19,
+        "ic_memo_mismatch": 19,
+        "valuation_bridge_or_conv": 15,
+        "sensitivity_5x5": 14,
+        "hardcoded_or_dead_formula": 11,
+        "3stmt_or_fcff": 7,
+        "continuity:defined_names": 4,
+        "inherited_struct_lock": 4,
+        "continuity:anchor_labels": 1
+      }
+    },
+    {
+      "model": "GLM 5.3 (thinking)",
+      "model_id": "dashscope.glm-5.3",
+      "completed_tasks": 60,
+      "total_tasks": 60,
+      "mean_reward": 0.7,
+      "core_strict_pass": 22,
+      "core_strict_rate": 0.3667,
+      "build_mean": 0.6343,
+      "build_core_strict": "9/42",
+      "build_core_strict_rate": 0.2143,
+      "repair_mean": 0.8533,
+      "repair_core_strict": "13/18",
+      "repair_core_strict_rate": 0.7222,
+      "phase_means": {
+        "phase1": 0.7489,
+        "phase2": 0.724,
+        "phase3": 0.6148
+      },
+      "avg_turns": 31.3,
+      "avg_tool_calls": 36.6,
+      "avg_solve_time_s": 2809.0,
+      "avg_api_time_s": 466.9,
+      "avg_reasoning_tokens": 12453,
+      "failure_taxonomy": {
+        "scenarios_bear_bull": 34,
+        "ic_memo_mismatch": 34,
+        "valuation_bridge_or_conv": 32,
+        "sensitivity_5x5": 31,
+        "3stmt_or_fcff": 28,
+        "hardcoded_or_dead_formula": 12,
+        "bs_cf_tie_broken": 3,
+        "inherited_struct_lock": 3,
+        "continuity:defined_names": 1,
+        "continuity:annual_collection_days": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+Tamarind CAD | North subsidiary | FY2025 annual financial report
+Statement release dated 28 February 2026. Calendar-year accounts.
+Presentation currency: thousands of EUR. Commas group thousands; dot is decimal.
+Profit or loss expenses are shown in parentheses. Cost schedules use expense magnitudes.
+Each comparative is FY2024. Flows span twelve months. Balances are at 31 December.
+Use the signed amendment in note N01 for billings. Debt in BS07 is the total facility.
+
+Statement of profit or loss
+[IS01] Customer billings. FY2024 comparative 58,818.752. FY2025 reported 62,678.
+[IS02] Direct fulfilment costs. FY2024 comparative (37,054.035). FY2025 reported (35,801).
+[IS03] Selling and administration. FY2024 comparative (7,416.43). FY2025 reported (7,070).
+[IS04] Depreciation. FY2024 comparative (8,422.122). FY2025 reported (8,439).
+[IS05] Finance expense. FY2024 comparative (1,544.676). FY2025 reported (1,491).
+[IS06] Current tax expense. FY2024 comparative (4,584.825). FY2025 reported (5,325).
+
+Statement of financial position
+[BS01] Customer receivables. FY2024 comparative 9,126.546. FY2025 reported 10,637.
+[BS02] Merchandise on hand. FY2024 comparative 4,835.31. FY2025 reported 4,845.
+[BS03] Trade creditors. FY2024 comparative 4,012.05. FY2025 reported 3,821.
+[BS04] Operating plant, net. FY2024 comparative 37,475.676. FY2025 reported 36,526.
+[BS05] Cash at bank. FY2024 comparative 18,351.789. FY2025 reported 17,629.
+[BS06] Closing book capital. FY2024 comparative 62,663.555. FY2025 reported 61,582.
+[BS07] Borrowings, current and non-current together. FY2024 comparative 23,337.316. FY2025 reported 25,522.
+[BS08] Interoffice clearing receivable. FY2024 comparative 20,223.6. FY2025 reported 21,288. Eliminated on group consolidation.
+
+Notes and subsequent amendment
+[N01] Signed amendment, 14 March 2026. For FY2025, replace IS01 with 62,308. Do not add both releases.
+[N03] Audited facility principal outstanding at 31 December 2025 totals 25,522.
+[N04] Included in N03, the principal due within the next twelve months is 5,104.4.
+The remainder of N03 is non-current. Both portions bear interest. Trade creditors exclude the facility.
+The group treasury note separately reconciles restricted cash and non-operating claims. BS05 includes all cash at bank, including restricted deposits.
+[M01] Prior unsigned credit proposal: projected new facility 10,208.8. It was never drawn.
+[M02] A non-recurring settlement gain of 240 was excluded from the operating lines presented above. The closing balance sheet already reflects its settlement.

@@ -1,10 +1,11 @@
 {
-  "seed": 217538,
+  "finite_life": true,
+  "seed": 112809,
   "wave": 0,
   "company": "StoneCourt Copper (石庭铜业)",
   "slug": "mine",
   "title": "StoneCourt Copper (石庭铜业) | 矿业：储量、开采上限与回收率",
-  "rule": "Discover A before extraction. Extract the lesser of B and opening reserves plus discoveries. Close reserves net of extraction. Sell C of extracted units. For the prescribed terminal scenario, assume annual resource replacement sustains terminal output and its cost is already included in terminal FCFF.",
+  "rule": "Discover A before extraction. Extract the lesser of B and opening reserves plus discoveries. Close reserves net of extraction. Sell C of extracted units. No economic reserve replacement exists beyond FY2030; mine operations terminate upon reserve exhaustion.",
   "driver_labels": {
     "A": "discoveries",
     "B": "extraction cap",
@@ -13,228 +14,244 @@
   "unit": "reserves",
   "series": {
     "A": [
-      311.323218,
-      297.004014,
-      253.323922,
-      294.17768,
-      272.075862
+      223.997582,
+      224.387683,
+      187.697367,
+      216.747863,
+      237.571538
     ],
     "B": [
-      588.655527,
-      619.415819,
-      490.250471,
-      634.639662,
-      608.860557
+      337.199275,
+      353.915097,
+      366.152913,
+      417.337926,
+      567.376504
     ],
     "C": [
-      0.901567,
-      0.800203,
-      0.862916,
-      0.803529,
-      0.82556
+      0.854933,
+      0.831671,
+      0.806733,
+      0.866197,
+      0.927197
     ],
     "unit_price": [
-      0.280371,
-      0.292237,
-      0.279801,
-      0.28208,
-      0.27151
+      0.514183,
+      0.537921,
+      0.59425,
+      0.548994,
+      0.609992
     ],
     "cogs_pct": [
-      0.450042,
-      0.396669,
-      0.396842,
-      0.408911,
-      0.418507
+      0.563115,
+      0.521545,
+      0.539352,
+      0.509841,
+      0.499594
     ],
     "opex_fixed": [
-      15.50469,
-      16.766388,
-      17.334674,
-      17.537047,
-      17.794541
+      26.525948,
+      28.264758,
+      24.971615,
+      28.877207,
+      24.188494
     ],
     "capex_pct": [
-      0.071313,
-      0.085462,
-      0.070552,
-      0.07429,
-      0.086023
+      0.080758,
+      0.07793,
+      0.072925,
+      0.070566,
+      0.072516
     ],
     "dso": [
-      68.539291,
-      59.763595,
-      61.497538,
-      69.963649,
-      63.907174
+      40.027413,
+      38.083635,
+      41.261961,
+      41.109084,
+      39.42474
     ],
     "dio": [
-      54.893816,
-      54.897257,
-      64.526775,
-      59.820203,
-      62.586139
+      47.570934,
+      49.808655,
+      45.523635,
+      51.377687,
+      50.403541
     ],
     "dpo": [
-      62.078329,
-      56.643122,
-      61.707216,
-      60.191095,
-      64.748847
+      66.426245,
+      65.797883,
+      68.02143,
+      68.686469,
+      70.237496
     ],
     "repay": [
-      5.244199,
-      4.955476,
-      4.689705,
-      4.843041,
-      5.247893
+      7.846181,
+      6.934529,
+      7.696932,
+      7.359711,
+      6.697832
     ]
+  },
+  "phase2": {
+    "dso_bump_fy27_28": 14,
+    "capex_add_fy26": 16.1
   },
   "scalar": {
     "price_multiplier": 1.0,
     "dso_shift": 0.0,
-    "risk_free": 0.0399,
-    "beta": 1.1555,
-    "erp": 0.0572,
-    "debt_weight": 0.3763,
-    "debt_cost": 0.0587,
-    "tax_rate": 0.248,
-    "g": 0.0224,
-    "exit_multiple": 7.77,
-    "shares": 16.579,
-    "opening_units": 1168,
-    "dep_rate": 0.1447
+    "risk_free": 0.0335,
+    "beta": 1.1765,
+    "erp": 0.0579,
+    "debt_weight": 0.3928,
+    "debt_cost": 0.0504,
+    "tax_rate": 0.2035,
+    "g": 0.0248,
+    "exit_multiple": 8.07,
+    "shares": 4.234,
+    "opening_units": 900,
+    "dep_rate": 0.1095,
+    "restricted_cash": 3.15,
+    "associates_fv": 10.35,
+    "minority_fv": 10.33,
+    "conv_face": 23.1,
+    "conv_price": 23.91,
+    "scenario": 2,
+    "bear_price_delta": -0.08,
+    "bear_dso_delta": 6,
+    "bull_price_delta": 0.07,
+    "bull_dso_delta": -4,
+    "associates_book": 7.44,
+    "minority_book": 6.93
   },
   "ledger": [
     {
-      "site": "North",
-      "account": "da",
-      "amount": 4.051
-    },
-    {
-      "site": "South",
-      "account": "cogs",
-      "amount": 40.467
-    },
-    {
-      "site": "South",
-      "account": "cash",
-      "amount": 10.301
-    },
-    {
-      "site": "North",
-      "account": "ar",
-      "amount": 16.157
-    },
-    {
-      "site": "North",
-      "account": "inv",
-      "amount": 5.143
-    },
-    {
-      "site": "South",
-      "account": "interest",
-      "amount": 0.702
-    },
-    {
       "site": "South",
       "account": "ap",
-      "amount": 5.536
-    },
-    {
-      "site": "South",
-      "account": "revenue",
-      "amount": 57.501
-    },
-    {
-      "site": "South",
-      "account": "da",
-      "amount": 4.449
-    },
-    {
-      "site": "North",
-      "account": "ap",
-      "amount": 4.164
-    },
-    {
-      "site": "North",
-      "account": "interest",
-      "amount": 1.198
-    },
-    {
-      "site": "South",
-      "account": "debt",
-      "amount": 14.651
-    },
-    {
-      "site": "South",
-      "account": "ar",
-      "amount": 9.543
-    },
-    {
-      "site": "North",
-      "account": "tax",
-      "amount": 7.05
-    },
-    {
-      "site": "North",
-      "account": "ppe",
-      "amount": 28.759
-    },
-    {
-      "site": "South",
-      "account": "equity",
-      "amount": 42.625
-    },
-    {
-      "site": "North",
-      "account": "debt",
-      "amount": 10.349
-    },
-    {
-      "site": "South",
-      "account": "ppe",
-      "amount": 49.241
-    },
-    {
-      "site": "South",
-      "account": "opex",
-      "amount": 6.714
-    },
-    {
-      "site": "South",
-      "account": "tax",
-      "amount": 5.85
-    },
-    {
-      "site": "North",
-      "account": "revenue",
-      "amount": 86.699
-    },
-    {
-      "site": "North",
-      "account": "opex",
-      "amount": 9.586
-    },
-    {
-      "site": "North",
-      "account": "cash",
-      "amount": 6.699
-    },
-    {
-      "site": "South",
-      "account": "inv",
-      "amount": 4.657
+      "amount": 5.076
     },
     {
       "site": "North",
       "account": "equity",
-      "amount": 53.175
+      "amount": 40.616
+    },
+    {
+      "site": "South",
+      "account": "da",
+      "amount": 6.894
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 53.202
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 10.66
+    },
+    {
+      "site": "South",
+      "account": "cash",
+      "amount": 8.153
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 10.324
+    },
+    {
+      "site": "North",
+      "account": "interest",
+      "amount": 1.917
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 95.67
+    },
+    {
+      "site": "South",
+      "account": "equity",
+      "amount": 48.884
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 33.891
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 6.786
+    },
+    {
+      "site": "North",
+      "account": "debt",
+      "amount": 19.14
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 14.278
+    },
+    {
+      "site": "South",
+      "account": "tax",
+      "amount": 3.62635
+    },
+    {
+      "site": "North",
+      "account": "tax",
+      "amount": 1.925
+    },
+    {
+      "site": "North",
+      "account": "opex",
+      "amount": 10.922
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 8.047
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "amount": 4.014
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "amount": 1.383
     },
     {
       "site": "North",
       "account": "cogs",
-      "amount": 19.333
+      "amount": 49.809
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 6.206
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "amount": 9.757
+    },
+    {
+      "site": "North",
+      "account": "revenue",
+      "amount": 65.33
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "amount": 36.698
+    },
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 8.043
     }
   ],
   "terminal": "perpetuity",

@@ -1,10 +1,40 @@
 {
   "model": "oracle",
-  "agent": "oracle (solution/solve.sh -> cp reference.xlsx)",
+  "agent": "oracle (three reference submissions)",
   "task": "dcf-14-storage",
   "delivered": true,
-  "turns": 1,
-  "total_elapsed_sec": 0.0,
+  "turns": 3,
+  "phase_scores": {
+    "phase1": 1.0,
+    "phase2": 1.0,
+    "phase3": 1.0
+  },
+  "submissions": [
+    {
+      "phase": 1,
+      "snapshot": "phase1_initial.xlsx",
+      "sha256": "0729292ce7c56a8bb8d5d6cc45d56509c08f3b6b70aabdfdb9876f3232f59051",
+      "ic_memo": "phase1_ic_memo.md",
+      "ic_memo_sha256": "a640db3e08e220220bde65518c28a37abe672178487b8ea59d51825005b66a64",
+      "released_memo": "phase2_revision.md"
+    },
+    {
+      "phase": 2,
+      "snapshot": "phase2_revised.xlsx",
+      "sha256": "c6ede864b8bb0509c807836faac797fa5e741890fcbbcef1d170707d231def54",
+      "ic_memo": "phase2_ic_memo.md",
+      "ic_memo_sha256": "10361affa985c1ccfdf574dfb2c44ca98040f455affa61a5a2a37a627e33d8f7",
+      "released_memo": "phase3_md_review.md"
+    },
+    {
+      "phase": 3,
+      "snapshot": "phase3_final.xlsx",
+      "sha256": "4613b818b83669291e157ed521721c7e7907992c79b27e1885131e606abaaac9",
+      "ic_memo": "phase3_ic_memo.md",
+      "ic_memo_sha256": "1209d157089af56d4d88d69189a4b212ac886b24353e7631147ce22c30320915",
+      "released_memo": null
+    }
+  ],
   "input_tokens": 0,
   "output_tokens": 0,
   "total_tokens": 0,

@@ -1,0 +1,5 @@
+Treasury research | Market observations
+
+Cinder reports an observed equity beta of 1.344578478019902135410133944. Net debt/equity is 0.62x and the statutory tax rate is 23.00%.
+Alder reports an observed equity beta of 0.6882220545997196817836156066. Net debt/equity is 0.28x and the statutory tax rate is 26.00%.
+Birch reports an observed equity beta of 0.9871286943780907067820064102. Net debt/equity is 0.4x and the statutory tax rate is 21.00%.

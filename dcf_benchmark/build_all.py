@@ -29,9 +29,13 @@ def write_manifest(dataset_dir: Path, manifest_path: Path, seed: int, waves: int
         tasks.append(
             {
                 "task": task.name,
+                "mode":"repair" if "inherited" in ans else "build",
+                "public_files":{p.name:sha256_file(p) for p in sorted((task/"environment/data").iterdir())},
+                "mentor_memos": {p.name:sha256_file(p) for p in sorted((task/"environment/mentor_memos").iterdir())},
                 "wave": canon.get("wave", 0) + 1,
                 "company": canon.get("company", ""),
                 "slug": canon["slug"],
+                "finite_life": canon["finite_life"],
                 "title": canon["title"],
                 "seed": canon["seed"],
                 "terminal": canon["terminal"],
@@ -56,7 +60,8 @@ def write_manifest(dataset_dir: Path, manifest_path: Path, seed: int, waves: int
             }
         )
     manifest = {
-        "schema_version": "3.0",
+        "schema_version": "v3-long-horizon",
+        "repair_tasks":sum(t["mode"]=="repair" for t in tasks),
         "seed": seed,
         "waves": waves,
         "num_tasks": len(tasks),
@@ -72,23 +77,24 @@ def write_manifest(dataset_dir: Path, manifest_path: Path, seed: int, waves: int
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--seed", type=int, default=2026, help="Master random seed for scaling task generation")
-    p.add_argument("--waves", type=int, default=2, help="Number of 10-case waves (default 2 -> 20 tasks)")
+    p.add_argument("--waves", type=int, default=6, help="Number of ten-case waves")
+    p.add_argument("--all-takeover", action="store_true", help="Build every case as an inherited model repair")
     p.add_argument("--out", type=Path, default=Path("DCFEval"), help="Output Harbor dataset directory")
     p.add_argument("--manifest", type=Path, default=Path("results/manifest.json"), help="Output manifest JSON path")
     p.add_argument("--verify-gt", type=Path, metavar="REPORT_DIR",
                    help="Validate the generated from-scratch ground truth with Calc and write its frozen report")
     args = p.parse_args()
 
-    with tempfile.TemporaryDirectory() as td:
+    with tempfile.TemporaryDirectory(dir=Path.cwd()) as td:
         staged = Path(td) / "structured"
         print(f"[1/4] Generating structured canonical cases (seed={args.seed}, waves={args.waves})...")
         build_structured(staged, args.seed, waves=args.waves)
 
-        print(f"[2/4] Compiling 7-exhibit raw Harbor tasks -> {args.out}...")
-        build_raw(staged, args.out)
+        print(f"[2/4] Compiling public exhibits and Harbor tasks -> {args.out}...")
+        build_raw(staged, args.out, all_takeover=args.all_takeover)
 
     print("[3/4] Generating dynamic-formula Excel reference workbooks strictly from public exhibits (openpyxl)...")
-    build_reference(args.out)
+    build_reference(args.out, all_takeover=args.all_takeover)
 
     print("[4/4] Auditing independent round-trip reconstruction strictly from public exhibits...")
     totals = {}

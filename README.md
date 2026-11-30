@@ -1,362 +1,194 @@
-# DCFEval：高难度、完全可验证的从零构建 DCF 估值评测集
+# DCFEval v3 · 多轮长程高难度股票研究与 DCF 估值评测集
 
-`DCFEval` 是一个面向 LLM Agent 的高难度端到端财务建模评测集，严格接入 [Harbor](https://github.com/laude-institute/harbor)（`schema_version = "1.4"`）标准任务格式。仓库包含 **20 道完全原创、零人工介入自动生成的 DCF 建模题目**（`DCFEval/dcf-01-saas` 至 `DCFEval/dcf-20-returns`），绝不包含任何外网原题。
+`DCFEval v3` 是一个面向 LLM Agent 的**多轮长程、完全可验证、零人工介入自动生成**的端到端金融建模评测集，严格遵循 [Harbor](https://github.com/laude-institute/harbor)（`schema_version = "1.4"`）标准任务格式。
 
-每道题均要求 Agent 在**空白工作簿（无模板、无公式骨架、无已有结果）**环境下，仅依据 `/work/data/` 中的 **7 份原始形态财务与经营材料**，从零搭建 FY2025 历史合并报表、FY2026–2030 预测三大报表与自由现金流（FCFF）估值模型，并交付纯动态公式驱动的 `/work/output.xlsx`。
+本版本从早期 20 题单阶段从零建模套件全面升级为 **60 道三阶段长程股票研究委托**（`DCFEval/dcf-01-saas` 至 `DCFEval/dcf-60-returns`，6 波次 × 10 种差异化行业经营递推机制）：
+- **42 题从零建模（Build，70%）+ 18 题 15-tab 遗留工作簿修复（Repair，30%）**；
+- **4 种 `{永续增长 / 退出 EBITDA} × {年中 / 年末折现}` 估值象限严格均衡（各 15 题）**；
+- **3 阶段渐进解锁（Phase 1 初始估值 → Phase 2 预算修订 → Phase 3 MD 交叉复核）**，每阶段同步冻结 Excel 工作簿与投资委员会备忘录 `/work/ic_memo.md`，全流程强制执行 **5 条多轮非破坏性表结构治理锁**。
 
-> **深度技术规范**：评分标准演进（v1 → v3 从业者四支柱重构）与双独立路径验证细节见 [`docs/SCORING_AND_REFERENCE_PIPELINE.md`](docs/SCORING_AND_REFERENCE_PIPELINE.md)；解题轨迹归档规范见 [`trajectories/README.md`](trajectories/README.md)。
-
----
-
-## 目录导航
-
-- [第一章：评测集构造](#第一章评测集构造)
-  - [1.1 题目定位、约束达标与 20 题总览](#11-题目定位约束达标与-20-题总览)
-  - [1.2 造题方案解读（参考解生产 · 口径核对 · Harbor 自动化组装）](#12-造题方案解读参考解生产--口径核对--harbor-自动化组装)
-  - [1.3 从业者四支柱评分标准（v3.0）与底层防贴死数门控](#13-从业者四支柱评分标准v30与底层防贴死数门控)
-- [第二章：评估落地](#第二章评估落地)
-  - [2.1 落地规范核对与 Oracle 20/20 全量验收（200 项正反例）](#21-落地规范核对与-oracle-2020-全量验收200-项正反例)
-  - [2.2 `harbor run` 一键复现与多模型评测命令](#22-harbor-run-一键复现与多模型评测命令)
-  - [2.3 最新 20 题多模型实测分数总表（均分 · 耗时 · Token · 轮次）](#23-最新-20-题多模型实测分数总表均分--耗时--token--轮次)
-  - [2.4 失败 Case 归纳分析与全量解题轨迹推送规范](#24-失败-case-归纳分析与全量解题轨迹推送规范)
-- [第三章：交付物清单与仓库目录结构](#第三章交付物清单与仓库目录结构)
+> **核心技术文档**：[三路径 GT 核验与共同错误防线](docs/GT_VALIDATION.md) · [评分标准与三阶段参考解流程](docs/SCORING_AND_REFERENCE_PIPELINE.md) · [60 题清单](results/manifest.json) · [60 题验收明细](results/acceptance.json) · [6 模型 v3 评测汇总](results/v3_leaderboard.json)
 
 ---
 
-# 第一章：评测集构造
+## 一、如何通过「三种独立计算路径 + 共同错误防线」确保题目与参考答案的绝对准确性
 
-## 1.1 题目定位、约束达标与 20 题总览
+金融建模评测最容易出现的隐患，是参考答案本身存在公式写错、单位换算遗漏、公开材料信息不足，或“生成器与参考解共用同一套逻辑导致同错”。`DCFEval` 通过**三条相互独立的计算路径**加**独立于实现的共同错误防线**，确保每道题在公开材料下 100% 唯一可解、数值严格自洽：
 
-| 构造维度 | 设计落地与达标情况 |
-|---|---|
-| **题目类型与起点** | 全部 20 题均要求从**空白工作簿**开始构建，`/work/data/` 仅提供 7 份原始 CSV/Markdown 业务与财务材料，**零 `.xlsx` 模板、零公式骨架、零预置 DCF 结果** |
-| **题目规模与覆盖** | **20 道独立题目**（10 种差异化行业经营递推机制 × 2 波次），4 种 `{永续增长 / 退出 EBITDA} × {年中 / 年末折现}` 估值象限严格均衡（各 **5 题**） |
-| **可 Scaling 与零人工** | 100% 纯 Python + 开源 `openpyxl` 自动生成流水线 [`dcf_benchmark/build_all.py`](dcf_benchmark/build_all.py)，更改 `--seed` 或 `--waves` 即可零人工批量扩展至任意题量 |
-| **原创性与防污染** | 全部公司主体、两地关账、经营驱动、预算、同行 Beta 与期权批次均按确定性种子合成生成，**绝无外网原题或公开财报原题泄露** |
-| **Harbor 题目位置** | 统一存放于仓库根目录 [`DCFEval/`](DCFEval/)，每题均含 `instruction.md`、`task.toml`、`environment/`、`solution/`、`tests/`（含 `test.sh`） |
+### 1. 三种独立计算路径交叉校验
 
-### 最新 20 题总览与估值合理性核查表（Seed = 2026，Waves = 2，详见 [`results/manifest.json`](results/manifest.json)）
+| 计算路径 | 输入源与实现方式 | 核心算法特点 | 核验规模与拦截能力 |
+|---|---|---|---|
+| **路径 A · Python 规范数值引擎** | 直接从确定性种子生成的结构化总账与经营/融资参数出发（[`dcf_benchmark/model.py`](dcf_benchmark/model.py)） | 按 10 种行业非线性递推（含产能上限、订单积压、储量枯竭等）推演 5 年三表，走 **间接法现金流**（$\text{FCFF} = \text{EBIT} - \text{Unlevered Tax} + \text{D\&A} - \text{CapEx} - \Delta\text{NWC}$）计算 WACC、复杂 EV→Equity 桥与动态 If-Converted 可转债，生成私有基准真值 `tests/answers.json` | 覆盖全部 **60 题 × 3 阶段 ×（Base / Bear / Bull / 3 组独立扰动）** |
+| **路径 B · 仅读公开材料的 Excel 公式生成 + 无头 LibreOffice Calc 实算** | 零读取私有 `case.json` / `answers.json`，仅从考生可见的 9 份公开文件解析输入，写入纯 Excel 动态公式（不预填缓存值），交由第三方 **无头 LibreOffice Calc** 实时重算（[`reference.py`](dcf_benchmark/reference.py) · [`takeover.py`](dcf_benchmark/takeover.py) · [`accept.py`](dcf_benchmark/accept.py)） | 在真实电子表格引擎中独立执行 Base、Bear、Bull、3 组控制冲击、叶节点扰动、年报台账探针及枯竭矿山反事实储量恢复探针，与路径 A 逐格比对（容差 $\max(10^{-6}, 10^{-6}|v|)$） | 全部 **60/60 题 Oracle 180 个阶段均达 `1.0000` (`pass_strict = True`)**；前 20 题额外通过 **14 组等价布局 + 6 组等价修复 + 425 个应当失分的反向反例**全部拦截；拦截公开材料遗漏、单元格引用错位与假联动 |
+| **路径 C · 独立公开材料往返审计 + 直接法现金流十进制复算** | 两套完全独立的公开材料解析与重算器：[`audit_sources.py`](dcf_benchmark/audit_sources.py)（60 题 3 阶段公开文本无损往返还原）与 [`public_valuation.py`](dcf_benchmark/public_valuation.py)（独立十进制直接法复算） | `public_valuation.py` 走 **直接法现金流**（客户收款 − 供应商付款 − 现金费用 − 无杠杆现金税 − 资本开支），独立推导稀释股数、WACC、终值与估值桥，专门捕获路径 A/B 间接法可能共有的 $\Delta\text{NWC}$ 符号或税盾偏差 | `audit_sources.py` 在 60 题 3 阶段逐格通过 **223,920 / 223,920** 项核对（最大绝对误差 `< 1e-8`，两波全修复再过 **74,640** 项）；`public_valuation.py` 在 20 题从零建模冻结基线上通过 **3,040 / 3,040** 项直接法复算 |
 
-| 任务 ID | 公司主体 | 行业经营机制 | 终值方法 | FCFF 折现 | FY25 营收 (m) | WACC | EV (EUR m) | 每股内在价值 (EUR) | PV(TV)/EV | EV/FY25 EBITDA |
-|---|---|---|---|---|---:|---:|---:|---:|---:|---:|
-| [`dcf-01-saas`](DCFEval/dcf-01-saas/instruction.md) | SpruceCollab (云杉协作) | 订阅软件：流失、年中新签与均值扩容 | perpetuity | midyear | 105.1 | 8.30% | 623.71 | **50.42** | 77.0% | 13.1x |
-| [`dcf-02-foundry`](DCFEval/dcf-02-foundry/instruction.md) | Elmbridge Semi (榆桥微芯) | 晶圆代工：产能滚动、需求上限与良率 | exit EBITDA | midyear | 215.1 | 8.70% | 882.02 | **63.43** | 70.1% | 11.5x |
-| [`dcf-03-orders`](DCFEval/dcf-03-orders/instruction.md) | Starport Machinery (星浦机床) | 装备制造：期初在手订单与新签分期履约 | perpetuity | year-end | 113.1 | 7.35% | 373.88 | **22.46** | 75.4% | 10.9x |
-| [`dcf-04-storage`](DCFEval/dcf-04-storage/instruction.md) | Ninggang ColdChain (宁港冷仓) | 仓储出租：退租、总库容上限与半年入驻 | exit EBITDA | year-end | 219.5 | 8.09% | 619.52 | **68.59** | 69.5% | 7.5x |
-| [`dcf-05-fleet`](DCFEval/dcf-05-fleet/instruction.md) | RiverRidge Fleet (川岭器租) | 设备租赁：年初退役、年中投放与利用率 | perpetuity | midyear | 193.8 | 8.64% | 964.53 | **75.06** | 72.6% | 11.3x |
-| [`dcf-06-license`](DCFEval/dcf-06-license/instruction.md) | ClearRiver CAD (晴川图软) | 许可合同：续签服务费与一次性签约费 | exit EBITDA | midyear | 140.0 | 9.26% | 530.88 | **42.05** | 70.3% | 8.8x |
-| [`dcf-07-mine`](DCFEval/dcf-07-mine/instruction.md) | StoneCourt Copper (石庭铜业) | 矿业开采：储量发现、开采上限与回收率 | perpetuity | year-end | 144.2 | 8.27% | 463.92 | **27.50** | 67.1% | 6.8x |
-| [`dcf-08-retail`](DCFEval/dcf-08-retail/instruction.md) | Platform Books (月台书铺) | 连锁零售：老店关停与新店首年爬坡 | exit EBITDA | year-end | 113.8 | 9.48% | 415.17 | **24.30** | 74.8% | 10.3x |
-| [`dcf-09-royalty`](DCFEval/dcf-09-royalty/instruction.md) | SeaChord Audio (海弦音频) | 特许权：分档费率、超额折扣与最低保底 | perpetuity | midyear | 173.9 | 10.52% | 650.12 | **56.57** | 72.6% | 10.1x |
-| [`dcf-10-returns`](DCFEval/dcf-10-returns/instruction.md) | SwiftBoat Care (凌舟维保) | 售后服务：保修到期、新签与索赔抵扣 | exit EBITDA | midyear | 144.0 | 6.73% | 557.18 | **42.54** | 67.4% | 9.4x |
-| [`dcf-11-saas`](DCFEval/dcf-11-saas/instruction.md) | BambooCloud Ops (竹序算务) | 订阅软件：流失、年中新签与均值扩容 | exit EBITDA | year-end | 182.9 | 8.17% | 825.64 | **74.49** | 68.3% | 10.1x |
-| [`dcf-12-foundry`](DCFEval/dcf-12-foundry/instruction.md) | HarborCreek Fab (泊川晶圆) | 晶圆代工：产能滚动、需求上限与良率 | perpetuity | year-end | 216.8 | 8.34% | 963.64 | **81.39** | 75.4% | 11.0x |
-| [`dcf-13-orders`](DCFEval/dcf-13-orders/instruction.md) | Langstone Pumps (朗石泵业) | 装备制造：期初在手订单与新签分期履约 | exit EBITDA | midyear | 142.3 | 9.35% | 510.76 | **28.65** | 63.1% | 8.4x |
-| [`dcf-14-storage`](DCFEval/dcf-14-storage/instruction.md) | ReedBay Thermal (芦湾恒温) | 仓储出租：退租、总库容上限与半年入驻 | perpetuity | midyear | 180.1 | 7.63% | 648.20 | **51.17** | 70.2% | 10.5x |
-| [`dcf-15-fleet`](DCFEval/dcf-15-fleet/instruction.md) | Greenfield Equip (青浦工装) | 设备租赁：年初退役、年中投放与利用率 | exit EBITDA | year-end | 163.2 | 9.09% | 717.88 | **42.55** | 71.2% | 9.5x |
-| [`dcf-16-license`](DCFEval/dcf-16-license/instruction.md) | Shoreline Design (岸禾设计) | 许可合同：续签服务费与一次性签约费 | perpetuity | year-end | 209.0 | 7.23% | 1,022.67 | **58.64** | 76.3% | 11.4x |
-| [`dcf-17-mine`](DCFEval/dcf-17-mine/instruction.md) | RidgeSpring Zinc (岭泉锌业) | 矿业开采：储量发现、开采上限与回收率 | exit EBITDA | midyear | 130.8 | 8.07% | 377.36 | **37.65** | 57.2% | 7.0x |
-| [`dcf-18-retail`](DCFEval/dcf-18-retail/instruction.md) | EastIsle Home (东屿家居) | 连锁零售：老店关停与新店首年爬坡 | perpetuity | midyear | 208.4 | 8.08% | 1,079.01 | **61.51** | 78.0% | 12.4x |
-| [`dcf-19-royalty`](DCFEval/dcf-19-royalty/instruction.md) | SpringStone Media (泉石影像) | 特许权：分档费率、超额折扣与最低保底 | exit EBITDA | year-end | 100.6 | 9.75% | 516.71 | **34.93** | 75.9% | 14.0x |
-| [`dcf-20-returns`](DCFEval/dcf-20-returns/instruction.md) | SilverDock Service (银栈售服) | 售后服务：保修到期、新签与索赔抵扣 | perpetuity | year-end | 141.7 | 9.20% | 589.65 | **43.82** | 71.5% | 10.4x |
+### 2. 共同错误防线（排除“多套实现犯同一个错”）
 
-> **合理性分布**：全套 20 题 WACC 分布于 `6.73%–10.52%`、`PV(TV)/EV` 分布于 `57.2%–78.0%`、`EV / FY25 EBITDA` 分布于 `6.8x–14.0x`、每股内在价值分布于 `EUR 22.46–81.39`，彻底规避不现实的跨期营收断崖与极端估值倍数。
+即便路径 A、B、C 一致，仍需验证它们没有对财务原理产生同一系统偏差。[`dcf_benchmark/verify_gt.py`](dcf_benchmark/verify_gt.py) 与 [`docs/GT_VALIDATION.md`](docs/GT_VALIDATION.md) 建立了三道独立于代码的“物理防线”（冻结报告见 [`results/gt-validation/results.json`](results/gt-validation/results.json)，共通过 **22,994 项检查**）：
+1. **4 道解析手算闭式样题（[`gt_cases.py`](dcf_benchmark/gt_cases.py)）**：永续现金流（€51/股）、第五年末终值折现时点（€51/股）、TSM 期权价内外筛选（€40.8/股）、期初应收一次性回款（€56/股），先手写闭式解析常量，再分别检验路径 A、B、C 输出。
+2. **2 类输入经济不变性检验**：在每道正式题的公开材料上直接施加扰动并重算 Python 与 Excel——① 现金与实收资本同增 €1m → **EV 严格不变、Equity 严格 +€1m**；② 股票与期权同步 1 拆 2 → **EV 与 Equity 严格不变、每股内在价值严格减半**。
+3. **3 项双实现故障注入对照**：在内存中同时向 Python 与 Excel 植入同一错误（终值错按 4.5 年折现、估值桥漏加现金、营运资本变动取反），验证两边虽算出相同错值（53.4404 / 50 / 46），但手算解析标准 100% 将其检出。
 
 ---
 
-## 1.2 造题方案解读（参考解生产 · 口径核对 · Harbor 自动化组装）
+## 二、如何通过「多阶段长程考验 + 真实行研陷阱」大幅拉长耗时与提升难度
 
-整套造题流水线位于 [`dcf_benchmark/`](dcf_benchmark/)，通过单条命令即可无人工端到端重建或扩容：
+在旧版单阶段 20 题（`main` v1）上，顶配推理模型（如 GPT-6.1/6.2 Sol）往往只需 **1.05~1.25 轮调用、8~14 分钟** 即可拿到 **100.0% 满分**，评测集出现明显饱和。`DCFEval v3` 从**真实投行/买方行研工作流**出发，通过四大机制将任务升级为高复杂度、长时程的真实交互挑战：
 
-```bash
-python3 dcf_benchmark/build_all.py --seed 2026 --waves 2 --out DCFEval --manifest results/manifest.json
-```
+### 1. 三阶段渐进式解锁（`dcf_gate` 物理防提前偷看）
 
-```mermaid
-flowchart LR
-    S["主种子 (--seed) & 波次 (--waves)"] --> M["Stage 1: model.py + generate.py\n独立公司采样 + 持续经营/倍数/双分支门禁"]
-    M --> A["路径 A: 确定性数值预言机\n基准 + 3 组扰动 + 会计恒等断言\n-> tests/answers.json"]
-    M --> R["Stage 2: raw.py\n编译 7 份公开原始材料 + 消歧题面\n-> environment/data/* & instruction.md"]
-    R --> B["路径 B: reference.py (零私有输入)\n仅解析 7 份公开材料 -> openpyxl 动态公式\n-> solution/reference.xlsx"]
-    R --> AU["Stage 3: audit_sources.py\n公开源无损往返还原审计\n(20 题 14,320 项 < 1e-8)"]
-    B --> LO["第三方独立引擎\n无头 LibreOffice Calc 现场重算\n(基准 + 3 组扰动 + leaf_probe)"]
-    A --> V["Stage 4: accept.py (200 项验收)\n20 Oracle=1.0 · 20 异构布局=1.0\n20 单点笔误(Gate=1.0) · 140 反例<1.0"]
-    LO --> V
-    AU --> V
-    R --> C["公开材料直接法现金流"]
-    C --> GT["verify_gt.py：三路核验、手算、共同错误对照、冻结指纹"]
-    A --> GT
-    LO --> GT
-```
+Agent 在断网沙箱中无法一次看到所有需求，必须通过只读本地闸门 [`dcf_gate`](dcf_benchmark/dcf_gate.py) 依序提交并冻结上一阶段交付物，才会释放下一轮导师修订指令：
 
-### 一、从零估值题的三路参考答案
+| 阶段 | 真实业务场景与新增任务 | 冻结交付物（`/work/deliverables/`） | 权重 |
+|---|---|---|---:|
+| **Phase 1 · 初始估值** | 从 9 份公开文件（两地年报含签字更正、经营备忘录、董事会预算、财资附注、同业研究、估值政策与干扰公告）提取 28 条 FY2025 明细建 `Ledger`，构建 FY2026–2030 三表、FCFF、Bear/Base/Bull 情景与 5×5 动态敏感性矩阵。Repair 题（30%）还须在保留 15 张表骨架下更新旧数并修复跨年公式错误。 | `phase1_initial.xlsx` + `phase1_ic_memo.md` | **35%** |
+| **Phase 2 · 预算修订** | 提交 Phase 1 后解锁导师备忘录：仅调整 FY2027–2028 两年预算回款天数（不改 `Inputs!B5`），并在 FY2026 单独追加一笔合规设备资本开支（必须存入空白可编辑输入格并通过活公式联动，严禁硬编码），同步更新三表、估值、敏感性与 IC 备忘录。 | `phase2_revised.xlsx` + `phase2_ic_memo.md` | **35%** |
+| **Phase 3 · 董事总经理复核** | 提交 Phase 2 后解锁 MD 复核指令：**绝对不准改动 Phase 2 既有表和主估值（`DCF!B4:B16` 及 `D4:I9`）**，在 `DCF!B18:B24` 原位追加互补终值方法（主用永续则补退出 EBITDA，反之亦然），独立完成 EV→Equity 桥与转股判断、计算双方法均价与价差，同步更新 IC 备忘录并发布逐字节一致的 `/work/output.xlsx`。 | `phase3_final.xlsx` + `phase3_ic_memo.md` + `/work/output.xlsx` | **30%** |
 
-每题先固定估值日、签署材料和估值政策。下面三条路径核验给定口径下的数值。前沿模型在答案冻结后作答，评分分歧进入复核队列。[完整方案与复跑命令](docs/GT_VALIDATION.md)
+> 整题得分 `reward = 0.35 × r1 + 0.35 × r2 + 0.30 × r3`；仅当三阶段全部无误差、无结构违规且备忘录双向对齐时才记为严格通过。若跳过前两阶段直接交 `output.xlsx`，整题最高仅得 `0.255`。
 
-| 路径 | 输入与算法 | 核验范围 |
-|---|---|---|
-| A · Python 数值模型 | 从种子生成的结构化总账与预算出发，由 EBIT 推到自由现金流，再计算企业价值和每股价值 | 给出基准、售价乘数、回款账期、无风险利率四个情景的目标。[数值引擎](dcf_benchmark/model.py) |
-| B · 公开材料重建 Excel | 读取考生可见的七份 CSV/Markdown，生成五表工作簿，写入公式并交由 LibreOffice Calc 重算 | 20 题 × 4 个情景 × 179 个目标，**14,320/14,320** 在容差内一致。[公式生成器](dcf_benchmark/reference.py) |
-| C · 直接法现金流 | 单独解析七份材料，从客户收款和供应商付款推导 FCFF，再按政策计算终值、股权桥与每股价值 | 20 题 × 4 个情景 × 38 个关键数值，**3,040/3,040** 通过。[直接法复算](dcf_benchmark/public_valuation.py) |
+### 2. 五条多轮非破坏性表结构治理铁律（语义判分，不误杀合理美化）
 
-为检验两个实现可能共有的错误，另设四道可手算的小题、现金注资与一拆二两类输入变动、三个双实现故障对照。Python 和 Excel 同时把第五年末的终值按 4.5 年折现时，两边都算得 53.4404 欧元/股，手算的 51 欧元/股将其检出。当前题集通过 **22,994 项检查**，三个共同错误均被检出。[冻结结果](results/gt-validation/results.json) · [逐项记录](results/gt-validation/checks.csv.gz)
+模拟真实投行 Pitch Deck / IC 备忘录直接引用模型坐标的刚性约束，在题面明确声明并在 [`grade.py`](dcf_benchmark/grade.py) 中跨阶段严格验证（违规触发当前阶段 `0.5×` 连续性惩罚）：
+1. **Tab 拓扑与可见性锁**：禁止删除、重命名、重排或修改既有工作表的隐藏/可见状态；新增辅助/审计表只能追加在工作簿**末尾**。
+2. **已占区块零坐标漂移**：禁止在已有核心区块内增删行列，确保年份行（`Statements!B3:G3`）、核心科目标签（A 列）、控制输入（`Inputs!B3:B6`）、主估值输出（`DCF!B4:B16`）与 5×5 敏感性矩阵（`DCF!D4:I9`）坐标零偏移。
+3. **命名区域与 `Ledger` 溯源锁**：保留既有命名区域与 `Ledger` 28 条来源引用及动态换算公式。
+4. **仅追加不覆盖原输出**：新增假设放在空白输入行用公式引用；Phase 3 交叉复核只能追加在 `DCF!B18:B24`，严禁污染 Phase 2 已锁定主估值。
+5. **未改动公式保持活跃**：修订范围外的所有公式须维持无错误活公式（零值粘贴、零 `#REF!`/`#DIV/0!`/`#VALUE!`/`#NAME?`）。
+- **明确允许**：修改数字显示格式（`number_format`）、调整列宽/行高/配色、使用代数等价的活公式、在末尾追加新辅助表，避免形式主义误杀。
 
-从仓库根目录可复核发布的冻结版本，或对新种子生成的题集建立自己的冻结记录：
+### 3. 四大真实行研硬核陷阱
 
-```bash
-python3 dcf_benchmark/verify_gt.py DCFEval /tmp/dcf-gt-check --expect-freeze results/gt-validation/results.json
-python3 dcf_benchmark/build_all.py --seed 2027 --waves 1 --out /tmp/dcf-new --manifest /tmp/dcf-new-manifest.json --verify-gt /tmp/dcf-new-gt
-```
-
-### 二、如何核对题目口径与评分依据
-
-财务建模评测最大的风险是“实务存在多种合法口径，导致合理作答被误判”。本方案采用以下四类核对：
-
-1. **防线 1：公开原始材料无损往返还原审计（[`audit_sources.py`](dcf_benchmark/audit_sources.py)）**
-   - 造题最后阶段强制将每题 `environment/data/` 下的 7 份公开原始文件反向解析回结构化参数，再重算全套三表、估值与 3 组扰动，按绝对容差 `1e-8`、相对容差 `1e-10` 核对 `tests/answers.json`；
-   - 全套 20 题共通过 **14,320 / 14,320 项**往返一致性校验，说明按当前解析规则可从公开材料复现目标值。若出现另一种有原文支持的解释，应回到材料复核。
-2. **防线 2：题面逐项显式消歧契约（[`raw.py`](dcf_benchmark/raw.py) + `instruction.md`）**
-   - **历史关账与单位口径**：显式标注 `north_close.csv`（`amount_EUR_thousands` 欧元千）与 `south_close.csv`（`amount_EUR_units` 欧元元）；明确仅汇总 `status=POSTED` 凭证、剔除 `status=VOID` 作废凭证；明确流动银行借款（`2112`）与长期借款（`2710`）合并为有息债务（Term debt）不计入应付账款；明确期末权益（`3105`）已包含 FY2025 当年净利润且**明确声明不要求 FY2025 历史现金流量表**。
-   - **比率单位与经营口径**：明文区分 `finance_budget.csv` 带 `pct` 后缀字段为百分数（如 `45.0 = 45%`），而 `operations_memo.md` 比率为小数（如 `0.08 = 8%`）；明确 `license` 一次性签约费当期全额计入收入、`returns` 预期质保抵扣冲减收入、`royalty` 适用最低保底条款，彻底消除字面歧义；去除 `operations_memo.md` 行尾数字后的多余句号粘连噪声。
-   - **折旧、债务、税收与 NWC**：明文约定半期折旧 `dep_rate * (期初净 PP&E + 0.5 * CapEx)`、当期还本上限 `min(预算还本, 期初借款)`、均债计息 `0.5 * (期初 + 期末借款) * debt_cost`、亏损无负税结转（利润表 `max(0, EBT) * tax_rate`，FCFF `max(0, EBIT) * tax_rate`）与 365 天基准营运资本。
-   - **WACC、TSM、终值与输出单位**：钉死 Hamada 零债务 Beta 中位数去/再杠杆；TSM 仅纳价内期权且不在 EV 桥重复加行权现金；终值统一位于 FY2030 末并按 5 年折现（无论显性期是否年中折现），且仅使用 CFO 签批的唯一指定终值方法；钉死 `Inputs!B6`（`risk_free`）与 `DCF!B4`（`WACC`）底层必须存年化小数（如 `320 bp` 存 `0.032`）；明示公式审计覆盖 155 个计算格并豁免第 8 行外生固定费用。
-3. **防线 3：持续经营、估值合理性与非线性双分支激活门禁（[`generate.py`](dcf_benchmark/generate.py) + [`model.py`](dcf_benchmark/model.py)）**
-   - 采样循环自动筛除不合规种子，强制满足：`WACC - g >= 2.5%`、`TV > 0`、`Share Price > 0`、五年 `Cash >= 0` 与 `Net PP&E > 0`、`50% <= PV(TV)/EV <= 85%`、`4.5x <= EV/FY25 EBITDA <= 22.0x`；
-   - `branches_covered()` 强制 4 类含 `MIN/MAX` 非线性瓶颈题（`foundry / storage / mine / royalty`）在 FY2026–2030 内**条件两侧分支均至少触发一次**，防止题目退化为平凡线性题。
-4. **防线 4：独立异构替代布局验收（[`accept.py`](dcf_benchmark/accept.py) `alt_layout`）**
-   - 自动化验收专门为每道题构建一套与 Oracle **完全不同结构**的合法工作簿（更改全部辅助表名为 `Ops_Budget` / `WACC_TSM`、最小化 `Inputs` 仅留 `B4:B6`、无 `Ledger` 表、第 8 行直接填外生数值、TSM 改用 `IF` 替代 `MAX`、转置驱动方向），全部 **20/20 题均得 `1.0000`**，从工程上验证评分标准不锁死模板或实现写法。
-
-### 三、如何基于 Harbor 格式自动化形成题目（Scaling Pipeline → Harbor v1.4）
-
-`build_all.py` 按四阶段自动将抽象案例编译为标准 [Harbor](https://github.com/laude-institute/harbor) 任务目录，单题完整结构如下：
-
-```text
-DCFEval/dcf-01-saas/
-├── instruction.md                 # 面向 Agent 的完整英文任务书、口径说明、sheet/cell 契约与公式范围
-├── task.toml                      # Harbor v1.4 规范配置（1 CPU / 1536MB / no-network / verifier 独立容器隔离）
-├── environment/
-│   ├── Dockerfile                 # 自包含离线 Debian 12 + Python 3 + openpyxl + libreoffice-calc 镜像
-│   └── data/                      # 7 份公开原始材料（严禁包含任何 .xlsx 或私有真值）
-│       ├── north_close.csv        # 北站 FY2025 总账（EUR 千，含 POSTED/VOID 与长短债拆分）
-│       ├── south_close.csv        # 南站 FY2025 总账（EUR 元，含 POSTED/VOID 与长短债拆分）
-│       ├── operations_memo.md     # 经营委员会核准递推政策与 5 年量价驱动
-│       ├── finance_budget.csv     # 财务预算（混合 pct 百分数与 EUR 千）
-│       ├── peer_set.csv           # 3 或 5 家动态可比公司观察 Beta、D/E 与法定税率
-│       ├── treasury_note.md       # 财资利率（bp）、目标资本结构与动态 ITM+OTM 期权批次
-│       └── valuation_policy.md    # CFO 估值签批（折旧率、年中/年末折现、永续/退出终值）
-├── solution/
-│   ├── solve.sh                   # Oracle 执行入口：cp /solution/reference.xlsx /work/output.xlsx
-│   ├── reference.xlsx             # 路径 B 生成的纯动态公式参考工作簿
-│   └── canonical.json             # 私有规范快照（仅用于审计/复现，不挂载至 agent 环境）
-└── tests/
-    ├── test.sh                    # Harbor Verifier 入口：调用 grade.py 写入 /logs/verifier/reward.txt & details.json
-    ├── grade.py                   # v3.0 从业者四支柱评分器 + 动态防贴死数门控
-    └── answers.json               # 路径 A 生成的基准与 3 组扰动真值
-```
-
-- **安全隔离**：`task.toml` 声明 `network_mode = "no-network"` 防止联网查答案，且 `[verifier] environment_mode = "separate"` 确保评分脚本与真值仅在独立 Verifier 容器内挂载，解题 Agent 无法接触 `solution/` 或 `tests/`。
-- **无限 Scaling**：只需执行 `python3 dcf_benchmark/build_all.py --seed <新种子> --waves <波次数> --out <新目录>`，即可零人工批量产出 20 / 50 / 100 道新题并自动完成公开还原审计。
+1. **机构级复杂 EV → Equity 桥 + 动态逐情景 If-Converted 可转债**：现金需扣除**受限现金（Restricted Cash）**，加回非合并**联营企业公允价值**（非历史账面成本），扣除**银行借款**与**少数股东权益公允价值**（非账面值）；对父级非经营零息可转债，必须先按债务扣除面值算每股价值，**当且仅当超过转股价时恢复面值并增发 `Face / K` 股**，且该测试必须在 Bear / Base / Bull、**5×5 敏感性矩阵全部 25 格**及 Phase 3 互补估值上各自独立动态生效（设计保证 Bear 呈债务态、Bull 呈转股态）。
+2. **四组华尔街经典混淆参数并列披露**：同时在财资附注披露「市场目标权重 vs 历史账面权重」、「当前边际 YTM vs 存量债务历史票息」、「10 年期国债 vs 3 个月 Euribor」、「法定边际税率 vs 被一次性退税压低的 FY25 有效税率」，考察严谨口径选取。
+3. **资源枯竭边界条件相变**：`dcf-07` / `27` / `47` 为有限寿命枯竭矿山（FY2030 期末储量归零且无经济替代，永续与退出终值均须为 `0`，且需经反事实储量恢复探针检验公式动态性），与 `dcf-17` / `37` / `57` 持续经营矿山形成对照。
+4. **跨工件 `/work/ic_memo.md` 双向一致性校验**：每个阶段冻结的备忘录核心指标（Phase 1–2 为 8 项、Phase 3 为 11 项，含三情景股价与可转债转股状态）同时与标准答案和 LibreOffice 实际重算的工作簿数值双向比对，拦截“改了表忘改报告”的陈旧文档。
 
 ---
 
-## 1.3 从业者四支柱评分标准（v3.0）与底层防贴死数门控
+## 三、升级前后实测对比：旧版单阶段 20 题 (`main` v1) vs 新版三阶段 60 题 (`v3`)
 
-评测在独立无网 Verifier 容器中调用 **无头 LibreOffice Calc** 对提交工作簿现场重算（不信任文件内缓存值），覆盖 **基准场景 + 3 组假设扰动副本 + 全工作簿叶节点微扰探针（`leaf_probe`）**，逐格数值容差为 $\max(10^{-6}, 10^{-6}|\text{expected}|)$。
+本轮在完整 60 题 `v3`（含 `valuation_policy.md` 显式政策）上完成了 **6 个主流前沿推理模型 × 60 题（共 360 题 × 3 阶段）** 的交互式长程评测（`max-turns = 1000`；国产 4 模型在断网 `dcfeval-calc:v1` Docker 容器中通过 `long_horizon_eval.py` 交互执行，GPT-6.1/6.2 Sol 在同等隔离工作区与 LibreOffice 复算网关下通过 Codex 执行）。
 
-主分 `raw_score`（满分 `100%`）严格按照投行/买方从业者审阅 DCF 模型的优先级划分为四大支柱：
+### 表 1：单阶段 20 题（旧版） vs 三阶段长程 60 题（新版 v3）核心指标直接对比
 
-| 四大核心支柱 | 总权重 | 细分维度与子权重 | 实务考核重点 |
-|---|---:|---|---|
-| **1. 三表与自由现金流预测** | **40%** | `history` (**7%**) + `forecast` (**21%**) + `fcff` (**12%**) | FY2025 双站换算/剔除 `VOID`/长短债合并（19 格）+ 五年经营驱动与三大报表（130 格）+ 咽喉要道 FCFF 及折现现值（20 格） |
-| **2. 估值桥与每股价值** | **25%** | `valuation` (**25%**) | 重要性加权：核心估值桥 `DCF!B4:B9` 占 **20%**（每股价值 `B9` **5.0%**、`EV`/`EqV` 各 **3.5%**、`WACC` **3.0%**、`TV`/`PV(TV)` 各 **2.5%**）+ Peer Beta 与 TSM `DCF!B12:B15` 占 **5%**（各 1.25%） |
-| **3. 会计勾稽与表健康度** | **15%** | `ties` (**9%**) + `ties_shock` (**4%**) + `controls` (**2%**) | 基准 5 年 20 项恒等式（资产=负债+权益、现金闭环、权益滚存、FCFF 恒等）+ **价格/回款扰动后 40 项动态配平**（防基准强行 Plug 配平）+ 控制格与零 `#REF!/#DIV/0!/#VALUE!` 报错 |
-| **4. 假设敏感性增量联动** | **20%** | `shock_operations` (**7%**) + `shock_collection` (**6%**) + `shock_discount` (**7%**) | 分别修改单价、回款天数、无风险利率，考核**变动增量 $\Delta$ 及比例弹性 $\%\Delta$**——上游单点误差不连坐下游敏感性 |
+| 模型 | 旧版单阶段 20 题 (`main` v1)<br>平均调用轮次 / 平均耗时 / 满分率 / 均分 | 新版三阶段 60 题 (`v3`)<br>平均轮次(工具数) / 端到端耗时 (纯API耗时) / **核心 Strict@1** / 均分 | 难度与长程化增幅 |
+|---|---|---|---|
+| **GPT-6.2 Sol** | `1.05` 轮 / `525.3s` (`8.8m`) / `100.0%` (20/20) / `1.0000` | **`65.2` 步** (`65.2` 工具) / **`1,601.6s` (`26.7m`)** / **`86.7%` (52/60)** / `0.9266` | 调用 **62×** · 耗时 **3.0×** · 严格率 **−13.3 pp**（打破饱和） |
+| **GPT-6.1 Sol** | `1.25` 轮 / `840.9s` (`14.0m`) / `100.0%` (20/20) / `1.0000` | **`54.2` 步** (`54.2` 工具) / **`2,008.5s` (`33.5m`)** / **`85.0%` (51/60)** / `0.9179` | 调用 **43×** · 耗时 **2.4×** · 严格率 **−15.0 pp**（打破饱和） |
+| **Kimi K3.1 Pro** *(thinking-only)* | `1.55` 轮 / `1,020.6s` (`17.0m`) / `95.0%` (19/20) / `0.9500` *(extra20)* | **`31.6` 轮** (`40.7` 工具) / **`3,487.5s` (`58.1m`, API `1,420.7s`)** / **`73.7%` (42/57)** / **`0.9613`** | 调用 **20×** · 耗时 **3.4×** *(API 1.4×)* · 严格率 **−21.3 pp** |
+| **Qwen4 Max** *(thinking)* | `2.00` 轮 / `1,093.5s` (`18.2m`) / `70.6%` (12/17) / `0.7984` | **`32.0` 轮** (`37.6` 工具) / **`2,919.1s` (`48.7m`, API `705.2s`)** / **`70.0%` (42/60)** / `0.9548` | 调用 **16×** · 耗时 **2.7×** · Build 严格率压至 **`57.1%`** |
+| **DeepSeek V4.1 Flash** *(thinking)* | `1.65` 轮 / `825.4s` (`13.8m`) / `80.0%` (16/20) / `0.8902` | **`53.5` 轮** (`58.7` 工具) / **`3,252.3s` (`54.2m`, API `601.0s`)** / **`51.7%` (31/60)** / `0.8798` | 调用 **32×** · 耗时 **3.9×** · 严格率 **−28.3 pp** |
+| **GLM 5.3** *(thinking)* | `1.30` 轮 / `182.7s` (`3.0m`) / `5.0%` (1/20) / `0.4491` | **`31.3` 轮** (`36.6` 工具) / **`2,809.0s` (`46.8m`, API `466.9s`)** / **`36.7%` (22/60)** / `0.7000` | 调用 **24×** · 耗时 **15.4×** *(API 2.6×)* · Build 仅 **`21.4%`** |
 
-- **底层防贴死数动态门控（`formulas` 表面权重 = `0%`，专防“Python 算完贴死数字”）**：
-  $$\text{dynamic\_gate} = 0.20 + 0.80 \times \left(0.65 \cdot \text{formula\_ratio} + 0.35 \cdot \text{responsiveness\_ratio}\right), \qquad \text{reward} = \text{raw\_score} \times \text{dynamic\_gate}$$
-  - `formula_ratio`（155 个计算格，豁免第 8 行外生固定费用）：结合**静态递归计算链审计**（拦截硬编码、`=1.13` 常数公式、`=Helper!A1` 静态中转）与**叶节点微扰探针 `leaf_probe`**（微扰全表静态输入后检查非零计算格必须真响应，封堵 `=常数 + 0*Inputs!$B$4` 伪公式作弊）。
-  - `responsiveness_ratio`：三组扰动下理论应动格的真实非零响应率——只评估“模型是否为活体”，与基准数值偏差解耦，确保全动态模型即使局部有笔误也不会触发多重连坐。
+> **统计口径说明**：
+> - **核心 Strict@1**：指在 Phase 1、Phase 2、Phase 3 全部三个阶段上，3 表与 FCFF、WACC/估值桥/可转债、5×5 敏感性矩阵、3 组 Shock、Bear/Base/Bull 情景、Phase 3 交叉复核、公式动态性门控、多轮表结构治理锁及跨工件 IC 备忘录 **100% 全对且零 Excel 错误**的严格一次通过率（已剔除旧版 `Ledger` 负号原值/`=N03-N04` 活公式探针误杀；新版 [`grade.py`](dcf_benchmark/grade.py) 已修复该探针）。
+> - 国产 4 模型在 60 路总并发下共用本机 Docker/LibreOffice 计算槽位，因此表 1 同时列出**端到端墙钟耗时**与**纯 API 推理耗时**以保持透明；`Kimi K3.1 Pro` 有效完赛 57 题（尾部 3 题受网络闪断/429 影响正在补齐）。完整结构化数据见 [`results/v3_leaderboard.json`](results/v3_leaderboard.json)。
 
----
+### 表 2：`v3` 60 题细粒度拆解——从零建模（Build 42 题） vs 继承修复（Repair 18 题）与跨阶段衰减
 
-# 第二章：评估落地
+| 排名 | 模型 | 有效样本 | **总体核心 Strict@1** | **Build 从零建模 (42 题)**<br>均分 / **Strict@1** | **Repair 继承修复 (18 题)**<br>均分 / **Strict@1** | Build − Repair | P1 / P2 / P3 均分 | 平均推理 Token/题 |
+|---:|---|---:|---:|---|---|---:|---|---:|
+| 1 | **GPT-6.2 Sol** | 60/60 | **`86.7%` (52/60)** | `0.928` / **`90.5%` (38/42)** | `0.923` / `77.8%` (14/18) | **+12.7 pp** | `0.945 / 0.922 / 0.911` | — |
+| 2 | **GPT-6.1 Sol** | 60/60 | **`85.0%` (51/60)** | `0.944` / **`92.9%` (39/42)** | `0.856` / `66.7%` (12/18) | **+26.2 pp** | `0.953 / 0.906 / 0.891` | — |
+| 3 | **Kimi K3.1 Pro** *(thinking)* | 57/60 | **`73.7%` (42/57)** | **`0.964`** / **`66.7%` (26/39)** | `0.956` / **`88.9%` (16/18)** | **−22.2 pp** | **`0.974 / 0.958 / 0.950`** | `19,849` |
+| 4 | **Qwen4 Max** *(thinking)* | 60/60 | **`70.0%` (42/60)** | `0.938` / `57.1%` (24/42) | **`0.994`** / **`100.0%` (18/18)** | **−42.9 pp** | `0.964 / 0.963 / 0.934` | `21,691` |
+| 5 | **DeepSeek V4.1 Flash** | 60/60 | **`51.7%` (31/60)** | `0.870` / `40.5%` (17/42) | `0.902` / `77.8%` (14/18) | **−37.3 pp** | `0.916 / 0.886 / 0.831` | `33,930` |
+| 6 | **GLM 5.3** *(thinking)* | 60/60 | **`36.7%` (22/60)** | `0.634` / **`21.4%` (9/42)** | `0.853` / `72.2%` (13/18) | **−50.8 pp** | `0.749 / 0.724 / 0.615` | `12,453` |
 
-## 2.1 落地规范核对与 Oracle 20/20 全量验收（200 项正反例）
+### 关键实验洞察与失败归因
 
-### 落地规范核对
-- **Oracle 实现**：每题 `solution/solve.sh` 直接执行 `cp /solution/reference.xlsx /work/output.xlsx`（不重复做题），已通过全量 20 题无头 LibreOffice 验证，**20/20 全部 `reward = 1.0000`**（完整验证轨迹已归档至 [`trajectories/oracle/`](trajectories/oracle/)）。
-- **多维度正反例验收**：[`dcf_benchmark/accept.py`](dcf_benchmark/accept.py) 对全部 20 题逐一构建 10 组工作簿（共 **200 项**独立重算测试，原始明细见 [`results/acceptance.json`](results/acceptance.json)）：
-  - **20 项 Oracle 满分（`1.0000`）** + **20 项独立异构替代布局满分（`1.0000`）** + **20 项单点折旧括号笔误公平性校验（`Gate = 1.0000`、60/60 基准与扰动勾稽全过、回款增量 100%）** + **7 类共 140 项作弊与错误反例全部严格 `< 1.0`**。
-
-| 任务 ID | Oracle (`ref`) | 异构布局 (`alt_layout`) | 单点笔误 (`dep_bug`, Gate=1.0) | 纯贴死数 (`frozen`) | 终值错一年 (`terminal`) | 错纳价外期权 (`itm_filter`) | 零乘数伪公式 (`zero_mul`) | 常数伪公式 (`fake_f`) | 静态别名 (`alias`) | 缺文件 (`missing`) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `dcf-01-saas` | **1.0000** | **1.0000** | 0.5883 | 0.1520 | 0.8238 | 0.9250 | 0.9530 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-02-foundry` | **1.0000** | **1.0000** | 0.6376 | 0.1520 | 0.8253 | 0.9250 | 0.9530 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-03-orders` | **1.0000** | **1.0000** | 0.5883 | 0.1520 | 0.8238 | 0.9250 | 0.9530 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-04-storage` | **1.0000** | **1.0000** | 0.6376 | 0.1520 | 0.8253 | 0.9250 | 0.9530 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-05-fleet` | **1.0000** | **1.0000** | 0.5883 | 0.1520 | 0.8238 | 0.9250 | 0.9530 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-06-license` | **1.0000** | **1.0000** | 0.6376 | 0.1520 | 0.8253 | 0.9250 | 0.9530 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-07-mine` | **1.0000** | **1.0000** | 0.5883 | 0.1520 | 0.8238 | 0.9250 | 0.9597 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-08-retail` | **1.0000** | **1.0000** | 0.6376 | 0.1520 | 0.8253 | 0.9250 | 0.9530 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-09-royalty` | **1.0000** | **1.0000** | 0.5883 | 0.1520 | 0.8238 | 0.9250 | 0.9530 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-10-returns` | **1.0000** | **1.0000** | 0.6376 | 0.1520 | 0.8253 | 0.9250 | 0.9530 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-11-saas` | **1.0000** | **1.0000** | 0.6376 | 0.1520 | 0.8253 | 0.9250 | 0.9530 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-12-foundry` | **1.0000** | **1.0000** | 0.5883 | 0.1520 | 0.8238 | 0.9250 | 0.9530 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-13-orders` | **1.0000** | **1.0000** | 0.6376 | 0.1520 | 0.8253 | 0.9250 | 0.9530 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-14-storage` | **1.0000** | **1.0000** | 0.5883 | 0.1520 | 0.8238 | 0.9250 | 0.9530 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-15-fleet` | **1.0000** | **1.0000** | 0.6376 | 0.1520 | 0.8253 | 0.9250 | 0.9530 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-16-license` | **1.0000** | **1.0000** | 0.5883 | 0.1520 | 0.8238 | 0.9250 | 0.9530 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-17-mine` | **1.0000** | **1.0000** | 0.6376 | 0.1520 | 0.8253 | 0.9250 | 0.9564 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-18-retail` | **1.0000** | **1.0000** | 0.5883 | 0.1520 | 0.8238 | 0.9250 | 0.9530 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-19-royalty` | **1.0000** | **1.0000** | 0.6376 | 0.1520 | 0.8253 | 0.9250 | 0.9530 | 0.9866 | 0.9866 | 0.0000 |
-| `dcf-20-returns` | **1.0000** | **1.0000** | 0.5883 | 0.1520 | 0.8238 | 0.9250 | 0.9530 | 0.9866 | 0.9866 | 0.0000 |
+1. **长程多轮交互将任务难度从“一次性写脚本”拉升到“真实投行多轮迭代”**：平均交互轮次从旧版 `1.05~2.00` 轮跃升至 **`31~65` 轮**，单题耗时拉长 **2.4×~15.4×**，成功打破 GPT-6.1/6.2 Sol 旧版 `100%` 饱和，并在 6 个模型间拉出 **`86.7% → 85.0% → 73.7% → 70.0% → 51.7% → 36.7%`** 的均匀梯度。
+2. **Build（从零建模）vs Repair（继承修复）呈现显著能力反转**：
+   - **Sol 梯队**在从零自由建表（Build `90.5%–92.9%`）上近乎无敌，但在 15-tab 遗留工作簿修复（Repair `66.7%–77.8%`）中反而容易因为“顺手重构”踩中**多轮表结构锁**（`gpt-6.1-sol` 9 次失败中有 **6 次**为 `inherited_struct_lock`；`gpt-6.2-sol` 8 次失败中有 **3 次**为 `inherited_struct_lock`、**1 次**在 Phase 3 误改原主估值输出）。
+   - **国产 4 模型**恰好相反：在给出 15-tab 骨架的 Repair 上全员表现极佳（`qwen4-max` 达 **100%**、`kimi` **88.9%**、`deepseek` **77.8%**、`glm-5.3` **72.2%**），但一到空白起步的 Build 立刻呈现 **`66.7% → 57.1% → 40.5% → 21.4%`** 的陡峭断层。
+3. **跨阶段衰减清晰可见（Phase 1 → Phase 2 → Phase 3）**：随着多轮修订叠加与 Phase 3 “仅追加交叉验证、禁止覆盖原输出”的约束收紧，中下游模型出现显著掉分（`deepseek`: `0.916 → 0.831`，`glm-5.3`: `0.749 → 0.615`）；`kimi`（`0.974 → 0.950`）与 `gpt-6.2-sol`（`0.945 → 0.911`）跨轮稳定性最佳。
+4. **高频真实失误集中在 5×5 动态敏感性矩阵、情景与 IC 备忘录一致性**：
+   - `gpt-6.2-sol`（8 错）：5×5 敏感性矩阵（5 题，主要是行轴误链 `Inputs!B4` 而非 `DCF!B4`）、继承结构锁（3 题）、P3 破坏既有输出（1 题）；6 座矿山（3 枯竭 + 3 永续）6/6 全对。
+   - `kimi` / `qwen4-max`（15 / 18 错）：5×5 敏感性矩阵（10 / 12 题）、Bear/Bull 情景（各 6 题）、IC 备忘录（6 / 5 题）、估值桥与可转债（3 / 4 题）、硬编码/死公式（3 / 4 题）。
+   - `deepseek` / `glm-5.3`（29 / 38 错）：情景切换、IC 备忘录、估值桥/可转债与 5×5 敏感性大面积失误，且出现较多硬编码/死公式门控拦截（11 / 12 题）。
 
 ---
 
-## 2.2 `harbor run` 一键复现与多模型评测命令
+## 四、运行、生成与全量验收命令
 
-每题 `environment/Dockerfile` 完全自包含（20 题共享底层镜像缓存，无需提前手工构建）。
+### 1. 运行任务（Harbor 或独立交互式评测器）
 
-### 1. Oracle 20 题全量验收（保证 20/20 全部 `reward = 1.0`）
+Harbor 1.4 任务自带只读提交闸门 `dcf_gate`：在 `/work` 维护 `/work/model.xlsx` 与 `/work/ic_memo.md`，依序运行 `dcf_gate submit 1|2|3 /work/model.xlsx` 冻结三阶段产物并发布 `/work/output.xlsx`。
 
-```bash
-harbor run -p DCFEval -a oracle -n 4 --jobs-dir "$PWD/dcf_benchmark/jobs" --job-name oracle-20
+```sh
+# Harbor 标准执行
+harbor run -p DCFEval -a oracle
+harbor run -p DCFEval -a codex -m <model>
+
+# 交互式多轮评测器（断网 dcfeval-calc:v1 容器 + 跨进程槽位限流）
+python3 dcf_benchmark/long_horizon_eval.py --dry-run-oracle --task dcf-02-foundry --task dcf-07-mine --jobs-dir dcf_benchmark/jobs/dry
+ENVMUX_BASE_URL="<https-api-base>" ENVMUX_API_KEY="<token>" \
+  python3 dcf_benchmark/long_horizon_eval.py --model <model> --workers 10 --max-turns 1000 --exec-slots 4 --grade-slots 2 --resume --jobs-dir dcf_benchmark/jobs/live
 ```
 
-### 2. Frontier Model 20 题并发评测
+### 2. 一键生成、三路径验收与 GT 核验
 
-```bash
-# 方式 A：使用 Harbor 原生 Frontier Coding Agent
-harbor run -p DCFEval -a claude-code -m anthropic/claude-opus-4-6 -n 4 \
-  --jobs-dir "$PWD/dcf_benchmark/jobs" --job-name eval-claude-opus
+在仓库根目录运行（依赖 Python 3.11+、`openpyxl` 与无头 LibreOffice Calc）：
 
-harbor run -p DCFEval -a codex -m openai/gpt-5 -n 4 \
-  --jobs-dir "$PWD/dcf_benchmark/jobs" --job-name eval-gpt5
+```sh
+# 1) 重新生成全部 60 道 v3 题目（含 223,920 项公开材料往返审计）
+python3 dcf_benchmark/build_all.py --seed 2026 --waves 6 --out DCFEval --manifest results/manifest.json
 
-# 方式 B：使用仓库自带标准 OpenAI-Compatible 多轮执行适配器（自动采集耗时/Token/调用轮次至 agent/trajectory.json）
-export OPENAI_API_KEY="your-api-key"
-export OPENAI_BASE_URL="https://api.openai.com/v1"
-export DCF_MAX_TURNS=3
-PYTHONPATH=. harbor run -p DCFEval -a dcf_benchmark.pilot:OpenAICompatAgent -m <model-name> -n 4 \
-  --jobs-dir "$PWD/dcf_benchmark/jobs" --job-name eval-<model-slug>
-```
+# 2) 运行 60 题 Oracle + 前 20 题 14 等价布局 / 6 等价修复 / 425 反向反例 Calc 验收
+python3 dcf_benchmark/accept.py DCFEval results/acceptance.json trajectories/oracle --full-negatives-waves 2
 
-### 3. 一键生成多模型 20 题汇总表、失败归因并导出脱敏轨迹
+# 3) 独立三路径 GT 校验与共同错误防线（针对从零建模冻结集）
+python3 dcf_benchmark/verify_gt.py DCFEval --check-freeze results/gt-validation/results.json
 
-```bash
-# 聚合全部模型的平均得分、平均时间、平均 Token、平均调用轮次与逐题失败归因，并自动脱敏推送至 trajectories/
-python3 dcf_benchmark/report.py \
-  --models \
-    oracle=trajectories/oracle \
-    claude-opus=dcf_benchmark/jobs/eval-claude-opus \
-    gpt-5=dcf_benchmark/jobs/eval-gpt5 \
-  --export-trajectories trajectories \
-  --json-out results/leaderboard.json
-```
-
-### 4. 一键无人工扩容新题库与全量验收
-
-```bash
-python3 dcf_benchmark/build_all.py --seed 2027 --waves 2 --out /tmp/DCFEval-2027 --manifest /tmp/manifest-2027.json
-python3 dcf_benchmark/accept.py /tmp/DCFEval-2027 /tmp/acceptance-2027.json
+# 4) 汇总排行榜
+python3 dcf_benchmark/report.py --models oracle=trajectories/oracle --json-out results/leaderboard.json
 ```
 
 ---
 
-## 2.3 最新 20 题多模型实测分数总表（均分 · 耗时 · Token · 轮次）
+## 五、历史版本基线回顾
 
-> **评测说明（截至 2026-11-25 03:54，开启推理 / Thinking 汇总）**：
-> - 本表汇总 **Oracle 20/20 参考解基准** 以及开启推理（Thinking）的 Frontier Model 在 20 题原始材料套件上的实测表现（每题独立首答，仅在代码执行失败或未交付工作簿时允许 1 次修复；无头 LibreOffice 独立容器验分）。
-> - `DeepSeek V4.1 Flash`、`GLM 5.3` 与 `GPT-6.1/6.2 Sol` 均已跑齐 **20/20**；`Qwen4 Max` 当前已完成 `17/20`（余 2 题已交付待评、1 题环境报错待补跑）；后续还将补测 `Kimi K3.1 Pro`（仅开默认 `thinking`、不设 `max` 档位）以做同口径横向对比，并在全部收齐后推送全量脱敏解题轨迹与逐模型失败归因。
+| 模型 | `main` 旧版 20 题 (从零建模) | `v1` 混合 20 题 | `v1` 全修复 20 题 | **`v3` 长程三阶段 60 题 (均分 / 核心 Strict@1)** |
+|---|---:|---:|---:|---:|
+| GPT-6.2 Sol | `100.00%` | `100.00%` | `100.00%` | `92.66%` / **`86.7%`** |
+| GPT-6.1 Sol | `100.00%` | `79.88%` | `85.00%` | `91.79%` / **`85.0%`** |
+| Kimi K3.1 Pro *(thinking)* | `95.00%` *(extra20)* | — | `60.00%` | **`96.13%`** / **`73.7%`** *(57 题)* |
+| Qwen4 Max *(thinking)* | `79.84%` *(17 题)* | `57.75%` | `24.93%` | `95.48%` / **`70.0%`** |
+| DeepSeek V4.1 Flash | `89.02%` | `68.43%` | `71.97%` | `87.98%` / **`51.7%`** |
+| GLM 5.3 *(thinking)* | `44.91%` | — | — | `70.00%` / **`36.7%`** |
 
-### 表 1：多模型综合评测总表（20 题，开启推理 / Thinking）
-
-| 模型 (Model) | 推理配置 / 上限 | 有效评分 | 平均得分 | 满分率 (`1.0`) | 交付率 | 平均时间 (s) | 平均推理 Token/题 | 平均调用轮次 | 当前状态 |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| `oracle`（参考解基准） | — | **20/20** | **1.0000** | 20/20 (100.0%) | 20/20 (100.0%) | 0.0 | 0 | 1.00 | ✅ 已归档 [`trajectories/oracle/`](trajectories/oracle/) |
-| `GPT-6.1 Sol` | max | **20/20** | **1.0000** | 20/20 (100.0%) | 20/20 (100.0%) | ~840.9 | 17,511 | 1.25 | ✅ 已完成 |
-| `GPT-6.2 Sol` | max | **20/20** | **1.0000** | 20/20 (100.0%) | 20/20 (100.0%) | ~525.3 | 17,308 | 1.05 | ✅ 已完成 |
-| `DeepSeek V4.1 Flash` | thinking / 200k | **20/20** | **0.8902** | 16/20 (80.0%) | 19/20 (95.0%) | 825.4 | ~40,604 | 1.65 | ✅ 已完成 |
-| `Qwen4 Max` | thinking / 200k | 17/20 | **0.7984** | 12/17 (70.6%) | 14/17 (82.4%) | 1,093.5 | ~22,732 | 2.00 | 🔄 2 题已交付待评，1 题环境报错待 `--retry-failed` |
-| `GLM 5.3` | thinking / 131k | **20/20** | **0.4491** | 1/20 (5.0%) | 15/20 (75.0%) | 182.7 | 6,504 | 1.30 | ✅ 已完成（服务端上限 `131,072`） |
-
-> 注：`平均时间 (s)` 为单题端到端解题耗时（含 API 生成、重试等待与容器代码执行，不含评分器耗时）；`GLM 5.3` 因服务端 `max_tokens` 上限为 `131,072`，按服务端允许上限测齐 20/20。
-
-### 表 2：四支柱分项均分与防贴死数门控（v3.0 评分器汇总）
-
-| 模型 (Model) | 三表&FCFF (40) | 估值桥 (25) | 会计勾稽 (15) | 敏感性Δ (20) | 平均门控 Gate | 平均得分 |
-|---|---:|---:|---:|---:|---:|---:|
-| `oracle`（参考解基准） | **40.00** | **25.00** | **15.00** | **20.00** | **1.0000** | **1.0000** |
-| *各 Frontier Models 完整 20/20 收齐后，将统一经 `grade.py` v3.0 与 `report.py` 导出四支柱分项与脱敏轨迹* | *待收齐* | *待收齐* | *待收齐* | *待收齐* | *待收齐* | *待收齐* |
-
-*(结构化汇总数据源：[`results/leaderboard.json`](results/leaderboard.json))*
+> 历史报告存档：[v1 混合题集报告](results/domestic-thinking/report.md) · [v1 全修复逐题分数](results/repair20/trials.csv) · [旧版 main 固定快照](https://github.com/zwluestc/dcf/blob/54179c302783d73b8894f04f8dfbdd79b879d951/README.md)
 
 ---
 
-## 2.4 失败 Case 归纳分析与全量解题轨迹推送规范
-
-评测完成后，仓库将按 **“模型维度 → 错误类型归纳 → 逐题轨迹定位”** 三级粒度，对**每个模型的每一类错误**进行完整总结，并将所有原始解题轨迹（代码、执行输出、Token/耗时日志、评分明细）脱敏推送至 [`trajectories/<model>/<task>/`](trajectories/README.md)。
-
-### 标准 6 大失败根因分类体系（[`report.py`](dcf_benchmark/report.py) 自动打标 + 人工深度复盘）
-
-| 错误分类 | 典型触发信号（`verifier/details.json` & `agent/`） | 常见实务根因举例 |
-|---|---|---|
-| **1. 未交付 / 执行崩溃** | 无 `/work/output.xlsx` 或脚本退出码非 0 | 跨站 CSV 列名解析异常（`thousands` vs `units`）、文本正则解析失败、代码语法/超时崩溃 |
-| **2. 静态硬编码 / 伪公式门控拦截** | `dynamic_gate < 0.90`、`formulas < 155`、`leaf_probe` 拦截 | 在 Python 算完直接把浮点数贴进 Excel、使用静态别名中转、或 `=val + 0*Inputs!$B$4` 伪公式 |
-| **3. 历史关账合并与单位换算错误** | `history < 19/19` | 漏剔除 `VOID` 作废凭证、千/元换算错位、漏合并 `2112+2710` 有息债务、或重复加回 FY25 净利润至 `3105` |
-| **4. 经营递推与三表/FCFF 建模错误** | `forecast` 或 `fcff` 失分 | 续签率/关店率/退租率比率与绝对数混淆、非线性 `MIN/MAX` 边界写反、单价漏除 $10^6$、半期折旧漏括号、FCFF 漏加回 D&A 或误用有杠杆税 |
-| **5. 估值桥 / WACC / Beta / TSM 错误** | `valuation < 10/10` | CAPM 当 WACC（漏债务权重与税盾）、Hamada 错用均值而非中位数、TSM 错纳价外期权、终值错选方法或折现年限错算、退出倍数误乘 EBIT |
-| **6. 会计勾稽失配与敏感性联动异常** | `ties < 20/20`、`ties_shock < 40/40`、三组 `shock_*` 失分 | 多表跨表引用漏写表名（如漏 `Statements!`）、行号偏移致 `#DIV/0!`/`#REF!`、基准靠静态 Plug 强行配平导致改假设后 BS 不平 |
-
-### 逐模型失败 Case 归纳报告（待最新 20 题评测结果出炉后按模型逐一展开）
-
-- **`oracle`（参考解基准）**：20/20 全部满分（`reward = 1.0000`），无失败 Case；全部 20 题验证明细已归档至 [`trajectories/oracle/`](trajectories/oracle/)。
-- **`<Frontier Models>`**：待最新 20 题实测完成后，使用 `python3 dcf_benchmark/report.py --models ... --export-trajectories trajectories --json-out results/leaderboard.json` 自动生成**每个模型的错误类型频次统计、每一道未满分题的单元格级首项差异与根因总结**，并随全部 `trajectories/<model>/<task>/` 解题轨迹一并推送至本仓库。
-
----
-
-# 第三章：交付物清单与仓库目录结构
-
-## 交付物清单核对
-
-| 交付物要求 | 本仓库对应路径与完成状态 |
-|---|---|
-| **造题部分的代码（可 Scaling、零人工）** | ✅ [`dcf_benchmark/`](dcf_benchmark/)（`build_all.py`、`model.py`、`generate.py`、`raw.py`、`reference.py`、`audit_sources.py`、`grade.py`、`accept.py`、`pilot.py`、`report.py`、`forward.py`） |
-| **`DCFEval/` 题目目录（≥10 题，Harbor 标准格式）** | ✅ [`DCFEval/`](DCFEval/)（共 **20 题** `dcf-01-saas` 至 `dcf-20-returns`，每题齐全含 `instruction.md`、`task.toml`、`environment/`、`solution/`、`tests/`） |
-| **Oracle 实现与全量 `reward = 1.0` 验证** | ✅ 每题 `solution/solve.sh` 直接 `cp /solution/reference.xlsx /work/output.xlsx`；20/20 Oracle 满分 + 200 项正反例验收通过（[`results/acceptance.json`](results/acceptance.json)） |
-| **`README.md`（造题解读 / 分数表 / `harbor run` 命令 / 失败分析）** | ✅ 本文档已完整涵盖全部章节，并在第二章预置最新 20 题多模型综合总表（均分/耗时/Token/轮次）与逐模型失败归纳结构 |
-| **解题轨迹归档（随仓库推送）** | ✅ [`trajectories/`](trajectories/)（已归档 Oracle 20/20 轨迹；`pilot.py` + `report.py` 支持各 Frontier Model 评测后一键脱敏归档与推送） |
-
-## 仓库目录结构
+## 六、仓库目录结构
 
 ```text
 dcf/
-├── README.md                                  # 项目主文档（严格对应评测集构造、评估落地与交付物清单）
-├── .gitignore                                 # 忽略本地临时运行目录与密钥文件
-├── DCFEval/                                   # 20 道 Harbor v1.4 标准 DCF 评测题（dcf-01-saas ~ dcf-20-returns）
-│   ├── dcf-01-saas/                           #   ├── instruction.md, task.toml
-│   ├── ...                                    #   ├── environment/{Dockerfile, data/7份原始材料}
-│   └── dcf-20-returns/                        #   ├── solution/{solve.sh, reference.xlsx, canonical.json}
+├── README.md                                  # 项目主文档（三路径准确性论证 · 多阶段难度设计 · 前后对比榜单）
+├── DCFEval/                                   # 60 道 Harbor v1.4 三阶段长程 DCF 评测题（dcf-01-saas ~ dcf-60-returns）
+│   └── dcf-XX-slug/                           #   ├── instruction.md, task.toml
+│                                              #   ├── environment/{Dockerfile, dcf_gate.py, data/, mentor_memos/}
+│                                              #   ├── solution/{solve.sh, phase{1,2,3}_*.xlsx, phase{1,2,3}_ic_memo.md, canonical.json}
 │                                              #   └── tests/{test.sh, grade.py, answers.json}
-├── dcf_benchmark/                             # 全自动造题、双路参考解、评分器、验收与多模型评测代码
-│   ├── build_all.py                           # 一键全自动造题入口（默认 --waves 2 生成 20 题 + manifest）
-│   ├── model.py                               # 路径 A：确定性数值模型 + 10 行业递推 + 双分支激活筛查
-│   ├── generate.py                            # 多波次结构化案例生成器（2×2 终值/折现象限均衡）
-│   ├── raw.py                                 # 7 份原始公开材料与消歧题面编译器
-│   ├── reference.py                           # 路径 B：零私有输入、纯 Python openpyxl 动态公式参考解生成器
-│   ├── audit_sources.py                       # 7 份公开材料无损往返还原审计（20 题 14,320 校验点）
-│   ├── grade.py                               # v3.0 从业者四支柱评分器 + 动态门控（AST 递归审计 + leaf_probe）
-│   ├── accept.py                              # 200 项自动化正反例验收脚本 + Oracle 轨迹导出
-│   ├── forward.py                             # 公开正向计算 CLI/API
-│   ├── pilot.py                               # 标准 OpenAI-Compatible 多轮 Harbor Agent（采集耗时/Token/轮次）
-│   └── report.py                              # 多模型 20 题对比总表、失败归因与脱敏轨迹导出器
-├── results/                                   # 结构化验证与评测结果汇总
-│   ├── manifest.json                          # 20 题元数据、象限分布、核心估值指标与 SHA-256 清单
-│   ├── acceptance.json                        # 200 项正反例全量验收明细
-│   └── leaderboard.json                       # 多模型实测聚合数据（Oracle + 待回填 Frontier Models）
-├── trajectories/                              # 全部模型解题轨迹归档（随仓库推送）
-│   ├── README.md                              # 轨迹格式说明与脱敏导出指南
-│   └── oracle/                                # Oracle 20/20 全量验证轨迹与评分明细
-└── docs/
-    └── SCORING_AND_REFERENCE_PIPELINE.md      # 评分标准演进（v1 -> v3）与双独立参考解技术深度文档
+├── dcf_benchmark/                             # 全自动造题、三路径核验、多轮门控评分器与交互式评测器
+│   ├── build_all.py                           # 一键生成 60 题 + manifest + 公开材料审计
+│   ├── model.py / generate.py                 # 路径 A：规范数值引擎与 6 波 60 家公司筛选器
+│   ├── raw.py / filings.py / takeover.py      # 公开年报、财资/政策附注与 15-tab 遗留修复题编译器
+│   ├── reference.py                           # 路径 B：零私有输入、三阶段纯公式 Excel 参考解生成器
+│   ├── audit_sources.py / public_valuation.py # 路径 C：公开材料往返还原审计与直接法现金流十进制复算
+│   ├── verify_gt.py / gt_cases.py             # 共同错误防线（手算闭式样题、经济不变性、双实现故障注入）
+│   ├── dcf_gate.py / long_horizon_eval.py     # 三阶段本地提交闸门与断网容器交互式评测器
+│   └── grade.py / accept.py / report.py       # 四支柱 + 多轮结构锁 + IC 备忘录评分器与自动化验收
+├── docs/
+│   ├── GT_VALIDATION.md                       # 三种计算路径与共同错误防线技术规范
+│   └── SCORING_AND_REFERENCE_PIPELINE.md      # v3 三阶段评分标准、估值桥/转股与反例验收文档
+├── results/
+│   ├── manifest.json                          # 60 题元数据与核心估值指标清单
+│   ├── acceptance.json                        # 60 题 Oracle + 前 20 题 425 反例 Calc 验收明细
+│   ├── v3_leaderboard.json                    # 6 模型 × 60 题 v3 实测汇总（均分、Strict@1、耗时、轮次与失误归因）
+│   └── gt-validation/                         # 22,994 项三路径 GT 冻结检验报告
+└── trajectories/                              # Oracle 全量轨迹归档与脱敏说明
 ```

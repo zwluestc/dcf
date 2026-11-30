@@ -1,0 +1,43 @@
+{
+  "model": "oracle",
+  "agent": "oracle (three reference submissions)",
+  "task": "dcf-31-saas",
+  "delivered": true,
+  "turns": 3,
+  "phase_scores": {
+    "phase1": 1.0,
+    "phase2": 1.0,
+    "phase3": 1.0
+  },
+  "submissions": [
+    {
+      "phase": 1,
+      "snapshot": "phase1_initial.xlsx",
+      "sha256": "8a0eb221efc94f5c7d6fca03986f7bb94e67196ecbd9fa3f2e5bcf71e060b6bb",
+      "ic_memo": "phase1_ic_memo.md",
+      "ic_memo_sha256": "4fff287893ecd54dd800035e5dec58609e45bafc0007173291629a49d85c22d2",
+      "released_memo": "phase2_revision.md"
+    },
+    {
+      "phase": 2,
+      "snapshot": "phase2_revised.xlsx",
+      "sha256": "aeda6f0414cc442d271338f1958f8b282ff840589d2c802600369bb6a749afec",
+      "ic_memo": "phase2_ic_memo.md",
+      "ic_memo_sha256": "d3a64675caeaf38caabddfab09465752e1a9f6560ad602ec45d8a81d968fa41f",
+      "released_memo": "phase3_md_review.md"
+    },
+    {
+      "phase": 3,
+      "snapshot": "phase3_final.xlsx",
+      "sha256": "122090e6bbfa36347efdb81f726c45f3cea456244992cc4a22b980c0166c829d",
+      "ic_memo": "phase3_ic_memo.md",
+      "ic_memo_sha256": "ddf5a9022f25e3147c413a38c663cf670f9c9b2f609ef3ed35c8d0d00d094b96",
+      "released_memo": null
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "total_tokens": 0,
+  "reward": 1.0,
+  "pass_strict": true
+}

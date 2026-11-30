@@ -1,4 +1,5 @@
 {
+  "finite_life": false,
   "seed": 105056,
   "wave": 1,
   "company": "ReedBay Thermal (芦湾恒温)",
@@ -34,207 +35,223 @@
       1369.246187
     ],
     "unit_price": [
-      0.19783,
-      0.167638,
-      0.176314,
-      0.165025,
-      0.200104
+      0.192055,
+      0.193685,
+      0.164126,
+      0.172619,
+      0.161566
     ],
     "cogs_pct": [
+      0.531348,
       0.468777,
       0.505904,
       0.483854,
-      0.470641,
-      0.497773
+      0.470641
     ],
     "opex_fixed": [
-      31.232509,
-      30.435833,
-      28.794777,
-      29.223678,
-      31.620859
+      28.966415,
+      32.99273,
+      32.151154,
+      30.41761,
+      30.870684
     ],
     "capex_pct": [
-      0.058682,
-      0.05163,
-      0.054175,
-      0.059997,
-      0.05716
+      0.074954,
+      0.085694,
+      0.075396,
+      0.079112,
+      0.087614
     ],
     "dso": [
-      55.585127,
-      58.73571,
-      54.503713,
-      53.821472,
-      59.7917
+      63.427807,
+      58.618064,
+      61.940555,
+      57.477644,
+      56.758178
     ],
     "dio": [
-      74.437906,
-      73.223937,
-      82.090394,
-      72.115746,
-      74.239426
+      71.925247,
+      66.38077,
+      65.2982,
+      73.204955,
+      64.309959
     ],
     "dpo": [
-      62.117861,
-      70.791497,
-      66.42484,
-      73.154875,
-      71.365468
+      67.353047,
+      67.485498,
+      76.908628,
+      72.164645,
+      79.476226
     ],
     "repay": [
-      8.557312,
-      8.593808,
-      9.170948,
-      9.641526,
-      8.958566
+      10.946478,
+      9.830994,
+      9.872922,
+      10.535964,
+      11.076584
     ]
+  },
+  "phase2": {
+    "dso_bump_fy27_28": 16,
+    "capex_add_fy26": 15.7
   },
   "scalar": {
     "price_multiplier": 1.0,
     "dso_shift": 0.0,
-    "risk_free": 0.0334,
-    "beta": 1.1654,
-    "erp": 0.0503,
-    "debt_weight": 0.3657,
-    "debt_cost": 0.0617,
+    "risk_free": 0.0288,
+    "beta": 1.1138,
+    "erp": 0.0571,
+    "debt_weight": 0.2113,
+    "debt_cost": 0.0659,
     "tax_rate": 0.2045,
-    "g": 0.0161,
-    "exit_multiple": 9.08,
-    "shares": 12.401,
+    "g": 0.0242,
+    "exit_multiple": 7.03,
+    "shares": 13.978,
     "opening_units": 1177,
-    "dep_rate": 0.1397
+    "dep_rate": 0.1205,
+    "restricted_cash": 4.83,
+    "associates_fv": 9.69,
+    "minority_fv": 16.38,
+    "conv_face": 17.1,
+    "conv_price": 38.46,
+    "scenario": 2,
+    "bear_price_delta": -0.08,
+    "bear_dso_delta": 5,
+    "bull_price_delta": 0.07,
+    "bull_dso_delta": -6,
+    "associates_book": 6.55,
+    "minority_book": 13.06
   },
   "ledger": [
     {
       "site": "North",
       "account": "opex",
-      "amount": 18.627
+      "amount": 14.732
     },
     {
       "site": "South",
       "account": "da",
-      "amount": 3.696
+      "amount": 4.33
     },
     {
       "site": "South",
       "account": "cogs",
-      "amount": 45.278
+      "amount": 37.048
     },
     {
       "site": "North",
+      "account": "equity",
+      "amount": 53.547
+    },
+    {
+      "site": "South",
       "account": "inv",
-      "amount": 12.683
-    },
-    {
-      "site": "North",
-      "account": "debt",
-      "amount": 14.511
+      "amount": 9.908
     },
     {
       "site": "North",
       "account": "interest",
-      "amount": 2.415
+      "amount": 2.49
     },
     {
       "site": "South",
       "account": "opex",
-      "amount": 11.573
-    },
-    {
-      "site": "North",
-      "account": "ar",
-      "amount": 12.52
-    },
-    {
-      "site": "South",
-      "account": "inv",
-      "amount": 6.717
-    },
-    {
-      "site": "South",
-      "account": "ar",
-      "amount": 16.78
-    },
-    {
-      "site": "North",
-      "account": "revenue",
-      "amount": 104.621
+      "amount": 15.468
     },
     {
       "site": "South",
       "account": "tax",
-      "amount": 5.796
+      "amount": 2.52725
     },
     {
       "site": "South",
-      "account": "cash",
-      "amount": 18.465
+      "account": "revenue",
+      "amount": 70.969
     },
     {
-      "site": "South",
-      "account": "equity",
-      "amount": 55.29
+      "site": "North",
+      "account": "ar",
+      "amount": 12.625
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 7.392
     },
     {
       "site": "South",
       "account": "debt",
-      "amount": 29.889
+      "amount": 14.343
+    },
+    {
+      "site": "North",
+      "account": "debt",
+      "amount": 30.457
     },
     {
       "site": "South",
+      "account": "cash",
+      "amount": 20.195
+    },
+    {
+      "site": "North",
       "account": "revenue",
-      "amount": 75.479
+      "amount": 109.131
     },
     {
       "site": "North",
       "account": "tax",
-      "amount": 4.004
+      "amount": 4.75
     },
     {
-      "site": "North",
-      "account": "cash",
-      "amount": 12.335
-    },
-    {
-      "site": "North",
+      "site": "South",
       "account": "equity",
-      "amount": 75.21
+      "amount": 80.153
     },
     {
       "site": "North",
       "account": "cogs",
-      "amount": 43.122
+      "amount": 51.352
     },
     {
       "site": "North",
       "account": "ap",
-      "amount": 10.143
+      "amount": 11.506
     },
     {
       "site": "South",
       "account": "interest",
-      "amount": 1.285
+      "amount": 1.21
     },
     {
       "site": "South",
       "account": "ap",
-      "amount": 6.057
+      "amount": 6.094
     },
     {
       "site": "North",
       "account": "ppe",
-      "amount": 75.87
+      "amount": 73.82
     },
     {
       "site": "North",
       "account": "da",
-      "amount": 7.604
+      "amount": 6.97
     },
     {
       "site": "South",
       "account": "ppe",
-      "amount": 35.73
+      "amount": 44.08
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "amount": 18.275
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 9.805
     }
   ],
   "terminal": "perpetuity",

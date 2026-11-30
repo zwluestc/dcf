@@ -72,7 +72,7 @@ CASES = [
         "extraction cap",
         "recovery",
         (0.24, 0.48, 0.87),
-        "Discover A before extraction. Extract the lesser of B and opening reserves plus discoveries. Close reserves net of extraction. Sell C of extracted units. For the prescribed terminal scenario, assume annual resource replacement sustains terminal output and its cost is already included in terminal FCFF.",
+        "Discover A before extraction. Extract the lesser of B and opening reserves plus discoveries. Close reserves net of extraction. Sell C of extracted units.",
     ),
     (
         "retail",
@@ -201,6 +201,14 @@ COMPANY_NAMES = [
         "SpringStone Media (泉石影像)",
         "SilverDock Service (银栈售服)",
     ],
+    ["WillowDesk", "Amber Wafer", "Beacon Pressworks", "Juniper Storespace", "Cedar Hoist",
+     "Larch Drafting", "Alder Basin Metals", "Oriole Market", "Cove Music", "Mica Service"],
+    ["Fern Ledger", "Cairn Silicon", "Fieldgate Turbines", "Winter Quay Storage", "Tern Lift",
+     "Elm Arc Design", "High Tarn Nickel", "Saffron Lane", "Bluejay Rights", "Avon Aftercare"],
+    ["Birchline Systems", "Granite Bay Fab", "Foxmere Engines", "Pine Lock Logistics", "Hearth Crane",
+     "Rowan Studio", "Flint Vale Tin", "Kestrel Books", "Riverbend Licensing", "Lynx Warranty"],
+    ["Copperleaf Cloud", "Delta Grove Semi", "Firth Machine", "Polar Creek Depot", "Osprey Rental",
+     "Tamarind CAD", "Silver Fell Ore", "Aster Row", "Heron Sound", "Hazel Field Service"],
 ]
 
 
@@ -231,6 +239,25 @@ def generate(k, seed, wave=0):
         else:
             inp[key] = arr(base_val, spread=spread)
 
+    finite_life = slug == "mine" and wave % 2 == 0
+    if slug == "mine":
+        reserves = opening_units
+        for t in range(5):
+            available = reserves + inp["A"][t]
+            if finite_life:
+                # Keep saleable ore for the remaining years, then exhaust in FY2030.
+                cap = available * (1.10 if t == 4 else 1 / (5 - t) + 0.10)
+            elif t == 3:
+                cap = available * 1.05
+            elif t == 4:
+                cap = available * 0.90
+            else:
+                cap = inp["B"][t]
+            inp["B"][t] = round(cap, 6)
+            reserves = max(0, available - inp["B"][t])
+        rule += (" No economic reserve replacement exists beyond FY2030; mine operations terminate upon reserve exhaustion."
+                 if finite_life else " Economic reserve replacement sustains post-FY2030 output; terminal FCFF includes its cost.")
+
     # Company-specific FY2025 historical scale and capital structure (distinct per task/seed)
     rev = round(r.uniform(95.0, 220.0), 1)
     cogs_ratio = r.uniform(0.39, 0.53)
@@ -240,7 +267,7 @@ def generate(k, seed, wave=0):
     interest = round(rev * r.uniform(0.010, 0.024), 1)
     tax_rate = round(r.uniform(0.19, 0.28), 4)
     ebt_h = max(4.0, rev - cogs - opex - da - interest)
-    tax = round(max(1.0, ebt_h * tax_rate * r.uniform(0.88, 1.05)), 1)
+    tax = round(ebt_h * (tax_rate - 0.048), 6)
 
     ar = round(rev * r.uniform(0.11, 0.18), 1)
     inv = round(cogs * r.uniform(0.12, 0.22), 1)
@@ -286,7 +313,7 @@ def generate(k, seed, wave=0):
         tax_rate=tax_rate,
         g=round(r.uniform(0.016, 0.028), 4),
         exit_multiple=round(r.uniform(7.0, 10.6), 2),
-        shares=round(r.uniform(8.5, 18.0), 3),
+        shares=round(r.uniform(3.0, 5.0) if finite_life else r.uniform(8.5, 18.0), 3),
         opening_units=opening_units,
         dep_rate=round(r.uniform(0.10, 0.15), 4),
     )
@@ -315,8 +342,23 @@ def generate(k, seed, wave=0):
         for site, j in (("North", float(a)), ("South", float(b))):
             ledger.append(dict(site=site, account=key, amount=j))
     r.shuffle(ledger)
+    draws.update(
+        restricted_cash=round(cash * r.uniform(0.15, 0.30), 2),
+        associates_fv=round(r.uniform(4, 14), 2),
+        minority_fv=round(r.uniform(5, 18), 2),
+        conv_face=round(r.uniform(16, 32), 1),
+        conv_price=1.0,  # replaced by the screened strike before publication
+        scenario=2,
+        bear_price_delta=-r.randint(6, 9) / 100,
+        bear_dso_delta=r.randint(4, 8),
+        bull_price_delta=r.randint(6, 9) / 100,
+        bull_dso_delta=-r.randint(3, 6),
+    )
 
+    draws["associates_book"] = round(draws["associates_fv"] * r.uniform(.60, .85), 2)
+    draws["minority_book"] = round(draws["minority_fv"] * r.uniform(.65, .90), 2)
     return dict(
+        finite_life=finite_life,
         seed=seed,
         wave=wave,
         company=cname,
@@ -326,6 +368,7 @@ def generate(k, seed, wave=0):
         driver_labels=dict(zip("ABC", (aa, bb, cc))),
         unit=unit,
         series=inp,
+        phase2=dict(dso_bump_fy27_28=r.randint(10, 18), capex_add_fy26=round(r.uniform(8, 18), 1)),
         scalar=draws,
         ledger=ledger,
         terminal=["perpetuity", "exit EBITDA"][(k + wave) % 2],
@@ -399,8 +442,13 @@ def branches_covered(d):
     return hits_a >= 1 and hits_b >= 1
 
 
-def calculate(d, override=None):
+def calculate(d, override=None, phase=1):
+    if phase not in (1, 2, 3):
+        raise ValueError("phase must be 1, 2 or 3")
     s = d["scalar"] | (override or {})
+    scenario = {1: "bear", 2: None, 3: "bull"}[s.get("scenario", 2)]
+    price = s["price_multiplier"] + (s[scenario + "_price_delta"] if scenario else 0)
+    shift = s["dso_shift"] + (s[scenario + "_dso_delta"] if scenario else 0)
     series = d["series"]
     h = defaultdict(float)
     for e in d["ledger"]:
@@ -440,12 +488,16 @@ def calculate(d, override=None):
     for t in range(5):
         p = cols[-1]
         i = {k: v[t] for k, v in series.items()}
+        if phase >= 2 and t in (1, 2):
+            i["dso"] += d["phase2"]["dso_bump_fy27_28"]
         x = {}
         x[4], x[5] = operating(d["slug"], p[4], i["A"], i["B"], i["C"])
-        x[6] = x[5] * i["unit_price"] * s["price_multiplier"]
+        x[6] = x[5] * i["unit_price"] * price
         x[7] = x[6] * i["cogs_pct"]
         x[8] = i["opex_fixed"]
         x[18] = x[6] * i["capex_pct"]
+        if phase >= 2 and t == 0:
+            x[18] += d["phase2"]["capex_add_fy26"]
         x[9] = (p[19] + x[18] / 2) * s["dep_rate"]
         x[10] = x[6] - x[7] - x[8] - x[9]
         x[21] = min(p[20], i["repay"])
@@ -453,7 +505,7 @@ def calculate(d, override=None):
         x[11] = (p[20] + x[20]) / 2 * s["debt_cost"]
         x[12] = max(0, x[10] - x[11]) * s["tax_rate"]
         x[13] = x[10] - x[11] - x[12]
-        x[14] = x[6] * (i["dso"] + s["dso_shift"]) / 365
+        x[14] = x[6] * (i["dso"] + shift) / 365
         x[15] = x[7] * i["dio"] / 365
         x[16] = x[7] * i["dpo"] / 365
         x[17] = x[14] + x[15] - x[16]
@@ -473,13 +525,54 @@ def calculate(d, override=None):
         cols.append(x)
 
     tv = x[32] * (1 + s["g"]) / (w - s["g"]) if d["terminal"] == "perpetuity" else (x[10] + x[9]) * s["exit_multiple"]
+    exhausted = d.get("finite_life", False) and x[4] <= 0
+    if exhausted:
+        tv = 0.0
     pvt = tv / (1 + w) ** 5
     ev = pvt + sum(col[33] for col in cols[1:])
-    eq = ev + h["cash"] - h["debt"]
-    vals = [w, tv, pvt, ev, eq, eq / s["shares"]]
+
+    def equity_bridge(enterprise):
+        if "conv_face" not in s and "restricted_cash" not in s:
+            # Earlier public canonical cases contain only cash, debt and TSM shares.
+            equity = enterprise + h["cash"] - h["debt"]
+            return equity, equity / s["shares"], 0.0
+        pre = (enterprise + h["cash"] - s["restricted_cash"] + s["associates_fv"]
+               - h["debt"] - s["minority_fv"] - s["conv_face"])
+        converts = pre / s["shares"] > s["conv_price"]
+        extra = s["conv_face"] / s["conv_price"] if converts else 0.0
+        equity = pre + (s["conv_face"] if converts else 0)
+        return equity, equity / (s["shares"] + extra), extra
+
+    eq, per_share, extra = equity_bridge(ev)
+    vals = [w, tv, pvt, ev, eq, per_share]
+    dcf = dict(zip(("B" + str(r) for r in VAL), vals))
+    if "conv_face" in s:
+        dcf.update(B13=s["shares"] + extra, B16=extra)
+    if phase == 3:
+        alt = ((x[10] + x[9]) * s["exit_multiple"] if d["terminal"] == "perpetuity"
+               else x[32] * (1 + s["g"]) / (w - s["g"]))
+        if exhausted:
+            alt = 0.0
+        pv_alt = alt / (1 + w)**5
+        ev_alt = sum(col[33] for col in cols[1:]) + pv_alt
+        equity_alt, price_alt, _ = equity_bridge(ev_alt)
+        dcf.update(B18=alt, B19=pv_alt, B20=ev_alt, B21=equity_alt, B22=price_alt,
+                   B23=(price_alt + per_share) / 2, B24=(price_alt - per_share) / per_share if per_share else 0)
+    sensitivity = {}
+    growth = d["terminal"] == "perpetuity"
+    for row, offset in enumerate(range(-2, 3), 5):
+        rate = w + offset * 0.005
+        pv = sum(col[32] / (1 + rate) ** (t - (0.5 if d["timing"] == "midyear" else 0))
+                 for t, col in enumerate(cols[1:], 1))
+        for col, step in zip("EFGHI", range(-2, 3)):
+            param = s["g"] + step * 0.005 if growth else s["exit_multiple"] + step * 0.5
+            terminal = x[32] * (1 + param) / (rate - param) if growth else (x[10] + x[9]) * param
+            enterprise = pv + (0 if exhausted else terminal / (1 + rate)**5)
+            sensitivity[f"{col}{row}"] = equity_bridge(enterprise)[1]
 
     assert s["g"] < w and all(abs(c[24] - c[25]) < 1e-8 for c in cols)
     return {
         "Statements": {f"{chr(66 + t)}{row}": v for t, c in enumerate(cols) for row, v in c.items()},
-        "DCF": dict(zip(("B" + str(r) for r in VAL), vals)),
+        "DCF": dcf,
+        "Sensitivity": sensitivity,
     }

@@ -1,0 +1,259 @@
+{
+  "finite_life": false,
+  "seed": 406074,
+  "wave": 4,
+  "company": "Hearth Crane",
+  "slug": "fleet",
+  "title": "Hearth Crane | 设备租赁：退役、投放与利用率",
+  "rule": "Retire B of opening fleet at year start. Deliver A at midyear. Closing fleet includes deliveries; charge for surviving fleet plus half deliveries, at C utilization.",
+  "driver_labels": {
+    "A": "new units",
+    "B": "retirement",
+    "C": "utilization"
+  },
+  "unit": "fleet",
+  "series": {
+    "A": [
+      166.964175,
+      172.328429,
+      165.173194,
+      139.2634,
+      154.681832
+    ],
+    "B": [
+      0.080488,
+      0.084624,
+      0.089156,
+      0.069975,
+      0.071704
+    ],
+    "C": [
+      0.784292,
+      0.781654,
+      0.859158,
+      0.756992,
+      0.825548
+    ],
+    "unit_price": [
+      0.189963,
+      0.178542,
+      0.199594,
+      0.210976,
+      0.178486
+    ],
+    "cogs_pct": [
+      0.45769,
+      0.503319,
+      0.504546,
+      0.466164,
+      0.52092
+    ],
+    "opex_fixed": [
+      29.079444,
+      27.457697,
+      27.975064,
+      28.007014,
+      31.196088
+    ],
+    "capex_pct": [
+      0.069416,
+      0.061846,
+      0.061761,
+      0.067911,
+      0.072491
+    ],
+    "dso": [
+      56.531792,
+      58.453356,
+      59.002159,
+      60.627077,
+      57.784814
+    ],
+    "dio": [
+      44.999566,
+      45.052329,
+      45.885609,
+      47.881197,
+      48.269719
+    ],
+    "dpo": [
+      48.787558,
+      51.032245,
+      51.294673,
+      55.802627,
+      56.156116
+    ],
+    "repay": [
+      6.521673,
+      6.067157,
+      5.754631,
+      5.782891,
+      6.737327
+    ]
+  },
+  "phase2": {
+    "dso_bump_fy27_28": 10,
+    "capex_add_fy26": 13.2
+  },
+  "scalar": {
+    "price_multiplier": 1.0,
+    "dso_shift": 0.0,
+    "risk_free": 0.0388,
+    "beta": 1.0904,
+    "erp": 0.0607,
+    "debt_weight": 0.271,
+    "debt_cost": 0.058,
+    "tax_rate": 0.2344,
+    "g": 0.0235,
+    "exit_multiple": 9.46,
+    "shares": 11.896,
+    "opening_units": 1138,
+    "dep_rate": 0.135,
+    "restricted_cash": 4.6,
+    "associates_fv": 4.96,
+    "minority_fv": 7.87,
+    "conv_face": 31.0,
+    "conv_price": 42.67,
+    "scenario": 2,
+    "bear_price_delta": -0.08,
+    "bear_dso_delta": 4,
+    "bull_price_delta": 0.06,
+    "bull_dso_delta": -4,
+    "associates_book": 3.54,
+    "minority_book": 5.63
+  },
+  "ledger": [
+    {
+      "site": "North",
+      "account": "revenue",
+      "amount": 88.097
+    },
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 12.451
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 11.62
+    },
+    {
+      "site": "North",
+      "account": "opex",
+      "amount": 16.816
+    },
+    {
+      "site": "South",
+      "account": "cash",
+      "amount": 7.545
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 5.994
+    },
+    {
+      "site": "North",
+      "account": "tax",
+      "amount": 3.912
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 5.72
+    },
+    {
+      "site": "North",
+      "account": "interest",
+      "amount": 1.563
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 49.935
+    },
+    {
+      "site": "North",
+      "account": "debt",
+      "amount": 17.38
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "amount": 11.749
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 71.703
+    },
+    {
+      "site": "South",
+      "account": "equity",
+      "amount": 50.163
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 44.695
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 12.655
+    },
+    {
+      "site": "South",
+      "account": "da",
+      "amount": 3.206
+    },
+    {
+      "site": "South",
+      "account": "tax",
+      "amount": 3.39488
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 11.284
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "amount": 1.437
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 7.071
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "amount": 4.38
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "amount": 51.465
+    },
+    {
+      "site": "North",
+      "account": "equity",
+      "amount": 65.437
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "amount": 4.229
+    },
+    {
+      "site": "North",
+      "account": "cogs",
+      "amount": 35.605
+    }
+  ],
+  "terminal": "perpetuity",
+  "timing": "midyear"
+}

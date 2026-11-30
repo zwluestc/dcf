@@ -1,0 +1,5 @@
+Treasury research | Market observations
+
+Quartz reports an observed equity beta of 1.200923592796472918679557664. Net debt/equity is 0.41x and the statutory tax rate is 20.0%.
+Maple reports an observed equity beta of 0.7939834842177137124054883065. Net debt/equity is 0.51x and the statutory tax rate is 25.00%.
+Onyx reports an observed equity beta of 1.088181123997321842702946766. Net debt/equity is 0.6x and the statutory tax rate is 23.00%.

@@ -1,19 +1,37 @@
-"""Reconstruct canonical inputs strictly from the 7 public exhibits and verify exact equivalence."""
-import csv
+"""Reconstruct canonical inputs from public exhibits and verify each valuation state."""
 import json
 import math
 import re
 import sys
+from decimal import Decimal
 from pathlib import Path
 from statistics import median
 
+from filings import read_ledger, plan_and_peers
 from model import calculate
 from forward import forward
+from dcf_gate import MEMOS
 
 
-def reconstruct(p: Path):
+def read_revision(memos):
+    text = (memos / MEMOS[0]).read_text()
+    bump = re.search(r"by (\d+) days in FY2027 and FY2028 only", text)
+    capex = re.search(r"Add EUR (\d+\.\d) million to FY2026 CapEx only", text)
+    if not bump or not capex:
+        raise ValueError("Incomplete signed budget revision")
+    return dict(dso_bump_fy27_28=int(bump[1]), capex_add_fy26=float(capex[1]))
+
+
+def read_review(memos, primary):
+    text = (memos / MEMOS[1]).read_text()
+    method = re.search(r"^Complementary terminal method: (exit EBITDA|perpetuity)\.", text, re.M)
+    if not method or method[1] == primary or not all(re.search(fr"\bB{r}\b", text) for r in range(18, 25)):
+        raise ValueError("Invalid complementary valuation mandate")
+    return method[1]
+
+
+def reconstruct(p: Path, phase=1):
     read = lambda f: (p / f).read_text()
-    rows = lambda f: list(csv.DictReader(read(f).splitlines()))
     numbers = r"([\d.]+)"
 
     def get(pattern, text):
@@ -32,16 +50,29 @@ def reconstruct(p: Path):
         exit_multiple=get("assumption is " + numbers + "x", vp),
     )
     s.update(
-        tax_rate=get("Corporate tax " + numbers + "%", tr) / 100,
-        debt_weight=get("debt is " + numbers + "%", tr) / 100,
-        debt_cost=get("debt rate " + numbers + " bp", tr) / 10000,
-        risk_free=get("Risk-free rate " + numbers + " bp", tr) / 10000,
-        erp=get("risk premium " + numbers + " bp", tr) / 10000,
+        tax_rate=get("statutory marginal corporate tax rate is " + numbers + "%", tr) / 100,
+        debt_weight=get("market-value target debt weight is " + numbers + "%", tr) / 100,
+        debt_cost=get("marginal pre-tax borrowing YTM is " + numbers + " bp", tr) / 10000,
+        risk_free=get("10-year sovereign benchmark yield is " + numbers + " bp", tr) / 10000,
+        erp=get("risk premium is " + numbers + " bp", tr) / 10000,
+        restricted_cash=get(r"\[N05\] Consolidated restricted cash: EUR " + numbers, tr),
+        conv_face=get(r"\[N08\].*?face EUR " + numbers, tr),
+        conv_price=get("conversion price EUR " + numbers, tr),
     )
+    for note, key in (("N06", "associates"), ("N07", "minority")):
+        line = re.search(rf"^\[{note}\] (.+)$", tr, re.M)[1]
+        s[key + "_book"] = get(r"(?:carrying cost|book value) EUR " + numbers, line)
+        s[key + "_fv"] = get("fair value EUR " + numbers, line)
+    s["scenario"] = int(get(r"(\d+) for Base \(signed default\)", vp))
+    for name in ("Bear", "Bull"):
+        price, days = re.search(rf"^{name}: ([+-][\d.]+), ([+-]\d+)$", vp, re.M).groups()
+        s[name.lower() + "_price_delta"] = float(price)
+        s[name.lower() + "_dso_delta"] = int(days)
 
+    budget, peers = plan_and_peers(p)
     asset = median(
         float(e["observed_equity_beta"]) / (1 + (1 - float(e["statutory_tax_pct"]) / 100) * float(e["net_debt_to_equity_x"]))
-        for e in rows("peer_set.csv")
+        for e in peers
     )
     s["beta"] = asset * (1 + (1 - s["tax_rate"]) * s["debt_weight"] / (1 - s["debt_weight"]))
 
@@ -58,7 +89,7 @@ def reconstruct(p: Path):
             a[key].append(get(r"\(" + key + r"\) = " + numbers, line))
         a["unit_price"].append(get(r"(?:is|=)\s*EUR\s*" + numbers, line) / 1e6)
 
-    for e in sorted(rows("finance_budget.csv"), key=lambda x: x["fy"]):
+    for e in sorted(budget, key=lambda x: x["fy"]):
         for k, n, f in [
             ("cogs_pct", "cash_cost_pct_of_sales", 100),
             ("opex_fixed", "fixed_expense_EUR_thousands", 1000),
@@ -78,14 +109,22 @@ def reconstruct(p: Path):
     )
     led = []
     for site in ["north", "south"]:
-        for e in rows(site + "_close.csv"):
-            if e["status"] != "POSTED":
-                continue
-            field = next(n for n in e if n.startswith("amount_"))
-            scale = 1000 if field.endswith("_thousands") else 1e6
-            led.append({"account": chart[e["account"]], "amount": float(e[field]) / scale})
+        for account, native, scale, cite in read_ledger(p,site.title()):
+            led.append({"account":chart[account], "amount":native/scale})
+
+    historical = {key: sum(e["amount"] for e in led if e["account"] == key)
+                  for key in set(chart.values())}
+    book_weight = historical["debt"] / (historical["debt"] + historical["equity"])
+    effective_tax = historical["tax"] / (historical["revenue"] - sum(
+        historical[key] for key in ("cogs", "opex", "da", "interest")))
+    assert abs(get("book debt weight was " + numbers + "%", tr) - 100 * book_weight) <= .005000001
+    assert abs(get("effective tax rate to " + numbers + "%", tr) - 100 * effective_tax) < .00001
+    assert abs(effective_tax - (s["tax_rate"] - .048)) < 1e-7
+    assert math.isclose(get("coupon of " + numbers + " bp", tr), s["debt_cost"] * 10000 - 115)
+    assert math.isclose(get("Euribor was " + numbers + " bp", tr), s["risk_free"] * 10000 - 90)
 
     case = dict(
+        finite_life="No economic reserve replacement exists beyond FY2030" in ops,
         slug=p.parent.parent.name.split("-", 2)[2],
         ledger=led,
         series=a,
@@ -93,34 +132,86 @@ def reconstruct(p: Path):
         terminal=re.search("Terminal method is (.+?);", vp)[1],
         timing=re.search(r"Timing: (\S+)", vp)[1],
     )
+    if phase >= 2:
+        case["phase2"] = read_revision(p.parent / "mentor_memos")
+    if phase >= 3:
+        case["complementary"] = read_review(p.parent / "mentor_memos", case["terminal"])
     return case, asset, dilution
 
 
+def audit_filings(pub, evidence):
+    extracted = {}
+    for site in ("North", "South"):
+        entries = read_ledger(pub, site)
+        assert len(entries) == 14
+        for _, native, scale, cite in entries:
+            extracted[cite] = [native, scale, native / scale]
+        report = (pub / (site.lower() + "_annual_report.txt")).read_text()
+        lines = dict(re.findall(r"^\[(BS\d+)\] (.+)$", report, re.M))
+        for period in ("FY2024 comparative", "FY2025 reported"):
+            balances = {}
+            for key, line in lines.items():
+                value = re.search(period + r" (\(?[\d., ]+\)?)\.(?: |$)", line)[1]
+                value = value.replace(",", "") if site == "North" else value.replace(" ", "").replace(",", ".")
+                balances[key] = Decimal(value.strip("()")) * (-1 if value.startswith("(") else 1)
+            assets = sum(balances[k] for k in ("BS01", "BS02", "BS04", "BS05"))
+            funding = sum(balances[k] for k in ("BS03", "BS06", "BS07"))
+            clearing = balances["BS08"] * (-1 if "receivable" in lines["BS08"] else 1)
+            assert assets == funding + clearing, (pub, site, period)
+    assert len(extracted) == 28 and extracted.keys() == evidence.keys(), pub
+    for ref, values in extracted.items():
+        assert all(math.isclose(a, b, rel_tol=1e-12) for a, b in zip(values, evidence[ref])), (pub, ref)
+
+
 def audit(task: Path):
-    case, asset, inc = reconstruct(task / "environment/data")
+    case, asset, inc = reconstruct(task / "environment/data", phase=3)
     root = task / "tests"
     gold = json.loads((root / "answers.json").read_text())
     canon = json.loads((task / "solution/canonical.json").read_text())
-    eq = lambda a, b: math.isclose(a, b, abs_tol=1e-8, rel_tol=1e-10)
+    audit_filings(task / "environment/data", gold["filing_evidence"])
+    eq = lambda a, b: abs(a - b) < 1e-8
+    assert case["phase2"] == canon["phase2"] == gold["phases"]["phase2"]["phase2_params"]
+    assert case["finite_life"] == canon["finite_life"] == (case["slug"] == "mine" and canon["wave"] % 2 == 0)
+    assert all(gold[k] == v for k, v in gold["phases"]["phase3"].items())
 
     for k, v in canon["scalar"].items():
         assert eq(case["scalar"][k], v), (task, k, case["scalar"][k], v)
     for k, v in canon["series"].items():
         assert len(case["series"][k]) == len(v) and all(eq(a, b) for a, b in zip(case["series"][k], v)), (task, k)
 
+    n = sum(audit_phase(task, case, asset, inc, gold["phases"][f"phase{i}"], i) for i in (1, 2, 3))
+    (task / "solution/reference_financials.json").write_text(json.dumps(forward(case, phase=3), ensure_ascii=False, indent=2) + "\n")
+    return n
+
+
+def audit_phase(task, case, asset, inc, gold, phase):
     n = 0
     for mode, target, override in [("base", gold["base"], {})] + [
-        (key, data["expected"], {{"B4": "price_multiplier", "B5": "dso_shift", "B6": "risk_free"}[cell]: v for cell, v in data["changes"].items()})
-        for key, data in gold["shocks"].items()
+        (key, data["expected"], {{"B3": "scenario", "B4": "price_multiplier", "B5": "dso_shift", "B6": "risk_free"}[cell]: v for cell, v in data["changes"].items()})
+        for key, data in (gold["shocks"] | gold["scenarios"]).items()
     ]:
-        computed = calculate(case, override)
-        computed["DCF"].update(B12=case["scalar"]["beta"], B13=case["scalar"]["shares"], B14=asset, B15=inc)
+        computed = calculate(case, override, phase)
+        assert abs(computed["Sensitivity"]["G7"] - computed["DCF"]["B9"]) < 1e-8
+        dc, st, s = computed["DCF"], computed["Statements"], case["scalar"]
+        if mode in ("base", "bear", "bull"):
+            pre = (dc["B7"] + st["B22"] - s["restricted_cash"] + s["associates_fv"]
+                   - st["B20"] - s["minority_fv"] - s["conv_face"]) / s["shares"]
+            assert abs(pre - s["conv_price"]) >= 1.5 and (dc["B16"] > 0) == (pre > s["conv_price"])
+            if mode != "base":
+                assert (dc["B16"] > 0) == (mode == "bull")
+        if case["finite_life"]:
+            assert st["F4"] > 0 and st["G4"] == dc["B5"] == dc["B6"] == 0
+            if phase == 3:
+                assert dc["B18"] == dc["B19"] == dc["B24"] == 0
+        elif case["slug"] == "mine":
+            assert st["G4"] > 0 and dc["B5"] > 0
+        dc.update(B12=s["beta"], B14=asset, B15=inc)
         for sh, values in target.items():
+            assert values.keys() == computed[sh].keys()
             for cell, v in values.items():
-                assert eq(computed[sh][cell], v), (task, mode, sh, cell, computed[sh][cell], v)
+                assert abs(computed[sh][cell] - v) < 1e-8, (task, phase, mode, sh, cell, computed[sh][cell], v)
                 n += 1
 
-    (task / "solution/reference_financials.json").write_text(json.dumps(forward(canon), ensure_ascii=False, indent=2) + "\n")
     return n
 
 

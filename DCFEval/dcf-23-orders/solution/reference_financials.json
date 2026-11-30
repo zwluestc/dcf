@@ -1,0 +1,283 @@
+{
+  "case": "orders",
+  "currency": "EUR",
+  "amount_scale": "millions",
+  "valuation_date": "2025-12-31",
+  "years": {
+    "2025": {
+      "operations": {
+        "Closing operating units": 1067.0
+      },
+      "income_statement": {
+        "Revenue": 134.4,
+        "Cash COGS": 67.30000000000001,
+        "Cash operating expense": 16.2,
+        "Depreciation": 6.9,
+        "EBIT": 44.0,
+        "Interest": 2.3,
+        "Income tax": 6.259169999999999,
+        "Net income": 35.440830000000005
+      },
+      "balance_sheet": {
+        "Receivables": 21.700000000000003,
+        "Inventory": 11.0,
+        "Payables": 8.9,
+        "Net working capital": 23.800000000000004,
+        "Net PP&E": 89.8,
+        "Term debt": 24.2,
+        "Cash": 18.8,
+        "Book equity": 108.19999999999999,
+        "Assets": 141.3,
+        "Liabilities and equity": 141.29999999999998
+      }
+    },
+    "2026": {
+      "operations": {
+        "Closing operating units": 1177.45567207588,
+        "Revenue-equivalent billable units": 827.27143992412
+      },
+      "income_statement": {
+        "Revenue": 130.15213382894203,
+        "Cash COGS": 62.36590903175096,
+        "Cash operating expense": 16.113352,
+        "Depreciation": 11.140379511312096,
+        "EBIT": 40.53249328587897,
+        "Interest": 1.4920976759999998,
+        "Income tax": 7.733902370317024,
+        "Net income": 31.306493239561945
+      },
+      "balance_sheet": {
+        "Receivables": 19.34404559938219,
+        "Inventory": 10.969523336506274,
+        "Payables": 8.722357123525777,
+        "Net working capital": 21.591211812362687,
+        "Net PP&E": 107.29101322349342,
+        "Term debt": 18.67637,
+        "Cash": 29.300638203705844,
+        "Book equity": 139.50649323956193,
+        "Assets": 166.90522036308772,
+        "Liabilities and equity": 166.90522036308772
+      },
+      "cash_flow_statement": {
+        "Operating cash flow": 44.65566093851136,
+        "Investing cash flow": -28.631392734805516,
+        "Financing cash flow": -5.52363,
+        "Change in cash": 10.500638203705844,
+        "Opening cash": 18.8,
+        "Closing cash": 29.300638203705844
+      },
+      "supporting_schedules": {
+        "Capital expenditure": 28.631392734805516,
+        "Principal repaid": 5.52363,
+        "Unlevered cash tax": 8.029486919932625,
+        "Change in NWC": -2.2087881876373174,
+        "FCFF": 17.220781330090247,
+        "PV of FCFF": 15.729781563033288
+      }
+    },
+    "2027": {
+      "operations": {
+        "Closing operating units": 1159.677989820283,
+        "Revenue-equivalent billable units": 1018.5730852555971
+      },
+      "income_statement": {
+        "Revenue": 180.67449386263783,
+        "Cash COGS": 84.96001264497909,
+        "Cash operating expense": 15.440066999999999,
+        "Depreciation": 12.360370817751035,
+        "EBIT": 67.91404339990771,
+        "Interest": 1.1273936759999998,
+        "Income tax": 13.230435310306119,
+        "Net income": 53.556214413601595
+      },
+      "balance_sheet": {
+        "Receivables": 34.80423904520705,
+        "Inventory": 13.512065549910531,
+        "Payables": 11.142950476427815,
+        "Net working capital": 37.173354118689765,
+        "Net PP&E": 111.38358451484964,
+        "Term debt": 13.719999999999999,
+        "Cash": 58.225769019624146,
+        "Book equity": 193.06270765316353,
+        "Assets": 217.92565812959137,
+        "Liabilities and equity": 217.92565812959134
+      },
+      "cash_flow_statement": {
+        "Operating cash flow": 50.33444292502555,
+        "Investing cash flow": -16.45294210910725,
+        "Financing cash flow": -4.95637,
+        "Change in cash": 28.9251308159183,
+        "Opening cash": 29.300638203705844,
+        "Closing cash": 58.225769019624146
+      },
+      "supporting_schedules": {
+        "Capital expenditure": 16.45294210910725,
+        "Principal repaid": 4.95637,
+        "Unlevered cash tax": 13.453771997521718,
+        "Change in NWC": 15.582142306327079,
+        "FCFF": 34.7855578047027,
+        "PV of FCFF": 29.022756028773934
+      }
+    },
+    "2028": {
+      "operations": {
+        "Closing operating units": 1162.1561846122572,
+        "Revenue-equivalent billable units": 810.888370208026
+      },
+      "income_statement": {
+        "Revenue": 134.66098808696603,
+        "Cash COGS": 70.05751371323217,
+        "Cash operating expense": 15.99315,
+        "Depreciation": 12.492922882077146,
+        "EBIT": 36.117401491656715,
+        "Interest": 0.8033308908,
+        "Income tax": 6.995717386029716,
+        "Net income": 28.318353214827
+      },
+      "balance_sheet": {
+        "Receivables": 26.752536985363925,
+        "Inventory": 11.488355666519617,
+        "Payables": 10.185310863444684,
+        "Net working capital": 28.055581788438857,
+        "Net PP&E": 109.63606983816004,
+        "Term debt": 9.364220999999999,
+        "Cash": 93.05363024139166,
+        "Book equity": 221.38106086799053,
+        "Assets": 240.93059273143524,
+        "Liabilities and equity": 240.9305927314352
+      },
+      "cash_flow_statement": {
+        "Operating cash flow": 49.92904842715505,
+        "Investing cash flow": -10.74540820538754,
+        "Financing cash flow": -4.355779,
+        "Change in cash": 34.82786122176751,
+        "Opening cash": 58.225769019624146,
+        "Closing cash": 93.05363024139166
+      },
+      "supporting_schedules": {
+        "Capital expenditure": 10.74540820538754,
+        "Principal repaid": 4.355779,
+        "Unlevered cash tax": 7.154857235497195,
+        "Change in NWC": -9.117772330250908,
+        "FCFF": 39.82783126310003,
+        "PV of FCFF": 30.352619476289593
+      }
+    },
+    "2029": {
+      "operations": {
+        "Closing operating units": 1097.3769737887114,
+        "Revenue-equivalent billable units": 876.7852968235455
+      },
+      "income_statement": {
+        "Revenue": 139.66137636042893,
+        "Cash COGS": 66.43733571878514,
+        "Cash operating expense": 14.908745000000001,
+        "Depreciation": 12.388973770537058,
+        "EBIT": 45.92632187110674,
+        "Interest": 0.4952330231999999,
+        "Income tax": 8.999898700770324,
+        "Net income": 36.43119014713641
+      },
+      "balance_sheet": {
+        "Receivables": 20.429816509129324,
+        "Inventory": 11.242013017697053,
+        "Payables": 9.011727857406145,
+        "Net working capital": 22.660101669420236,
+        "Net PP&E": 109.54455957891146,
+        "Term debt": 4.866612999999998,
+        "Cash": 130.47420276679526,
+        "Book equity": 257.81225101512695,
+        "Assets": 271.6905918725331,
+        "Liabilities and equity": 271.6905918725331
+      },
+      "cash_flow_statement": {
+        "Operating cash flow": 54.21564403669209,
+        "Investing cash flow": -12.297463511288488,
+        "Financing cash flow": -4.4976080000000005,
+        "Change in cash": 37.4205725254036,
+        "Opening cash": 93.05363024139166,
+        "Closing cash": 130.47420276679526
+      },
+      "supporting_schedules": {
+        "Capital expenditure": 12.297463511288488,
+        "Principal repaid": 4.4976080000000005,
+        "Unlevered cash tax": 9.098004362666245,
+        "Change in NWC": -5.395480119018622,
+        "FCFF": 42.31530788670768,
+        "PV of FCFF": 29.45620974104427
+      }
+    },
+    "2030": {
+      "operations": {
+        "Closing operating units": 1141.5690761992005,
+        "Revenue-equivalent billable units": 936.5706005895108
+      },
+      "income_statement": {
+        "Revenue": 167.84000761984447,
+        "Cash COGS": 83.10413353288217,
+        "Cash operating expense": 17.320885999999998,
+        "Depreciation": 12.522171103224094,
+        "EBIT": 54.8928169837382,
+        "Interest": 0.17945733599999988,
+        "Income tax": 10.838716546216938,
+        "Net income": 43.874643101521265
+      },
+      "balance_sheet": {
+        "Receivables": 27.269584057092683,
+        "Inventory": 12.375529684801297,
+        "Payables": 10.183458257585936,
+        "Net working capital": 29.461655484308043,
+        "Net PP&E": 111.99254227532415,
+        "Term debt": 0.29020699999999877,
+        "Cash": 160.52290335701602,
+        "Book equity": 301.6868941166482,
+        "Assets": 312.16055937423414,
+        "Liabilities and equity": 312.16055937423414
+      },
+      "cash_flow_statement": {
+        "Operating cash flow": 49.59526038985756,
+        "Investing cash flow": -14.970153799636787,
+        "Financing cash flow": -4.5764059999999995,
+        "Change in cash": 30.04870059022077,
+        "Opening cash": 130.47420276679526,
+        "Closing cash": 160.52290335701602
+      },
+      "supporting_schedules": {
+        "Capital expenditure": 14.970153799636787,
+        "Principal repaid": 4.5764059999999995,
+        "Unlevered cash tax": 10.874267044478538,
+        "Change in NWC": 6.801553814887807,
+        "FCFF": 34.769013427959166,
+        "PV of FCFF": 22.10759834888023
+      }
+    }
+  },
+  "valuation": {
+    "WACC": 0.094788332634,
+    "Terminal value at FY2030 end": 511.4445175807209,
+    "PV of terminal value": 325.19789483929185,
+    "Enterprise value": 451.86685999731316,
+    "Equity value": 433.28685999731323,
+    "Value per diluted share": 31.708326920054446
+  },
+  "complementary_bridge": {
+    "B18": 556.1736517174389,
+    "B19": 353.63855606301735,
+    "B20": 480.30752122103866,
+    "B21": 461.7275212210387,
+    "B22": 33.78964040348202,
+    "B23": 32.748983661768236,
+    "B24": 0.06563933469826852
+  },
+  "equity_bridge": {
+    "FY2025 cash": 18.8,
+    "FY2025 debt": 24.2,
+    "restricted_cash": 4.52,
+    "associates_fv": 7.22,
+    "minority_fv": 15.88,
+    "conv_face": 29.5,
+    "conv_price": 30.14,
+    "convertible incremental shares": 0.9787657597876576,
+    "diluted shares (millions)": 13.664765759787658
+  }
+}

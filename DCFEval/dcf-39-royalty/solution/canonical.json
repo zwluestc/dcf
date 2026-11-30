@@ -1,0 +1,259 @@
+{
+  "finite_life": false,
+  "seed": 310107,
+  "wave": 3,
+  "company": "Bluejay Rights",
+  "slug": "royalty",
+  "title": "Bluejay Rights | 特许权：分档计费与最低保底",
+  "rule": "Add A placements at year start. First B closing units earn full unit rate, excess earns C of rate. Minimum annual bill equals 0.90 times opening units at full rate; take higher bill.",
+  "driver_labels": {
+    "A": "new placements",
+    "B": "threshold",
+    "C": "excess-rate multiple"
+  },
+  "unit": "installed units",
+  "series": {
+    "A": [
+      145.30955,
+      116.769542,
+      135.78435,
+      123.658901,
+      151.170863
+    ],
+    "B": [
+      1006.603202,
+      863.649637,
+      1015.751175,
+      804.621782,
+      911.945327
+    ],
+    "C": [
+      0.460413,
+      0.430256,
+      0.400937,
+      0.494284,
+      0.413448
+    ],
+    "unit_price": [
+      0.184884,
+      0.206101,
+      0.212452,
+      0.189093,
+      0.199528
+    ],
+    "cogs_pct": [
+      0.53743,
+      0.495787,
+      0.526545,
+      0.489476,
+      0.502591
+    ],
+    "opex_fixed": [
+      36.347608,
+      39.11055,
+      35.762421,
+      34.895,
+      34.279276
+    ],
+    "capex_pct": [
+      0.067017,
+      0.073678,
+      0.063897,
+      0.062348,
+      0.064198
+    ],
+    "dso": [
+      55.550509,
+      47.944688,
+      49.72016,
+      51.080268,
+      52.358559
+    ],
+    "dio": [
+      65.009444,
+      64.121596,
+      70.788772,
+      61.434133,
+      72.982447
+    ],
+    "dpo": [
+      57.571597,
+      52.668311,
+      58.850023,
+      51.587023,
+      51.475879
+    ],
+    "repay": [
+      11.594759,
+      10.351086,
+      11.747079,
+      10.086844,
+      10.273481
+    ]
+  },
+  "phase2": {
+    "dso_bump_fy27_28": 12,
+    "capex_add_fy26": 11.6
+  },
+  "scalar": {
+    "price_multiplier": 1.0,
+    "dso_shift": 0.0,
+    "risk_free": 0.035,
+    "beta": 1.343,
+    "erp": 0.0483,
+    "debt_weight": 0.2902,
+    "debt_cost": 0.0617,
+    "tax_rate": 0.2662,
+    "g": 0.0209,
+    "exit_multiple": 7.62,
+    "shares": 9.159,
+    "opening_units": 1037,
+    "dep_rate": 0.1006,
+    "restricted_cash": 5.66,
+    "associates_fv": 11.29,
+    "minority_fv": 14.65,
+    "conv_face": 16.4,
+    "conv_price": 75.45,
+    "scenario": 2,
+    "bear_price_delta": -0.06,
+    "bear_dso_delta": 6,
+    "bull_price_delta": 0.07,
+    "bull_dso_delta": -3,
+    "associates_book": 8.59,
+    "minority_book": 10.14
+  },
+  "ledger": [
+    {
+      "site": "North",
+      "account": "cogs",
+      "amount": 44.655
+    },
+    {
+      "site": "North",
+      "account": "revenue",
+      "amount": 92.435
+    },
+    {
+      "site": "North",
+      "account": "debt",
+      "amount": 16.758
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 104.865
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "amount": 5.79
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "amount": 50.45
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "amount": 10.781
+    },
+    {
+      "site": "North",
+      "account": "opex",
+      "amount": 11.424
+    },
+    {
+      "site": "South",
+      "account": "da",
+      "amount": 7.309
+    },
+    {
+      "site": "South",
+      "account": "tax",
+      "amount": 3.01808
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 22.876
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "amount": 17.93
+    },
+    {
+      "site": "South",
+      "account": "equity",
+      "amount": 78.492
+    },
+    {
+      "site": "North",
+      "account": "interest",
+      "amount": 1.293
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 30.442
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 65.05
+    },
+    {
+      "site": "South",
+      "account": "cash",
+      "amount": 17.231
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 10.391
+    },
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 10.37
+    },
+    {
+      "site": "North",
+      "account": "equity",
+      "amount": 52.608
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 10.01
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 58.745
+    },
+    {
+      "site": "North",
+      "account": "tax",
+      "amount": 5.579
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 8.519
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "amount": 1.207
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 13.769
+    }
+  ],
+  "terminal": "exit EBITDA",
+  "timing": "year-end"
+}

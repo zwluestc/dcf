@@ -1,0 +1,259 @@
+{
+  "finite_life": false,
+  "seed": 407083,
+  "wave": 4,
+  "company": "Rowan Studio",
+  "slug": "license",
+  "title": "Rowan Studio | 许可合同：续签、签约费与持续费",
+  "rule": "Renew B of opening licenses and sign A at midyear. Recognise full-year service revenue on renewed licenses and half-year service revenue on new additions; in addition, each new addition pays an immediate upfront license fee equal to C times the full annual unit rate, recognised in full as revenue in the year signed.",
+  "driver_labels": {
+    "A": "new licenses",
+    "B": "renewal rate",
+    "C": "upfront multiple"
+  },
+  "unit": "licenses",
+  "series": {
+    "A": [
+      279.599751,
+      284.188222,
+      237.859192,
+      258.183508,
+      279.141962
+    ],
+    "B": [
+      0.829224,
+      0.74396,
+      0.817291,
+      0.745377,
+      0.784527
+    ],
+    "C": [
+      0.462561,
+      0.430702,
+      0.461099,
+      0.473114,
+      0.502171
+    ],
+    "unit_price": [
+      0.186989,
+      0.161841,
+      0.187406,
+      0.1829,
+      0.184968
+    ],
+    "cogs_pct": [
+      0.501109,
+      0.54651,
+      0.503592,
+      0.527311,
+      0.564191
+    ],
+    "opex_fixed": [
+      34.391984,
+      34.579809,
+      34.471167,
+      31.813622,
+      33.400546
+    ],
+    "capex_pct": [
+      0.079901,
+      0.08494,
+      0.073479,
+      0.083443,
+      0.071182
+    ],
+    "dso": [
+      56.422042,
+      57.324873,
+      56.075427,
+      58.165615,
+      49.275628
+    ],
+    "dio": [
+      48.574652,
+      45.430655,
+      45.442358,
+      50.781303,
+      54.440609
+    ],
+    "dpo": [
+      37.766561,
+      44.652309,
+      39.528601,
+      39.981117,
+      43.992269
+    ],
+    "repay": [
+      9.188281,
+      10.057681,
+      9.180809,
+      10.889331,
+      11.051662
+    ]
+  },
+  "phase2": {
+    "dso_bump_fy27_28": 15,
+    "capex_add_fy26": 15.1
+  },
+  "scalar": {
+    "price_multiplier": 1.0,
+    "dso_shift": 0.0,
+    "risk_free": 0.0275,
+    "beta": 1.2883,
+    "erp": 0.0617,
+    "debt_weight": 0.2649,
+    "debt_cost": 0.05,
+    "tax_rate": 0.2148,
+    "g": 0.0237,
+    "exit_multiple": 8.41,
+    "shares": 14.044,
+    "opening_units": 1047,
+    "dep_rate": 0.1185,
+    "restricted_cash": 4.3,
+    "associates_fv": 7.47,
+    "minority_fv": 13.73,
+    "conv_face": 28.8,
+    "conv_price": 27.04,
+    "scenario": 2,
+    "bear_price_delta": -0.08,
+    "bear_dso_delta": 5,
+    "bull_price_delta": 0.06,
+    "bull_dso_delta": -5,
+    "associates_book": 4.55,
+    "minority_book": 12.3
+  },
+  "ledger": [
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 11.309
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 9.03
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 82.849
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 61.625
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "amount": 39.385
+    },
+    {
+      "site": "North",
+      "account": "debt",
+      "amount": 18.358
+    },
+    {
+      "site": "South",
+      "account": "tax",
+      "amount": 2.33744
+    },
+    {
+      "site": "North",
+      "account": "equity",
+      "amount": 64.915
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "amount": 0.925
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 3.952
+    },
+    {
+      "site": "North",
+      "account": "tax",
+      "amount": 3.634
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 14.544
+    },
+    {
+      "site": "South",
+      "account": "cash",
+      "amount": 6.956
+    },
+    {
+      "site": "South",
+      "account": "equity",
+      "amount": 50.385
+    },
+    {
+      "site": "North",
+      "account": "cogs",
+      "amount": 33.475
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 25.042
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 68.815
+    },
+    {
+      "site": "South",
+      "account": "da",
+      "amount": 6.07
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "amount": 6.648
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "amount": 15.291
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 7.618
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "amount": 5.382
+    },
+    {
+      "site": "North",
+      "account": "revenue",
+      "amount": 97.851
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 14.257
+    },
+    {
+      "site": "North",
+      "account": "interest",
+      "amount": 1.675
+    },
+    {
+      "site": "North",
+      "account": "opex",
+      "amount": 17.843
+    }
+  ],
+  "terminal": "exit EBITDA",
+  "timing": "midyear"
+}

@@ -1,0 +1,259 @@
+{
+  "finite_life": false,
+  "seed": 315842,
+  "wave": 2,
+  "company": "Mica Service",
+  "slug": "returns",
+  "title": "Mica Service | 售后服务：保修期、返修结算与新单",
+  "rule": "Expire B of opening covers; sell A new annual covers. Service revenue uses surviving opening covers plus half additions. Deduct expected credits equal to C times opening covers times 40% of unit rate.",
+  "driver_labels": {
+    "A": "new covers",
+    "B": "expiry rate",
+    "C": "claim incidence"
+  },
+  "unit": "covered units",
+  "series": {
+    "A": [
+      165.823049,
+      182.629406,
+      176.249015,
+      170.385827,
+      202.15267
+    ],
+    "B": [
+      0.159315,
+      0.143819,
+      0.141718,
+      0.124141,
+      0.121584
+    ],
+    "C": [
+      0.17569,
+      0.184617,
+      0.151185,
+      0.185563,
+      0.153226
+    ],
+    "unit_price": [
+      0.168893,
+      0.172583,
+      0.16641,
+      0.190903,
+      0.178726
+    ],
+    "cogs_pct": [
+      0.406491,
+      0.388026,
+      0.397821,
+      0.408335,
+      0.425778
+    ],
+    "opex_fixed": [
+      29.273911,
+      30.818,
+      29.298997,
+      28.083115,
+      26.213715
+    ],
+    "capex_pct": [
+      0.066917,
+      0.062904,
+      0.060327,
+      0.060101,
+      0.0703
+    ],
+    "dso": [
+      55.445786,
+      59.2172,
+      57.798338,
+      55.483001,
+      51.990679
+    ],
+    "dio": [
+      70.930682,
+      68.612868,
+      64.854227,
+      65.383475,
+      71.567628
+    ],
+    "dpo": [
+      53.618557,
+      57.978729,
+      55.917163,
+      56.804517,
+      51.274158
+    ],
+    "repay": [
+      12.158405,
+      12.844364,
+      11.031945,
+      11.16998,
+      10.534118
+    ]
+  },
+  "phase2": {
+    "dso_bump_fy27_28": 13,
+    "capex_add_fy26": 9.3
+  },
+  "scalar": {
+    "price_multiplier": 1.0,
+    "dso_shift": 0.0,
+    "risk_free": 0.0264,
+    "beta": 1.0021,
+    "erp": 0.0611,
+    "debt_weight": 0.3677,
+    "debt_cost": 0.0505,
+    "tax_rate": 0.2274,
+    "g": 0.0238,
+    "exit_multiple": 8.65,
+    "shares": 17.186,
+    "opening_units": 1108,
+    "dep_rate": 0.1344,
+    "restricted_cash": 5.26,
+    "associates_fv": 5.87,
+    "minority_fv": 8.46,
+    "conv_face": 22.9,
+    "conv_price": 35.73,
+    "scenario": 2,
+    "bear_price_delta": -0.08,
+    "bear_dso_delta": 4,
+    "bull_price_delta": 0.06,
+    "bull_dso_delta": -6,
+    "associates_book": 4.18,
+    "minority_book": 5.67
+  },
+  "ledger": [
+    {
+      "site": "South",
+      "account": "equity",
+      "amount": 70.314
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 19.016
+    },
+    {
+      "site": "South",
+      "account": "da",
+      "amount": 5.204
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "amount": 1.439
+    },
+    {
+      "site": "North",
+      "account": "opex",
+      "amount": 9.084
+    },
+    {
+      "site": "North",
+      "account": "cogs",
+      "amount": 32.852
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 12.102
+    },
+    {
+      "site": "North",
+      "account": "tax",
+      "amount": 6.325
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 82.793
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 6.396
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 7.494
+    },
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 10.846
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 34.448
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "amount": 14.754
+    },
+    {
+      "site": "South",
+      "account": "tax",
+      "amount": 3.23702
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 5.97
+    },
+    {
+      "site": "North",
+      "account": "equity",
+      "amount": 36.886
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 18.71
+    },
+    {
+      "site": "North",
+      "account": "debt",
+      "amount": 27.99
+    },
+    {
+      "site": "North",
+      "account": "interest",
+      "amount": 0.761
+    },
+    {
+      "site": "North",
+      "account": "revenue",
+      "amount": 79.707
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "amount": 50.225
+    },
+    {
+      "site": "South",
+      "account": "cash",
+      "amount": 10.098
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 53.275
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "amount": 5.006
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "amount": 3.93
+    }
+  ],
+  "terminal": "exit EBITDA",
+  "timing": "midyear"
+}

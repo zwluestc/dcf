@@ -1,0 +1,259 @@
+{
+  "finite_life": false,
+  "seed": 506077,
+  "wave": 5,
+  "company": "Osprey Rental",
+  "slug": "fleet",
+  "title": "Osprey Rental | 设备租赁：退役、投放与利用率",
+  "rule": "Retire B of opening fleet at year start. Deliver A at midyear. Closing fleet includes deliveries; charge for surviving fleet plus half deliveries, at C utilization.",
+  "driver_labels": {
+    "A": "new units",
+    "B": "retirement",
+    "C": "utilization"
+  },
+  "unit": "fleet",
+  "series": {
+    "A": [
+      133.059306,
+      125.795531,
+      119.275605,
+      133.097996,
+      106.703694
+    ],
+    "B": [
+      0.074079,
+      0.08957,
+      0.073261,
+      0.07817,
+      0.075276
+    ],
+    "C": [
+      0.765461,
+      0.83485,
+      0.748054,
+      0.757162,
+      0.863402
+    ],
+    "unit_price": [
+      0.300194,
+      0.265707,
+      0.279781,
+      0.26902,
+      0.254763
+    ],
+    "cogs_pct": [
+      0.476089,
+      0.417928,
+      0.449644,
+      0.476402,
+      0.409983
+    ],
+    "opex_fixed": [
+      23.266347,
+      22.943335,
+      22.71183,
+      26.510292,
+      26.276229
+    ],
+    "capex_pct": [
+      0.078902,
+      0.078312,
+      0.080666,
+      0.070039,
+      0.070168
+    ],
+    "dso": [
+      65.780332,
+      61.95637,
+      59.936047,
+      58.749129,
+      61.864006
+    ],
+    "dio": [
+      75.608371,
+      75.374095,
+      68.473928,
+      65.303282,
+      70.019535
+    ],
+    "dpo": [
+      57.558303,
+      60.568623,
+      53.967009,
+      60.700544,
+      57.448136
+    ],
+    "repay": [
+      9.159204,
+      9.809096,
+      9.84503,
+      8.461919,
+      8.031772
+    ]
+  },
+  "phase2": {
+    "dso_bump_fy27_28": 10,
+    "capex_add_fy26": 9.6
+  },
+  "scalar": {
+    "price_multiplier": 1.0,
+    "dso_shift": 0.0,
+    "risk_free": 0.0346,
+    "beta": 1.2461,
+    "erp": 0.0585,
+    "debt_weight": 0.2301,
+    "debt_cost": 0.0699,
+    "tax_rate": 0.1915,
+    "g": 0.0258,
+    "exit_multiple": 9.11,
+    "shares": 11.808,
+    "opening_units": 885,
+    "dep_rate": 0.1439,
+    "restricted_cash": 6.33,
+    "associates_fv": 10.93,
+    "minority_fv": 6.12,
+    "conv_face": 28.4,
+    "conv_price": 65.2,
+    "scenario": 2,
+    "bear_price_delta": -0.08,
+    "bear_dso_delta": 8,
+    "bull_price_delta": 0.08,
+    "bull_dso_delta": -5,
+    "associates_book": 8.78,
+    "minority_book": 5.02
+  },
+  "ledger": [
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 11.614
+    },
+    {
+      "site": "South",
+      "account": "da",
+      "amount": 7.478
+    },
+    {
+      "site": "North",
+      "account": "interest",
+      "amount": 1.189
+    },
+    {
+      "site": "North",
+      "account": "debt",
+      "amount": 18.573
+    },
+    {
+      "site": "North",
+      "account": "cogs",
+      "amount": 29.5
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "amount": 2.311
+    },
+    {
+      "site": "South",
+      "account": "equity",
+      "amount": 33.798
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 59.42
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "amount": 41.586
+    },
+    {
+      "site": "North",
+      "account": "tax",
+      "amount": 4.036
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 24.627
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 8.686
+    },
+    {
+      "site": "North",
+      "account": "equity",
+      "amount": 61.202
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "amount": 7.204
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 9.292
+    },
+    {
+      "site": "North",
+      "account": "opex",
+      "amount": 15.414
+    },
+    {
+      "site": "South",
+      "account": "cash",
+      "amount": 7.399
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 4.796
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 15.001
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 47.2
+    },
+    {
+      "site": "North",
+      "account": "revenue",
+      "amount": 111.28
+    },
+    {
+      "site": "South",
+      "account": "tax",
+      "amount": 3.9139
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "amount": 16.686
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 3.522
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 42.714
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "amount": 5.908
+    }
+  ],
+  "terminal": "exit EBITDA",
+  "timing": "year-end"
+}

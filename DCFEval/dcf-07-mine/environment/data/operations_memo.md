@@ -1,10 +1,10 @@
 # Operations committee | approved forecast
 
-FY2025 closing reserves: 1168. Fractional activity is permitted. The following volumes, ratios and recognition policy supersede draft operational budgets.
-Discover A before extraction. Extract the lesser of B and opening reserves plus discoveries. Close reserves net of extraction. Sell C of extracted units. For the prescribed terminal scenario, assume annual resource replacement sustains terminal output and its cost is already included in terminal FCFF.
+FY2025 closing reserves: 900. Fractional activity is permitted. The following volumes, ratios and recognition policy supersede draft operational budgets.
+Discover A before extraction. Extract the lesser of B and opening reserves plus discoveries. Close reserves net of extraction. Sell C of extracted units. No economic reserve replacement exists beyond FY2030; mine operations terminate upon reserve exhaustion.
 
-FY2026: discoveries (A) = 311.323218; extraction cap (B) = 588.655527; recovery (C) = 0.901567; full annual price per revenue-equivalent unit = EUR 280371 per unit
-FY2027: discoveries (A) = 297.004014; extraction cap (B) = 619.415819; recovery (C) = 0.800203; full annual price per revenue-equivalent unit = EUR 292237 per unit
-FY2028: discoveries (A) = 253.323922; extraction cap (B) = 490.250471; recovery (C) = 0.862916; full annual price per revenue-equivalent unit = EUR 279801 per unit
-FY2029: discoveries (A) = 294.17768; extraction cap (B) = 634.639662; recovery (C) = 0.803529; full annual price per revenue-equivalent unit = EUR 282080 per unit
-FY2030: discoveries (A) = 272.075862; extraction cap (B) = 608.860557; recovery (C) = 0.82556; full annual price per revenue-equivalent unit = EUR 271510 per unit
+FY2026: discoveries (A) = 223.997582; extraction cap (B) = 337.199275; recovery (C) = 0.854933; full annual price per revenue-equivalent unit = EUR 514183 per unit
+FY2027: discoveries (A) = 224.387683; extraction cap (B) = 353.915097; recovery (C) = 0.831671; full annual price per revenue-equivalent unit = EUR 537921 per unit
+FY2028: discoveries (A) = 187.697367; extraction cap (B) = 366.152913; recovery (C) = 0.806733; full annual price per revenue-equivalent unit = EUR 594250 per unit
+FY2029: discoveries (A) = 216.747863; extraction cap (B) = 417.337926; recovery (C) = 0.866197; full annual price per revenue-equivalent unit = EUR 548994 per unit
+FY2030: discoveries (A) = 237.571538; extraction cap (B) = 567.376504; recovery (C) = 0.927197; full annual price per revenue-equivalent unit = EUR 609992 per unit

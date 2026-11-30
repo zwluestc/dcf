@@ -1,0 +1,7 @@
+Treasury research | Market observations
+
+Maple reports an observed equity beta of 0.8483682180357080587631983290. Net debt/equity is 0.27x and the statutory tax rate is 27.00%.
+Cobalt reports an observed equity beta of 1.128278948962843441305166075. Net debt/equity is 0.52x and the statutory tax rate is 24.00%.
+Slate reports an observed equity beta of 1.337245025843399541758950057. Net debt/equity is 0.61x and the statutory tax rate is 20.0%.
+Cinder reports an observed equity beta of 0.6619313781043412480349489435. Net debt/equity is 0.24x and the statutory tax rate is 23.00%.
+Flint reports an observed equity beta of 1.119213842825391803765324680. Net debt/equity is 0.66x and the statutory tax rate is 28.00%.
