@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1146" viewBox="0 0 1280 1146" role="img" aria-labelledby="title desc">
-  <title id="title">DCFEval 旧版单阶段与 v3 三阶段行研流程</title>
-  <desc id="desc">旧版从结构化表格出发，交付一个工作簿并完成一次终审。v3 从九份公开材料出发，分为从零建模和旧表修复两条支线，再依次完成初始估值、预算修订、MD 交叉复核。每次提交冻结工作簿和备忘录，第三次发布最终工作簿，Calc 对三份快照独立验分。</desc>
+  <title id="title">DCFEval 旧版单阶段与 v3 三阶段从零建模流程</title>
+  <desc id="desc">旧版从结构化表格出发，交付一个工作簿并完成一次终审。v3 从零建模从九份公开材料出发，零模板建立 28 行 Ledger 台账，再依次完成初始估值、预算修订、MD 交叉复核。每次提交冻结工作簿和备忘录，第三次发布最终工作簿，Calc 对三份快照独立验分。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
       <path d="M0 0L8 4L0 8Z" fill="#526582"/>
@@ -62,21 +62,20 @@
 
   <g id="long-horizon">
     <rect x="40" y="294" width="1200" height="816" rx="16" class="panel"/>
-    <rect x="60" y="313" width="194" height="32" rx="8" fill="#1e40af"/>
-    <text x="157" y="335" text-anchor="middle" class="label">DCFEval v3 · 60 题</text>
-    <text x="272" y="338" class="section">新版三阶段长程行研范式</text>
+    <rect x="60" y="313" width="236" height="32" rx="8" fill="#1e40af"/>
+    <text x="178" y="335" text-anchor="middle" class="label">DCFEval v3 · 42 题从零建模</text>
+    <text x="314" y="338" class="section">新版三阶段长程行研范式</text>
     <rect x="813" y="313" width="407" height="32" rx="8" fill="#dbeafe"/>
-    <text x="1016.5" y="335" text-anchor="middle" class="strong">实测 31–65 轮 · 27–58 min · 打破饱和</text>
+    <text x="1016.5" y="335" text-anchor="middle" class="strong">实测 30–66 轮 · 28–63 min · 打破饱和</text>
 
     <g id="phase-1">
       <rect x="60" y="363" width="1160" height="244" rx="12" class="blue-card"/>
       <rect x="78" y="378" width="137" height="30" rx="7" fill="#1e40af"/>
       <text x="146.5" y="399" text-anchor="middle" class="label">Phase 1 · 35%</text>
-      <text x="231" y="401" class="heading">找数清洗 + 初始估值</text>
+      <text x="231" y="401" class="heading">找数清洗 + 从零建模初始估值</text>
 
-      <path d="M322 500H338V457H354 M338 500V544H354 M589 457H603V500H618 M589 544H603V500 M983 500H1012" fill="none" stroke="#526582" stroke-width="2"/>
-      <path d="M344 457H354" class="flow"/>
-      <path d="M344 544H354" class="flow"/>
+      <path d="M322 500H354 M589 500H618 M983 500H1012" fill="none" stroke="#526582" stroke-width="2"/>
+      <path d="M344 500H354" class="flow"/>
       <path d="M608 500H618" class="flow"/>
       <path d="M1002 500H1012" class="flow"/>
       <g>
@@ -87,14 +86,11 @@
         <text x="94" y="531" class="muted">识别干扰公告</text>
       </g>
       <g>
-        <rect x="356" y="422" width="230" height="70" rx="10" class="mint-card"/>
-        <text x="372" y="450" class="strong">70% Build · 从零建模</text>
-        <text x="372" y="475" class="muted">建立 28 行 Ledger 台账</text>
-      </g>
-      <g>
-        <rect x="356" y="510" width="230" height="70" rx="10" class="violet-card"/>
-        <text x="372" y="538" class="strong">30% Repair · 继承修复</text>
-        <text x="372" y="563" class="muted">修复 15 张表的遗留模型</text>
+        <rect x="356" y="422" width="230" height="158" rx="10" class="mint-card"/>
+        <text x="372" y="450" class="strong">零模板从零建表</text>
+        <text x="372" y="481" class="muted">建立 28 行 Ledger 台账</text>
+        <text x="372" y="506" class="muted">全公式搭建三表与 FCFF</text>
+        <text x="372" y="531" class="muted">无预置骨架与模板</text>
       </g>
       <g>
         <rect x="620" y="422" width="360" height="158" rx="10" class="panel"/>
