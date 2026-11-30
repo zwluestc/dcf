@@ -1,8 +1,11 @@
 """Run interactive, three-submission DCF engagements in offline Docker workspaces."""
 import argparse
 import base64
+import contextlib
+import fcntl
 import json
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -27,6 +30,34 @@ if "/usr/local/bin" not in os.environ.get("PATH", "").split(":"):
     os.environ["PATH"] = "/usr/local/bin:" + os.environ.get("PATH", "")
 
 ROOT = Path(__file__).resolve().parents[1]
+SLOT_DIR = Path(os.environ.get("DCF_SLOT_DIR", "/tmp/dcf_eval_slots"))
+
+
+@contextlib.contextmanager
+def acquire_slot(pool: str, slots: int):
+    """Cross-process non-blocking flock slot limiter to prevent Docker/LibreOffice OOM."""
+    if slots <= 0:
+        yield
+        return
+    SLOT_DIR.mkdir(parents=True, exist_ok=True)
+    while True:
+        for idx in range(slots):
+            lock_path = SLOT_DIR / f"{pool}_{idx}.lock"
+            fd = os.open(lock_path, os.O_CREAT | os.O_RDWR, 0o666)
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                os.close(fd)
+                continue
+            try:
+                yield
+            finally:
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_UN)
+                finally:
+                    os.close(fd)
+            return
+        time.sleep(0.15 + random.uniform(0.0, 0.15))
 IMAGE = "dcfeval-calc:v1"
 DOCKER = ["docker", "run", "--pull=never", "--network=none", "--cap-drop=ALL",
           "--security-opt=no-new-privileges", "--pids-limit=128", "--memory=1536m", "--cpus=1"]
@@ -114,8 +145,8 @@ def docker(args, **kwargs):
 
 
 class Workspace:
-    def __init__(self, task, dest, temp):
-        self.task, self.dest = task, dest
+    def __init__(self, task, dest, temp, exec_slots=8):
+        self.task, self.dest, self.exec_slots = task, dest, exec_slots
         self.work, self.data = temp / "work", temp / "public"
         self.snapshots = dest / "deliverables"
         self.container = "dcf-" + uuid.uuid4().hex
@@ -124,7 +155,7 @@ class Workspace:
     def __enter__(self):
         self.work.mkdir()
         self.work.chmod(0o777)
-        self.snapshots.mkdir()
+        self.snapshots.mkdir(exist_ok=True)
         shutil.copytree(self.task / "environment/data", self.data)
         docker(DOCKER + ["--rm", "-d", "--name", self.container, "--user=65534:65534", "--read-only",
             "--tmpfs", "/tmp:rw,size=128m,mode=1777", "-e", "HOME=/tmp", "-w", "/work",
@@ -133,12 +164,16 @@ class Workspace:
         return self
 
     def __exit__(self, *exc):
-        docker(["docker", "rm", "-f", self.container])
+        try:
+            docker(["docker", "rm", "-f", self.container], timeout=30)
+        except Exception:
+            pass
 
     def execute(self, name, args):
         cmd = ["docker", "exec", "-i", self.container, "/usr/bin/python3", "-I", "-c"]
         if name == "run_python":
-            return json.loads(docker(cmd + [PYTHON_TOOL], input=args["code"].encode()))
+            with acquire_slot("exec", self.exec_slots):
+                return json.loads(docker(cmd + [PYTHON_TOOL], input=args["code"].encode()))
         if name in ("list_files", "read_file"):
             data = docker(cmd + [FILE_TOOL], input=json.dumps([name, args]).encode()).decode()
             return json.loads(data) if name == "list_files" else data
@@ -250,14 +285,15 @@ class Gateway:
 
     def reply(self, messages, temp):
         request_path = temp / "request.json"
-        for attempt in range(4):
+        max_attempts = 8
+        for attempt in range(max_attempts):
             payload = dict(model=self.model, messages=messages if self.native else fallback_messages(messages),
                            **self.settings)
             if self.native:
                 payload.update(tools=TOOLS, tool_choice="auto")
             write_json(request_path, payload)
             cmd = ["/usr/bin/curl", "-q", "-sS", "--proto", "=https", "--max-time", "900",
-                   "--connect-timeout", "15", "--config", "-", "-H", "Content-Type: application/json",
+                   "--connect-timeout", "20", "--config", "-", "-H", "Content-Type: application/json",
                    "--data-binary", "@"+str(request_path), "-w", "\n%{http_code}", self.url+"/chat/completions"]
             proc = subprocess.run(cmd, input=f'header = "Authorization: Bearer {self.key}"\n'.encode(),
                                   capture_output=True)
@@ -268,16 +304,19 @@ class Gateway:
                 except (ValueError, KeyError, IndexError) as exc:
                     error = str(exc)
             else:
-                error = body.decode(errors="replace")[:1200]
+                error = (body.decode(errors="replace") or proc.stderr.decode(errors="replace"))[:1200]
                 if self.native and status in (b"400", b"404", b"422", b"501") and re.search(
                         "tools?|function.call", error, re.I):
                     self.native = False
                     continue
-                if attempt == 3 or (not proc.returncode and status not in (b"408", b"429", b"500", b"502", b"503", b"504")):
-                    raise RuntimeError(f"Gateway HTTP {status.decode()}: {error[:400]}")
-            if attempt == 3:
+                retryable_http = status in (b"408", b"429", b"500", b"502", b"503", b"504")
+                retryable_curl = proc.returncode in (6, 7, 18, 28, 35, 52, 55, 56, 92)
+                if attempt == max_attempts - 1 or (not retryable_curl and not retryable_http):
+                    raise RuntimeError(f"Gateway HTTP {status.decode()} (rc={proc.returncode}): {error[:400]}")
+            if attempt == max_attempts - 1:
                 raise RuntimeError(f"Gateway parse/retry exhausted: {error[:400]}")
-            time.sleep((10 if status == b"429" else 2) * (attempt + 1))
+            base = 8.0 if status == b"429" else 2.5
+            time.sleep(min(60.0, base * (1.65 ** attempt)) + random.uniform(0.0, 3.0))
         raise RuntimeError("No gateway response")
 
 
@@ -305,12 +344,28 @@ def dry_action(ws, index):
     return "submit_phase", dict(phase=phase, workbook_path="/work/model.xlsx")
 
 
-def grade_trial(dest, spec):
+def safe_rmtree(path: Path):
+    for root, dirs, files in os.walk(path, topdown=False):
+        for name in files:
+            try:
+                os.chmod(os.path.join(root, name), 0o600)
+            except OSError:
+                pass
+        for name in dirs:
+            try:
+                os.chmod(os.path.join(root, name), 0o700)
+            except OSError:
+                pass
+    shutil.rmtree(path, ignore_errors=True)
+
+
+def grade_trial(dest, spec, grade_slots=4):
     def recalc(src, out):
         docker(DOCKER + ["--rm", "-v", f"{src}:/input:ro", "-v", f"{out}:/results:rw", IMAGE,
             "soffice", "-env:UserInstallation=file:///tmp/dcf-profile", "--headless", "--convert-to", "xlsx",
-            "--outdir", "/results", *["/input/"+f.name for f in sorted(src.glob("*.xlsx"))]], timeout=250)
-    details = grade_engagement(dest / "deliverables", spec, recalc)
+            "--outdir", "/results", *["/input/"+f.name for f in sorted(src.glob("*.xlsx"))]], timeout=600)
+    with acquire_slot("grade", grade_slots):
+        details = grade_engagement(dest / "deliverables", spec, recalc)
     verifier = dest / "verifier"
     verifier.mkdir(exist_ok=True)
     write_json(verifier / "details.json", details)
@@ -324,32 +379,43 @@ def trial(task, args):
     st_file = dest / "status.json"
     if args.resume and st_file.is_file():
         prev = json.loads(st_file.read_text())
-        if prev.get("reward") is not None and prev.get("status") != "error":
+        if prev.get("reward") is not None and (
+                prev.get("status") == "submitted"
+                or (prev.get("status") == "turn_limit" and prev.get("total_turns", 0) >= args.max_turns)):
             print(task.name, "cached", prev["reward"], flush=True)
+            return
+        if prev.get("p3_submitted") and prev.get("reward") is None:
+            details = grade_trial(dest, json.loads((task / "tests/answers.json").read_text()), grade_slots=args.grade_slots)
+            prev.update(status="submitted", reward=details["reward"], pass_strict=details["pass_strict"])
+            prev.update({f"r{i}": details["phase_scores"][f"phase{i}"] for i in (1, 2, 3)})
+            prev.pop("verifier_error", None)
+            write_json(st_file, prev)
+            print(task.name, "regraded", prev["reward"], flush=True)
             return
     if dest.exists():
         if not args.resume:
             raise FileExistsError(f"Output directory already exists: {dest} (pass --resume to skip/retry)")
-        shutil.rmtree(dest)
+        safe_rmtree(dest)
     dest.mkdir(parents=True, exist_ok=True)
     state = dict(task=task.name, model=model, total_turns=0, api_time_s=0.0, reasoning_tokens=0,
                  p1_submitted=False, p2_submitted=False, p3_submitted=False, status="solving")
     messages = [dict(role="system", content=SYSTEM), dict(role="user", content=(task/"instruction.md").read_text())]
     write_json(dest / "status.json", state)
     start = time.monotonic()
+    tmp_dir = Path(tempfile.mkdtemp(dir=dest))
     with (dest / "turns.jsonl").open("w", buffering=1) as log:
         def record(**event):
             log.write(json.dumps(event, ensure_ascii=False) + "\n")
         record(messages=messages)
         try:
             gateway = None if args.dry_run_oracle else Gateway(model, args.kimi_max, args.sol_max)
-            with tempfile.TemporaryDirectory(dir=dest) as tmp, Workspace(task, dest, Path(tmp)) as ws:
+            with Workspace(task, dest, tmp_dir, exec_slots=args.exec_slots) as ws:
                 for turn in range(1, args.max_turns + 1):
                     state["total_turns"] = turn
                     if gateway:
                         tick = time.monotonic()
                         try:
-                            msg, usage = gateway.reply(messages, Path(tmp))
+                            msg, usage = gateway.reply(messages, tmp_dir)
                         finally:
                             state["api_time_s"] += time.monotonic() - tick
                     else:
@@ -396,20 +462,24 @@ def trial(task, args):
         except Exception as exc:
             state.update(status="error", error=str(exc)[:1000])
         finally:
+            safe_rmtree(tmp_dir)
             state["solve_time_s"] = round(time.monotonic() - start, 3)
             state["api_time_s"] = round(state["api_time_s"], 3)
             write_json(dest / "status.json", state)
     try:
-        details = grade_trial(dest, json.loads((task / "tests/answers.json").read_text()))
+        details = grade_trial(dest, json.loads((task / "tests/answers.json").read_text()), grade_slots=args.grade_slots)
     except Exception as exc:
         state.update(status="verifier_error", verifier_error=str(exc)[:1000])
         write_json(dest / "status.json", state)
-        raise
+        if args.dry_run_oracle:
+            raise
+        print(task.name, "verifier_error", str(exc)[:200], flush=True)
+        return
     state.update(reward=details["reward"], pass_strict=details["pass_strict"])
     state.update({f"r{i}": details["phase_scores"][f"phase{i}"] for i in (1, 2, 3)})
     write_json(dest / "status.json", state)
     print(task.name, state["status"], state["reward"], flush=True)
-    if state["status"] == "error" or (args.dry_run_oracle and not state["pass_strict"]):
+    if args.dry_run_oracle and (state["status"] == "error" or not state["pass_strict"]):
         raise RuntimeError(state.get("error", "Oracle dry run failed"))
 
 
@@ -418,8 +488,10 @@ def main():
     parser.add_argument("--model", help="OpenAI-compatible gateway model ID")
     parser.add_argument("--task", action="append", help="Exact task name, repeatable (default all tasks)")
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--exec-slots", type=int, default=8, help="Global cross-process concurrency cap for run_python")
+    parser.add_argument("--grade-slots", type=int, default=4, help="Global cross-process concurrency cap for LibreOffice grading")
     parser.add_argument("--jobs-dir", type=Path, default=ROOT/"dcf_benchmark/jobs/long-horizon")
-    parser.add_argument("--max-turns", type=int, default=24)
+    parser.add_argument("--max-turns", type=int, default=1000)
     parser.add_argument("--kimi-max", action="store_true", help="Opt in to Kimi maximum reasoning effort")
     parser.add_argument("--sol-max", action=argparse.BooleanOptionalAction, default=True,
                         help="Use maximum reasoning effort for GPT-6.1 Sol and GPT-6.2 Sol (default on)")

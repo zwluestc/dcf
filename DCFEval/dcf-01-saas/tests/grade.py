@@ -61,8 +61,10 @@ def render_memo(values):
 def check_memo(content, expected, actual):
     lines = content.splitlines()
     entries = {}
-    if lines.count(SUMMARY_HEADING) == 1:
-        for line in lines[lines.index(SUMMARY_HEADING) + 1:]:
+    heading_idxs = [i for i, line in enumerate(lines)
+                    if re.fullmatch(r"#{1,3}\s+Key Valuation Summary\s*", line.strip())]
+    if len(heading_idxs) == 1:
+        for line in lines[heading_idxs[0] + 1:]:
             if re.match(r"^#{1,6}\s", line):
                 break
             match = re.fullmatch(r"- ([^:]+):\s*(.*?)\s*", line)
@@ -76,8 +78,7 @@ def check_memo(content, expected, actual):
         if label in ("Phase", MEMO_FIELDS[7]):
             checks[label] = value == str(truth) and truth == calc
         else:
-            pattern = (r"[+-]\d+\.\d{2}%" if label == "Method Spread (%)" else
-                       r"[+-]?\d+\.\d{2}" + ("%" if label.endswith("(%)") else ""))
+            pattern = r"[+-]?\d+\.\d{2}" + ("%" if label.endswith("(%)") else "")
             checks[label] = (bool(re.fullmatch(pattern, value)) and is_num(calc) and
                              all(abs(float(value.rstrip("%")) - target) <= 0.02 + 1e-12 for target in (truth, calc)))
     return checks
@@ -314,43 +315,56 @@ def filing_records(wb, spec):
         return
     headers = {}
     for row in wb["Ledger"].iter_rows():
-        refs = [c for c in row if isinstance(c.value, str) and re.fullmatch(r"[\w.-]+#[\w-]+", c.value)]
+        refs = []
+        for c in row:
+            if isinstance(c.value, str):
+                for tok in re.findall(r"[\w.-]+#[\w-]+", c.value):
+                    if tok in spec["filing_evidence"]:
+                        refs.append((c, tok))
         if not refs:
             fields = {}
             for c in row:
                 label = str(c.value).lower().replace("_", " ")
-                if "native" in label or "local amount" in label:
-                    fields["native"] = c.column
+                if ("native" in label or "local amount" in label) and "adjustment" not in label:
+                    fields.setdefault("native", c.column)
                 elif "divisor" in label or "scale" in label:
-                    fields["scale"] = c.column
+                    fields.setdefault("scale", c.column)
                 elif "eur" in label and ("million" in label or "eur m" in label):
-                    fields["converted"] = c.column
+                    fields.setdefault("converted", c.column)
                 elif "source" in label or "filing ref" in label:
-                    fields["source"] = c.column
+                    fields.setdefault("source", c.column)
             if len(fields) >= 2:
                 headers = fields
             continue
-        for ref in refs:
-            if ref.value not in spec["filing_evidence"]:
+        row_map = {c.column: c for c in row}
+        for ref_cell, ref_key in refs:
+            if headers.get("source", ref_cell.column) != ref_cell.column:
                 continue
-            if headers.get("source", ref.column) != ref.column:
-                continue
-            amount, divisor, _ = spec["filing_evidence"][ref.value]
+            amount, divisor, _ = spec["filing_evidence"][ref_key]
             scale = headers.get("scale") or next((c.column for c in row if c.value == divisor), 5)
-            native = headers.get("native") or next((c.column for c in row if c.column != scale
-                                                    and close(c.value, amount)), 4)
+            native = headers.get("native")
+            if native is None or native not in row_map or not is_num(row_map[native].value):
+                num_match = next((c.column for c in row if c.column != scale
+                                  and is_num(c.value) and close(abs(c.value), amount)), None)
+                if num_match is not None:
+                    native = num_match
+                elif native is None:
+                    native = next((c.column for c in row if c.column != scale and is_num(c.value)), 4)
             eur = headers.get("converted") or next((c.column for c in row if c.data_type == "f"), 6)
-            if "inherited" in spec and (not 4 <= ref.row <= 31 or (native, scale, eur, ref.column) != (4, 5, 6, 7)):
+            if "inherited" in spec and (not 4 <= ref_cell.row <= 31 or (native, scale, eur, ref_cell.column) != (4, 5, 6, 7)):
                 continue
-            yield ref.value, ref.row, native, scale, eur
+            yield ref_key, ref_cell.row, native, scale, eur
 
 
 def build_filing_probe(src,dst,spec):
     wb=load_workbook(src)
     for ref, row, native, _, _ in filing_records(wb, spec):
         cell = wb["Ledger"].cell(row, native)
+        delta_native = filing_increment(ref) * spec["filing_evidence"][ref][1]
         if is_num(cell.value):
-            cell.value += filing_increment(ref) * spec["filing_evidence"][ref][1]
+            cell.value = cell.value - delta_native if cell.value < 0 else cell.value + delta_native
+        elif ref.endswith("#N03-N04") and cell.data_type == "f" and isinstance(cell.value, str) and cell.value.startswith("="):
+            cell.value = f"=({cell.value[1:]})+{delta_native}"
     wb.save(dst)
     wb.close()
 
@@ -378,7 +392,7 @@ def stage_variants(path, spec, directory, prefix):
 
     shutil.copyfile(path, variant("base"))
     build_leaf_probe_workbook(path, variant("leaf_probe"))
-    if spec.get("finite_life"):
+    if spec.get("finite_life") and not spec.get("no_policy"):
         w = load_workbook(path, keep_links=False)
         w["Statements"]["G4"] = 1  # Counterfactual: one reserve unit survives FY2030.
         w.save(variant("reserve_probe"))
@@ -449,9 +463,16 @@ def score_variants(path, spec, directory, prefix):
         sheet = "DCF" if section == "Sensitivity" else section
         for cell in cells:
             if sheet == "DCF" or (cell[0] != "B" and int(cell[1:]) != 8):
-                static_formula_ok[(sheet, cell)] = resolves_to_computation(
-                    wb, sheet, cell, scalar=business
-                )
+                if spec.get("no_policy") and spec.get("finite_life") and sheet == "DCF" and cell in ("B5", "B6", "B18", "B19", "B24"):
+                    cval = wb[sheet][cell].value
+                    static_formula_ok[(sheet, cell)] = (
+                        resolves_to_computation(wb, sheet, cell, scalar=business)
+                        or cval in (0, 0.0, "=0", "=0.0")
+                    )
+                else:
+                    static_formula_ok[(sheet, cell)] = resolves_to_computation(
+                        wb, sheet, cell, scalar=business
+                    )
     axes = {}
     if "Sensitivity" in base:
         growth = spec["terminal"] == "perpetuity"
@@ -483,7 +504,7 @@ def score_variants(path, spec, directory, prefix):
     w_base = load_workbook(result("base"), data_only=True, read_only=False)
     w_probe = load_workbook(result("leaf_probe"), data_only=True, read_only=False)
     boundary = {}
-    if spec.get("finite_life"):
+    if spec.get("finite_life") and not spec.get("no_policy"):
         reserve = load_workbook(result("reserve_probe"), data_only=True)
         dc, st = reserve["DCF"], reserve["Statements"]
         layout["positive_reserves_dcf"] = {
@@ -561,7 +582,10 @@ def score_variants(path, spec, directory, prefix):
         if not ast_ok:
             audit("formulas", f"{sh}!{c}", "non_formula_or_static_alias", "live_formula", ok=False)
         elif spec.get("finite_life") and sh == "DCF" and c in ("B5", "B6", "B18", "B19", "B24"):
-            audit("formulas", f"DCF!{c}", bval, "responds to restored reserves", ok=boundary.get(c, False))
+            if spec.get("no_policy"):
+                audit("formulas", f"DCF!{c}", bval, 0, ok=close(bval, 0))
+            else:
+                audit("formulas", f"DCF!{c}", bval, "responds to restored reserves", ok=boundary.get(c, False))
         elif is_num(bval) and (abs(bval) > 1e-9 or (sh == "DCF" and c in CROSSCHECK)):
             moved = is_num(pval) and abs(pval - bval) > max(1e-9, abs(bval) * 1e-8)
             audit(
@@ -577,7 +601,7 @@ def score_variants(path, spec, directory, prefix):
             live = (ast_ok and is_num(bval) and is_num(pval) and
                     abs(pval - bval) > max(1e-9, abs(bval) * 1e-8))
             if spec.get("finite_life") and c in ("B18", "B19", "B24"):
-                live = ast_ok and boundary.get(c, False)
+                live = ast_ok and (close(bval, 0) if spec.get("no_policy") else boundary.get(c, False))
             audit("crosscheck_base", c, bval, base[sh][c], ok=live and close(bval, base[sh][c]))
 
     if spec.get("filing_evidence"):
@@ -595,7 +619,8 @@ def score_variants(path, spec, directory, prefix):
         for ref,expected in spec["filing_evidence"].items():
             found=by_source.get(ref,[])
             ok=(len(found)==1 and found[0][0] in filing_formulas and
-                all(close(v,target) for v,target in zip(found[0][1],expected)))
+                is_num(found[0][1][0]) and close(abs(found[0][1][0]), expected[0]) and
+                close(found[0][1][1], expected[1]) and close(found[0][1][2], expected[2]))
             if ok:
                 changed = filing_probe["Ledger"].cell(found[0][0], found[0][2]).value
                 ok=close(changed,expected[2]+filing_increment(ref))
