@@ -6,34 +6,8 @@
     "finite_life_mines": 3,
     "going_concern_mines": 2
   },
-  "note": "Reports strictly the 42 from-scratch Build tasks (excluding all Repair tasks and Build+Repair aggregates). True Build Strict@1 requires 100% accuracy across all 3 phases on financial statements, FCFF, WACC/EV bridge/convertible, 5x5 sensitivity, shocks, scenarios, dynamic formula liveness, multi-turn structural governance locks, and cross-artifact IC memos with zero Excel errors, excluding legacy grade.py parser false flags on Excel Named Ranges (e.g., =ExitMultiple-1, =TermGrowth-0.01) and row-index arithmetic (8-7). Raw pre-fix Core Strict@1 is also recorded alongside.",
+  "note": "Reports strictly the 42 from-scratch Build tasks across 5 frontier models (excluding Repair tasks and Build+Repair aggregates). True Build Strict@1 requires 100% accuracy across all 3 phases on financial statements, FCFF, WACC/EV bridge/convertible, 5x5 sensitivity, shocks, scenarios, dynamic formula liveness, multi-turn structural governance locks, and cross-artifact IC memos with zero Excel errors, excluding legacy grade.py parser false flags on Excel Named Ranges (e.g., =ExitMultiple-1, =TermGrowth-0.01). Raw pre-fix Core Strict@1 is also recorded alongside.",
   "models": [
-    {
-      "model": "GPT-6.1 Sol",
-      "model_id": "openai/gpt-6.1-sol",
-      "completed_tasks": 42,
-      "total_tasks": 42,
-      "mean_reward": 0.9444,
-      "true_build_strict_pass": 40,
-      "true_build_strict_rate": 0.9524,
-      "raw_core_strict_pass": 39,
-      "raw_core_strict_rate": 0.9286,
-      "pure_grader_false_flags": 1,
-      "phase_means": {
-        "phase1": 0.952,
-        "phase2": 0.950,
-        "phase3": 0.929
-      },
-      "avg_turns": 53.5,
-      "avg_tool_calls": 53.5,
-      "avg_solve_time_s": 2046.0,
-      "avg_api_time_s": 2046.0,
-      "avg_reasoning_tokens": 0,
-      "real_failure_tasks": 2,
-      "primary_failure_taxonomy": {
-        "memo_not_synced_or_p3_xlsx_corrupt": 2
-      }
-    },
     {
       "model": "GPT-6.2 Sol",
       "model_id": "openai/gpt-6.2-sol",
@@ -63,24 +37,24 @@
     {
       "model": "Kimi K3.1 Pro (thinking-only)",
       "model_id": "dashscope.kimi-k3.1-pro",
-      "completed_tasks": 39,
+      "completed_tasks": 41,
       "total_tasks": 42,
-      "mean_reward": 0.9636,
-      "true_build_strict_pass": 33,
-      "true_build_strict_rate": 0.8462,
-      "raw_core_strict_pass": 26,
-      "raw_core_strict_rate": 0.6667,
-      "pure_grader_false_flags": 7,
+      "mean_reward": 0.9652,
+      "true_build_strict_pass": 35,
+      "true_build_strict_rate": 0.8537,
+      "raw_core_strict_pass": 27,
+      "raw_core_strict_rate": 0.6585,
+      "pure_grader_false_flags": 8,
       "phase_means": {
-        "phase1": 0.967,
-        "phase2": 0.967,
-        "phase3": 0.955
+        "phase1": 0.969,
+        "phase2": 0.969,
+        "phase3": 0.957
       },
-      "avg_turns": 32.2,
+      "avg_turns": 32.3,
       "avg_tool_calls": 40.7,
-      "avg_solve_time_s": 3804.0,
-      "avg_api_time_s": 1614.0,
-      "avg_reasoning_tokens": 23490,
+      "avg_solve_time_s": 3970.3,
+      "avg_api_time_s": 1606.6,
+      "avg_reasoning_tokens": 23639,
       "real_failure_tasks": 6,
       "primary_failure_taxonomy": {
         "convertible_dynamic_flip_wrong": 3,
