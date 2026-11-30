@@ -10,7 +10,7 @@ from reference import save_workbook
 from dcf_gate import PHASE_FILES
 
 # Three assignments per wave. Rotate industry mechanisms between successive waves.
-SETS = ((2,5,9),(1,4,8))
+SETS = ((2,5,9),(1,4,8),(3,6,10),(2,7,9),(1,5,8),(3,6,10))
 BUGS = (
     ("WorkingCapital",14,"=Statements!{c}6*(Inputs!{c}28+Inputs!$B$18)/360"),
     ("Debt",11,"=Statements!{p}20*Inputs!$B$10"),
@@ -34,7 +34,7 @@ def case_index(name):
 
 def is_takeover(name):
     idx=case_index(name)
-    return idx%10+1 in SETS[(idx//10)%2]
+    return idx%10+1 in SETS[(idx//10)%len(SETS)]
 
 
 def qualify(formula):
@@ -87,7 +87,7 @@ def install(task, all_takeover=False):
     add_name(wb,"EquityValue","'DCF'!$B$8")
     save_workbook(wb, phase1)
     idx=case_index(task.name)
-    slots=SETS[(idx//10)%2]
+    slots=SETS[(idx//10)%len(SETS)]
     variant = ((idx//10*3 + slots.index(idx%10+1)) if is_takeover(task.name) else idx) % len(BUGS)
     sheet,row,wrong=BUGS[variant]
     addresses = [f"{c}{row}" for c in "CDEFG"]

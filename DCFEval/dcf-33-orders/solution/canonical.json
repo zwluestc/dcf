@@ -1,0 +1,259 @@
+{
+  "finite_life": false,
+  "seed": 304053,
+  "wave": 3,
+  "company": "Fieldgate Turbines",
+  "slug": "orders",
+  "title": "Fieldgate Turbines | 装备制造：在手订单与分期履约",
+  "rule": "Fulfil B of opening backlog and C of new bookings A. Recognise fulfilled orders; carry both unfulfilled portions forward.",
+  "driver_labels": {
+    "A": "bookings",
+    "B": "conversion",
+    "C": "same-year delivery"
+  },
+  "unit": "backlog",
+  "series": {
+    "A": [
+      675.246248,
+      700.41876,
+      854.53229,
+      751.598433,
+      659.183679
+    ],
+    "B": [
+      0.56328,
+      0.648679,
+      0.66427,
+      0.6702,
+      0.63279
+    ],
+    "C": [
+      0.214131,
+      0.204214,
+      0.219539,
+      0.223246,
+      0.230678
+    ],
+    "unit_price": [
+      0.162502,
+      0.18137,
+      0.184887,
+      0.175472,
+      0.17386
+    ],
+    "cogs_pct": [
+      0.486591,
+      0.51901,
+      0.4379,
+      0.470207,
+      0.484658
+    ],
+    "opex_fixed": [
+      15.856194,
+      16.434379,
+      16.60777,
+      16.506387,
+      17.010707
+    ],
+    "capex_pct": [
+      0.073533,
+      0.086379,
+      0.072073,
+      0.079656,
+      0.077862
+    ],
+    "dso": [
+      54.559868,
+      49.011147,
+      52.602293,
+      50.339847,
+      51.328098
+    ],
+    "dio": [
+      52.870971,
+      53.817918,
+      54.907543,
+      52.421573,
+      57.204345
+    ],
+    "dpo": [
+      49.378329,
+      47.057308,
+      44.95761,
+      49.73445,
+      52.583392
+    ],
+    "repay": [
+      5.732126,
+      5.797141,
+      5.496246,
+      6.217443,
+      6.388882
+    ]
+  },
+  "phase2": {
+    "dso_bump_fy27_28": 16,
+    "capex_add_fy26": 8.2
+  },
+  "scalar": {
+    "price_multiplier": 1.0,
+    "dso_shift": 0.0,
+    "risk_free": 0.0391,
+    "beta": 1.1497,
+    "erp": 0.0622,
+    "debt_weight": 0.398,
+    "debt_cost": 0.0563,
+    "tax_rate": 0.207,
+    "g": 0.0197,
+    "exit_multiple": 9.68,
+    "shares": 12.109,
+    "opening_units": 870,
+    "dep_rate": 0.1412,
+    "restricted_cash": 3.04,
+    "associates_fv": 13.77,
+    "minority_fv": 17.23,
+    "conv_face": 17.1,
+    "conv_price": 34.56,
+    "scenario": 2,
+    "bear_price_delta": -0.08,
+    "bear_dso_delta": 7,
+    "bull_price_delta": 0.08,
+    "bull_dso_delta": -6,
+    "associates_book": 8.65,
+    "minority_book": 12.6
+  },
+  "ledger": [
+    {
+      "site": "North",
+      "account": "equity",
+      "amount": 21.228
+    },
+    {
+      "site": "North",
+      "account": "tax",
+      "amount": 2.411
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 64.558
+    },
+    {
+      "site": "South",
+      "account": "tax",
+      "amount": 2.4544
+    },
+    {
+      "site": "South",
+      "account": "equity",
+      "amount": 32.772
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "amount": 5.503
+    },
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 9.105
+    },
+    {
+      "site": "North",
+      "account": "cogs",
+      "amount": 30.133
+    },
+    {
+      "site": "North",
+      "account": "interest",
+      "amount": 1.003
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 4.396
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 23.167
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 25.323
+    },
+    {
+      "site": "North",
+      "account": "debt",
+      "amount": 13.783
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 13.417
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 2.597
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "amount": 1.597
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 5.691
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "amount": 2.804
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 5.422
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "amount": 6.195
+    },
+    {
+      "site": "North",
+      "account": "opex",
+      "amount": 7.248
+    },
+    {
+      "site": "North",
+      "account": "revenue",
+      "amount": 47.442
+    },
+    {
+      "site": "South",
+      "account": "da",
+      "amount": 3.878
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 8.952
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "amount": 26.377
+    },
+    {
+      "site": "South",
+      "account": "cash",
+      "amount": 7.609
+    }
+  ],
+  "terminal": "exit EBITDA",
+  "timing": "midyear"
+}

@@ -13,19 +13,25 @@
     {
       "phase": 1,
       "snapshot": "phase1_initial.xlsx",
-      "sha256": "832d744f463dac5f75358632b1c156a12dd503de0d9b2db8443eaa13a7fe98ff",
+      "sha256": "fa9a85c8f9365273476ec64148802eaadda7e28468700e973f18ab61530402be",
+      "ic_memo": "phase1_ic_memo.md",
+      "ic_memo_sha256": "4a47e70bcb6d98b7e2e39672d12b325da87abdc72fbf1b1a4c488e07bc1754d0",
       "released_memo": "phase2_revision.md"
     },
     {
       "phase": 2,
       "snapshot": "phase2_revised.xlsx",
-      "sha256": "36044ad34f8e8b52fd039e58914ddd1926840030399cd897633907f303f62d55",
+      "sha256": "7a6058500ee1d309e90e7a3bea85a83d0bb5f1e0dd588ee543e0e7176da4b236",
+      "ic_memo": "phase2_ic_memo.md",
+      "ic_memo_sha256": "736300a61654c9e13fca909ea4f2e731e22cba5508a5590753fc26c083f2b4e1",
       "released_memo": "phase3_md_review.md"
     },
     {
       "phase": 3,
       "snapshot": "phase3_final.xlsx",
-      "sha256": "6d531f78b1196520ea68f37ef86ff6efa07b0a595bb6ea88665b87ed3c844e99",
+      "sha256": "e3d9d68ad4c7b541c41138a988c0de4dfebadf23cca608c4cd6875dd5c07c810",
+      "ic_memo": "phase3_ic_memo.md",
+      "ic_memo_sha256": "fdd0fea680021012614424c98f1cd3c3e0521004eeb8feff976a4947cca8d401",
       "released_memo": null
     }
   ],

@@ -1,0 +1,259 @@
+{
+  "finite_life": false,
+  "seed": 7429661,
+  "wave": 3,
+  "company": "High Tarn Nickel",
+  "slug": "mine",
+  "title": "High Tarn Nickel | 矿业：储量、开采上限与回收率",
+  "rule": "Discover A before extraction. Extract the lesser of B and opening reserves plus discoveries. Close reserves net of extraction. Sell C of extracted units. Economic reserve replacement sustains post-FY2030 output; terminal FCFF includes its cost.",
+  "driver_labels": {
+    "A": "discoveries",
+    "B": "extraction cap",
+    "C": "recovery"
+  },
+  "unit": "reserves",
+  "series": {
+    "A": [
+      228.538223,
+      202.49027,
+      195.64221,
+      194.612943,
+      239.351127
+    ],
+    "B": [
+      378.337891,
+      367.147686,
+      374.735723,
+      615.365463,
+      215.416014
+    ],
+    "C": [
+      0.803514,
+      0.802147,
+      0.89891,
+      0.812234,
+      0.910333
+    ],
+    "unit_price": [
+      0.550189,
+      0.625906,
+      0.526888,
+      0.599195,
+      0.566059
+    ],
+    "cogs_pct": [
+      0.460633,
+      0.527433,
+      0.485361,
+      0.529905,
+      0.492319
+    ],
+    "opex_fixed": [
+      21.345953,
+      20.391437,
+      18.549715,
+      18.568041,
+      21.035037
+    ],
+    "capex_pct": [
+      0.079004,
+      0.071092,
+      0.069493,
+      0.073138,
+      0.07457
+    ],
+    "dso": [
+      45.697725,
+      48.396202,
+      49.681693,
+      44.694409,
+      50.707661
+    ],
+    "dio": [
+      57.610164,
+      58.84356,
+      54.425151,
+      60.153746,
+      61.896027
+    ],
+    "dpo": [
+      46.979629,
+      47.833875,
+      54.883346,
+      49.970373,
+      47.104082
+    ],
+    "repay": [
+      8.09988,
+      8.43573,
+      7.244043,
+      8.010779,
+      8.509481
+    ]
+  },
+  "phase2": {
+    "dso_bump_fy27_28": 14,
+    "capex_add_fy26": 10.3
+  },
+  "scalar": {
+    "price_multiplier": 1.0,
+    "dso_shift": 0.0,
+    "risk_free": 0.0265,
+    "beta": 1.1662,
+    "erp": 0.0544,
+    "debt_weight": 0.267,
+    "debt_cost": 0.0555,
+    "tax_rate": 0.2798,
+    "g": 0.0225,
+    "exit_multiple": 10.59,
+    "shares": 10.775,
+    "opening_units": 885,
+    "dep_rate": 0.1179,
+    "restricted_cash": 5.39,
+    "associates_fv": 5.37,
+    "minority_fv": 12.95,
+    "conv_face": 24.4,
+    "conv_price": 39.29,
+    "scenario": 2,
+    "bear_price_delta": -0.08,
+    "bear_dso_delta": 8,
+    "bull_price_delta": 0.09,
+    "bull_dso_delta": -3,
+    "associates_book": 3.86,
+    "minority_book": 9.62
+  },
+  "ledger": [
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 49.658
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 6.34
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 12.786
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "amount": 5.56
+    },
+    {
+      "site": "North",
+      "account": "tax",
+      "amount": 7.352
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 13.442
+    },
+    {
+      "site": "North",
+      "account": "debt",
+      "amount": 15.019
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 58.991
+    },
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 13.223
+    },
+    {
+      "site": "North",
+      "account": "equity",
+      "amount": 58.534
+    },
+    {
+      "site": "North",
+      "account": "cogs",
+      "amount": 34.742
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "amount": 1.956
+    },
+    {
+      "site": "South",
+      "account": "tax",
+      "amount": 4.49298
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "amount": 9.677
+    },
+    {
+      "site": "North",
+      "account": "revenue",
+      "amount": 70.648
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "amount": 57.609
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "amount": 7.359
+    },
+    {
+      "site": "North",
+      "account": "interest",
+      "amount": 1.244
+    },
+    {
+      "site": "South",
+      "account": "da",
+      "amount": 8.598
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 15.781
+    },
+    {
+      "site": "South",
+      "account": "equity",
+      "amount": 80.166
+    },
+    {
+      "site": "North",
+      "account": "opex",
+      "amount": 7.358
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 102.152
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 6.141
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 4.702
+    },
+    {
+      "site": "South",
+      "account": "cash",
+      "amount": 15.614
+    }
+  ],
+  "terminal": "exit EBITDA",
+  "timing": "midyear"
+}

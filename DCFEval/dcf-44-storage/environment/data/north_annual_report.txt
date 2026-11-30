@@ -1,0 +1,33 @@
+Pine Lock Logistics | North subsidiary | FY2025 annual financial report
+Statement release dated 28 February 2026. Calendar-year accounts.
+Presentation currency: thousands of EUR. Commas group thousands; dot is decimal.
+Profit or loss expenses are shown in parentheses. Cost schedules use expense magnitudes.
+Each comparative is FY2024. Flows span twelve months. Balances are at 31 December.
+Use the signed amendment in note N01 for billings. Debt in BS07 is the total facility.
+
+Statement of profit or loss
+[IS01] Customer billings. FY2024 comparative 113,594.9. FY2025 reported 107,535.
+[IS02] Direct fulfilment costs. FY2024 comparative (27,473.084). FY2025 reported (28,828).
+[IS03] Selling and administration. FY2024 comparative (16,877.283). FY2025 reported (15,937).
+[IS04] Depreciation. FY2024 comparative (6,047.156). FY2025 reported (6,158).
+[IS05] Finance expense. FY2024 comparative (1,229.635). FY2025 reported (1,415).
+[IS06] Current tax expense. FY2024 comparative (5,891.589). FY2025 reported (6,453).
+
+Statement of financial position
+[BS01] Customer receivables. FY2024 comparative 14,798.16. FY2025 reported 15,912.
+[BS02] Merchandise on hand. FY2024 comparative 4,957.128. FY2025 reported 4,552.
+[BS03] Trade creditors. FY2024 comparative 7,888.984. FY2025 reported 9,047.
+[BS04] Operating plant, net. FY2024 comparative 53,697.594. FY2025 reported 55,131.
+[BS05] Cash at bank. FY2024 comparative 18,239.642. FY2025 reported 19,466.
+[BS06] Closing book capital. FY2024 comparative 60,475.673. FY2025 reported 62,484.
+[BS07] Borrowings, current and non-current together. FY2024 comparative 25,592.667. FY2025 reported 25,914.
+[BS08] Interoffice clearing receivable. FY2024 comparative 2,264.8. FY2025 reported 2,384. Eliminated on group consolidation.
+
+Notes and subsequent amendment
+[N01] Signed amendment, 14 March 2026. For FY2025, replace IS01 with 107,165. Do not add both releases.
+[N03] Audited facility principal outstanding at 31 December 2025 totals 25,914.
+[N04] Included in N03, the principal due within the next twelve months is 7,774.2.
+The remainder of N03 is non-current. Both portions bear interest. Trade creditors exclude the facility.
+The group treasury note separately reconciles restricted cash and non-operating claims. BS05 includes all cash at bank, including restricted deposits.
+[M01] Prior unsigned credit proposal: projected new facility 15,548.4. It was never drawn.
+[M02] A non-recurring settlement gain of 240 was excluded from the operating lines presented above. The closing balance sheet already reflects its settlement.

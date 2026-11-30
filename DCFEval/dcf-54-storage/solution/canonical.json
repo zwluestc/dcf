@@ -1,0 +1,259 @@
+{
+  "finite_life": false,
+  "seed": 505068,
+  "wave": 5,
+  "company": "Polar Creek Depot",
+  "slug": "storage",
+  "title": "Polar Creek Depot | 仓储：退租、可用库位与入住时点",
+  "rule": "Opening slots suffer B attrition at year start. Admit at most A new leases up to C total capacity. Surviving slots earn a full year; new leases earn half.",
+  "driver_labels": {
+    "A": "new demand",
+    "B": "attrition",
+    "C": "max slots"
+  },
+  "unit": "leased slots",
+  "series": {
+    "A": [
+      234.12169,
+      233.167972,
+      222.495035,
+      244.718692,
+      225.923884
+    ],
+    "B": [
+      0.139494,
+      0.175371,
+      0.16661,
+      0.164085,
+      0.177886
+    ],
+    "C": [
+      1061.514911,
+      1095.095359,
+      1308.983889,
+      1157.330254,
+      1232.983411
+    ],
+    "unit_price": [
+      0.144792,
+      0.139026,
+      0.139184,
+      0.144094,
+      0.143632
+    ],
+    "cogs_pct": [
+      0.40796,
+      0.415108,
+      0.419962,
+      0.374862,
+      0.355497
+    ],
+    "opex_fixed": [
+      25.692013,
+      24.796874,
+      27.964214,
+      24.695582,
+      24.738786
+    ],
+    "capex_pct": [
+      0.077707,
+      0.076842,
+      0.066297,
+      0.069018,
+      0.072822
+    ],
+    "dso": [
+      48.449536,
+      52.716227,
+      52.389331,
+      55.902501,
+      49.042418
+    ],
+    "dio": [
+      48.407636,
+      46.681181,
+      52.643977,
+      49.168299,
+      51.315736
+    ],
+    "dpo": [
+      48.142839,
+      48.176247,
+      49.458004,
+      49.387935,
+      50.720228
+    ],
+    "repay": [
+      10.154146,
+      8.236948,
+      9.805228,
+      8.168619,
+      9.021586
+    ]
+  },
+  "phase2": {
+    "dso_bump_fy27_28": 17,
+    "capex_add_fy26": 15.5
+  },
+  "scalar": {
+    "price_multiplier": 1.0,
+    "dso_shift": 0.0,
+    "risk_free": 0.033,
+    "beta": 0.8871,
+    "erp": 0.0545,
+    "debt_weight": 0.3972,
+    "debt_cost": 0.0691,
+    "tax_rate": 0.2472,
+    "g": 0.0245,
+    "exit_multiple": 8.35,
+    "shares": 8.71,
+    "opening_units": 1193,
+    "dep_rate": 0.1386,
+    "restricted_cash": 4.65,
+    "associates_fv": 5.6,
+    "minority_fv": 10.03,
+    "conv_face": 25.6,
+    "conv_price": 101.04,
+    "scenario": 2,
+    "bear_price_delta": -0.08,
+    "bear_dso_delta": 7,
+    "bull_price_delta": 0.07,
+    "bull_dso_delta": -6,
+    "associates_book": 3.67,
+    "minority_book": 9.01
+  },
+  "ledger": [
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 24.179
+    },
+    {
+      "site": "North",
+      "account": "cogs",
+      "amount": 22.096
+    },
+    {
+      "site": "South",
+      "account": "tax",
+      "amount": 6.9584
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 4.144
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "amount": 15.276
+    },
+    {
+      "site": "North",
+      "account": "equity",
+      "amount": 54.561
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 39.704
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 63.625
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "amount": 1.828
+    },
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 7.224
+    },
+    {
+      "site": "North",
+      "account": "revenue",
+      "amount": 102.357
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 11.495
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 4.432
+    },
+    {
+      "site": "North",
+      "account": "tax",
+      "amount": 4.396
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "amount": 5.015
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "amount": 3.768
+    },
+    {
+      "site": "South",
+      "account": "equity",
+      "amount": 55.439
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 3.785
+    },
+    {
+      "site": "South",
+      "account": "cash",
+      "amount": 14.341
+    },
+    {
+      "site": "North",
+      "account": "interest",
+      "amount": 1.472
+    },
+    {
+      "site": "North",
+      "account": "debt",
+      "amount": 12.821
+    },
+    {
+      "site": "South",
+      "account": "da",
+      "amount": 6.456
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 55.843
+    },
+    {
+      "site": "North",
+      "account": "opex",
+      "amount": 14.005
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "amount": 34.275
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 12.859
+    }
+  ],
+  "terminal": "perpetuity",
+  "timing": "midyear"
+}

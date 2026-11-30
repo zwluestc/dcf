@@ -1,0 +1,33 @@
+Larch Drafting | South subsidiary | FY2025 annual financial report
+Statement release dated 28 February 2026. Calendar-year accounts.
+Presentation currency: EUR. Spaces group thousands; comma is decimal.
+Profit or loss expenses are shown in parentheses. Cost schedules use expense magnitudes.
+Each comparative is FY2024. Flows span twelve months. Balances are at 31 December.
+Use the signed amendment in note N01 for billings. Debt in BS07 is the total facility.
+
+Statement of profit or loss
+[IS01] Customer billings. FY2024 comparative 68 946 696. FY2025 reported 72 793 000.
+[IS02] Direct fulfilment costs. FY2024 comparative (25 956 060). FY2025 reported (27 820 000).
+[IS03] Selling and administration. FY2024 comparative (6 095 178). FY2025 reported (6 618 000).
+[IS04] Depreciation. FY2024 comparative (2 958 850). FY2025 reported (3 481 000).
+[IS05] Finance expense. FY2024 comparative (658 008). FY2025 reported (684 000).
+[IS06] Current tax expense. FY2024 comparative (4 804 473,6). FY2025 reported (4 588 800).
+
+Statement of financial position
+[BS01] Customer receivables. FY2024 comparative 11 945 152. FY2025 reported 10 979 000.
+[BS02] Merchandise on hand. FY2024 comparative 4 331 877. FY2025 reported 4 917 000.
+[BS03] Trade creditors. FY2024 comparative 4 057 125. FY2025 reported 3 875 000.
+[BS04] Operating plant, net. FY2024 comparative 53 416 220. FY2025 reported 54 065 000.
+[BS05] Cash at bank. FY2024 comparative 6 755 825. FY2025 reported 7 465 000.
+[BS06] Closing book capital. FY2024 comparative 40 770 850,5. FY2025 reported 40 691 000.
+[BS07] Borrowings, current and non-current together. FY2024 comparative 10 061 798,5. FY2025 reported 10 166 000.
+[BS08] Interoffice clearing payable. FY2024 comparative 21 559 300. FY2025 reported 22 694 000. Eliminated on group consolidation.
+
+Notes and subsequent amendment
+[N01] Signed amendment, 14 March 2026. For FY2025, replace IS01 with 72 423 000. Do not add both releases.
+[N03] Audited facility principal outstanding at 31 December 2025 totals 10 166 000.
+[N04] Included in N03, the principal due within the next twelve months is 2 541 500.
+The remainder of N03 is non-current. Both portions bear interest. Trade creditors exclude the facility.
+The group treasury note separately reconciles restricted cash and non-operating claims. BS05 includes all cash at bank, including restricted deposits.
+[M01] Prior unsigned credit proposal: projected new facility 5 083 000. It was never drawn.
+[M02] A non-recurring settlement gain of 240 000 was excluded from the operating lines presented above. The closing balance sheet already reflects its settlement.

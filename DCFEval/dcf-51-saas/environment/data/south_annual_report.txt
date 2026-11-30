@@ -1,0 +1,33 @@
+Copperleaf Cloud | South subsidiary | FY2025 annual financial report
+Statement release dated 28 February 2026. Calendar-year accounts.
+Presentation currency: EUR. Spaces group thousands; comma is decimal.
+Profit or loss expenses are shown in parentheses. Cost schedules use expense magnitudes.
+Each comparative is FY2024. Flows span twelve months. Balances are at 31 December.
+Use the signed amendment in note N01 for billings. Debt in BS07 is the total facility.
+
+Statement of profit or loss
+[IS01] Customer billings. FY2024 comparative 93 602 670. FY2025 reported 109 975 000.
+[IS02] Direct fulfilment costs. FY2024 comparative (39 032 123). FY2025 reported (35 711 000).
+[IS03] Selling and administration. FY2024 comparative (15 462 720). FY2025 reported (16 992 000).
+[IS04] Depreciation. FY2024 comparative (6 762 678). FY2025 reported (7 202 000).
+[IS05] Finance expense. FY2024 comparative (1 224 888). FY2025 reported (1 288 000).
+[IS06] Current tax expense. FY2024 comparative (8 632 811,99). FY2025 reported (8 357 030).
+
+Statement of financial position
+[BS01] Customer receivables. FY2024 comparative 21 859 869. FY2025 reported 20 297 000.
+[BS02] Merchandise on hand. FY2024 comparative 7 785 440. FY2025 reported 7 486 000.
+[BS03] Trade creditors. FY2024 comparative 5 522 244. FY2025 reported 5 057 000.
+[BS04] Operating plant, net. FY2024 comparative 34 697 340. FY2025 reported 39 882 000.
+[BS05] Cash at bank. FY2024 comparative 14 989 960. FY2025 reported 15 020 000.
+[BS06] Closing book capital. FY2024 comparative 53 650 462,6. FY2025 reported 57 978 000.
+[BS07] Borrowings, current and non-current together. FY2024 comparative 37 204 802,4. FY2025 reported 37 592 000.
+[BS08] Interoffice clearing receivable. FY2024 comparative 17 044 900. FY2025 reported 17 942 000. Eliminated on group consolidation.
+
+Notes and subsequent amendment
+[N01] Signed amendment, 14 March 2026. For FY2025, replace IS01 with 109 605 000. Do not add both releases.
+[N03] Audited facility principal outstanding at 31 December 2025 totals 37 592 000.
+[N04] Included in N03, the principal due within the next twelve months is 11 277 600.
+The remainder of N03 is non-current. Both portions bear interest. Trade creditors exclude the facility.
+The group treasury note separately reconciles restricted cash and non-operating claims. BS05 includes all cash at bank, including restricted deposits.
+[M01] Prior unsigned credit proposal: projected new facility 22 555 200. It was never drawn.
+[M02] A non-recurring settlement gain of 240 000 was excluded from the operating lines presented above. The closing balance sheet already reflects its settlement.

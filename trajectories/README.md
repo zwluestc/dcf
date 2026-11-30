@@ -1,19 +1,19 @@
 # 解题轨迹归档目录（`trajectories/`）
 
-本目录用于归档并推送 `DCFEval` 全部 20 道题目的完整解题轨迹与验证明细，按 **模型 → 题目** 两级结构组织，确保所有实测得分与失败 Case 分析均**完全可追溯、可复核**。
+本目录按模型和题目归档 `DCFEval` 的解题轨迹与验证明细。默认题集包含 60 个三阶段委托。
 
 ## 目录结构规范
 
 ```text
 trajectories/
 ├── README.md                                 # 本说明文件
-├── oracle/                                   # Oracle 20/20 全量验收轨迹（已归档）
+├── oracle/                                   # 60 题的 Oracle 验收轨迹
 │   ├── dcf-01-saas/
-│   │   ├── agent/trajectory.json             # 三次提交的快照哈希、解锁的备忘录及分阶段得分
+│   │   ├── agent/trajectory.json             # 三次提交的工作簿与 IC 备忘录哈希、解锁的指令及阶段得分
 │   │   └── verifier/
 │   │       ├── details.json                  # DCFEval v3 三阶段逐项评分、连续性检查与错误示例
 │   │       └── reward.txt                    # 最终得分（1.0）
-│   └── ... (dcf-02-foundry ~ dcf-20-returns)
+│   └── ... (dcf-02-foundry ~ dcf-60-returns)
 └── <model_slug>/                             # 各 Frontier Model 完整解题轨迹（评测完成后归档推送）
     └── dcf-XX-<slug>/
         ├── agent/
@@ -30,7 +30,7 @@ trajectories/
 
 独立交互式评测器的试验保存在所选 `--jobs-dir` 下。每题的 `turns.jsonl` 记录模型回复和工具调用，`status.json` 保存提交标志、耗时、推理 token 和阶段得分，`deliverables/` 保存冻结快照。上面的 Oracle 轨迹来自确定性参考提交。
 
-每次使用 `harbor run` 完成一个或多个 Frontier Model 的 20 题评测后，直接运行以下命令即可完成**路径/密钥脱敏归档**、**多模型对比表生成（平均得分、平均时间、平均 Token、平均调用轮次）**与**逐模型失败 Case 归纳**：
+使用 `harbor run` 完成评测后，可用以下命令归档轨迹、汇总模型成绩并统计失败类型。
 
 ```bash
 python3 dcf_benchmark/report.py \

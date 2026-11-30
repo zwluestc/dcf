@@ -11,6 +11,7 @@ else:
 
 def forward(case, overrides=None, phase=1):
     cells = calculate(case, overrides, phase)
+    scalar = case["scalar"] | (overrides or {})
     stat = cells["Statements"]
     groups = {
         "operations": [4, 5],
@@ -44,7 +45,10 @@ def forward(case, overrides=None, phase=1):
         "equity_bridge": {
             "FY2025 cash": stat["B22"],
             "FY2025 debt": stat["B20"],
-            "diluted shares (millions)": (case["scalar"] | (overrides or {}))["shares"],
+            **{key: scalar[key] for key in ("restricted_cash", "associates_fv", "minority_fv", "conv_face", "conv_price")
+               if key in scalar},
+            **({"convertible incremental shares": cells["DCF"]["B16"]} if "conv_face" in scalar else {}),
+            "diluted shares (millions)": cells["DCF"].get("B13", scalar["shares"]),
         },
     }
 

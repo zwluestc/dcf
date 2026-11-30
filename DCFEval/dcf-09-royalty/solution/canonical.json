@@ -1,4 +1,5 @@
 {
+  "finite_life": false,
   "seed": 10098,
   "wave": 0,
   "company": "SeaChord Audio (海弦音频)",
@@ -34,216 +35,223 @@
       0.409594
     ],
     "unit_price": [
-      0.152854,
-      0.12843,
-      0.132175,
-      0.150709,
-      0.143014
+      0.14936,
+      0.164118,
+      0.137894,
+      0.141914,
+      0.161814
     ],
     "cogs_pct": [
+      0.473423,
       0.487116,
       0.43129,
       0.478968,
-      0.493027,
-      0.454493
+      0.493027
     ],
     "opex_fixed": [
-      26.68142,
-      26.13968,
-      25.998274,
-      27.512885,
-      28.293864
+      25.998386,
+      27.832602,
+      27.267488,
+      27.11998,
+      28.699941
     ],
     "capex_pct": [
-      0.08428,
-      0.07738,
-      0.074547,
-      0.078919,
-      0.079894
+      0.080389,
+      0.081402,
+      0.074738,
+      0.072002,
+      0.076224
     ],
     "dso": [
-      59.134591,
-      59.115388,
-      62.6532,
-      63.772441,
-      68.953239
+      63.089573,
+      57.959175,
+      57.940355,
+      61.407846,
+      62.504839
     ],
     "dio": [
-      76.942373,
-      65.314993,
-      74.175691,
-      74.489697,
-      76.210476
+      83.714171,
+      83.272184,
+      70.688255,
+      80.277896,
+      80.617734
     ],
     "dpo": [
-      44.74761,
-      46.784343,
-      44.049934,
-      42.644042,
-      47.091923
+      68.976322,
+      60.938556,
+      63.712237,
+      59.988442,
+      58.073858
     ],
     "repay": [
-      7.230224,
-      7.526768,
-      7.719133,
-      6.527275,
-      7.851729
+      10.530395,
+      11.548543,
+      12.0222,
+      12.329457,
+      10.42575
     ]
   },
   "phase2": {
-    "dso_bump_fy27_28": 15,
-    "capex_add_fy26": 16.0
+    "dso_bump_fy27_28": 12,
+    "capex_add_fy26": 12.2
   },
   "scalar": {
     "price_multiplier": 1.0,
     "dso_shift": 0.0,
-    "risk_free": 0.0396,
-    "beta": 1.3746,
-    "erp": 0.0572,
-    "debt_weight": 0.1838,
-    "debt_cost": 0.062,
+    "risk_free": 0.0418,
+    "beta": 1.2855,
+    "erp": 0.0638,
+    "debt_weight": 0.3069,
+    "debt_cost": 0.0445,
     "tax_rate": 0.2348,
-    "g": 0.0262,
-    "exit_multiple": 9.61,
-    "shares": 11.44,
+    "g": 0.0243,
+    "exit_multiple": 10.07,
+    "shares": 15.389,
     "opening_units": 1235,
-    "dep_rate": 0.1119,
+    "dep_rate": 0.1155,
+    "restricted_cash": 5.54,
+    "associates_fv": 6.6,
+    "minority_fv": 5.1,
+    "conv_face": 21.1,
+    "conv_price": 37.99,
     "scenario": 2,
-    "bear_price_delta": -0.09,
-    "bear_dso_delta": 6,
+    "bear_price_delta": -0.07,
+    "bear_dso_delta": 5,
     "bull_price_delta": 0.06,
-    "bull_dso_delta": -3
+    "bull_dso_delta": -3,
+    "associates_book": 5.28,
+    "minority_book": 3.74
   },
   "ledger": [
     {
       "site": "South",
-      "account": "inv",
-      "amount": 9.642
-    },
-    {
-      "site": "North",
-      "account": "ar",
-      "amount": 12.511
-    },
-    {
-      "site": "North",
-      "account": "da",
-      "amount": 9.048
-    },
-    {
-      "site": "South",
-      "account": "ppe",
-      "amount": 40.784
-    },
-    {
-      "site": "North",
-      "account": "equity",
-      "amount": 88.746
-    },
-    {
-      "site": "North",
-      "account": "ppe",
-      "amount": 80.616
-    },
-    {
-      "site": "South",
       "account": "tax",
-      "amount": 3.761
-    },
-    {
-      "site": "South",
-      "account": "debt",
-      "amount": 23.2
-    },
-    {
-      "site": "North",
-      "account": "inv",
-      "amount": 6.158
-    },
-    {
-      "site": "North",
-      "account": "ap",
-      "amount": 6.637
-    },
-    {
-      "site": "North",
-      "account": "cash",
-      "amount": 19.075
-    },
-    {
-      "site": "South",
-      "account": "ap",
-      "amount": 3.863
-    },
-    {
-      "site": "South",
-      "account": "interest",
-      "amount": 1.879
-    },
-    {
-      "site": "North",
-      "account": "cogs",
-      "amount": 48.215
-    },
-    {
-      "site": "South",
-      "account": "opex",
-      "amount": 13.055
-    },
-    {
-      "site": "South",
-      "account": "cogs",
-      "amount": 32.885
-    },
-    {
-      "site": "South",
-      "account": "revenue",
-      "amount": 96.5
-    },
-    {
-      "site": "South",
-      "account": "equity",
-      "amount": 65.154
+      "amount": 4.06836
     },
     {
       "site": "North",
       "account": "debt",
-      "amount": 13.2
+      "amount": 34.531
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 45.004
+    },
+    {
+      "site": "North",
+      "account": "equity",
+      "amount": 53.17
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 8.267
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "amount": 55.498
+    },
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 19.387
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "amount": 8.727
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 7.084
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 17.469
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 5.573
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "amount": 1.594
+    },
+    {
+      "site": "North",
+      "account": "cogs",
+      "amount": 36.096
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 11.516
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "amount": 10.016
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 103.397
+    },
+    {
+      "site": "South",
+      "account": "equity",
+      "amount": 39.93
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 32.302
     },
     {
       "site": "North",
       "account": "tax",
-      "amount": 7.139
+      "amount": 4.375
     },
     {
       "site": "South",
       "account": "ar",
-      "amount": 17.689
+      "amount": 10.213
     },
     {
       "site": "North",
       "account": "interest",
-      "amount": 2.021
+      "amount": 2.306
     },
     {
       "site": "North",
       "account": "opex",
-      "amount": 15.345
+      "amount": 16.884
     },
     {
       "site": "South",
       "account": "da",
-      "amount": 6.252
+      "amount": 7.033
     },
     {
       "site": "North",
       "account": "revenue",
-      "amount": 77.4
+      "amount": 70.503
     },
     {
       "site": "South",
       "account": "cash",
-      "amount": 14.325
+      "amount": 15.87
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 9.03
     }
   ],
   "terminal": "perpetuity",

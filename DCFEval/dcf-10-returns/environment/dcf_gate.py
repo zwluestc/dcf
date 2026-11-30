@@ -15,6 +15,7 @@ from openpyxl import load_workbook
 PHASE_FILES = ("phase1_initial.xlsx", "phase2_revised.xlsx", "phase3_final.xlsx")
 MEMOS = ("phase2_revision.md", "phase3_md_review.md")
 LIMIT = 30_000_000
+MEMO_LIMIT = 1_000_000
 SOCKET = "/run/dcf_gate.sock"
 
 
@@ -47,10 +48,12 @@ def publish(path, payload, staging):
             name.unlink(missing_ok=True)
 
 
-def submit(phase, payload, snapshots, data, memos, output):
+def submit(phase, payload, snapshots, data, memos, output, ic_memo=None):
     if phase not in (1, 2, 3):
         raise ValueError("Expected phase 1, 2 or 3")
     validate(payload)
+    if ic_memo is not None and len(ic_memo) > MEMO_LIMIT:
+        raise ValueError("IC memo exceeds 1 MB")
     fd = os.open(snapshots, os.O_RDONLY)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX)
@@ -60,15 +63,19 @@ def submit(phase, payload, snapshots, data, memos, output):
         if dest.exists():
             raise ValueError(f"Phase {phase} already submitted")
         memo = (memos / MEMOS[phase - 1]).read_bytes() if phase < 3 else None
-        publish(dest, payload, snapshots)
+        ic_dest = snapshots / f"phase{phase}_ic_memo.md"
         try:
+            if ic_memo is not None:
+                publish(ic_dest, ic_memo, snapshots)
+            publish(dest, payload, snapshots)
             if memo is None:
                 publish(output, payload, snapshots)
                 return "Phase 3 submitted. Final workbook archived."
             publish(data / ("mentor_" + MEMOS[phase - 1]), memo, snapshots)
             return memo.decode()
         except Exception:
-            dest.unlink()
+            dest.unlink(missing_ok=True)
+            ic_dest.unlink(missing_ok=True)
             raise
     finally:
         os.close(fd)
@@ -79,10 +86,16 @@ class Receiver(socketserver.StreamRequestHandler):
         self.connection.settimeout(20)
         try:
             phase = int(self.rfile.readline(4))
-            payload = self.rfile.read(LIMIT + 1)
+            size, memo_size = map(int, self.rfile.readline(32).split())
+            if not 0 < size <= LIMIT or not -1 <= memo_size <= MEMO_LIMIT:
+                raise ValueError("Invalid submission length")
+            payload = self.rfile.read(size)
+            ic_memo = self.rfile.read(memo_size) if memo_size >= 0 else None
+            if len(payload) != size or (ic_memo is not None and len(ic_memo) != memo_size):
+                raise ValueError("Incomplete submission")
             work = Path("/work")
             reply = submit(phase, payload, work / "deliverables", work / "data",
-                           Path("/opt/mentor_memos"), work / "output.xlsx")
+                           Path("/opt/mentor_memos"), work / "output.xlsx", ic_memo)
             self.wfile.write(b"+" + reply.encode())
         except Exception as exc:
             self.wfile.write(b"-" + str(exc).encode()[:500])
@@ -108,7 +121,18 @@ def main(argv):
         with socket.socket(socket.AF_UNIX) as client, path.open("rb") as src:
             client.settimeout(30)
             client.connect(SOCKET)
-            client.sendall(argv[1].encode() + b"\n" + src.read(LIMIT + 1))
+            payload = src.read(LIMIT + 1)
+            memo_path = work / "ic_memo.md"
+            ic_memo = None
+            if memo_path.is_file():
+                with memo_path.open("rb") as memo:
+                    ic_memo = memo.read(MEMO_LIMIT + 1)
+                if len(ic_memo) > MEMO_LIMIT:
+                    raise ValueError("IC memo exceeds 1 MB")
+            memo_size = len(ic_memo) if ic_memo is not None else -1
+            client.sendall(f"{argv[1]}\n{len(payload)} {memo_size}\n".encode() + payload)
+            if ic_memo:
+                client.sendall(ic_memo)
             client.shutdown(socket.SHUT_WR)
             with client.makefile("rb") as stream:
                 reply = stream.read().decode()

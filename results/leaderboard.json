@@ -3,11 +3,11 @@
   "models": [
     {
       "model": "oracle",
-      "num_tasks": 20,
+      "num_tasks": 60,
       "mean_reward": 1.0,
-      "pass_count": 20,
+      "pass_count": 60,
       "pass_rate": 1.0,
-      "delivered_count": 20,
+      "delivered_count": 60,
       "delivery_rate": 1.0,
       "avg_elapsed_sec": null,
       "avg_input_tokens": 0,
@@ -46,8 +46,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -77,8 +77,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -108,8 +108,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -139,8 +139,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -170,8 +170,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -201,8 +201,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -232,8 +232,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -263,8 +263,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -294,8 +294,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -325,8 +325,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -356,8 +356,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -387,8 +387,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -418,8 +418,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -449,8 +449,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -480,8 +480,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -511,8 +511,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -542,8 +542,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -573,8 +573,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -604,8 +604,8 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,
@@ -635,8 +635,1248 @@
           "turns": 3,
           "dynamic_gate": 1.0,
           "formulas": [
-            547,
-            547
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-21-saas": {
+          "task": "dcf-21-saas",
+          "dir": "trajectories/oracle/dcf-21-saas",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-22-foundry": {
+          "task": "dcf-22-foundry",
+          "dir": "trajectories/oracle/dcf-22-foundry",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-23-orders": {
+          "task": "dcf-23-orders",
+          "dir": "trajectories/oracle/dcf-23-orders",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-24-storage": {
+          "task": "dcf-24-storage",
+          "dir": "trajectories/oracle/dcf-24-storage",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-25-fleet": {
+          "task": "dcf-25-fleet",
+          "dir": "trajectories/oracle/dcf-25-fleet",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-26-license": {
+          "task": "dcf-26-license",
+          "dir": "trajectories/oracle/dcf-26-license",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-27-mine": {
+          "task": "dcf-27-mine",
+          "dir": "trajectories/oracle/dcf-27-mine",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-28-retail": {
+          "task": "dcf-28-retail",
+          "dir": "trajectories/oracle/dcf-28-retail",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-29-royalty": {
+          "task": "dcf-29-royalty",
+          "dir": "trajectories/oracle/dcf-29-royalty",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-30-returns": {
+          "task": "dcf-30-returns",
+          "dir": "trajectories/oracle/dcf-30-returns",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-31-saas": {
+          "task": "dcf-31-saas",
+          "dir": "trajectories/oracle/dcf-31-saas",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-32-foundry": {
+          "task": "dcf-32-foundry",
+          "dir": "trajectories/oracle/dcf-32-foundry",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-33-orders": {
+          "task": "dcf-33-orders",
+          "dir": "trajectories/oracle/dcf-33-orders",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-34-storage": {
+          "task": "dcf-34-storage",
+          "dir": "trajectories/oracle/dcf-34-storage",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-35-fleet": {
+          "task": "dcf-35-fleet",
+          "dir": "trajectories/oracle/dcf-35-fleet",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-36-license": {
+          "task": "dcf-36-license",
+          "dir": "trajectories/oracle/dcf-36-license",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-37-mine": {
+          "task": "dcf-37-mine",
+          "dir": "trajectories/oracle/dcf-37-mine",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-38-retail": {
+          "task": "dcf-38-retail",
+          "dir": "trajectories/oracle/dcf-38-retail",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-39-royalty": {
+          "task": "dcf-39-royalty",
+          "dir": "trajectories/oracle/dcf-39-royalty",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-40-returns": {
+          "task": "dcf-40-returns",
+          "dir": "trajectories/oracle/dcf-40-returns",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-41-saas": {
+          "task": "dcf-41-saas",
+          "dir": "trajectories/oracle/dcf-41-saas",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-42-foundry": {
+          "task": "dcf-42-foundry",
+          "dir": "trajectories/oracle/dcf-42-foundry",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-43-orders": {
+          "task": "dcf-43-orders",
+          "dir": "trajectories/oracle/dcf-43-orders",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-44-storage": {
+          "task": "dcf-44-storage",
+          "dir": "trajectories/oracle/dcf-44-storage",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-45-fleet": {
+          "task": "dcf-45-fleet",
+          "dir": "trajectories/oracle/dcf-45-fleet",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-46-license": {
+          "task": "dcf-46-license",
+          "dir": "trajectories/oracle/dcf-46-license",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-47-mine": {
+          "task": "dcf-47-mine",
+          "dir": "trajectories/oracle/dcf-47-mine",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-48-retail": {
+          "task": "dcf-48-retail",
+          "dir": "trajectories/oracle/dcf-48-retail",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-49-royalty": {
+          "task": "dcf-49-royalty",
+          "dir": "trajectories/oracle/dcf-49-royalty",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-50-returns": {
+          "task": "dcf-50-returns",
+          "dir": "trajectories/oracle/dcf-50-returns",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-51-saas": {
+          "task": "dcf-51-saas",
+          "dir": "trajectories/oracle/dcf-51-saas",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-52-foundry": {
+          "task": "dcf-52-foundry",
+          "dir": "trajectories/oracle/dcf-52-foundry",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-53-orders": {
+          "task": "dcf-53-orders",
+          "dir": "trajectories/oracle/dcf-53-orders",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-54-storage": {
+          "task": "dcf-54-storage",
+          "dir": "trajectories/oracle/dcf-54-storage",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-55-fleet": {
+          "task": "dcf-55-fleet",
+          "dir": "trajectories/oracle/dcf-55-fleet",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-56-license": {
+          "task": "dcf-56-license",
+          "dir": "trajectories/oracle/dcf-56-license",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-57-mine": {
+          "task": "dcf-57-mine",
+          "dir": "trajectories/oracle/dcf-57-mine",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-58-retail": {
+          "task": "dcf-58-retail",
+          "dir": "trajectories/oracle/dcf-58-retail",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-59-royalty": {
+          "task": "dcf-59-royalty",
+          "dir": "trajectories/oracle/dcf-59-royalty",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
+          ],
+          "pillars": {
+            "three_stmt_fcff": 40.0,
+            "valuation": 25.0,
+            "accounting_ties": 15.0,
+            "sensitivity": 20.0
+          },
+          "failure_tags": [],
+          "first_examples": [],
+          "error": null
+        },
+        "dcf-60-returns": {
+          "task": "dcf-60-returns",
+          "dir": "trajectories/oracle/dcf-60-returns",
+          "reward": 1.0,
+          "pass_strict": true,
+          "phase_scores": {
+            "phase1": 1.0,
+            "phase2": 1.0,
+            "phase3": 1.0
+          },
+          "delivered": true,
+          "elapsed_sec": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "turns": 3,
+          "dynamic_gate": 1.0,
+          "formulas": [
+            550,
+            550
           ],
           "pillars": {
             "three_stmt_fcff": 40.0,

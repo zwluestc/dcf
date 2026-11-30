@@ -1,0 +1,259 @@
+{
+  "finite_life": false,
+  "seed": 606770,
+  "wave": 5,
+  "company": "Copperleaf Cloud",
+  "slug": "saas",
+  "title": "Copperleaf Cloud | 订阅软件：流失、新签与平均计费",
+  "rule": "Opening subscribers lose B; add A at midyear. Activity is mean opening/closing subscribers times (1+C) expansion.",
+  "driver_labels": {
+    "A": "new logos",
+    "B": "churn",
+    "C": "upsell"
+  },
+  "unit": "subscribers",
+  "series": {
+    "A": [
+      177.984006,
+      188.266702,
+      180.395104,
+      210.810688,
+      192.750591
+    ],
+    "B": [
+      0.133521,
+      0.122036,
+      0.122891,
+      0.110753,
+      0.1253
+    ],
+    "C": [
+      0.062082,
+      0.06453,
+      0.065899,
+      0.076033,
+      0.060989
+    ],
+    "unit_price": [
+      0.215554,
+      0.203413,
+      0.230046,
+      0.211767,
+      0.223855
+    ],
+    "cogs_pct": [
+      0.387058,
+      0.411841,
+      0.396543,
+      0.423837,
+      0.395614
+    ],
+    "opex_fixed": [
+      33.749684,
+      32.230129,
+      35.114663,
+      34.663461,
+      31.157886
+    ],
+    "capex_pct": [
+      0.066438,
+      0.064167,
+      0.071762,
+      0.069016,
+      0.074006
+    ],
+    "dso": [
+      58.655015,
+      63.798901,
+      65.992603,
+      63.868422,
+      59.426386
+    ],
+    "dio": [
+      67.334574,
+      64.416178,
+      61.419614,
+      69.92173,
+      67.710959
+    ],
+    "dpo": [
+      63.404802,
+      72.439478,
+      61.963164,
+      71.865193,
+      70.337531
+    ],
+    "repay": [
+      10.652593,
+      12.18205,
+      11.42574,
+      11.390895,
+      11.188466
+    ]
+  },
+  "phase2": {
+    "dso_bump_fy27_28": 17,
+    "capex_add_fy26": 8.2
+  },
+  "scalar": {
+    "price_multiplier": 1.0,
+    "dso_shift": 0.0,
+    "risk_free": 0.0406,
+    "beta": 1.2473,
+    "erp": 0.0514,
+    "debt_weight": 0.2606,
+    "debt_cost": 0.0463,
+    "tax_rate": 0.2327,
+    "g": 0.0196,
+    "exit_multiple": 8.51,
+    "shares": 10.634,
+    "opening_units": 916,
+    "dep_rate": 0.1383,
+    "restricted_cash": 8.82,
+    "associates_fv": 6.26,
+    "minority_fv": 7.28,
+    "conv_face": 26.8,
+    "conv_price": 99.49,
+    "scenario": 2,
+    "bear_price_delta": -0.07,
+    "bear_dso_delta": 5,
+    "bull_price_delta": 0.07,
+    "bull_dso_delta": -6,
+    "associates_book": 4.16,
+    "minority_book": 6.27
+  },
+  "ledger": [
+    {
+      "site": "South",
+      "account": "da",
+      "amount": 7.202
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "amount": 5.057
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 17.68
+    },
+    {
+      "site": "South",
+      "account": "equity",
+      "amount": 57.978
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 10.743
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "amount": 1.288
+    },
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 16.903
+    },
+    {
+      "site": "North",
+      "account": "opex",
+      "amount": 16.908
+    },
+    {
+      "site": "North",
+      "account": "tax",
+      "amount": 5.477
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 35.711
+    },
+    {
+      "site": "North",
+      "account": "equity",
+      "amount": 53.322
+    },
+    {
+      "site": "North",
+      "account": "revenue",
+      "amount": 102.795
+    },
+    {
+      "site": "North",
+      "account": "cogs",
+      "amount": 51.189
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 37.592
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 109.605
+    },
+    {
+      "site": "South",
+      "account": "tax",
+      "amount": 8.35703
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "amount": 20.297
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 39.882
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 8.414
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "amount": 61.918
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "amount": 7.486
+    },
+    {
+      "site": "North",
+      "account": "interest",
+      "amount": 0.812
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 7.398
+    },
+    {
+      "site": "North",
+      "account": "debt",
+      "amount": 22.908
+    },
+    {
+      "site": "South",
+      "account": "cash",
+      "amount": 15.02
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 16.992
+    }
+  ],
+  "terminal": "exit EBITDA",
+  "timing": "year-end"
+}

@@ -35,6 +35,7 @@ def write_manifest(dataset_dir: Path, manifest_path: Path, seed: int, waves: int
                 "wave": canon.get("wave", 0) + 1,
                 "company": canon.get("company", ""),
                 "slug": canon["slug"],
+                "finite_life": canon["finite_life"],
                 "title": canon["title"],
                 "seed": canon["seed"],
                 "terminal": canon["terminal"],
@@ -76,7 +77,7 @@ def write_manifest(dataset_dir: Path, manifest_path: Path, seed: int, waves: int
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--seed", type=int, default=2026, help="Master random seed for scaling task generation")
-    p.add_argument("--waves", type=int, default=2, help="Number of 10-case waves (default 2 -> 20 tasks)")
+    p.add_argument("--waves", type=int, default=6, help="Number of ten-case waves")
     p.add_argument("--all-takeover", action="store_true", help="Build every case as an inherited model repair")
     p.add_argument("--out", type=Path, default=Path("DCFEval"), help="Output Harbor dataset directory")
     p.add_argument("--manifest", type=Path, default=Path("results/manifest.json"), help="Output manifest JSON path")

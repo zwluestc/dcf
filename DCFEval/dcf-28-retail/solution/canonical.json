@@ -1,0 +1,259 @@
+{
+  "finite_life": false,
+  "seed": 209095,
+  "wave": 2,
+  "company": "Oriole Market",
+  "slug": "retail",
+  "title": "Oriole Market | 连锁零售：关店与新店爬坡",
+  "rule": "Close fraction B of opening stores at year start. Open A new stores; each new store earns fraction C of a mature store's annual sales in its first year. All surviving opening stores are mature.",
+  "driver_labels": {
+    "A": "openings",
+    "B": "closure rate",
+    "C": "new-store productivity"
+  },
+  "unit": "stores",
+  "series": {
+    "A": [
+      218.017216,
+      169.446333,
+      197.53627,
+      198.379505,
+      222.807966
+    ],
+    "B": [
+      0.097414,
+      0.101155,
+      0.102103,
+      0.099021,
+      0.101425
+    ],
+    "C": [
+      0.44936,
+      0.355872,
+      0.4319,
+      0.428678,
+      0.437396
+    ],
+    "unit_price": [
+      0.163145,
+      0.178988,
+      0.16963,
+      0.163005,
+      0.181104
+    ],
+    "cogs_pct": [
+      0.385876,
+      0.380489,
+      0.43496,
+      0.417095,
+      0.434804
+    ],
+    "opex_fixed": [
+      36.329731,
+      32.076625,
+      35.584224,
+      31.331571,
+      35.887162
+    ],
+    "capex_pct": [
+      0.07357,
+      0.081735,
+      0.077281,
+      0.073645,
+      0.071047
+    ],
+    "dso": [
+      52.485337,
+      52.100082,
+      49.561185,
+      51.119941,
+      53.16319
+    ],
+    "dio": [
+      64.052437,
+      66.098178,
+      63.887925,
+      67.42096,
+      60.532513
+    ],
+    "dpo": [
+      42.678862,
+      40.455485,
+      46.928507,
+      43.014675,
+      46.407773
+    ],
+    "repay": [
+      8.969615,
+      9.07244,
+      8.300344,
+      9.60179,
+      9.288399
+    ]
+  },
+  "phase2": {
+    "dso_bump_fy27_28": 18,
+    "capex_add_fy26": 11.3
+  },
+  "scalar": {
+    "price_multiplier": 1.0,
+    "dso_shift": 0.0,
+    "risk_free": 0.0287,
+    "beta": 1.2221,
+    "erp": 0.05,
+    "debt_weight": 0.2186,
+    "debt_cost": 0.0529,
+    "tax_rate": 0.2763,
+    "g": 0.0207,
+    "exit_multiple": 9.41,
+    "shares": 9.117,
+    "opening_units": 1224,
+    "dep_rate": 0.1334,
+    "restricted_cash": 8.09,
+    "associates_fv": 5.14,
+    "minority_fv": 8.35,
+    "conv_face": 21.4,
+    "conv_price": 102.48,
+    "scenario": 2,
+    "bear_price_delta": -0.08,
+    "bear_dso_delta": 4,
+    "bull_price_delta": 0.09,
+    "bull_dso_delta": -4,
+    "associates_book": 4.25,
+    "minority_book": 5.5
+  },
+  "ledger": [
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 125.674
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 31.36
+    },
+    {
+      "site": "North",
+      "account": "tax",
+      "amount": 7.211
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 10.588
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "amount": 46.273
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 13.833
+    },
+    {
+      "site": "North",
+      "account": "cogs",
+      "amount": 49.04
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "amount": 1.287
+    },
+    {
+      "site": "South",
+      "account": "cash",
+      "amount": 21.312
+    },
+    {
+      "site": "North",
+      "account": "revenue",
+      "amount": 68.726
+    },
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 16.994
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "amount": 8.753
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 5.347
+    },
+    {
+      "site": "South",
+      "account": "equity",
+      "amount": 67.637
+    },
+    {
+      "site": "North",
+      "account": "debt",
+      "amount": 22.807
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 4.96
+    },
+    {
+      "site": "North",
+      "account": "interest",
+      "amount": 1.813
+    },
+    {
+      "site": "North",
+      "account": "equity",
+      "amount": 44.863
+    },
+    {
+      "site": "South",
+      "account": "tax",
+      "amount": 7.53718
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "amount": 9.306
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 21.693
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "amount": 6.551
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 3.149
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 48.127
+    },
+    {
+      "site": "South",
+      "account": "da",
+      "amount": 8.14
+    },
+    {
+      "site": "North",
+      "account": "opex",
+      "amount": 19.367
+    }
+  ],
+  "terminal": "exit EBITDA",
+  "timing": "year-end"
+}

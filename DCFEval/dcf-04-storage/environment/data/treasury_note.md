@@ -1,6 +1,14 @@
 # Treasury and equity note | FY2025 close
-Capital structure target: debt is 27.03% of total invested capital. Risk-free rate 271 bp; equity risk premium 627 bp; pre-tax debt rate 551 bp. Corporate tax 22.84%. Peer-specific tax and D/E are in peer_research.txt. Unlever each observed beta using Hamada with zero debt beta, select the median asset beta, then relever with the target D/E and corporate tax. Use the result in CAPM.
+FY2025 book debt weight was 20.38% of book debt plus equity. The board-approved market-value target debt weight is 38.2500%.
+Legacy facilities carry a historical weighted-average coupon of 432 bp. Current marginal pre-tax borrowing YTM is 547 bp.
+Three-month Euribor was 334 bp. The 10-year sovereign benchmark yield is 424 bp. The equity risk premium is 545 bp.
+A prior-year credit reduced the FY2025 effective tax rate to 18.0400%. The statutory marginal corporate tax rate is 22.8400%. Unlever each peer beta with its own tax rate and D/E in peer_research.txt (zero debt beta). Relever the median asset beta at the group's target D/E and statutory rate.
 
-Issued ordinary shares outstanding: 8761000 shares. Reference market quote: EUR 30 per share, for the treasury stock method only. Outstanding tranches: 300000 options at EUR 15; 450000 options at EUR 39. Each option converts into one ordinary share. Include only in-the-money incremental shares under TSM, no other dilution. Do not add hypothetical exercise cash again in the EV bridge.
+Issued ordinary shares outstanding: 11922000 shares. Reference market quote: EUR 30 per share, for the treasury stock method only. Outstanding tranches: 300000 options at EUR 15; 450000 options at EUR 39. Each option converts into one ordinary share. Add only incremental in-the-money option shares to basic shares to obtain the pre-conversion share count. TSM already accounts for hypothetical exercise proceeds.
+
+[N05] Consolidated restricted cash: EUR 6.98 million, already included in reported FY2025 cash at bank.
+[N06] Non-consolidated equity-method associates: historical carrying cost EUR 3.28 million; fair value EUR 4.52 million.
+[N07] Non-controlling interests in consolidated subsidiaries: book value EUR 12.12 million; fair value EUR 17.05 million.
+[N08] Separate non-operating zero-coupon convertible: face EUR 27.4 million; conversion price EUR 51.35 per share. This claim is outside the two subsidiaries' operating statements and bank facilities. Model it only in the valuation bridge.
 
 Both bank facility accounts are interest-bearing debt. The current portion is not supplier credit. The book-equity balance already includes FY2025 earnings; do not add the year's income again to the historical equity balance.

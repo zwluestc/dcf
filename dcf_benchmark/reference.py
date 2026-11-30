@@ -20,6 +20,8 @@ from openpyxl.utils import get_column_letter
 from audit_sources import reconstruct, read_revision, read_review
 from dcf_gate import PHASE_FILES
 from filings import read_ledger, plan_and_peers
+from model import calculate
+from grade import memo_values, render_memo
 
 NF_NUM = '#,##0.00;(#,##0.00);"-"'
 NF_PCT = "0.00%"
@@ -49,6 +51,20 @@ SCALAR_ORDER = [
 ]
 
 SERIES_ORDER = ["A", "B", "C", "unit_price", "cogs_pct", "opex_fixed", "capex_pct", "dso", "dio", "dpo", "repay"]
+
+BRIDGE_INPUTS = ("restricted_cash", "associates_fv", "minority_fv", "conv_face", "conv_price")
+
+
+def terminal_formula(case, expression):
+    return f"IF(Statements!$G$4<=0,0,{expression})" if case["finite_life"] else expression
+
+
+def convertible_shares(ev):
+    return f"IF(({ev}+$B$10-Inputs!$B$35)/$B$17>Inputs!$B$36,Inputs!$B$35/Inputs!$B$36,0)"
+
+
+def equity_formula(ev, incremental):
+    return f"{ev}+$B$10-IF({incremental}>0,0,Inputs!$B$35)"
 
 STATEMENT_LABELS = [
     "Closing operating units",
@@ -190,6 +206,10 @@ def build_task_workbook(root: Path):
     def inp_ref(key):
         return f"Inputs!$B${4 + sc_keys.index(key)}"
 
+    for row, key in enumerate(BRIDGE_INPUTS, 32):
+        ws_in.cell(row, 1, key)
+        ws_in.cell(row, 2, d["scalar"][key]).font = FONT_INPUT
+
     for row, measure, control in ((17, "price", "B4"), (18, "dso", "B5")):
         ws_in[f"A{row}"] = f"Effective {measure}"
         ws_in[f"B{row}"] = f"={control}+IF($B$3=1,E{row},IF($B$3=3,G{row},0))"
@@ -291,10 +311,17 @@ def build_task_workbook(root: Path):
         ws_dcf["B14"] = f"=MEDIAN(Capital!E4:E{last_peer_row})"
         ws_dcf["B12"] = f"=B14*(1+(1-{inp_ref('tax_rate')})*{inp_ref('debt_weight')}/(1-{inp_ref('debt_weight')}))"
         ws_dcf["B15"] = f"=SUM(Capital!D{opt_start}:D{opt_end})"
-        ws_dcf["B13"] = f"=Capital!B{basic_row}+B15"
+        ws_dcf["B17"] = f"=Capital!B{basic_row}+B15"
 
         ws_in[f"B{4 + sc_keys.index('beta')}"] = "=DCF!B12"
-        ws_in[f"B{4 + sc_keys.index('shares')}"] = "=DCF!B13"
+        ws_in[f"B{4 + sc_keys.index('shares')}"] = "=DCF!B17"
+    else:
+        ws_dcf["B17"] = "=" + inp_ref("shares")
+
+    ws_dcf["A10"], ws_dcf["B10"] = "Bridge before convertible (EUR m)", "=Statements!$B$22-Inputs!$B$32+Inputs!$B$33-Statements!$B$20-Inputs!$B$34"
+    ws_dcf["A16"], ws_dcf["B16"] = "Convertible incremental shares", "=" + convertible_shares("B7")
+    ws_dcf["A17"] = "Pre-conversion diluted shares"
+    ws_dcf["B13"] = "=B17+B16"
 
     for idx, label in enumerate(STATEMENT_LABELS):
         ws_stmt.cell(row=4 + idx, column=1, value=label)
@@ -410,17 +437,15 @@ def build_task_workbook(root: Path):
     )
     dcf_formulas = [
         f"({ke_expr})*(1-{inp_ref('debt_weight')})+{inp_ref('debt_cost')}*(1-{inp_ref('tax_rate')})*{inp_ref('debt_weight')}",
-        tv_expr,
+        terminal_formula(d, tv_expr),
         "B5/(1+B4)^5",
         "SUM(Statements!C33:G33)+B6",
-        "B7+Statements!B22-Statements!B20",
-        f"B8/{inp_ref('shares')}",
+        equity_formula("B7", "B16"),
+        "B8/B13",
     ]
     for idx, expr in enumerate(dcf_formulas):
         ws_dcf[f"B{4 + idx}"] = "=" + expr
     ws_dcf["B4"].number_format = NF_PCT
-    if not raw:
-        ws_dcf["B13"] = "=" + inp_ref("shares")
     growth = d["terminal"] == "perpetuity"
     ws_dcf["D4"] = "Sensitivity (EUR/sh)"
     ws_dcf.column_dimensions["D"].width = 23
@@ -441,7 +466,12 @@ def build_task_workbook(root: Path):
             param = f"{col}$4"
             tv = (f"Statements!$G$32*(1+{param})/({rate}-{param})" if growth else
                   f"(Statements!$G$10+Statements!$G$9)*{param}")
-            ws_dcf[f"{col}{row}"] = f"=({pv}+{tv}/(1+{rate})^5+Statements!$B$22-Statements!$B$20)/$B$13"
+            ev = f"({pv}+{terminal_formula(d, tv)}/(1+{rate})^5)"
+            # Each grid point has its own conversion decision, independent of B16.
+            inc_cell = f"{col}{row+24}"
+            ws_dcf[inc_cell] = "=" + convertible_shares(ev)
+            ws_dcf[f"{col}{row}"] = f"=({equity_formula(ev, inc_cell)})/($B$17+{inc_cell})"
+    ws_dcf["D28"] = "Sensitivity convertible shares (millions)"
     for r in (7, 8, 9):
         ws_dcf[f"A{r}"].font = FONT_BOLD
         ws_dcf[f"B{r}"].font = FONT_BOLD
@@ -478,17 +508,22 @@ def evolve(root):
           "Statements!G32*(1+Inputs!$B$12)/(B4-Inputs!$B$12)")
     ws = wb["DCF"]
     for row, (label, formula) in enumerate((
-        ("Complementary terminal value", tv), ("PV of complementary terminal", "B18/(1+B4)^5"),
+        ("Complementary terminal value", terminal_formula(case, tv)), ("PV of complementary terminal", "B18/(1+B4)^5"),
         ("Cross-check enterprise value", "SUM(Statements!C33:G33)+B19"),
-        ("Cross-check equity value", "B20+Statements!B22-Statements!B20"),
-        ("Cross-check value per share", "B21/B13"), ("Midpoint value per share", "AVERAGE(B9,B22)"),
-        ("Spread vs primary", "(B22-B9)/B9")), 18):
+        ("Cross-check equity value", equity_formula("B20", "B25")),
+        ("Cross-check value per share", "B21/(B17+B25)"), ("Midpoint value per share", "AVERAGE(B9,B22)"),
+        ("Spread vs primary", "IF(B9=0,0,(B22-B9)/B9)"),
+        ("Cross-check convertible shares", convertible_shares("B20"))), 18):
         ws[f"A{row}"] = label
         ws[f"B{row}"] = "=" + formula
         ws[f"B{row}"].number_format = NF_PCT if row == 24 else NF_NUM
     save_workbook(wb, folder / PHASE_FILES[2])
     wb.close()
     shutil.copyfile(folder / PHASE_FILES[2], folder / "reference.xlsx")
+    for phase in (1, 2, 3):
+        public_case, _, _ = reconstruct(root / "environment/data", phase)
+        states = [calculate(public_case, {"scenario": i}, phase)["DCF"] for i in (2, 1, 3)]
+        (folder / f"phase{phase}_ic_memo.md").write_text(render_memo(memo_values(phase, *states)))
 
 
 def main(target_dir: Path, all_takeover=False):

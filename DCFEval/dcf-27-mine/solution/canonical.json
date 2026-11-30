@@ -1,0 +1,259 @@
+{
+  "finite_life": true,
+  "seed": 208086,
+  "wave": 2,
+  "company": "Alder Basin Metals",
+  "slug": "mine",
+  "title": "Alder Basin Metals | 矿业：储量、开采上限与回收率",
+  "rule": "Discover A before extraction. Extract the lesser of B and opening reserves plus discoveries. Close reserves net of extraction. Sell C of extracted units. No economic reserve replacement exists beyond FY2030; mine operations terminate upon reserve exhaustion.",
+  "driver_labels": {
+    "A": "discoveries",
+    "B": "extraction cap",
+    "C": "recovery"
+  },
+  "unit": "reserves",
+  "series": {
+    "A": [
+      202.878044,
+      185.703584,
+      230.195081,
+      191.083304,
+      236.279419
+    ],
+    "B": [
+      327.863413,
+      332.751375,
+      367.536832,
+      403.025036,
+      555.459054
+    ],
+    "C": [
+      0.849088,
+      0.83645,
+      0.86481,
+      0.923446,
+      0.883628
+    ],
+    "unit_price": [
+      0.712622,
+      0.683922,
+      0.703174,
+      0.666474,
+      0.634224
+    ],
+    "cogs_pct": [
+      0.494508,
+      0.479787,
+      0.429578,
+      0.428584,
+      0.488994
+    ],
+    "opex_fixed": [
+      24.123409,
+      24.627556,
+      26.433232,
+      23.669025,
+      23.331845
+    ],
+    "capex_pct": [
+      0.060434,
+      0.054146,
+      0.053884,
+      0.057069,
+      0.053547
+    ],
+    "dso": [
+      46.751118,
+      51.747875,
+      56.511863,
+      50.954482,
+      50.877249
+    ],
+    "dio": [
+      69.777946,
+      63.53997,
+      68.331551,
+      72.789837,
+      72.689931
+    ],
+    "dpo": [
+      57.816198,
+      60.374704,
+      59.4817,
+      59.911246,
+      58.075501
+    ],
+    "repay": [
+      7.324742,
+      7.373239,
+      8.363085,
+      8.910845,
+      7.23456
+    ]
+  },
+  "phase2": {
+    "dso_bump_fy27_28": 18,
+    "capex_add_fy26": 12.2
+  },
+  "scalar": {
+    "price_multiplier": 1.0,
+    "dso_shift": 0.0,
+    "risk_free": 0.0293,
+    "beta": 1.2845,
+    "erp": 0.0605,
+    "debt_weight": 0.2047,
+    "debt_cost": 0.0521,
+    "tax_rate": 0.2071,
+    "g": 0.0216,
+    "exit_multiple": 8.1,
+    "shares": 3.79,
+    "opening_units": 890,
+    "dep_rate": 0.1093,
+    "restricted_cash": 5.81,
+    "associates_fv": 5.78,
+    "minority_fv": 11.82,
+    "conv_face": 22.9,
+    "conv_price": 51.0,
+    "scenario": 2,
+    "bear_price_delta": -0.07,
+    "bear_dso_delta": 6,
+    "bull_price_delta": 0.09,
+    "bull_dso_delta": -5,
+    "associates_book": 4.47,
+    "minority_book": 9.23
+  },
+  "ledger": [
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 87.099
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 107.119
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 18.744
+    },
+    {
+      "site": "South",
+      "account": "da",
+      "amount": 9.763
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 10.484
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "amount": 7.619
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 10.211
+    },
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 12.095
+    },
+    {
+      "site": "North",
+      "account": "revenue",
+      "amount": 92.181
+    },
+    {
+      "site": "North",
+      "account": "cogs",
+      "amount": 32.904
+    },
+    {
+      "site": "South",
+      "account": "cash",
+      "amount": 14.089
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "amount": 49.101
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "amount": 16.005
+    },
+    {
+      "site": "North",
+      "account": "tax",
+      "amount": 5.813
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "amount": 1.473
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "amount": 7.016
+    },
+    {
+      "site": "South",
+      "account": "equity",
+      "amount": 94.673
+    },
+    {
+      "site": "North",
+      "account": "interest",
+      "amount": 1.327
+    },
+    {
+      "site": "North",
+      "account": "debt",
+      "amount": 17.556
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 59.796
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 8.731
+    },
+    {
+      "site": "North",
+      "account": "equity",
+      "amount": 59.427
+    },
+    {
+      "site": "North",
+      "account": "opex",
+      "amount": 16.169
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 4.837
+    },
+    {
+      "site": "South",
+      "account": "tax",
+      "amount": 4.41713
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 8.081
+    }
+  ],
+  "terminal": "perpetuity",
+  "timing": "year-end"
+}

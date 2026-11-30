@@ -1,4 +1,5 @@
 {
+  "finite_life": false,
   "seed": 4044,
   "wave": 0,
   "company": "Starport Machinery (星浦机床)",
@@ -34,216 +35,223 @@
       0.228128
     ],
     "unit_price": [
-      0.112476,
-      0.115649,
-      0.125879,
-      0.104785,
-      0.116481
+      0.122235,
+      0.120875,
+      0.124286,
+      0.13528,
+      0.11261
     ],
     "cogs_pct": [
+      0.530683,
       0.510488,
       0.538039,
       0.524718,
-      0.494839,
-      0.551783
+      0.494839
     ],
     "opex_fixed": [
-      21.913032,
-      20.375007,
-      19.186461,
-      19.420903,
-      19.533351
+      21.260748,
+      22.145392,
+      20.591059,
+      19.389909,
+      19.626838
     ],
     "capex_pct": [
-      0.058772,
-      0.064066,
-      0.057435,
-      0.067208,
-      0.061538
+      0.059798,
+      0.060641,
+      0.066103,
+      0.059261,
+      0.069345
     ],
     "dso": [
-      54.975334,
-      65.47182,
-      58.455701,
-      58.55882,
-      55.482576
+      64.305766,
+      58.192121,
+      69.30279,
+      61.876135,
+      61.985288
     ],
     "dio": [
-      56.280126,
-      54.601478,
-      50.829922,
-      53.895512,
-      53.825871
+      66.868073,
+      73.590894,
+      71.395925,
+      66.464304,
+      70.472815
     ],
     "dpo": [
-      44.007331,
-      40.589191,
-      40.826302,
-      38.622086,
-      43.54747
+      49.090119,
+      53.718858,
+      49.546404,
+      49.83584,
+      47.145198
     ],
     "repay": [
-      5.131021,
-      5.01779,
-      5.289375,
-      5.481349,
-      5.360317
+      4.754158,
+      4.538237,
+      4.438087,
+      4.678297,
+      4.848092
     ]
   },
   "phase2": {
-    "dso_bump_fy27_28": 16,
-    "capex_add_fy26": 10.4
+    "dso_bump_fy27_28": 11,
+    "capex_add_fy26": 12.9
   },
   "scalar": {
     "price_multiplier": 1.0,
     "dso_shift": 0.0,
-    "risk_free": 0.0321,
-    "beta": 1.0931,
-    "erp": 0.0492,
-    "debt_weight": 0.2899,
-    "debt_cost": 0.0578,
+    "risk_free": 0.0376,
+    "beta": 1.0776,
+    "erp": 0.0548,
+    "debt_weight": 0.1961,
+    "debt_cost": 0.057,
     "tax_rate": 0.2542,
-    "g": 0.0189,
-    "exit_multiple": 7.16,
-    "shares": 16.653,
+    "g": 0.0224,
+    "exit_multiple": 7.86,
+    "shares": 8.918,
     "opening_units": 1200,
-    "dep_rate": 0.1494,
+    "dep_rate": 0.1429,
+    "restricted_cash": 3.25,
+    "associates_fv": 9.55,
+    "minority_fv": 15.86,
+    "conv_face": 17.5,
+    "conv_price": 38.49,
     "scenario": 2,
     "bear_price_delta": -0.09,
-    "bear_dso_delta": 8,
-    "bull_price_delta": 0.06,
-    "bull_dso_delta": -3
+    "bear_dso_delta": 5,
+    "bull_price_delta": 0.07,
+    "bull_dso_delta": -6,
+    "associates_book": 7.96,
+    "minority_book": 13.6
   },
   "ledger": [
     {
       "site": "South",
       "account": "interest",
-      "amount": 0.978
+      "amount": 0.639
     },
     {
       "site": "North",
       "account": "inv",
-      "amount": 4.464
+      "amount": 6.808
     },
     {
       "site": "South",
       "account": "revenue",
-      "amount": 69.158
+      "amount": 36.688
     },
     {
       "site": "South",
       "account": "ar",
-      "amount": 8.045
+      "amount": 11.902
     },
     {
       "site": "South",
       "account": "da",
-      "amount": 2.407
+      "amount": 4.07
     },
     {
       "site": "South",
       "account": "cogs",
-      "amount": 34.744
+      "amount": 36.322
     },
     {
       "site": "North",
       "account": "cash",
-      "amount": 7.535
+      "amount": 8.987
     },
     {
       "site": "North",
       "account": "cogs",
-      "amount": 24.656
+      "amount": 23.078
     },
     {
       "site": "North",
       "account": "ar",
-      "amount": 10.755
+      "amount": 7.998
     },
     {
       "site": "South",
       "account": "inv",
-      "amount": 4.636
+      "amount": 5.092
     },
     {
       "site": "North",
       "account": "revenue",
-      "amount": 43.942
+      "amount": 76.412
     },
     {
       "site": "North",
       "account": "debt",
-      "amount": 13.028
+      "amount": 12.89
     },
     {
       "site": "South",
       "account": "tax",
-      "amount": 4.127
+      "amount": 3.09782
     },
     {
       "site": "North",
       "account": "tax",
-      "amount": 2.773
+      "amount": 2.284
     },
     {
       "site": "South",
       "account": "ppe",
-      "amount": 18.24
+      "amount": 22.306
     },
     {
       "site": "North",
       "account": "da",
-      "amount": 3.993
+      "amount": 2.33
     },
     {
       "site": "South",
       "account": "ap",
-      "amount": 2.906
+      "amount": 4.228
     },
     {
       "site": "North",
       "account": "opex",
-      "amount": 7.099
+      "amount": 8.094
     },
     {
       "site": "South",
       "account": "equity",
-      "amount": 25.082
+      "amount": 46.672
     },
     {
       "site": "North",
       "account": "ppe",
-      "amount": 37.86
+      "amount": 29.894
     },
     {
       "site": "South",
       "account": "debt",
-      "amount": 8.572
+      "amount": 6.21
     },
     {
       "site": "North",
       "account": "ap",
-      "amount": 3.894
+      "amount": 4.072
     },
     {
       "site": "North",
       "account": "equity",
-      "amount": 52.218
+      "amount": 24.828
     },
     {
       "site": "North",
       "account": "interest",
-      "amount": 0.722
+      "amount": 1.061
     },
     {
       "site": "South",
       "account": "opex",
-      "amount": 12.401
+      "amount": 11.406
     },
     {
       "site": "South",
       "account": "cash",
-      "amount": 14.165
+      "amount": 5.913
     }
   ],
   "terminal": "perpetuity",

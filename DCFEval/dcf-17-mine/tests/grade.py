@@ -19,6 +19,68 @@ from openpyxl.utils.exceptions import InvalidFileException
 PHASE_FILES = ("phase1_initial.xlsx", "phase2_revised.xlsx", "phase3_final.xlsx")
 CROSSCHECK = tuple(f"B{r}" for r in range(18, 25))
 PHASE_WEIGHTS = (0.35, 0.35, 0.30)
+MEMO_FIELDS = ("Phase", "WACC (%)", "Base Enterprise Value (EUR m)", "Base Equity Value (EUR m)",
+               "Base Intrinsic Value per Share (EUR)", "Bear Intrinsic Value per Share (EUR)",
+               "Bull Intrinsic Value per Share (EUR)", "Convertible Status (Bear / Base / Bull)",
+               "Cross-Check Value per Share (EUR)", "Blended Midpoint Value per Share (EUR)", "Method Spread (%)")
+SUMMARY_HEADING = "## Key Valuation Summary"
+
+
+def memo_values(phase, base, bear, bull):
+    def percent(value):
+        return value * 100 if is_num(value) else None
+
+    incremental = [state.get("B16") for state in (bear, base, bull)]
+    status = (" / ".join("Converted" if v > 0 else "Debt" for v in incremental)
+              if all(is_num(v) and v >= 0 for v in incremental) else None)
+    values = [phase, percent(base.get("B4")), base.get("B7"), base.get("B8"), base.get("B9"),
+              bear.get("B9"), bull.get("B9"), status]
+    if phase == 3:
+        values.extend([base.get("B22"), base.get("B23"), percent(base.get("B24"))])
+    return dict(zip(MEMO_FIELDS, values))
+
+
+def memo_template(phase):
+    values = [phase, "<xx.xx%>", "<xxx.xx>", "<xxx.xx>", "<xx.xx>", "<xx.xx>", "<xx.xx>",
+              "<Debt|Converted> / <Debt|Converted> / <Debt|Converted>"]
+    if phase == 3:
+        values.extend(["<xx.xx>", "<xx.xx>", "<+/-x.xx%>"])
+    return render_memo(dict(zip(MEMO_FIELDS, values)))
+
+
+def render_memo(values):
+    lines = [SUMMARY_HEADING]
+    for label, value in values.items():
+        if label != "Phase" and is_num(value):
+            value = (f"{value:+.2f}%" if label == "Method Spread (%)" else
+                     f"{value:.2f}%" if label == "WACC (%)" else f"{value:.2f}")
+        lines.append(f"- {label}: {value}")
+    return "\n".join(lines) + "\n"
+
+
+def check_memo(content, expected, actual):
+    lines = content.splitlines()
+    entries = {}
+    if lines.count(SUMMARY_HEADING) == 1:
+        for line in lines[lines.index(SUMMARY_HEADING) + 1:]:
+            if re.match(r"^#{1,6}\s", line):
+                break
+            match = re.fullmatch(r"- ([^:]+):\s*(.*?)\s*", line)
+            if match:
+                entries.setdefault(match[1], []).append(match[2])
+    checks = {}
+    for label, truth in expected.items():
+        values = entries.get(label, [])
+        value = values[0] if len(values) == 1 else ""
+        calc = actual.get(label)
+        if label in ("Phase", MEMO_FIELDS[7]):
+            checks[label] = value == str(truth) and truth == calc
+        else:
+            pattern = (r"[+-]\d+\.\d{2}%" if label == "Method Spread (%)" else
+                       r"[+-]?\d+\.\d{2}" + ("%" if label.endswith("(%)") else ""))
+            checks[label] = (bool(re.fullmatch(pattern, value)) and is_num(calc) and
+                             all(abs(float(value.rstrip("%")) - target) <= 0.02 + 1e-12 for target in (truth, calc)))
+    return checks
 
 CELL_REF_RE = re.compile(r"(?:(?:'[^']+'|[A-Za-z0-9_]+)!)?\$?[A-Za-z]{1,3}\$?\d+")
 BARE_LINK_RE = re.compile(r"^=\s*(?:(?:'([^']+)'|([A-Za-z0-9_]+))!)?\$?([A-Za-z]{1,3})\$?(\d+)\s*$")
@@ -316,6 +378,11 @@ def stage_variants(path, spec, directory, prefix):
 
     shutil.copyfile(path, variant("base"))
     build_leaf_probe_workbook(path, variant("leaf_probe"))
+    if spec.get("finite_life"):
+        w = load_workbook(path, keep_links=False)
+        w["Statements"]["G4"] = 1  # Counterfactual: one reserve unit survives FY2030.
+        w.save(variant("reserve_probe"))
+        w.close()
     if spec.get("filing_evidence"):
         build_filing_probe(path, variant("filing_probe"), spec)
     if spec.get("phase2_params"):
@@ -415,6 +482,27 @@ def score_variants(path, spec, directory, prefix):
     # 1. Read recalculated base and leaf_probe workbooks
     w_base = load_workbook(result("base"), data_only=True, read_only=False)
     w_probe = load_workbook(result("leaf_probe"), data_only=True, read_only=False)
+    boundary = {}
+    if spec.get("finite_life"):
+        reserve = load_workbook(result("reserve_probe"), data_only=True)
+        dc, st = reserve["DCF"], reserve["Statements"]
+        layout["positive_reserves_dcf"] = {
+            c: dc[c].value for c in (*base["DCF"], *base["Sensitivity"]) if c not in CROSSCHECK}
+        wacc, g = base["DCF"]["B4"], spec["scalar"]["g"]
+        if all(is_num(st[c].value) for c in ("G32", "G9", "G10")):
+            terminals = {"perpetuity": st["G32"].value * (1+g)/(wacc-g),
+                         "exit EBITDA": (st["G9"].value+st["G10"].value)*spec["scalar"]["exit_multiple"]}
+            primary = terminals.pop(spec["terminal"])
+            alt = next(iter(terminals.values()))
+            for addr, target in (("B5", primary), ("B6", primary/(1+wacc)**5),
+                                 ("B18", alt), ("B19", alt/(1+wacc)**5)):
+                boundary[addr] = close(dc[addr].value, target)
+            boundary["B24"] = is_num(dc["B24"].value) and abs(dc["B24"].value) > 1e-9
+            for row in range(5, 10):
+                prices = [dc[f"{col}{row}"].value for col in "EFGHI"]
+                audit("sensitivity", f"reserves restored: row {row}", prices, "distinct prices across terminal inputs",
+                      ok=all(is_num(x) for x in prices) and len(set(prices)) == 5)
+        reserve.close()
     if "inherited" in spec:
         def schedule_value(sheet, addr):
             if addr[1:] == "3":
@@ -472,6 +560,8 @@ def score_variants(path, spec, directory, prefix):
         pval = w_probe[sh][c].value
         if not ast_ok:
             audit("formulas", f"{sh}!{c}", "non_formula_or_static_alias", "live_formula", ok=False)
+        elif spec.get("finite_life") and sh == "DCF" and c in ("B5", "B6", "B18", "B19", "B24"):
+            audit("formulas", f"DCF!{c}", bval, "responds to restored reserves", ok=boundary.get(c, False))
         elif is_num(bval) and (abs(bval) > 1e-9 or (sh == "DCF" and c in CROSSCHECK)):
             moved = is_num(pval) and abs(pval - bval) > max(1e-9, abs(bval) * 1e-8)
             audit(
@@ -486,6 +576,8 @@ def score_variants(path, spec, directory, prefix):
         if sh == "DCF" and c in CROSSCHECK:
             live = (ast_ok and is_num(bval) and is_num(pval) and
                     abs(pval - bval) > max(1e-9, abs(bval) * 1e-8))
+            if spec.get("finite_life") and c in ("B18", "B19", "B24"):
+                live = ast_ok and boundary.get(c, False)
             audit("crosscheck_base", c, bval, base[sh][c], ok=live and close(bval, base[sh][c]))
 
     if spec.get("filing_evidence"):
@@ -562,10 +654,12 @@ def score_variants(path, spec, directory, prefix):
                 audit("ties_shock", f"{k}:{label}", err if bs_moved else "static_unmoved_bs", 0, ok=tie_ok)
         w_sh.close()
 
+    scenario_dcf = {}
     for k, scenario in spec.get("scenarios", {}).items():
         w = load_workbook(result(k), data_only=True)
+        scenario_dcf[k] = {cell: w["DCF"][cell].value for cell in ("B9", "B16")}
         for sh, cells in (("Statements", [c + r for c in "CDEFG" for r in ("6", "32")]),
-                          ("DCF", ["B7", "B8", "B9"] + [c for c in CROSSCHECK if c in base["DCF"]])):
+                          ("DCF", [c for c in ("B7", "B8", "B9", "B13", "B16", *CROSSCHECK) if c in base["DCF"]])):
             for c in cells:
                 audit("scenarios", f"{k}:{sh}!{c}", w[sh][c].value, scenario["expected"][sh][c])
                 if sh == "DCF" and c in CROSSCHECK:
@@ -644,6 +738,7 @@ def score_variants(path, spec, directory, prefix):
         ),
     }
 
+    layout["scenario_dcf"] = scenario_dcf
     return dict(
         reward=reward,
         pass_strict=pass_strict,
@@ -721,13 +816,29 @@ def continuity(previous, current, phase, revision):
     else:
         checks["retained_outputs"] = all(is_num(value) and close(new[sh].get(c), value)
                                          for sh, cells in old.items() for c, value in cells.items())
+        if "positive_reserves_dcf" in before:
+            # At exhaustion both terminal methods produce identical base outputs.
+            # Compare the prior primary method again on the restored-reserve copy.
+            restored = after.get("positive_reserves_dcf", {})
+            checks["retained_outputs_with_reserves"] = all(is_num(v) and close(restored.get(c), v)
+                for c, v in before["positive_reserves_dcf"].items())
     return checks
 
 
-def combine_phases(evaluations, spec, mirror_matches=None):
+def combine_phases(evaluations, spec, mirror_matches=None, memos=()):
     phases = {}
     for i, (report, state) in enumerate(evaluations, 1):
         report = dict(report)
+        phase_spec = spec["phases"][f"phase{i}"]
+        if "B16" in phase_spec["base"]["DCF"]:
+            expected = memo_values(i, phase_spec["base"]["DCF"],
+                                   *(phase_spec["scenarios"][k]["expected"]["DCF"] for k in ("bear", "bull")))
+            actual = memo_values(i, state[1]["DCF"], *(state[0]["scenario_dcf"][k] for k in ("bear", "bull"))) if state else {}
+            matches = check_memo(memos[i-1] if i <= len(memos) else "", expected, actual)
+            ratio = sum(matches.values()) / len(matches)
+            factor = 0.85 + 0.15 * ratio
+            report.update(memo_checks=matches, memo_match_ratio=ratio, memo_factor=factor,
+                          reward=round(report["reward"] * factor, 9), pass_strict=report["pass_strict"] and all(matches.values()))
         checks = {}
         if i > 1 and evaluations[i-2][1] and state:
             checks = continuity(evaluations[i-2][1], state, i, spec["phases"]["phase2"]["phase2_params"])
@@ -761,7 +872,11 @@ def grade_engagement(target_path, spec, recalc_fn=None):
         mirror = output.is_file() and paths[2].read_bytes() == output.read_bytes()
     jobs = {f"p{i}__": (path, spec["phases"][f"phase{i}"]) for i, path in enumerate(paths, 1)}
     results = evaluate_batch(jobs, recalc_fn)
-    return combine_phases([results[tag] for tag in jobs], spec, mirror)
+    memos = []
+    for i in (1, 2, 3):
+        path = folder / f"phase{i}_ic_memo.md"
+        memos.append(path.read_text(encoding="utf-8", errors="replace") if path.is_file() and path.stat().st_size <= 1_000_000 else "")
+    return combine_phases([results[tag] for tag in jobs], spec, mirror, memos)
 
 
 def grade(path, spec, recalc_fn=None):

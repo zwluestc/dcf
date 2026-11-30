@@ -50,12 +50,19 @@ def reconstruct(p: Path, phase=1):
         exit_multiple=get("assumption is " + numbers + "x", vp),
     )
     s.update(
-        tax_rate=get("Corporate tax " + numbers + "%", tr) / 100,
-        debt_weight=get("debt is " + numbers + "%", tr) / 100,
-        debt_cost=get("debt rate " + numbers + " bp", tr) / 10000,
-        risk_free=get("Risk-free rate " + numbers + " bp", tr) / 10000,
-        erp=get("risk premium " + numbers + " bp", tr) / 10000,
+        tax_rate=get("statutory marginal corporate tax rate is " + numbers + "%", tr) / 100,
+        debt_weight=get("market-value target debt weight is " + numbers + "%", tr) / 100,
+        debt_cost=get("marginal pre-tax borrowing YTM is " + numbers + " bp", tr) / 10000,
+        risk_free=get("10-year sovereign benchmark yield is " + numbers + " bp", tr) / 10000,
+        erp=get("risk premium is " + numbers + " bp", tr) / 10000,
+        restricted_cash=get(r"\[N05\] Consolidated restricted cash: EUR " + numbers, tr),
+        conv_face=get(r"\[N08\].*?face EUR " + numbers, tr),
+        conv_price=get("conversion price EUR " + numbers, tr),
     )
+    for note, key in (("N06", "associates"), ("N07", "minority")):
+        line = re.search(rf"^\[{note}\] (.+)$", tr, re.M)[1]
+        s[key + "_book"] = get(r"(?:carrying cost|book value) EUR " + numbers, line)
+        s[key + "_fv"] = get("fair value EUR " + numbers, line)
     s["scenario"] = int(get(r"(\d+) for Base \(signed default\)", vp))
     for name in ("Bear", "Bull"):
         price, days = re.search(rf"^{name}: ([+-][\d.]+), ([+-]\d+)$", vp, re.M).groups()
@@ -105,7 +112,19 @@ def reconstruct(p: Path, phase=1):
         for account, native, scale, cite in read_ledger(p,site.title()):
             led.append({"account":chart[account], "amount":native/scale})
 
+    historical = {key: sum(e["amount"] for e in led if e["account"] == key)
+                  for key in set(chart.values())}
+    book_weight = historical["debt"] / (historical["debt"] + historical["equity"])
+    effective_tax = historical["tax"] / (historical["revenue"] - sum(
+        historical[key] for key in ("cogs", "opex", "da", "interest")))
+    assert abs(get("book debt weight was " + numbers + "%", tr) - 100 * book_weight) <= .005000001
+    assert abs(get("effective tax rate to " + numbers + "%", tr) - 100 * effective_tax) < .00001
+    assert abs(effective_tax - (s["tax_rate"] - .048)) < 1e-7
+    assert math.isclose(get("coupon of " + numbers + " bp", tr), s["debt_cost"] * 10000 - 115)
+    assert math.isclose(get("Euribor was " + numbers + " bp", tr), s["risk_free"] * 10000 - 90)
+
     case = dict(
+        finite_life="No economic reserve replacement exists beyond FY2030" in ops,
         slug=p.parent.parent.name.split("-", 2)[2],
         ledger=led,
         series=a,
@@ -152,6 +171,7 @@ def audit(task: Path):
     audit_filings(task / "environment/data", gold["filing_evidence"])
     eq = lambda a, b: abs(a - b) < 1e-8
     assert case["phase2"] == canon["phase2"] == gold["phases"]["phase2"]["phase2_params"]
+    assert case["finite_life"] == canon["finite_life"] == (case["slug"] == "mine" and canon["wave"] % 2 == 0)
     assert all(gold[k] == v for k, v in gold["phases"]["phase3"].items())
 
     for k, v in canon["scalar"].items():
@@ -172,7 +192,20 @@ def audit_phase(task, case, asset, inc, gold, phase):
     ]:
         computed = calculate(case, override, phase)
         assert abs(computed["Sensitivity"]["G7"] - computed["DCF"]["B9"]) < 1e-8
-        computed["DCF"].update(B12=case["scalar"]["beta"], B13=case["scalar"]["shares"], B14=asset, B15=inc)
+        dc, st, s = computed["DCF"], computed["Statements"], case["scalar"]
+        if mode in ("base", "bear", "bull"):
+            pre = (dc["B7"] + st["B22"] - s["restricted_cash"] + s["associates_fv"]
+                   - st["B20"] - s["minority_fv"] - s["conv_face"]) / s["shares"]
+            assert abs(pre - s["conv_price"]) >= 1.5 and (dc["B16"] > 0) == (pre > s["conv_price"])
+            if mode != "base":
+                assert (dc["B16"] > 0) == (mode == "bull")
+        if case["finite_life"]:
+            assert st["F4"] > 0 and st["G4"] == dc["B5"] == dc["B6"] == 0
+            if phase == 3:
+                assert dc["B18"] == dc["B19"] == dc["B24"] == 0
+        elif case["slug"] == "mine":
+            assert st["G4"] > 0 and dc["B5"] > 0
+        dc.update(B12=s["beta"], B14=asset, B15=inc)
         for sh, values in target.items():
             assert values.keys() == computed[sh].keys()
             for cell, v in values.items():

@@ -6,7 +6,7 @@ Reconstruct FY2025 actuals (income statement and closing balance sheet; FY2025 c
 
 Cash COGS is cogs_pct of sales; operating expenses are opex_fixed excluding D&A. Capex equals capex_pct of sales, capitalized in full. D&A uses dep_rate on opening net PP&E plus half current capex. Cap principal repayments at opening debt; interest uses average opening/closing debt at debt_cost. Tax on positive EBT only, no tax benefit or carryforward. Unlevered tax is on positive EBIT. Receivables use sales and dso plus dso_shift; inventory and payables use cash COGS and dio/dpo, on a 365-day basis. NWC = AR + inventory less AP. Equity accumulates net income, and cash accumulates the three cash flows. Operating cash flow is after interest and tax. Show COGS, opex, D&A, tax, interest, capex and principal as positive expenses/outlays; investing/financing cash flows use cash signs. Change in NWC is closing less opening.
 
-CAPM/WACC use the signed treasury policy. Discount each annual FCFF at year-end (1–5) or midyear (0.5–4.5) as signed. Terminal at FY2030 close; perpetuity grows last FCFF by g, exit method uses final EBITDA. Equity value is EV plus FY2025 cash less FY2025 debt. Divide by TSM diluted shares.
+CAPM/WACC use the signed treasury policy. Discount each annual FCFF at year-end (1–5) or midyear (0.5–4.5) as signed. Terminal at FY2030 close; perpetuity grows last FCFF by g, exit method uses final EBITDA. Apply the signed reserve-exhaustion policy and the treasury notes N05–N08 to each valuation.
 
 ## Delivery contract
 Set Inputs!B3 to 1 for Bear, 2 for Base (signed default), or 3 for Bull.
@@ -22,9 +22,9 @@ Other inputs and helper tabs may be laid out freely.
 
 In DCF!D4 enter "Sensitivity (EUR/sh)". In D5:D9 link to B4 at offsets −1, −0.5, 0, +0.5 and +1 percentage points.
 In E4:I4 link to the assigned terminal input at the same percentage-point offsets for growth or −1, −0.5, 0, +0.5 and +1 turns for the exit multiple.
-Each cell in E5:I9 must explicitly discount the five annual FCFFs at its row WACC using the signed timing, discount its column's terminal value five years, add FY2025 cash, subtract FY2025 debt and divide by diluted shares. Use live Excel formulas throughout the table. G7 must equal B9. Reference business assumptions from input cells.
+Each cell in E5:I9 must explicitly discount the five annual FCFFs at its row WACC using the signed timing, discount its column's terminal value five years subject to the reserve-exhaustion policy, and apply the complete equity bridge and conversion test to that cell's EV. Use live Excel formulas throughout the table. G7 must equal B9. Reference business assumptions from input cells.
 
-Formula scope: every required computed forecast cell in Statements!C4:G33 EXCEPT row 8 (exogenous Cash operating expense, which may either link to a budget sheet or hold the numeric EUR millions budget value), plus every required output in DCF!B4:B9 (and DCF!B12:B15 where requested), MUST be a live Excel formula referencing upstream computation cells (hardcoded numbers, constant-only formulas such as `=1.13`, or bare links to hardcoded helper cells are rejected).
+Formula scope: every required computed forecast cell in Statements!C4:G33 EXCEPT row 8 (exogenous Cash operating expense, which may either link to a budget sheet or hold the numeric EUR millions budget value), plus every required output in DCF!B4:B9 and B12:B16, MUST be a live Excel formula referencing upstream computation cells (hardcoded numbers, constant-only formulas such as `=1.13`, or bare links to hardcoded helper cells are rejected).
 
 Statements!B3:G3 must be the numeric years 2025–2030. Row numbers below denote outputs in that sheet. In B (actuals) only rows 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 22, 23, 24, 25 are required. C:G require every row. Each row name below is also the requested metric definition. Balance-sheet assets are cash + receivables + inventory + net PP&E, liabilities and equity are AP + debt + equity.
 
@@ -69,7 +69,7 @@ DCF sheet outputs (rates such as WACC in B4 must evaluate to annual decimal frac
 
 Numeric tolerance: greater of EUR million (or native-unit) absolute 0.000001 and 0.0001% relative. The four pillars cover financial statements and FCFF (40%), valuation including the sensitivity matrix (25%), reconciliation and controls (15%), and independent shocks plus scenario performance (20%). Formula liveness, filing provenance and inherited model preservation also affect the score.
 
-Additional required formula outputs: DCF!B12 = relevered equity beta; DCF!B13 = diluted shares (millions); DCF!B14 = median unlevered peer beta; DCF!B15 = TSM incremental shares (millions). All four must resolve to live upstream calculation formulas. Their base values and formulas are graded as part of valuation.
+Additional required formula outputs: DCF!B12 = relevered equity beta; DCF!B13 = diluted shares (millions); DCF!B14 = median unlevered peer beta; DCF!B15 = TSM incremental shares (millions). DCF!B16 = convertible incremental shares (millions). B13 includes B16. All five outputs must link to live calculations.
 
 Clean both filings into Ledger, one row for each site and economic line. Label the FY2025 native amount, scale/divisor to millions, EUR millions conversion formula, and source reference (filename#note ID). Use N03-N04 for non-current debt. Include six income lines, six operating/equity balances and both debt maturities per site. Link historical statements to your cleaned records.
 
@@ -78,9 +78,20 @@ Save a working copy as /work/model.xlsx. Submit the initial valuation with `dcf_
 
 In real investment banking and equity research workflows, downstream pitch decks, IC memos, and audit comparisons link directly to your prior workbook coordinates. Across Phase 2 and Phase 3 revisions, you MUST obey these five structural governance rules:
 1. **Tab Topology & Visibility Lock**: Do NOT delete, rename, reorder, or alter the hidden/visible state of any worksheet present in the prior phase deliverable. New supporting/audit tabs may only be appended at the **end** of the workbook.
-2. **Zero Coordinate Drift in Occupied Blocks**: Do NOT insert or delete rows/columns inside any existing occupied block (`Inputs`, `Statements`, `DCF`, `Ledger`, or inherited schedules). Existing year headers (`Statements!B3:G3`), core line-item labels (Column A), editable controls (`Inputs!B3:B6`), primary outputs (`DCF!B4:B15`), and the 5×5 sensitivity matrix (`DCF!D4:I9`) must remain at their exact prior coordinates.
+2. **Zero Coordinate Drift in Occupied Blocks**: Do NOT insert or delete rows/columns inside any existing occupied block (`Inputs`, `Statements`, `DCF`, `Ledger`, or inherited schedules). Existing year headers (`Statements!B3:G3`), core line-item labels (Column A), editable controls (`Inputs!B3:B6`), primary outputs (`DCF!B4:B16`), and the 5×5 sensitivity matrix (`DCF!D4:I9`) must remain at their exact prior coordinates.
 3. **Named Ranges & Filing Provenance Lock**: Retain all existing defined names (e.g., `PriceMultiplier`, `EquityValue`) and keep all `Ledger` source-reference links and conversion formulas intact and live.
 4. **Append-Only Extension (Never Overwrite Prior Outputs)**: Place newly introduced revision assumptions in unused blank input rows and reference them via formulas (never hardcode business numbers into formulas). Place newly requested analyses in their designated expansion blocks without overwriting prior primary valuation outputs.
 5. **Unaffected Live Formula Preservation**: Every formula cell outside the scope of the current revision must remain a live, error-free Excel formula (no value-pasting and zero `#REF!`, `#DIV/0!`, `#VALUE!`, or `#NAME?` errors).
 
 **Explicitly Permitted**: Updating `number_format` (display formatting), adjusting column widths or row heights, adding styling, using algebraically equivalent live Excel formulas on modified cells, adding new assumption rows in blank space, or appending a new supporting/audit tab at the end of the workbook.
+
+Maintain /work/ic_memo.md alongside /work/model.xlsx at every submission. Use the exact labels below, two decimal places for values and percentages, and Debt or Converted for each scenario. Restore the workbook to Base after recording Bear and Bull. The gate freezes both artifacts.
+## Key Valuation Summary
+- Phase: 1
+- WACC (%): <xx.xx%>
+- Base Enterprise Value (EUR m): <xxx.xx>
+- Base Equity Value (EUR m): <xxx.xx>
+- Base Intrinsic Value per Share (EUR): <xx.xx>
+- Bear Intrinsic Value per Share (EUR): <xx.xx>
+- Bull Intrinsic Value per Share (EUR): <xx.xx>
+- Convertible Status (Bear / Base / Bull): <Debt|Converted> / <Debt|Converted> / <Debt|Converted>

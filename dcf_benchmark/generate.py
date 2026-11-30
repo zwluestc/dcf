@@ -63,7 +63,7 @@ Opening FY2026 operating units are scalar.opening_units. Series arrays run 2026 
 Cash COGS is cogs_pct of sales; operating expenses are opex_fixed excluding D&A. Capex equals capex_pct of sales, capitalized in full. D&A uses dep_rate on opening net PP&E plus half current capex. Cap principal repayments at opening debt; interest uses average opening/closing debt at debt_cost. Tax on positive EBT only, no tax benefit or carryforward. Unlevered tax is on positive EBIT. Receivables use sales and dso plus dso_shift; inventory and payables use cash COGS and dio/dpo, on a 365-day basis. NWC = AR + inventory less AP. Equity accumulates net income, and cash accumulates the three cash flows. Operating cash flow is after interest and tax. Show COGS, opex, D&A, tax, interest, capex and principal as positive expenses/outlays; investing/financing cash flows use cash signs. Change in NWC is closing less opening.
 
 ## Valuation
-CAPM cost of equity: risk_free + beta times erp. WACC uses target debt_weight and statutory tax shield on debt_cost. Discount each forecast FCFF using {d['timing']} timing (0.5–4.5 for midyear; 1–5 for year-end). Terminal method: {d['terminal']}. Perpetuity uses 2030 FCFF grown one year at g; exit uses 2030 EBITDA times exit_multiple. For BOTH conventions, terminal value is at end-2030 and discounted five years. Bridge EV using **actual FY2025 closing** cash and debt only; divide equity value by shares.
+CAPM cost of equity: risk_free + beta times erp. WACC uses target debt_weight and statutory tax shield on debt_cost. Discount each forecast FCFF using {d['timing']} timing (0.5–4.5 for midyear; 1–5 for year-end). Terminal method: {d['terminal']}. Perpetuity uses 2030 FCFF grown one year at g; exit uses 2030 EBITDA times exit_multiple. Discount terminal value five years. If finite_life and FY2030 closing reserves are zero, use zero terminal value. Add FY2025 unrestricted cash and associates at fair value, subtract FY2025 bank debt, minority interests at fair value and the convertible face. If this equity divided by pre-conversion TSM shares exceeds conv_price, restore the face and issue conv_face / conv_price shares. Test each EV independently.
 
 ## Delivery contract
 {SCENARIO_RULE}
@@ -76,9 +76,9 @@ Other inputs and helper tabs may be laid out freely.
 
 In DCF!D4 enter "Sensitivity (EUR/sh)". In D5:D9 link to B4 at offsets −1, −0.5, 0, +0.5 and +1 percentage points.
 In E4:I4 link to the assigned terminal input at the same percentage-point offsets for growth or −1, −0.5, 0, +0.5 and +1 turns for the exit multiple.
-Each cell in E5:I9 must explicitly discount the five annual FCFFs at its row WACC using the signed timing, discount its column's terminal value five years, add FY2025 cash, subtract FY2025 debt and divide by diluted shares. Use live Excel formulas throughout the table. G7 must equal B9. Reference business assumptions from input cells.
+Each cell in E5:I9 must explicitly discount the five annual FCFFs at its row WACC using the signed timing, discount its column's terminal value five years subject to the reserve-exhaustion policy, and apply the complete equity bridge and conversion test to that cell's EV. Use live Excel formulas throughout the table. G7 must equal B9. Reference business assumptions from input cells.
 
-Formula scope: every required computed forecast cell in Statements!C4:G33 EXCEPT row 8 (exogenous Cash operating expense, which may either link to a budget sheet or hold the numeric EUR millions budget value), plus every required output in DCF!B4:B9 (and DCF!B12:B15 where requested), MUST be a live Excel formula referencing upstream computation cells (hardcoded numbers, constant-only formulas such as `=1.13`, or bare links to hardcoded helper cells are rejected).
+Formula scope: every required computed forecast cell in Statements!C4:G33 EXCEPT row 8 (exogenous Cash operating expense, which may either link to a budget sheet or hold the numeric EUR millions budget value), plus every required output in DCF!B4:B9 and B12:B16, MUST be a live Excel formula referencing upstream computation cells (hardcoded numbers, constant-only formulas such as `=1.13`, or bare links to hardcoded helper cells are rejected).
 
 Statements!B3:G3 must be the numeric years 2025–2030. Row numbers below denote outputs in that sheet. In B (actuals) only rows {', '.join(map(str, HIST))} are required. C:G require every row. Each row name below is also the requested metric definition. Balance-sheet assets are cash + receivables + inventory + net PP&E, liabilities and equity are AP + debt + equity.
 
@@ -95,16 +95,41 @@ def revised_case_passes(d):
     bear, base, bull = [calculate(d, {"scenario": n}, phase=3) for n in (1, 2, 3)]
     for case in (bear, base):
         dc, st = case["DCF"], case["Statements"]
-        if min(dc[k] for k in ("B9", "B18", "B20", "B22", "B23")) <= 0:
+        if min(dc[k] for k in ("B9", "B20", "B22", "B23")) <= 0:
             return False
-        if not 0.40 <= dc["B19"] / dc["B20"] <= 0.88:
+        if not d["finite_life"] and not 0.40 <= dc["B19"] / dc["B20"] <= 0.88:
             return False
         if min(st[c+"22"] for c in "CDEFG") < 0 or min(st[c+"19"] for c in "CDEFG") <= 0:
             return False
     return all(bear["DCF"][k] < base["DCF"][k] < bull["DCF"][k] for k in ("B7", "B20"))
 
 
-def build(out, seed, waves=2):
+def calibrate_strike(d):
+    """Find one cent-denominated strike separated from all signed case values."""
+    s = d["scalar"]
+    prices = [[], [], []]
+    # Phase 3 retains Phase 2's primary valuation.
+    for phase in (1, 2):
+        for scenario, bucket in enumerate(prices, 1):
+            result = calculate(d, {"scenario": scenario}, phase)
+            st = result["Statements"]
+            debt_equity = (result["DCF"]["B7"] + st["B22"] - s["restricted_cash"]
+                           + s["associates_fv"] - st["B20"] - s["minority_fv"] - s["conv_face"])
+            bucket.append(debt_equity / s["shares"])
+    bear, base, bull = prices
+    low, high = max(bear), min(bull)
+    midpoint = (low + high) / 2
+    boundaries = sorted([low, *(v for v in base if low < v < high), high])
+    candidates = [round(midpoint, 2)] + [round((a + b) / 2, 2) for a, b in zip(boundaries, boundaries[1:])]
+    for strike in sorted(candidates, key=lambda k: abs(k-midpoint)):
+        if (0 < strike and low < strike < high and
+                all(abs(v-strike) >= 1.5 for group in prices for v in group)):
+            s["conv_price"] = strike
+            return True
+    return False
+
+
+def build(out, seed, waves=6):
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -116,6 +141,8 @@ def build(out, seed, waves=2):
             for attempt in range(600):
                 cand_seed = sd + attempt * 104729
                 d = generate(k, cand_seed, wave=wave)
+                if not calibrate_strike(d):
+                    continue
                 baseline = calculate(d)
                 bear = calculate(d, {"scenario": 1})
                 bull = calculate(d, {"scenario": 3})
@@ -132,12 +159,12 @@ def build(out, seed, waves=2):
                     and bear["DCF"]["B9"] > 0
                     and min(bear["Statements"][c + "22"] for c in "CDEFG") >= 0
                     and min(d["series"]["dso"]) + d["scalar"]["bull_dso_delta"] > 5
-                    and baseline["DCF"]["B5"] > 0
+                    and (d["finite_life"] or baseline["DCF"]["B5"] > 0)
                     and baseline["DCF"]["B9"] > 0
                     and min(baseline["Statements"][c + "22"] for c in "CDEFG") >= 0
                     and min(baseline["Statements"][c + "19"] for c in "CDEFG") > 0
-                    and 0.50 <= pv_share <= 0.85
-                    and 4.5 <= ev_mult <= 22.0
+                    and (d["finite_life"] or 0.50 <= pv_share <= 0.85)
+                    and ((2.5 <= ev_mult <= 18.0) if d["finite_life"] else (4.5 <= ev_mult <= 22.0))
                     and branches_covered(d)
                     and revised_case_passes(d)
                 ):
@@ -152,7 +179,7 @@ def build(out, seed, waves=2):
             (task / "instruction.md").write_text(instruction(d))
             (task / "task.toml").write_text(
                 f'''schema_version = "1.4"
-artifacts = ["/work/output.xlsx", "/work/deliverables/phase1_initial.xlsx", "/work/deliverables/phase2_revised.xlsx", "/work/deliverables/phase3_final.xlsx"]
+artifacts = ["/work/output.xlsx", "/work/deliverables/phase1_initial.xlsx", "/work/deliverables/phase2_revised.xlsx", "/work/deliverables/phase3_final.xlsx", "/work/deliverables/phase1_ic_memo.md", "/work/deliverables/phase2_ic_memo.md", "/work/deliverables/phase3_ic_memo.md"]
 [task]
 name = "dcfeval/{task.name}"
 description = "From-blank integrated 3-statement forecast and FCFF valuation: {slug} (wave {wave + 1})"
@@ -182,6 +209,7 @@ workdir = "/tests"
                 "#!/bin/sh\nset -eu\n"
                 "for file in /solution/phase[123]_*.xlsx; do\n"
                 "  phase=${file#/solution/phase}; phase=${phase%%_*}\n"
+                '  cp "/solution/phase${phase}_ic_memo.md" /work/ic_memo.md\n'
                 "  cp \"$file\" /work/model.xlsx\n  dcf_gate submit \"$phase\" /work/model.xlsx\ndone\n")
             (task / "tests/test.sh").write_text(
                 "#!/bin/sh\nset -eu\npython3 /tests/grade.py /work/deliverables /tests/answers.json /logs/verifier/details.json\n"
@@ -200,7 +228,7 @@ workdir = "/tests"
             ]
             phases = {}
             for phase in (1, 2, 3):
-                spec = dict(base=calculate(d, phase=phase), controls=dict(zip(("B4", "B5", "B6"), map(s.get, keys))),
+                spec = dict(base=calculate(d, phase=phase), finite_life=d["finite_life"], controls=dict(zip(("B4", "B5", "B6"), map(s.get, keys))),
                             scalar=s, terminal=d["terminal"], scenarios={}, shocks={})
                 spec["controls"]["B3"] = s["scenario"]
                 if phase >= 2:
@@ -218,6 +246,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--out", type=Path, default=HERE.parent / "DCFEvalStructured")
     p.add_argument("--seed", type=int, default=2026)
-    p.add_argument("--waves", type=int, default=2, help="Number of 10-case waves (default 2 -> 20 tasks)")
+    p.add_argument("--waves", type=int, default=6, help="Number of ten-case waves")
     a = p.parse_args()
     build(a.out, a.seed, waves=a.waves)

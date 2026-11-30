@@ -6,27 +6,28 @@ Each comparative is FY2024. Flows span twelve months. Balances are at 31 Decembe
 Use the signed amendment in note N01 for billings. Debt in BS07 is the total facility.
 
 Statement of profit or loss
-[IS01] Customer billings. FY2024 comparative 98,778.09. FY2025 reported 106,583.
-[IS02] Direct fulfilment costs. FY2024 comparative (37,043.697). FY2025 reported (42,143).
-[IS03] Selling and administration. FY2024 comparative (17,802.42). FY2025 reported (16,545).
-[IS04] Depreciation. FY2024 comparative (9,560.958). FY2025 reported (9,346).
-[IS05] Finance expense. FY2024 comparative (1,220.31). FY2025 reported (1,341).
-[IS06] Current tax expense. FY2024 comparative (7,575.317). FY2025 reported (8,243).
+[IS01] Customer billings. FY2024 comparative 75,810.81. FY2025 reported 81,887.
+[IS02] Direct fulfilment costs. FY2024 comparative (37,961.373). FY2025 reported (43,187).
+[IS03] Selling and administration. FY2024 comparative (17,033.08). FY2025 reported (15,830).
+[IS04] Depreciation. FY2024 comparative (9,549.705). FY2025 reported (9,335).
+[IS05] Finance expense. FY2024 comparative (1,833.65). FY2025 reported (2,015).
+[IS06] Current tax expense. FY2024 comparative (4,977.304). FY2025 reported (5,416).
 
 Statement of financial position
-[BS01] Customer receivables. FY2024 comparative 7,680.096. FY2025 reported 8,889.
-[BS02] Merchandise on hand. FY2024 comparative 5,407.996. FY2025 reported 5,524.
-[BS03] Trade creditors. FY2024 comparative 5,580.267. FY2025 reported 5,423.
-[BS04] Operating plant, net. FY2024 comparative 44,058.12. FY2025 reported 39,692.
-[BS05] Cash at bank. FY2024 comparative 15,822.014. FY2025 reported 16,447.
-[BS06] Closing book capital. FY2024 comparative 68,851.947. FY2025 reported 67,812.
-[BS07] Borrowings, current and non-current together. FY2024 comparative 18,672.212. FY2025 reported 18,513.
-[BS08] Interoffice clearing receivable. FY2024 comparative 20,136.2. FY2025 reported 21,196. Eliminated on group consolidation.
+[BS01] Customer receivables. FY2024 comparative 13,160.448. FY2025 reported 15,232.
+[BS02] Merchandise on hand. FY2024 comparative 4,045.228. FY2025 reported 4,132.
+[BS03] Trade creditors. FY2024 comparative 5,187.189. FY2025 reported 5,041.
+[BS04] Operating plant, net. FY2024 comparative 58,107.39. FY2025 reported 52,349.
+[BS05] Cash at bank. FY2024 comparative 12,174.11. FY2025 reported 12,655.
+[BS06] Closing book capital. FY2024 comparative 57,679.538. FY2025 reported 54,303.
+[BS07] Borrowings, current and non-current together. FY2024 comparative 14,589.399. FY2025 reported 14,465.
+[BS08] Interoffice clearing payable. FY2024 comparative 10,031.05. FY2025 reported 10,559. Eliminated on group consolidation.
 
 Notes and subsequent amendment
-[N01] Signed amendment, 14 March 2026. For FY2025, replace IS01 with 106,213. Do not add both releases.
-[N03] Audited facility principal outstanding at 31 December 2025 totals 18,513.
-[N04] Included in N03, the principal due within the next twelve months is 5,553.9.
+[N01] Signed amendment, 14 March 2026. For FY2025, replace IS01 with 81,517. Do not add both releases.
+[N03] Audited facility principal outstanding at 31 December 2025 totals 14,465.
+[N04] Included in N03, the principal due within the next twelve months is 4,339.5.
 The remainder of N03 is non-current. Both portions bear interest. Trade creditors exclude the facility.
-[M01] Prior unsigned credit proposal: projected new facility 11,107.8. It was never drawn.
+The group treasury note separately reconciles restricted cash and non-operating claims. BS05 includes all cash at bank, including restricted deposits.
+[M01] Prior unsigned credit proposal: projected new facility 8,679. It was never drawn.
 [M02] A non-recurring settlement gain of 240 was excluded from the operating lines presented above. The closing balance sheet already reflects its settlement.

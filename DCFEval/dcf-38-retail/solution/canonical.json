@@ -1,0 +1,259 @@
+{
+  "finite_life": false,
+  "seed": 309098,
+  "wave": 3,
+  "company": "Saffron Lane",
+  "slug": "retail",
+  "title": "Saffron Lane | 连锁零售：关店与新店爬坡",
+  "rule": "Close fraction B of opening stores at year start. Open A new stores; each new store earns fraction C of a mature store's annual sales in its first year. All surviving opening stores are mature.",
+  "driver_labels": {
+    "A": "openings",
+    "B": "closure rate",
+    "C": "new-store productivity"
+  },
+  "unit": "stores",
+  "series": {
+    "A": [
+      182.414148,
+      189.007517,
+      182.101995,
+      210.919305,
+      175.287565
+    ],
+    "B": [
+      0.08962,
+      0.085924,
+      0.09555,
+      0.101079,
+      0.102234
+    ],
+    "C": [
+      0.365384,
+      0.406753,
+      0.406782,
+      0.350588,
+      0.396165
+    ],
+    "unit_price": [
+      0.114154,
+      0.116618,
+      0.122995,
+      0.128162,
+      0.10805
+    ],
+    "cogs_pct": [
+      0.543014,
+      0.515959,
+      0.483361,
+      0.488525,
+      0.483812
+    ],
+    "opex_fixed": [
+      15.029544,
+      16.199682,
+      15.035705,
+      16.435719,
+      15.94954
+    ],
+    "capex_pct": [
+      0.077619,
+      0.075481,
+      0.076256,
+      0.075309,
+      0.083306
+    ],
+    "dso": [
+      59.679646,
+      64.108733,
+      60.097863,
+      63.750427,
+      60.020248
+    ],
+    "dio": [
+      78.682728,
+      73.539879,
+      70.81298,
+      70.30316,
+      73.897732
+    ],
+    "dpo": [
+      53.319389,
+      53.842718,
+      58.269924,
+      56.408417,
+      58.560246
+    ],
+    "repay": [
+      4.726576,
+      5.879428,
+      5.150803,
+      5.364209,
+      4.740679
+    ]
+  },
+  "phase2": {
+    "dso_bump_fy27_28": 10,
+    "capex_add_fy26": 10.1
+  },
+  "scalar": {
+    "price_multiplier": 1.0,
+    "dso_shift": 0.0,
+    "risk_free": 0.0319,
+    "beta": 1.0959,
+    "erp": 0.0546,
+    "debt_weight": 0.2852,
+    "debt_cost": 0.046,
+    "tax_rate": 0.2556,
+    "g": 0.0242,
+    "exit_multiple": 10.16,
+    "shares": 10.937,
+    "opening_units": 1170,
+    "dep_rate": 0.1195,
+    "restricted_cash": 2.45,
+    "associates_fv": 6.58,
+    "minority_fv": 5.87,
+    "conv_face": 18.7,
+    "conv_price": 64.24,
+    "scenario": 2,
+    "bear_price_delta": -0.06,
+    "bear_dso_delta": 8,
+    "bull_price_delta": 0.07,
+    "bull_dso_delta": -5,
+    "associates_book": 5.46,
+    "minority_book": 4.79
+  },
+  "ledger": [
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 6.266
+    },
+    {
+      "site": "North",
+      "account": "debt",
+      "amount": 11.655
+    },
+    {
+      "site": "South",
+      "account": "cash",
+      "amount": 7.734
+    },
+    {
+      "site": "South",
+      "account": "tax",
+      "amount": 4.5966
+    },
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 8.456
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 42.108
+    },
+    {
+      "site": "North",
+      "account": "cogs",
+      "amount": 30.292
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 8.806
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 37.887
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 52.216
+    },
+    {
+      "site": "South",
+      "account": "equity",
+      "amount": 50.808
+    },
+    {
+      "site": "South",
+      "account": "da",
+      "amount": 4.84
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 3.895
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 6.86
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "amount": 7.805
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 7.703
+    },
+    {
+      "site": "North",
+      "account": "equity",
+      "amount": 31.492
+    },
+    {
+      "site": "North",
+      "account": "revenue",
+      "amount": 85.384
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 9.445
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "amount": 26.613
+    },
+    {
+      "site": "North",
+      "account": "interest",
+      "amount": 0.77
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "amount": 13.744
+    },
+    {
+      "site": "North",
+      "account": "opex",
+      "amount": 7.897
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "amount": 1.13
+    },
+    {
+      "site": "North",
+      "account": "tax",
+      "amount": 2.877
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "amount": 5.594
+    }
+  ],
+  "terminal": "perpetuity",
+  "timing": "midyear"
+}

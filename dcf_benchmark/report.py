@@ -305,7 +305,7 @@ def fmt_opt(val, fmt_str):
 
 
 def render_markdown(summaries):
-    lines = ["## 多模型 20 题综合评估总表", ""]
+    lines = ["## 模型综合评估", ""]
     lines.append(
         "| 模型 (Model) | 评测题数 | 平均得分 | 满分率 (1.0) | 交付率 | 平均时间 (s) | 平均输入 Token | 平均输出 Token | 平均总 Token | 平均调用轮次 |"
     )

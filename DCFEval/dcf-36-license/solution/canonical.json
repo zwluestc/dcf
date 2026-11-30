@@ -1,0 +1,259 @@
+{
+  "finite_life": false,
+  "seed": 307080,
+  "wave": 3,
+  "company": "Elm Arc Design",
+  "slug": "license",
+  "title": "Elm Arc Design | 许可合同：续签、签约费与持续费",
+  "rule": "Renew B of opening licenses and sign A at midyear. Recognise full-year service revenue on renewed licenses and half-year service revenue on new additions; in addition, each new addition pays an immediate upfront license fee equal to C times the full annual unit rate, recognised in full as revenue in the year signed.",
+  "driver_labels": {
+    "A": "new licenses",
+    "B": "renewal rate",
+    "C": "upfront multiple"
+  },
+  "unit": "licenses",
+  "series": {
+    "A": [
+      307.656678,
+      276.935745,
+      253.224633,
+      285.376692,
+      312.146527
+    ],
+    "B": [
+      0.747105,
+      0.740201,
+      0.82799,
+      0.800615,
+      0.859999
+    ],
+    "C": [
+      0.394899,
+      0.415581,
+      0.389901,
+      0.452533,
+      0.420594
+    ],
+    "unit_price": [
+      0.153886,
+      0.166463,
+      0.148573,
+      0.175663,
+      0.148736
+    ],
+    "cogs_pct": [
+      0.458277,
+      0.471362,
+      0.474269,
+      0.470588,
+      0.473576
+    ],
+    "opex_fixed": [
+      24.194454,
+      26.0292,
+      25.862929,
+      26.87782,
+      23.195197
+    ],
+    "capex_pct": [
+      0.070545,
+      0.072211,
+      0.080584,
+      0.074816,
+      0.073225
+    ],
+    "dso": [
+      41.280992,
+      44.264244,
+      42.824207,
+      44.268843,
+      43.333254
+    ],
+    "dio": [
+      61.556856,
+      64.228531,
+      57.27511,
+      60.971452,
+      62.688935
+    ],
+    "dpo": [
+      42.675357,
+      38.756698,
+      38.915151,
+      45.471447,
+      45.141981
+    ],
+    "repay": [
+      10.087708,
+      8.666004,
+      10.198646,
+      8.494661,
+      10.243355
+    ]
+  },
+  "phase2": {
+    "dso_bump_fy27_28": 13,
+    "capex_add_fy26": 11.2
+  },
+  "scalar": {
+    "price_multiplier": 1.0,
+    "dso_shift": 0.0,
+    "risk_free": 0.0413,
+    "beta": 1.0782,
+    "erp": 0.0534,
+    "debt_weight": 0.3112,
+    "debt_cost": 0.0691,
+    "tax_rate": 0.2703,
+    "g": 0.0231,
+    "exit_multiple": 8.45,
+    "shares": 9.904,
+    "opening_units": 1124,
+    "dep_rate": 0.106,
+    "restricted_cash": 3.16,
+    "associates_fv": 13.99,
+    "minority_fv": 10.34,
+    "conv_face": 20.7,
+    "conv_price": 73.26,
+    "scenario": 2,
+    "bear_price_delta": -0.06,
+    "bear_dso_delta": 5,
+    "bull_price_delta": 0.06,
+    "bull_dso_delta": -6,
+    "associates_book": 10.14,
+    "minority_book": 7.77
+  },
+  "ledger": [
+    {
+      "site": "South",
+      "account": "tax",
+      "amount": 4.54769
+    },
+    {
+      "site": "North",
+      "account": "revenue",
+      "amount": 102.961
+    },
+    {
+      "site": "North",
+      "account": "cogs",
+      "amount": 29.42
+    },
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 13.798
+    },
+    {
+      "site": "North",
+      "account": "opex",
+      "amount": 9.735
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 16.365
+    },
+    {
+      "site": "South",
+      "account": "da",
+      "amount": 6.428
+    },
+    {
+      "site": "North",
+      "account": "equity",
+      "amount": 66.55
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 23.743
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 6.168
+    },
+    {
+      "site": "North",
+      "account": "debt",
+      "amount": 25.957
+    },
+    {
+      "site": "North",
+      "account": "tax",
+      "amount": 8.857
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 85.839
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "amount": 6.484
+    },
+    {
+      "site": "South",
+      "account": "equity",
+      "amount": 60.85
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 80.606
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "amount": 4.132
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "amount": 1.444
+    },
+    {
+      "site": "North",
+      "account": "interest",
+      "amount": 1.356
+    },
+    {
+      "site": "South",
+      "account": "cash",
+      "amount": 11.673
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "amount": 50.294
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 9.227
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "amount": 7.302
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 59.88
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 8.016
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 3.872
+    }
+  ],
+  "terminal": "perpetuity",
+  "timing": "year-end"
+}

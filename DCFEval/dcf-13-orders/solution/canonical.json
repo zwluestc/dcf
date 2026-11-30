@@ -1,4 +1,5 @@
 {
+  "finite_life": false,
   "seed": 104047,
   "wave": 1,
   "company": "Langstone Pumps (朗石泵业)",
@@ -34,216 +35,223 @@
       0.221302
     ],
     "unit_price": [
-      0.165854,
-      0.165979,
-      0.18627,
-      0.187232,
-      0.178879
+      0.178414,
+      0.171469,
+      0.171598,
+      0.192575,
+      0.19357
     ],
     "cogs_pct": [
+      0.472277,
       0.473832,
       0.493194,
       0.49047,
-      0.477764,
-      0.48638
+      0.477764
     ],
     "opex_fixed": [
-      18.389971,
-      16.291228,
-      16.750882,
-      18.299821,
-      16.200192
+      18.28493,
+      18.076766,
+      16.013767,
+      16.465592,
+      17.988151
     ],
     "capex_pct": [
-      0.061937,
-      0.057949,
-      0.068583,
-      0.067708,
-      0.060361
+      0.057875,
+      0.060501,
+      0.056606,
+      0.066993,
+      0.066138
     ],
     "dso": [
-      60.597606,
-      55.905529,
-      54.664809,
-      56.093917,
-      59.807219
+      53.583476,
+      59.218687,
+      54.63338,
+      53.420893,
+      54.817481
     ],
     "dio": [
-      51.186823,
-      51.358496,
-      45.324926,
-      44.881093,
-      44.327342
+      71.243279,
+      71.182993,
+      71.42173,
+      63.031143,
+      62.413926
     ],
     "dpo": [
-      56.79757,
-      60.175374,
-      61.545147,
-      56.251025,
-      52.008418
+      40.758151,
+      44.119894,
+      46.743744,
+      47.807774,
+      43.695342
     ],
     "repay": [
-      5.603493,
-      5.561847,
-      5.62658,
-      5.141353,
-      5.293892
+      6.994622,
+      7.779507,
+      7.721689,
+      7.81156,
+      7.137903
     ]
   },
   "phase2": {
     "dso_bump_fy27_28": 18,
-    "capex_add_fy26": 14.2
+    "capex_add_fy26": 16.2
   },
   "scalar": {
     "price_multiplier": 1.0,
     "dso_shift": 0.0,
-    "risk_free": 0.0375,
-    "beta": 1.2498,
-    "erp": 0.0568,
-    "debt_weight": 0.2591,
-    "debt_cost": 0.0639,
+    "risk_free": 0.0342,
+    "beta": 1.2273,
+    "erp": 0.0598,
+    "debt_weight": 0.3016,
+    "debt_cost": 0.0534,
     "tax_rate": 0.2066,
-    "g": 0.0266,
-    "exit_multiple": 7.07,
-    "shares": 17.768,
+    "g": 0.0252,
+    "exit_multiple": 10.18,
+    "shares": 8.678,
     "opening_units": 1111,
-    "dep_rate": 0.1203,
+    "dep_rate": 0.1488,
+    "restricted_cash": 4.81,
+    "associates_fv": 8.76,
+    "minority_fv": 14.98,
+    "conv_face": 25.2,
+    "conv_price": 71.26,
     "scenario": 2,
-    "bear_price_delta": -0.06,
-    "bear_dso_delta": 7,
-    "bull_price_delta": 0.08,
-    "bull_dso_delta": -4
+    "bear_price_delta": -0.08,
+    "bear_dso_delta": 5,
+    "bull_price_delta": 0.07,
+    "bull_dso_delta": -4,
+    "associates_book": 6.03,
+    "minority_book": 10.15
   },
   "ledger": [
     {
-      "site": "South",
+      "site": "North",
       "account": "equity",
-      "amount": 58.812
+      "amount": 42.781
     },
     {
       "site": "North",
       "account": "ar",
-      "amount": 11.911
+      "amount": 10.804
     },
     {
       "site": "North",
       "account": "tax",
-      "amount": 5.102
+      "amount": 3.502
     },
     {
-      "site": "North",
-      "account": "debt",
-      "amount": 13.984
+      "site": "South",
+      "account": "ppe",
+      "amount": 54.501
     },
     {
       "site": "South",
       "account": "da",
-      "amount": 5.667
+      "amount": 5.202
     },
     {
       "site": "South",
       "account": "inv",
-      "amount": 3.143
+      "amount": 5.579
     },
     {
       "site": "North",
       "account": "da",
-      "amount": 2.933
+      "amount": 3.398
     },
     {
       "site": "South",
       "account": "tax",
-      "amount": 5.098
+      "amount": 4.44386
     },
     {
       "site": "North",
       "account": "opex",
-      "amount": 6.283
+      "amount": 10.007
     },
     {
-      "site": "North",
-      "account": "cash",
-      "amount": 11.975
+      "site": "South",
+      "account": "debt",
+      "amount": 23.149
     },
     {
       "site": "North",
       "account": "interest",
-      "amount": 1.014
+      "amount": 0.784
+    },
+    {
+      "site": "South",
+      "account": "cash",
+      "amount": 8.198
     },
     {
       "site": "North",
+      "account": "debt",
+      "amount": 17.151
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 75.981
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 5.11
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 5.893
+    },
+    {
+      "site": "South",
       "account": "equity",
-      "amount": 55.888
-    },
-    {
-      "site": "South",
-      "account": "debt",
-      "amount": 11.816
-    },
-    {
-      "site": "South",
-      "account": "revenue",
-      "amount": 86.76
-    },
-    {
-      "site": "North",
-      "account": "ap",
-      "amount": 3.52
-    },
-    {
-      "site": "South",
-      "account": "opex",
-      "amount": 9.617
-    },
-    {
-      "site": "North",
-      "account": "inv",
-      "amount": 5.557
+      "amount": 43.319
     },
     {
       "site": "South",
       "account": "ap",
-      "amount": 6.78
+      "amount": 2.89
     },
     {
-      "site": "South",
+      "site": "North",
       "account": "cash",
-      "amount": 12.125
-    },
-    {
-      "site": "South",
-      "account": "ppe",
-      "amount": 55.087
+      "amount": 9.702
     },
     {
       "site": "North",
       "account": "revenue",
-      "amount": 55.54
+      "amount": 66.319
     },
     {
       "site": "South",
       "account": "cogs",
-      "amount": 24.24
+      "amount": 39.874
     },
     {
       "site": "South",
       "account": "interest",
-      "amount": 1.286
+      "amount": 1.516
     },
     {
       "site": "North",
       "account": "ppe",
-      "amount": 40.813
+      "amount": 28.299
     },
     {
       "site": "North",
       "account": "cogs",
-      "amount": 41.16
+      "amount": 25.526
     },
     {
       "site": "South",
       "account": "ar",
-      "amount": 10.189
+      "amount": 10.796
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 6.521
     }
   ],
   "terminal": "exit EBITDA",

@@ -1,0 +1,43 @@
+{
+  "model": "oracle",
+  "agent": "oracle (three reference submissions)",
+  "task": "dcf-56-license",
+  "delivered": true,
+  "turns": 3,
+  "phase_scores": {
+    "phase1": 1.0,
+    "phase2": 1.0,
+    "phase3": 1.0
+  },
+  "submissions": [
+    {
+      "phase": 1,
+      "snapshot": "phase1_initial.xlsx",
+      "sha256": "5319ba800e0b2ebdc5df13195e0aa3e5457d8219c40593006702c454bc4b299f",
+      "ic_memo": "phase1_ic_memo.md",
+      "ic_memo_sha256": "73c84adba6aaa1cb97577ee9a0aed2fe6c73e8b92778cca65c39a89b42138e2d",
+      "released_memo": "phase2_revision.md"
+    },
+    {
+      "phase": 2,
+      "snapshot": "phase2_revised.xlsx",
+      "sha256": "4eaa0fb51182aa3a0db22f8341ad44078363df6c22436cdd27bb36891212cda7",
+      "ic_memo": "phase2_ic_memo.md",
+      "ic_memo_sha256": "7d01204f554c65101c346ed3240e4d40ef11ca8a1f3eef26f04101a8692c7259",
+      "released_memo": "phase3_md_review.md"
+    },
+    {
+      "phase": 3,
+      "snapshot": "phase3_final.xlsx",
+      "sha256": "7d5a9525bcd6f02ed10f98d3b8202f9a9877e25c3b5b4abc1f31b63b955e05dc",
+      "ic_memo": "phase3_ic_memo.md",
+      "ic_memo_sha256": "26bc35847595e521666f0fc5b8d8fdb1f5a9ceb9e506d2c1eda47b175eea8b1d",
+      "released_memo": null
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "total_tokens": 0,
+  "reward": 1.0,
+  "pass_strict": true
+}

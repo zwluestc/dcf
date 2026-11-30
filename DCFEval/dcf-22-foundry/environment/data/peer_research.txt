@@ -1,0 +1,7 @@
+Treasury research | Market observations
+
+Beryl reports an observed equity beta of 0.9868083919184350051364943232. Net debt/equity is 0.51x and the statutory tax rate is 22.00%.
+Cinder reports an observed equity beta of 0.7479455157087107822623410900. Net debt/equity is 0.34x and the statutory tax rate is 25.00%.
+Cobalt reports an observed equity beta of 1.217431003535774093334990364. Net debt/equity is 0.6x and the statutory tax rate is 18.00%.
+Quartz reports an observed equity beta of 1.277130595979444766342758716. Net debt/equity is 0.34x and the statutory tax rate is 28.00%.
+Aster reports an observed equity beta of 1.267795031781049494157997020. Net debt/equity is 0.63x and the statutory tax rate is 29.00%.

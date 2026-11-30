@@ -31,8 +31,8 @@ IMAGE = "dcfeval-calc:v1"
 DOCKER = ["docker", "run", "--pull=never", "--network=none", "--cap-drop=ALL",
           "--security-opt=no-new-privileges", "--pids-limit=128", "--memory=1536m", "--cpus=1"]
 SYSTEM = ("You are a financial modeling agent. Inspect the public exhibits using tools in your offline "
-          "Python/openpyxl and LibreOffice workspace. Maintain /work/model.xlsx across submissions. "
-          "Use submit_phase to freeze each workbook and receive the next instruction.")
+          "Python/openpyxl and LibreOffice workspace. Maintain /work/model.xlsx and /work/ic_memo.md. "
+          "Use submit_phase to freeze both artifacts and receive the next instruction.")
 
 
 def tool(name, description, fields, required):
@@ -48,7 +48,7 @@ TOOLS = [
         "end_line": ("integer", "Inclusive last line, at most 200 lines per call")}, ["path"]),
     tool("run_python", "Run Python 3 with openpyxl in /work. Files persist. Timeout 65 seconds.",
          {"code": ("string", "Python source")}, ["code"]),
-    tool("submit_phase", "Freeze an .xlsx and receive the next brief.", {
+    tool("submit_phase", "Freeze an .xlsx and the current /work/ic_memo.md and receive the next brief.", {
         "phase": ("integer", "1, 2 or 3"), "workbook_path": ("string", "Path to .xlsx under /work")},
          ["phase", "workbook_path"]),
 ]
@@ -60,6 +60,8 @@ import itertools, json, sys
 from pathlib import Path
 name, args = json.load(sys.stdin)
 root = Path('/work')
+if name == 'read_ic_memo' and not (root / 'ic_memo.md').is_file():
+    sys.exit(0)
 path = (root / args.get('path', '/work')).resolve(strict=True)
 if path != root and root not in path.parents:
     sys.exit('Expected a path inside /work')
@@ -74,6 +76,10 @@ elif name == 'read_file':
         sys.exit('Use run_python for workbooks or large files')
     with path.open(encoding='utf-8') as f:
         print(''.join(itertools.islice(f, start - 1, end))[:16000], end='')
+elif name == 'read_ic_memo':
+    if not path.is_file() or path.stat().st_size > 1_000_000:
+        sys.exit('Expected an IC memo up to 1 MB')
+    sys.stdout.buffer.write(b'+' + path.read_bytes())
 else:
     if path.suffix.lower() != '.xlsx' or not path.is_file() or not 0 < path.stat().st_size <= 30_000_000:
         sys.exit('Expected a nonempty .xlsx file up to 30 MB')
@@ -143,8 +149,9 @@ class Workspace:
             raise ValueError(f"Next expected phase is {self.completed + 1}")
         request = json.dumps([name, {"path": args["workbook_path"]}]).encode()
         workbook = docker(cmd + [FILE_TOOL], input=request)
+        ic_memo = docker(cmd + [FILE_TOOL], input=json.dumps(["read_ic_memo", {"path": "/work/ic_memo.md"}]).encode())
         response = submit(phase, workbook, self.snapshots, self.data, self.task / "environment/mentor_memos",
-                          self.work / "output.xlsx")
+                          self.work / "output.xlsx", ic_memo[1:] if ic_memo else None)
         self.completed = phase
         if phase == 3:
             shutil.copyfile(self.snapshots / PHASE_FILES[2], self.dest / "output.xlsx")
@@ -220,7 +227,7 @@ def unpack_chat_response(body: bytes):
 
 
 class Gateway:
-    def __init__(self, model, kimi_max):
+    def __init__(self, model, kimi_max, sol_max=True):
         self.key = os.environ.get("ENVMUX_API_KEY", "")
         self.url = os.environ.get("ENVMUX_BASE_URL", "").rstrip("/")
         url = urlsplit(self.url)
@@ -236,6 +243,10 @@ class Gateway:
             self.settings["enable_thinking"] = True
         if kimi_max and "kimi" in model.lower():
             self.settings["reasoning_effort"] = "max"
+        if model.lower().split("/")[-1] in ("gpt-6.1-sol", "gpt-6.2-sol"):
+            self.settings.pop("max_tokens")
+            if sol_max:
+                self.settings["reasoning_effort"] = "max"
 
     def reply(self, messages, temp):
         request_path = temp / "request.json"
@@ -288,8 +299,9 @@ def dry_action(ws, index):
         return "read_file", {"path": "/work/data/valuation_policy.md", "start_line": 1, "end_line": 3}
     if index % 2:
         data = (ws.task / "solution" / PHASE_FILES[phase-1]).read_bytes()
+        memo = (ws.task / "solution" / f"phase{phase}_ic_memo.md").read_text()
         return "run_python", {"code": "import base64\nfrom pathlib import Path\nPath('/work/model.xlsx').write_bytes("
-                f"base64.b64decode({base64.b64encode(data).decode()!r}))"}
+                f"base64.b64decode({base64.b64encode(data).decode()!r}))\nPath('/work/ic_memo.md').write_text({memo!r})"}
     return "submit_phase", dict(phase=phase, workbook_path="/work/model.xlsx")
 
 
@@ -330,7 +342,7 @@ def trial(task, args):
             log.write(json.dumps(event, ensure_ascii=False) + "\n")
         record(messages=messages)
         try:
-            gateway = None if args.dry_run_oracle else Gateway(model, args.kimi_max)
+            gateway = None if args.dry_run_oracle else Gateway(model, args.kimi_max, args.sol_max)
             with tempfile.TemporaryDirectory(dir=dest) as tmp, Workspace(task, dest, Path(tmp)) as ws:
                 for turn in range(1, args.max_turns + 1):
                     state["total_turns"] = turn
@@ -409,6 +421,8 @@ def main():
     parser.add_argument("--jobs-dir", type=Path, default=ROOT/"dcf_benchmark/jobs/long-horizon")
     parser.add_argument("--max-turns", type=int, default=24)
     parser.add_argument("--kimi-max", action="store_true", help="Opt in to Kimi maximum reasoning effort")
+    parser.add_argument("--sol-max", action=argparse.BooleanOptionalAction, default=True,
+                        help="Use maximum reasoning effort for GPT-6.1 Sol and GPT-6.2 Sol (default on)")
     parser.add_argument("--resume", action="store_true", help="Skip already-scored tasks and retry incomplete ones")
     parser.add_argument("--dry-run-oracle", action="store_true", help="Test real offline tools and grading without an API")
     args = parser.parse_args()

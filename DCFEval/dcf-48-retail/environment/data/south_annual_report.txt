@@ -1,0 +1,33 @@
+Kestrel Books | South subsidiary | FY2025 annual financial report
+Statement release dated 28 February 2026. Calendar-year accounts.
+Presentation currency: EUR. Spaces group thousands; comma is decimal.
+Profit or loss expenses are shown in parentheses. Cost schedules use expense magnitudes.
+Each comparative is FY2024. Flows span twelve months. Balances are at 31 December.
+Use the signed amendment in note N01 for billings. Debt in BS07 is the total facility.
+
+Statement of profit or loss
+[IS01] Customer billings. FY2024 comparative 103 537 520. FY2025 reported 103 290 000.
+[IS02] Direct fulfilment costs. FY2024 comparative (32 162 858). FY2025 reported (34 846 000).
+[IS03] Selling and administration. FY2024 comparative (9 271 164). FY2025 reported (9 842 000).
+[IS04] Depreciation. FY2024 comparative (6 616 272). FY2025 reported (7 376 000).
+[IS05] Finance expense. FY2024 comparative (1 260 270). FY2025 reported (1 206 000).
+[IS06] Current tax expense. FY2024 comparative (4 122 676,8). FY2025 reported (4 409 280).
+
+Statement of financial position
+[BS01] Customer receivables. FY2024 comparative 14 281 026. FY2025 reported 15 506 000.
+[BS02] Merchandise on hand. FY2024 comparative 5 430 144. FY2025 reported 5 728 000.
+[BS03] Trade creditors. FY2024 comparative 7 777 000. FY2025 reported 7 070 000.
+[BS04] Operating plant, net. FY2024 comparative 45 282 750. FY2025 reported 52 350 000.
+[BS05] Cash at bank. FY2024 comparative 8 528 116. FY2025 reported 8 902 000.
+[BS06] Closing book capital. FY2024 comparative 39 036 700,5. FY2025 reported 48 653 000.
+[BS07] Borrowings, current and non-current together. FY2024 comparative 21 504 235,5. FY2025 reported 21 285 000.
+[BS08] Interoffice clearing payable. FY2024 comparative 5 204 100. FY2025 reported 5 478 000. Eliminated on group consolidation.
+
+Notes and subsequent amendment
+[N01] Signed amendment, 14 March 2026. For FY2025, replace IS01 with 102 920 000. Do not add both releases.
+[N03] Audited facility principal outstanding at 31 December 2025 totals 21 285 000.
+[N04] Included in N03, the principal due within the next twelve months is 7 449 750.
+The remainder of N03 is non-current. Both portions bear interest. Trade creditors exclude the facility.
+The group treasury note separately reconciles restricted cash and non-operating claims. BS05 includes all cash at bank, including restricted deposits.
+[M01] Prior unsigned credit proposal: projected new facility 14 899 500. It was never drawn.
+[M02] A non-recurring settlement gain of 240 000 was excluded from the operating lines presented above. The closing balance sheet already reflects its settlement.

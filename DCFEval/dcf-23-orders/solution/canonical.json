@@ -1,0 +1,259 @@
+{
+  "finite_life": false,
+  "seed": 204050,
+  "wave": 2,
+  "company": "Beacon Pressworks",
+  "slug": "orders",
+  "title": "Beacon Pressworks | 装备制造：在手订单与分期履约",
+  "rule": "Fulfil B of opening backlog and C of new bookings A. Recognise fulfilled orders; carry both unfulfilled portions forward.",
+  "driver_labels": {
+    "A": "bookings",
+    "B": "conversion",
+    "C": "same-year delivery"
+  },
+  "unit": "backlog",
+  "series": {
+    "A": [
+      937.727112,
+      1000.795403,
+      813.366565,
+      812.006086,
+      980.762703
+    ],
+    "B": [
+      0.569117,
+      0.683303,
+      0.545908,
+      0.604033,
+      0.681396
+    ],
+    "C": [
+      0.234635,
+      0.213844,
+      0.218611,
+      0.215275,
+      0.192526
+    ],
+    "unit_price": [
+      0.157327,
+      0.17738,
+      0.166066,
+      0.159288,
+      0.179207
+    ],
+    "cogs_pct": [
+      0.479177,
+      0.470238,
+      0.520251,
+      0.475703,
+      0.495139
+    ],
+    "opex_fixed": [
+      16.113352,
+      15.440067,
+      15.99315,
+      14.908745,
+      17.320886
+    ],
+    "capex_pct": [
+      0.090136,
+      0.091064,
+      0.079796,
+      0.088052,
+      0.089193
+    ],
+    "dso": [
+      54.248643,
+      60.311791,
+      62.513028,
+      53.392593,
+      59.302894
+    ],
+    "dio": [
+      64.199754,
+      58.049708,
+      59.854391,
+      61.762482,
+      54.354316
+    ],
+    "dpo": [
+      51.048087,
+      47.871661,
+      53.065521,
+      49.509521,
+      44.726563
+    ],
+    "repay": [
+      5.52363,
+      4.95637,
+      4.355779,
+      4.497608,
+      4.576406
+    ]
+  },
+  "phase2": {
+    "dso_bump_fy27_28": 10,
+    "capex_add_fy26": 16.9
+  },
+  "scalar": {
+    "price_multiplier": 1.0,
+    "dso_shift": 0.0,
+    "risk_free": 0.0384,
+    "beta": 1.1313,
+    "erp": 0.0601,
+    "debt_weight": 0.2294,
+    "debt_cost": 0.0696,
+    "tax_rate": 0.1981,
+    "g": 0.0251,
+    "exit_multiple": 8.25,
+    "shares": 12.686,
+    "opening_units": 1067,
+    "dep_rate": 0.107,
+    "restricted_cash": 4.52,
+    "associates_fv": 7.22,
+    "minority_fv": 15.88,
+    "conv_face": 29.5,
+    "conv_price": 30.14,
+    "scenario": 2,
+    "bear_price_delta": -0.08,
+    "bear_dso_delta": 7,
+    "bull_price_delta": 0.06,
+    "bull_dso_delta": -4,
+    "associates_book": 4.58,
+    "minority_book": 10.98
+  },
+  "ledger": [
+    {
+      "site": "North",
+      "account": "opex",
+      "amount": 9.458
+    },
+    {
+      "site": "North",
+      "account": "debt",
+      "amount": 11.57
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "amount": 0.921
+    },
+    {
+      "site": "South",
+      "account": "tax",
+      "amount": 4.05817
+    },
+    {
+      "site": "South",
+      "account": "cash",
+      "amount": 12.651
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 12.63
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 60.629
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 32.566
+    },
+    {
+      "site": "North",
+      "account": "interest",
+      "amount": 1.379
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "amount": 3.97
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "amount": 3.631
+    },
+    {
+      "site": "North",
+      "account": "equity",
+      "amount": 70.564
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 4.93
+    },
+    {
+      "site": "North",
+      "account": "cogs",
+      "amount": 34.734
+    },
+    {
+      "site": "South",
+      "account": "da",
+      "amount": 2.235
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 4.665
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 43.73
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 7.369
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "amount": 29.171
+    },
+    {
+      "site": "North",
+      "account": "tax",
+      "amount": 2.201
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "amount": 10.278
+    },
+    {
+      "site": "South",
+      "account": "equity",
+      "amount": 37.636
+    },
+    {
+      "site": "North",
+      "account": "revenue",
+      "amount": 90.67
+    },
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 11.422
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 6.742
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 6.149
+    }
+  ],
+  "terminal": "perpetuity",
+  "timing": "year-end"
+}

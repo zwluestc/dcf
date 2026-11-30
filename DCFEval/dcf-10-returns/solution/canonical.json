@@ -1,4 +1,5 @@
 {
+  "finite_life": false,
   "seed": 11107,
   "wave": 0,
   "company": "SwiftBoat Care (凌舟维保)",
@@ -34,216 +35,223 @@
       0.181035
     ],
     "unit_price": [
-      0.202238,
-      0.18964,
-      0.197793,
-      0.195607,
-      0.200243
+      0.181438,
+      0.199174,
+      0.186767,
+      0.194796,
+      0.192644
     ],
     "cogs_pct": [
+      0.498376,
       0.43597,
       0.48215,
       0.515077,
-      0.470302,
-      0.464881
+      0.470302
     ],
     "opex_fixed": [
-      15.188047,
-      17.258012,
-      14.955328,
-      15.633821,
-      17.196917
+      15.309954,
+      15.520434,
+      17.6357,
+      15.282621,
+      15.975963
     ],
     "capex_pct": [
-      0.063471,
-      0.059124,
-      0.06565,
-      0.061372,
-      0.065302
+      0.079071,
+      0.085728,
+      0.079856,
+      0.088671,
+      0.082893
     ],
     "dso": [
-      38.061052,
-      43.315232,
-      39.921695,
-      40.928775,
-      43.549742
+      42.522303,
+      36.451055,
+      41.482982,
+      38.232992,
+      39.197472
     ],
     "dio": [
-      43.71983,
-      43.791025,
-      49.729045,
-      43.152321,
-      51.517477
+      47.834342,
+      42.73061,
+      42.800194,
+      48.603859,
+      42.175941
     ],
     "dpo": [
-      49.265672,
-      53.832452,
-      47.487375,
-      52.385339,
-      50.749903
+      47.464929,
+      42.981684,
+      46.965958,
+      41.430215,
+      45.703429
     ],
     "repay": [
-      5.39202,
-      4.888111,
-      4.822293,
-      5.727661,
-      4.597117
+      6.691055,
+      7.830173,
+      7.098407,
+      7.002828,
+      8.317583
     ]
   },
   "phase2": {
-    "dso_bump_fy27_28": 17,
-    "capex_add_fy26": 8.7
+    "dso_bump_fy27_28": 14,
+    "capex_add_fy26": 11.5
   },
   "scalar": {
     "price_multiplier": 1.0,
     "dso_shift": 0.0,
-    "risk_free": 0.0351,
-    "beta": 0.9414,
-    "erp": 0.0505,
-    "debt_weight": 0.3799,
-    "debt_cost": 0.0554,
+    "risk_free": 0.0252,
+    "beta": 1.1619,
+    "erp": 0.05,
+    "debt_weight": 0.2141,
+    "debt_cost": 0.0676,
     "tax_rate": 0.2381,
-    "g": 0.0175,
-    "exit_multiple": 7.12,
-    "shares": 12.841,
+    "g": 0.0213,
+    "exit_multiple": 7.46,
+    "shares": 8.82,
     "opening_units": 882,
-    "dep_rate": 0.1057,
+    "dep_rate": 0.1228,
+    "restricted_cash": 3.35,
+    "associates_fv": 6.38,
+    "minority_fv": 15.3,
+    "conv_face": 30.1,
+    "conv_price": 54.25,
     "scenario": 2,
-    "bear_price_delta": -0.09,
-    "bear_dso_delta": 4,
-    "bull_price_delta": 0.08,
-    "bull_dso_delta": -3
+    "bear_price_delta": -0.06,
+    "bear_dso_delta": 6,
+    "bull_price_delta": 0.06,
+    "bull_dso_delta": -6,
+    "associates_book": 3.94,
+    "minority_book": 10.96
   },
   "ledger": [
     {
       "site": "North",
       "account": "tax",
-      "amount": 3.912
+      "amount": 4.436
     },
     {
       "site": "North",
-      "account": "interest",
-      "amount": 1.109
+      "account": "equity",
+      "amount": 25.461
+    },
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 6.412
+    },
+    {
+      "site": "South",
+      "account": "da",
+      "amount": 6.597
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 4.003
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 20.964
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 3.698
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "amount": 3.155
     },
     {
       "site": "South",
       "account": "inv",
-      "amount": 3.425
+      "amount": 5.002
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 44.386
     },
     {
       "site": "South",
       "account": "tax",
-      "amount": 5.788
+      "amount": 4.36563
     },
     {
       "site": "North",
-      "account": "da",
-      "amount": 7.187
-    },
-    {
-      "site": "South",
-      "account": "da",
-      "amount": 3.413
-    },
-    {
-      "site": "North",
-      "account": "cash",
-      "amount": 5.781
-    },
-    {
-      "site": "North",
-      "account": "inv",
-      "amount": 5.475
-    },
-    {
-      "site": "North",
-      "account": "ppe",
-      "amount": 31.834
-    },
-    {
-      "site": "North",
-      "account": "ap",
-      "amount": 5.879
-    },
-    {
-      "site": "South",
-      "account": "cogs",
-      "amount": 40.043
-    },
-    {
-      "site": "North",
-      "account": "ar",
-      "amount": 7.057
-    },
-    {
-      "site": "South",
       "account": "debt",
-      "amount": 10.22
+      "amount": 12.436
     },
     {
       "site": "South",
       "account": "interest",
-      "amount": 1.091
-    },
-    {
-      "site": "South",
-      "account": "equity",
-      "amount": 42.178
+      "amount": 0.708
     },
     {
       "site": "North",
       "account": "revenue",
-      "amount": 50.964
+      "amount": 51.952
     },
     {
-      "site": "South",
+      "site": "North",
+      "account": "interest",
+      "amount": 1.492
+    },
+    {
+      "site": "North",
       "account": "ap",
-      "amount": 3.521
+      "amount": 5.045
     },
     {
       "site": "North",
       "account": "opex",
-      "amount": 6.118
+      "amount": 6.757
     },
     {
       "site": "North",
-      "account": "debt",
-      "amount": 18.48
+      "account": "ppe",
+      "amount": 47.347
     },
     {
       "site": "North",
       "account": "cogs",
-      "amount": 28.657
-    },
-    {
-      "site": "North",
-      "account": "equity",
-      "amount": 48.522
+      "amount": 24.314
     },
     {
       "site": "South",
       "account": "cash",
-      "amount": 12.019
+      "amount": 7.015
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 12.685
     },
     {
       "site": "South",
       "account": "opex",
-      "amount": 10.082
+      "amount": 9.443
     },
     {
       "site": "South",
       "account": "revenue",
-      "amount": 93.036
+      "amount": 92.048
     },
     {
       "site": "South",
-      "account": "ppe",
-      "amount": 53.666
+      "account": "equity",
+      "amount": 52.939
     },
     {
       "site": "South",
       "account": "ar",
-      "amount": 9.543
+      "amount": 9.488
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 28.353
     }
   ],
   "terminal": "exit EBITDA",

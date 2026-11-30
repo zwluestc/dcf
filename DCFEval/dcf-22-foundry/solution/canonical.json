@@ -1,0 +1,259 @@
+{
+  "finite_life": false,
+  "seed": 203041,
+  "wave": 2,
+  "company": "Amber Wafer",
+  "slug": "foundry",
+  "title": "Amber Wafer | 晶圆代工：良率与产能上限",
+  "rule": "Capacity adds A at year start. Process the lesser of closing capacity and B demand; C is good-output yield.",
+  "driver_labels": {
+    "A": "new capacity",
+    "B": "demand",
+    "C": "yield"
+  },
+  "unit": "capacity",
+  "series": {
+    "A": [
+      126.439821,
+      148.002098,
+      124.431216,
+      153.432782,
+      122.342604
+    ],
+    "B": [
+      1236.067546,
+      1711.978126,
+      1458.518521,
+      1619.458807,
+      1491.222154
+    ],
+    "C": [
+      0.846139,
+      0.924021,
+      0.910376,
+      0.898143,
+      0.832439
+    ],
+    "unit_price": [
+      0.185554,
+      0.166337,
+      0.182122,
+      0.174917,
+      0.189691
+    ],
+    "cogs_pct": [
+      0.527284,
+      0.495514,
+      0.488807,
+      0.50714,
+      0.522623
+    ],
+    "opex_fixed": [
+      29.510718,
+      28.257094,
+      31.143684,
+      31.755522,
+      32.89812
+    ],
+    "capex_pct": [
+      0.055521,
+      0.060711,
+      0.055831,
+      0.062186,
+      0.058787
+    ],
+    "dso": [
+      53.116402,
+      53.929374,
+      51.290942,
+      51.678892,
+      58.726915
+    ],
+    "dio": [
+      61.833798,
+      60.220887,
+      65.96715,
+      67.087435,
+      68.224703
+    ],
+    "dpo": [
+      59.324459,
+      65.935856,
+      70.847112,
+      60.917056,
+      69.094368
+    ],
+    "repay": [
+      6.952977,
+      7.581744,
+      6.714625,
+      8.070091,
+      7.163284
+    ]
+  },
+  "phase2": {
+    "dso_bump_fy27_28": 10,
+    "capex_add_fy26": 12.2
+  },
+  "scalar": {
+    "price_multiplier": 1.0,
+    "dso_shift": 0.0,
+    "risk_free": 0.033,
+    "beta": 1.0287,
+    "erp": 0.0594,
+    "debt_weight": 0.2459,
+    "debt_cost": 0.054,
+    "tax_rate": 0.2005,
+    "g": 0.0223,
+    "exit_multiple": 9.19,
+    "shares": 9.61,
+    "opening_units": 1073,
+    "dep_rate": 0.1259,
+    "restricted_cash": 6.87,
+    "associates_fv": 13.04,
+    "minority_fv": 15.36,
+    "conv_face": 24.8,
+    "conv_price": 64.39,
+    "scenario": 2,
+    "bear_price_delta": -0.09,
+    "bear_dso_delta": 7,
+    "bull_price_delta": 0.07,
+    "bull_dso_delta": -3,
+    "associates_book": 9.03,
+    "minority_book": 11.44
+  },
+  "ledger": [
+    {
+      "site": "South",
+      "account": "tax",
+      "amount": 3.25375
+    },
+    {
+      "site": "North",
+      "account": "equity",
+      "amount": 58.705
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 48.136
+    },
+    {
+      "site": "North",
+      "account": "opex",
+      "amount": 11.95
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 5.838
+    },
+    {
+      "site": "North",
+      "account": "revenue",
+      "amount": 78.792
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 5.581
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "amount": 10.319
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "amount": 1.083
+    },
+    {
+      "site": "North",
+      "account": "debt",
+      "amount": 13.909
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "amount": 14.97
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 21.339
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 19.65
+    },
+    {
+      "site": "South",
+      "account": "da",
+      "amount": 6.679
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 104.008
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 20.991
+    },
+    {
+      "site": "South",
+      "account": "equity",
+      "amount": 81.095
+    },
+    {
+      "site": "North",
+      "account": "tax",
+      "amount": 4.173
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "amount": 51.854
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 3.621
+    },
+    {
+      "site": "North",
+      "account": "cogs",
+      "amount": 41.264
+    },
+    {
+      "site": "South",
+      "account": "cash",
+      "amount": 12.661
+    },
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 12.53
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 61.846
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "amount": 9.562
+    },
+    {
+      "site": "North",
+      "account": "interest",
+      "amount": 1.717
+    }
+  ],
+  "terminal": "exit EBITDA",
+  "timing": "midyear"
+}

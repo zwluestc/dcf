@@ -78,6 +78,7 @@ def overhaul(pub, company, seed):
                   f"[N03] Audited facility principal outstanding at 31 December 2025 totals {show(source['2112']+source['2710'])}.",
                   f"[N04] Included in N03, the principal due within the next twelve months is {show(source['2112'])}.",
                   "The remainder of N03 is non-current. Both portions bear interest. Trade creditors exclude the facility.",
+                  "The group treasury note separately reconciles restricted cash and non-operating claims. BS05 includes all cash at bank, including restricted deposits.",
                   f"[M01] Prior unsigned credit proposal: projected new facility {show(source['2112']*2)}. It was never drawn.",
                   f"[M02] A non-recurring settlement gain of {show(Decimal(scale)*Decimal('0.24'))} was excluded from the operating lines presented above. The closing balance sheet already reflects its settlement."]
         (pub/filename).write_text("\n".join(lines)+"\n")

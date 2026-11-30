@@ -1,0 +1,259 @@
+{
+  "finite_life": false,
+  "seed": 402038,
+  "wave": 4,
+  "company": "Birchline Systems",
+  "slug": "saas",
+  "title": "Birchline Systems | 订阅软件：流失、新签与平均计费",
+  "rule": "Opening subscribers lose B; add A at midyear. Activity is mean opening/closing subscribers times (1+C) expansion.",
+  "driver_labels": {
+    "A": "new logos",
+    "B": "churn",
+    "C": "upsell"
+  },
+  "unit": "subscribers",
+  "series": {
+    "A": [
+      214.083282,
+      212.348788,
+      203.786557,
+      172.826469,
+      199.718099
+    ],
+    "B": [
+      0.131871,
+      0.110003,
+      0.103535,
+      0.12237,
+      0.126616
+    ],
+    "C": [
+      0.07541,
+      0.073455,
+      0.065033,
+      0.072914,
+      0.066783
+    ],
+    "unit_price": [
+      0.159443,
+      0.16011,
+      0.148747,
+      0.149862,
+      0.15673
+    ],
+    "cogs_pct": [
+      0.370457,
+      0.413459,
+      0.418484,
+      0.373544,
+      0.415074
+    ],
+    "opex_fixed": [
+      26.929919,
+      26.753668,
+      25.299058,
+      25.977351,
+      24.640473
+    ],
+    "capex_pct": [
+      0.068759,
+      0.063059,
+      0.070342,
+      0.059186,
+      0.063606
+    ],
+    "dso": [
+      52.365696,
+      52.576506,
+      46.023717,
+      45.969187,
+      50.316809
+    ],
+    "dio": [
+      71.484852,
+      70.878045,
+      79.747523,
+      71.66333,
+      78.345172
+    ],
+    "dpo": [
+      46.433205,
+      49.026047,
+      55.636805,
+      50.551506,
+      48.020851
+    ],
+    "repay": [
+      7.134668,
+      7.162373,
+      6.615618,
+      7.261239,
+      6.853988
+    ]
+  },
+  "phase2": {
+    "dso_bump_fy27_28": 15,
+    "capex_add_fy26": 12.8
+  },
+  "scalar": {
+    "price_multiplier": 1.0,
+    "dso_shift": 0.0,
+    "risk_free": 0.0329,
+    "beta": 1.3718,
+    "erp": 0.0516,
+    "debt_weight": 0.1927,
+    "debt_cost": 0.0594,
+    "tax_rate": 0.2308,
+    "g": 0.0179,
+    "exit_multiple": 9.78,
+    "shares": 12.337,
+    "opening_units": 916,
+    "dep_rate": 0.1108,
+    "restricted_cash": 4.28,
+    "associates_fv": 8.77,
+    "minority_fv": 10.01,
+    "conv_face": 27.0,
+    "conv_price": 56.72,
+    "scenario": 2,
+    "bear_price_delta": -0.06,
+    "bear_dso_delta": 7,
+    "bull_price_delta": 0.07,
+    "bull_dso_delta": -5,
+    "associates_book": 7.16,
+    "minority_book": 6.67
+  },
+  "ledger": [
+    {
+      "site": "North",
+      "account": "opex",
+      "amount": 15.205
+    },
+    {
+      "site": "North",
+      "account": "debt",
+      "amount": 12.705
+    },
+    {
+      "site": "South",
+      "account": "opex",
+      "amount": 10.195
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "amount": 7.507
+    },
+    {
+      "site": "North",
+      "account": "cogs",
+      "amount": 29.498
+    },
+    {
+      "site": "South",
+      "account": "cash",
+      "amount": 8.993
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "amount": 32.102
+    },
+    {
+      "site": "North",
+      "account": "revenue",
+      "amount": 52.545
+    },
+    {
+      "site": "North",
+      "account": "ar",
+      "amount": 9.05
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "amount": 3.689
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "amount": 11.65
+    },
+    {
+      "site": "North",
+      "account": "tax",
+      "amount": 5.811
+    },
+    {
+      "site": "North",
+      "account": "da",
+      "amount": 6.128
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "amount": 5.724
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "amount": 6.676
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "amount": 17.295
+    },
+    {
+      "site": "South",
+      "account": "tax",
+      "amount": 3.84084
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "amount": 4.911
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "amount": 100.755
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "amount": 30.826
+    },
+    {
+      "site": "North",
+      "account": "interest",
+      "amount": 2.116
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "amount": 1.384
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "amount": 54.174
+    },
+    {
+      "site": "South",
+      "account": "da",
+      "amount": 3.872
+    },
+    {
+      "site": "North",
+      "account": "equity",
+      "amount": 44.145
+    },
+    {
+      "site": "South",
+      "account": "equity",
+      "amount": 51.855
+    }
+  ],
+  "terminal": "perpetuity",
+  "timing": "midyear"
+}
