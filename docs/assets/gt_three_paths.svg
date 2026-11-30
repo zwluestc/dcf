@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620" role="img" aria-labelledby="title desc">
+  <title id="title">三条独立计算路径与共同错误防线</title>
+  <desc id="desc">A 从结构化总账出发，以 Python 间接法生成基准真值。B 只读公开文件，以 Excel 动态公式和 LibreOffice 实算。C 从公开材料独立恢复输入并以十进制直接法复算。三条路径共同接受手算样题、经济不变性和双实现故障注入验证。22,994 项通过是 20 题基线的冻结结果。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#526582"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; font-size: 17px; }
+    .title { font-size: 36px; font-weight: 700; }
+    .section { font-size: 25px; font-weight: 700; }
+    .heading { font-size: 22px; font-weight: 700; }
+    .strong { font-size: 18px; font-weight: 700; }
+    .muted { fill: #334155; }
+    .label { font-size: 16px; font-weight: 700; fill: #fff; }
+    .panel { fill: #fff; stroke: #94a3b8; stroke-width: 1.5; }
+    .path-card { stroke: #94a3b8; stroke-width: 1.25; }
+    .connector { fill: none; stroke: #526582; stroke-width: 2; }
+  </style>
+
+  <rect x="1" y="1" width="1278" height="618" rx="24" class="panel"/>
+  <text x="40" y="57" class="title">三条独立计算路径与共同错误防线</text>
+  <text x="40" y="88" class="muted">交叉核对数值、公式和公开材料，再用手算与经济关系验证共同假设</text>
+
+  <g id="path-a">
+    <rect x="40" y="113" width="384" height="234" rx="14" class="path-card" fill="#eff6ff"/>
+    <rect x="60" y="132" width="80" height="31" rx="7" fill="#1e40af"/>
+    <text x="100" y="153" text-anchor="middle" class="label">路径 A</text>
+    <text x="60" y="195" class="heading">Python 规范数值引擎</text>
+    <text x="60" y="223" class="muted">model.py · 结构化总账与确定性参数</text>
+    <line x1="60" y1="240" x2="404" y2="240" stroke="#93b2dc"/>
+    <text x="60" y="268" class="strong">间接法 FCFF → 基准真值</text>
+    <text x="60" y="295" class="muted">按 10 种行业机制推演五年三表</text>
+    <text x="60" y="322" class="muted">60 题 × 3 阶段 ×（3 情景 + 3 扰动）</text>
+  </g>
+
+  <g id="path-b">
+    <rect x="448" y="113" width="384" height="234" rx="14" class="path-card" fill="#ecfdf5"/>
+    <rect x="468" y="132" width="80" height="31" rx="7" fill="#065f46"/>
+    <text x="508" y="153" text-anchor="middle" class="label">路径 B</text>
+    <text x="468" y="195" class="heading">公开材料 → Excel 动态公式</text>
+    <text x="468" y="223" class="muted">reference.py / accept.py · 无头 Calc 实算</text>
+    <line x1="468" y1="240" x2="812" y2="240" stroke="#7cae9f"/>
+    <text x="468" y="268" class="strong">60/60 题 Oracle · 180 阶段严格通过</text>
+    <text x="468" y="295" class="muted">仅读公开材料，逐格对照路径 A</text>
+    <text x="468" y="322" class="muted">前 20 题拦截 425 个反例</text>
+  </g>
+
+  <g id="path-c">
+    <rect x="856" y="113" width="384" height="234" rx="14" class="path-card" fill="#f5f3ff"/>
+    <rect x="876" y="132" width="80" height="31" rx="7" fill="#5b21b6"/>
+    <text x="916" y="153" text-anchor="middle" class="label">路径 C</text>
+    <text x="876" y="195" class="heading">公开材料审计 + 直接法复算</text>
+    <text x="876" y="223" class="muted">audit_sources.py / public_valuation.py</text>
+    <line x1="876" y1="240" x2="1220" y2="240" stroke="#ac9bd8"/>
+    <text x="876" y="268" class="strong">223,920 项 · v3 公开材料往返审计</text>
+    <text x="876" y="295" class="strong">3,040 项 · 直接法现金流十进制复算</text>
+    <text x="876" y="322" class="muted">直接法对应 20 题从零建模冻结基线</text>
+  </g>
+
+  <path d="M232 349V373H1048V349 M640 349V393" class="connector"/>
+  <path d="M640 373V393" class="connector" marker-end="url(#arrow)"/>
+  <circle cx="640" cy="373" r="4" fill="#526582"/>
+
+  <g id="defenses">
+    <rect x="40" y="396" width="1200" height="187" rx="14" fill="#fff7ed" stroke="#b19b84" stroke-width="1.5"/>
+    <text x="62" y="436" class="section">共同错误防线</text>
+    <text x="248" y="435" class="muted">verify_gt.py</text>
+    <rect x="879" y="410" width="338" height="34" rx="7" fill="#92400e"/>
+    <text x="1048" y="433" text-anchor="middle" class="label">20 题基线 · 22,994 项冻结检查通过</text>
+
+    <g>
+      <rect x="62" y="458" width="372" height="103" rx="10" class="panel"/>
+      <text x="80" y="489" class="strong">4 道手算闭式样题</text>
+      <text x="80" y="517" class="muted">永续现金流、终值折现时点</text>
+      <text x="80" y="542" class="muted">TSM 期权筛选、期初应收回款</text>
+    </g>
+    <g>
+      <rect x="454" y="458" width="372" height="103" rx="10" class="panel"/>
+      <text x="472" y="489" class="strong">2 类经济不变性</text>
+      <text x="472" y="517" class="muted">现金注资：EV 不变，权益增加</text>
+      <text x="472" y="542" class="muted">一拆二：EV 与权益不变，每股减半</text>
+    </g>
+    <g>
+      <rect x="846" y="458" width="371" height="103" rx="10" class="panel"/>
+      <text x="864" y="489" class="strong">3 项双实现故障注入对照</text>
+      <text x="864" y="517" class="muted">终值折现期错误、估值桥漏加现金</text>
+      <text x="864" y="542" class="muted">营运资本变动符号取反</text>
+    </g>
+  </g>
+</svg>
