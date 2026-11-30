@@ -1,5 +1,0 @@
-Treasury research | Market observations
-
-Cobalt reports an observed equity beta of 1.425409932499784204845600209. Net debt/equity is 0.41x and the statutory tax rate is 28.00%.
-Haven reports an observed equity beta of 1.171108469907900704481661734. Net debt/equity is 0.44x and the statutory tax rate is 25.00%.
-Birch reports an observed equity beta of 1.461630028718870886867022597. Net debt/equity is 0.58x and the statutory tax rate is 18.00%.

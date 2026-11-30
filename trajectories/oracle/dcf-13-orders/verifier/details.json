@@ -27,24 +27,24 @@
           36
         ],
         "history": [
-          19,
-          19
+          22,
+          22
         ],
         "forecast": [
-          130,
-          130
+          145,
+          145
         ],
         "fcff": [
-          20,
-          20
+          25,
+          25
         ],
         "valuation": [
           11,
           11
         ],
         "formulas": [
-          181,
-          181
+          201,
+          201
         ],
         "filings": [
           28,
@@ -55,16 +55,16 @@
           13
         ],
         "ties": [
-          20,
-          20
+          30,
+          30
         ],
         "shock_operations": [
-          147,
-          147
+          151,
+          151
         ],
         "ties_shock": [
-          40,
-          40
+          60,
+          60
         ],
         "shock_collection": [
           68,
@@ -75,8 +75,8 @@
           35
         ],
         "scenarios": [
-          50,
-          50
+          230,
+          230
         ]
       },
       "examples": {},
@@ -120,24 +120,24 @@
           36
         ],
         "history": [
-          19,
-          19
+          22,
+          22
         ],
         "forecast": [
-          130,
-          130
+          145,
+          145
         ],
         "fcff": [
-          20,
-          20
+          25,
+          25
         ],
         "valuation": [
           11,
           11
         ],
         "formulas": [
-          181,
-          181
+          201,
+          201
         ],
         "filings": [
           28,
@@ -148,28 +148,28 @@
           13
         ],
         "ties": [
-          20,
-          20
+          30,
+          30
         ],
         "shock_operations": [
-          147,
-          147
+          154,
+          154
         ],
         "ties_shock": [
-          40,
-          40
+          60,
+          60
         ],
         "shock_collection": [
-          68,
-          68
+          91,
+          91
         ],
         "shock_discount": [
           35,
           35
         ],
         "scenarios": [
-          50,
-          50
+          230,
+          230
         ]
       },
       "examples": {},
@@ -187,6 +187,7 @@
       "memo_factor": 1.0,
       "p1_to_p2_gate": {
         "worksheets": true,
+        "filing_coordinates": true,
         "defined_names": true,
         "anchor_labels": true,
         "preserved_live_formulas": true,
@@ -221,24 +222,24 @@
           36
         ],
         "history": [
-          19,
-          19
+          22,
+          22
         ],
         "forecast": [
-          130,
-          130
+          145,
+          145
         ],
         "fcff": [
-          20,
-          20
+          25,
+          25
         ],
         "valuation": [
           18,
           18
         ],
         "formulas": [
-          188,
-          188
+          208,
+          208
         ],
         "crosscheck_base": [
           7,
@@ -253,32 +254,32 @@
           13
         ],
         "ties": [
-          20,
-          20
+          30,
+          30
         ],
         "shock_operations": [
-          154,
-          154
+          161,
+          161
         ],
         "crosscheck_shocks": [
           21,
           21
         ],
         "ties_shock": [
-          40,
-          40
+          60,
+          60
         ],
         "shock_collection": [
-          75,
-          75
+          98,
+          98
         ],
         "shock_discount": [
           42,
           42
         ],
         "scenarios": [
-          64,
-          64
+          244,
+          244
         ],
         "crosscheck_scenarios": [
           14,
@@ -303,10 +304,12 @@
       "memo_factor": 1.0,
       "p2_to_p3_gate": {
         "worksheets": true,
+        "filing_coordinates": true,
         "defined_names": true,
         "anchor_labels": true,
         "preserved_live_formulas": true,
         "retained_outputs": true,
+        "retained_primary_formulas": true,
         "final_copy_matches": true
       }
     }

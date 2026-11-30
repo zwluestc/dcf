@@ -1,5 +1,5 @@
 Treasury research | Market observations
 
 Dune reports an observed equity beta of 1.194314491001782019513356642. Net debt/equity is 0.47x and the statutory tax rate is 25.00%.
-Beryl reports an observed equity beta of 1.060923029538518035918765735. Net debt/equity is 0.49x and the statutory tax rate is 24.00%.
 Cobalt reports an observed equity beta of 1.482415467347546911646334035. Net debt/equity is 0.58x and the statutory tax rate is 25.00%.
+Beryl reports an observed equity beta of 1.060923029538518035918765735. Net debt/equity is 0.49x and the statutory tax rate is 24.00%.

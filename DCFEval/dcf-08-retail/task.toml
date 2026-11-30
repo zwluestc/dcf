@@ -2,7 +2,7 @@ schema_version = "1.4"
 artifacts = ["/work/output.xlsx", "/work/deliverables/phase1_initial.xlsx", "/work/deliverables/phase2_revised.xlsx", "/work/deliverables/phase3_final.xlsx", "/work/deliverables/phase1_ic_memo.md", "/work/deliverables/phase2_ic_memo.md", "/work/deliverables/phase3_ic_memo.md"]
 [task]
 name = "dcfeval/dcf-08-retail"
-description = "Financial filing reconstruction and integrated 3-statement forecast and FCFF valuation: retail (wave 1)"
+description = "From-blank integrated 3-statement forecast and FCFF valuation: retail (wave 1)"
 [agent]
 timeout_sec = 1800
 user = "analyst"

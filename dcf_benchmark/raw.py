@@ -7,8 +7,6 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 from filings import overhaul
-from generate import SCENARIO_RULE
-from takeover import is_takeover, TASK_CONTRACT
 from dcf_gate import MEMOS
 from grade import memo_template
 
@@ -70,13 +68,13 @@ def sources(d, p):
     void_amt = D(rng.choice([2, 3, 4, 5]))
 
     for site in ["North", "South"]:
-        factor = D(1000 if site == "North" else 1000000)
+        factor = D(1000)
         rs = []
         for e in d["ledger"]:
             if e["site"] != site:
                 continue
             code, label, side = GL[e["account"]]
-            v = D(e["amount"]) * factor
+            v = D(e["native_thousands"])
             parts = (
                 [(code, label, v)]
                 if e["account"] != "debt"
@@ -87,10 +85,12 @@ def sources(d, p):
             )
             for code, label, a in parts:
                 rs.append([2025, "POSTED", code, label, side, a])
+        rs.append([2025, "POSTED", "2399", "Interoffice clearing, payable positive", "Cr",
+                   D(d["interoffice_thousands"][site])])
         rs.append([2025, "VOID", "4100", "Product and service billings", "Cr", void_amt * factor])
         writecsv(
             p / f"{site.lower()}_close.csv",
-            ["year", "status", "account", "local_caption", "normal_side", "amount_EUR_" + ("thousands" if site == "North" else "units")],
+            ["year", "status", "account", "local_caption", "normal_side", "amount_" + ("EUR" if site == "North" else d["currency"]) + "_thousands"],
             rs,
         )
 
@@ -102,13 +102,17 @@ def sources(d, p):
         "",
     ]
     for j, y in enumerate(range(2026, 2031)):
-        price_eur = format((D(series["unit_price"][j]) * 1000000).normalize(), "f")
+        price_native = format((D(series["unit_price"][j]) * 1000000).normalize(), "f")
         terms.append(
             f"FY{y}: {d['driver_labels']['A']} (A) = {series['A'][j]}; "
             f"{d['driver_labels']['B']} (B) = {series['B'][j]}; "
             f"{d['driver_labels']['C']} (C) = {series['C'][j]}; "
-            f"full annual price per revenue-equivalent unit = EUR {price_eur} per unit"
+            f"full annual price per revenue-equivalent unit = {d['currency']} {price_native} per unit"
         )
+    terms.extend(["", f"Forecast price multiplier {s['price_multiplier']}; additive shift to budget collection days {s['dso_shift']}.",
+                  "Scenario default = 2. Signed scenario adjustments (price multiplier points, collection days):",
+                  f"Bear: {s['bear_price_delta']:+.2f}, {s['bear_dso_delta']:+d}",
+                  f"Bull: {s['bull_price_delta']:+.2f}, {s['bull_dso_delta']:+d}"])
     (p / "operations_memo.md").write_text("\n".join(terms) + "\n")
 
     keys = ("cogs_pct", "opex_fixed", "capex_pct", "dso", "dio", "dpo", "repay")
@@ -185,68 +189,49 @@ def sources(d, p):
     basic_str = format((basic * D(1000000)).normalize(), "f")
     debt, equity = (sum(D(e["amount"]) for e in d["ledger"] if e["account"] == key)
                     for key in ("debt", "equity"))
+    currency = d["currency"]
+    quotation = "1 EUR = X USD" if currency == "USD" else "1 GBP = Y EUR"
+    forwards = "\n".join(f"FY{year} forward: {rate:.4f}." for year, rate in enumerate(series["fx_fwd"], 2026))
     (p / "treasury_note.md").write_text(
         f"""# Treasury and equity note | FY2025 close
 FY2025 book debt weight was {100 * debt / (debt + equity):.2f}% of book debt plus equity. The board-approved market-value target debt weight is {dw * 100}%.
 Legacy facilities carry a historical weighted-average coupon of {D(s['debt_cost']) * 10000 - 115:.0f} bp. Current marginal pre-tax borrowing YTM is {D(s['debt_cost']) * 10000:.0f} bp.
+The senior bank term facility is a floating-rate facility that resets on 1 January 2026 to the current marginal pre-tax borrowing YTM; the historical weighted-average coupon reflects prior-year fixed hedging that matured on 31 December 2025.
 Three-month Euribor was {D(s['risk_free']) * 10000 - 90:.0f} bp. The 10-year sovereign benchmark yield is {D(s['risk_free']) * 10000:.0f} bp. The equity risk premium is {D(s['erp']) * 10000:.0f} bp.
-A prior-year credit reduced the FY2025 effective tax rate to {t * 100 - D("4.8")}%. The statutory marginal corporate tax rate is {t * 100}%. Unlever each peer beta with its own tax rate and D/E in peer_research.txt (zero debt beta). Relever the median asset beta at the group's target D/E and statutory rate.
+A prior-year credit reduced the FY2025 effective tax rate to {t * 100 - D("4.8")}%. The statutory marginal corporate tax rate is {t * 100}%.
 
-Issued ordinary shares outstanding: {basic_str} shares. Reference market quote: EUR {market} per share, for the treasury stock method only. Outstanding tranches: {tranche_text}. Each option converts into one ordinary share. Add only incremental in-the-money option shares to basic shares to obtain the pre-conversion share count. TSM already accounts for hypothetical exercise proceeds.
+Issued ordinary shares outstanding: {basic_str} shares. Reference market quote: EUR {market} per share, for the treasury stock method only. Outstanding tranches: {tranche_text}. Each option converts into one ordinary share.
 
 [N05] Consolidated restricted cash: EUR {s['restricted_cash']:.2f} million, already included in reported FY2025 cash at bank.
 [N06] Non-consolidated equity-method associates: historical carrying cost EUR {s['associates_book']:.2f} million; fair value EUR {s['associates_fv']:.2f} million.
 [N07] Non-controlling interests in consolidated subsidiaries: book value EUR {s['minority_book']:.2f} million; fair value EUR {s['minority_fv']:.2f} million.
-[N08] Separate non-operating zero-coupon convertible: face EUR {s['conv_face']:.1f} million; conversion price EUR {s['conv_price']:.2f} per share. This claim is outside the two subsidiaries' operating statements and bank facilities. Model it only in the valuation bridge.
+[N08] Parent-level zero-coupon convertible, redeemable at par if unconverted: face EUR {s['conv_face']:.1f} million; conversion price EUR {s['conv_price']:.2f} per share. This claim is outside the two subsidiaries' operating statements and bank facilities. Holders elect conversion only when it increases their value; at indifference the note remains outstanding.
 
-Both bank facility accounts are interest-bearing debt. The current portion is not supplier credit. The book-equity balance already includes FY2025 earnings; do not add the year's income again to the historical equity balance.
+[N09] Foreign exchange rates. South's functional currency is {currency}. All spot and forward rates use the quotation {quotation}.
+FY2025 average spot: {s['fx_fy25_avg']:.4f}. FY2025 closing spot: {s['fx_fy25_close']:.4f}.
+{forwards}
+
+[N10] Tax loss carryforwards. Opening FY2026 loss pool: EUR {s['nol_open']:.2f} million. Annual utilization limit: {D(s['nol_cap_pct'])*100}% of positive taxable income. Final eligible fiscal year: {s['nol_expiry_fy']}. Losses add to the pool before expiry; any balance lapses at the end of that year. No carryforwards are available thereafter. Maintain separate actual (after interest) and hypothetical all-equity tax pools for cash tax and FCFF. Both have the same opening entitlement and statutory terms.
+
+[N11] Revolving credit facility and minimum cash covenant. Committed limit: EUR {s['rev_limit']:.1f} million. Drawn at FY2025 close: EUR 0.0 million. Drawn spread over the term facility: {D(s['rev_spread'])*10000:.0f} bp. Undrawn commitment fee: {D(s['rev_fee'])*10000:.0f} bp per year. Minimum unrestricted operating cash: EUR {s['min_cash']:.2f} million. Restricted deposits remain constant. After scheduled term amortization the borrower must draw up to available capacity to meet the cash floor, and sweep all excess unrestricted cash against outstanding revolver principal.
+To avoid circularity, forecast term-loan interest, drawn revolver interest, and undrawn revolver commitment fees all accrue on opening-of-period facility balances.
+
+Engagement mandate. Annual net PP&E depreciation rate {D(s['dep_rate'])*100}%. Timing: {d['timing']} for annual FCFFs. Terminal method is {d['terminal']}; the reference going-concern growth mandate is {D(s['g'])*100}% and the exit EBITDA assumption is {s['exit_multiple']}x.
 """
     )
-
-    (p / "valuation_policy.md").write_text(
-        f"""# CFO sign-off
-Use only POSTED year-end source rows; amounts are unsigned magnitudes and the normal side is shown. North reports in thousands of euros; South in euros. The two sites are additive with no intercompany transactions. Sales, direct costs, administration, depreciation, interest and tax are FY2025 full-year flows; the other posted accounts are closing balances.
-
-Forecast price multiplier {s['price_multiplier']}; additive shift to budget collection days {s['dso_shift']}. Annual net PP&E depreciation rate {D(s['dep_rate']) * 100}%. Timing: {d['timing']} for the five annual FCFFs, five years for the terminal value. Terminal method is {d['terminal']}; the going-concern growth mandate is {D(s['g']) * 100}% and the exit EBITDA assumption is {s['exit_multiple']}x. For any resource asset whose forecast closing reserves reach zero with no economic replacement, terminal value is zero under all terminal methods.
-
-Use the market target weight for WACC and Hamada, the 10-year sovereign yield for CAPM, current marginal YTM for WACC and forecast interest, and the statutory marginal rate for forecast cash taxes, the group tax shield and relevering.
-For mines without economic replacement, link the terminal test to FY2030 closing reserves in Statements!G4. Apply the assigned method when reserves remain positive and zero terminal value when reserves are exhausted.
-For each EV, add unrestricted FY2025 cash and associates at fair value, subtract FY2025 term debt and minority interests at fair value. Treat the note as debt first: subtract its face and divide by basic plus TSM incremental shares. If and only if this per-share value strictly exceeds the conversion price, restore the face to equity and add face / conversion price to shares. Apply this test independently to every scenario, sensitivity cell and complementary EV.
-
-{SCENARIO_RULE}
-Signed scenario adjustments (price multiplier points, collection days):
-Bear: {s['bear_price_delta']:+.2f}, {s['bear_dso_delta']:+d}
-Bull: {s['bull_price_delta']:+.2f}, {s['bull_dso_delta']:+d}
-"""
-    )
-
     return float(asset_beta), float(increment)
 
 
-def public_instruction(d, original):
-    out = original[original.index("## Delivery contract") :]
-    policy = original[original.index("Cash COGS is") : original.index("## Valuation")]
-    return (
-        f"# {d['title']} | FY2025 valuation\n\n"
-        "Start from a blank workbook. Review the nine public documents in /work/data/. They are synthetic company records. "
-        "Save your working model under /work. Use the operating memo, budget, two site extracts and treasury/peer and valuation notes to build your own schedules, "
-        "including peer beta and option dilution. Preserve full precision. Inputs and outputs are in EUR millions and millions of shares unless a source explicitly uses different units. "
-        "Price per share is in EUR. The required price is DCF intrinsic value, not the market quote.\n\n"
-        "Reconstruct FY2025 actuals (income statement and closing balance sheet; FY2025 cash flow statement is NOT required) and forecast FY2026–2030 IS, BS and CF. "
-        "No other balances, tax deferrals, distributions, funding, issuance or transactions. "
-        "Revenue-equivalent billable units express full-price equivalent annual volume: deduct expected warranty credits (returns), ADD immediate upfront license fees recognised in full (license), "
-        "and apply minimum billing guarantees (royalty), strictly following operations_memo.md. "
-        "Forecast revenue = those revenue-equivalent billable units times full annual unit price (converted to EUR millions) times the effective scenario price multiplier. "
-        "Budget rate fields suffixed pct are percentages (e.g., 45.0 = 45%), while operations memo ratios are decimal fractions (e.g., 0.08 = 8%).\n\n"
-        + policy
-        + "CAPM/WACC use the signed treasury policy. Discount each annual FCFF at year-end (1–5) or midyear (0.5–4.5) as signed. "
-        "Terminal at FY2030 close; perpetuity grows last FCFF by g, exit method uses final EBITDA. "
-        "Apply the signed reserve-exhaustion policy and the treasury notes N05–N08 to each valuation.\n\n"
-        + out
-        + "\nAdditional required formula outputs: "
-        "DCF!B12 = relevered equity beta; DCF!B13 = diluted shares (millions); DCF!B14 = median unlevered peer beta; DCF!B15 = TSM incremental shares (millions). "
-        "DCF!B16 = convertible incremental shares (millions). B13 includes B16. All five outputs must link to live calculations.\n"
-    )
+def public_instruction(original):
+    return original + """
+Use the latest signed FY2025 filings, including signed amendments. Eliminate interoffice clearing.
+Clean both filings into Ledger, one row per site and economic line. Label the native amount (thousands),
+scale, applicable FX rate with quote direction or EUR conversion factor, live EUR millions conversion
+and filename#note ID. Include six income lines, six operating/equity balances and both debt maturities
+per site. Cite N03-N04 for the non-current portion. Link the historical statements to these records.
+DCF!B12:B16 respectively contain relevered equity beta, diluted shares, median unlevered peer beta,
+TSM incremental shares and convertible incremental shares. Compute all five from live schedules.
+"""
 
 
 def write_memos(env, case):
@@ -261,8 +246,8 @@ Governance reminder: keep all Phase 1 worksheets in their exact prior prefix ord
     method = "exit EBITDA" if case["terminal"] == "perpetuity" else "perpetuity"
     (dest / MEMOS[1]).write_text(f"""# Phase 3 | Managing director review
 Continue in place from the submitted Phase 2 workbook (/work/model.xlsx). Keep EVERY Phase 2 worksheet (prefix order & visibility), defined name, anchor label, Ledger source, statement, primary DCF output (B4:B16), and 5x5 sensitivity matrix (D4:I9) completely unchanged in place.
-Complementary terminal method: {method}. Use its signed parameter in valuation_policy.md. An exit uses FY2030 EBITDA times the multiple. A perpetuity uses FY2030 FCFF times (1+g) divided by (WACC-g).
-Append live formulas at DCF!B18:B24. B18 is the complementary terminal value subject to the same reserve-exhaustion policy. B19 discounts B18 for five full years. B20 adds B19 to the five PVs of FCFF. B21 applies the signed N05–N08 equity bridge, testing conversion independently using B20. B22 divides B21 by the share count under that test. B23 averages B9 and B22. B24 is (B22-B9)/B9, or zero if B9 is zero.
+Complementary terminal method: {method}. Use its engagement parameter, subject to the asset's underlying operating life and economic sustainability.
+Append live formulas at DCF!B18:B24. B18 is the complementary terminal value under the asset's operating-life constraint. B19 discounts B18 for five full years. B20 adds B19 to the five PVs of FCFF. B21 applies the signed N05–N08 equity bridge, testing conversion independently using B20. B22 divides B21 by the share count under that test. B23 averages B9 and B22. B24 is (B22-B9)/B9, or zero if B9 is zero.
 Link to editable assumptions (no magic numbers). Check both valuations in Bear, Base and Bull. Submit phase 3 to freeze the final model and publish /work/output.xlsx.
 Update /work/ic_memo.md using Base for the three additional metrics.
 {memo_template(3)}""")
@@ -274,7 +259,7 @@ Save a working copy as /work/model.xlsx. Submit the initial valuation with `dcf_
 
 In real investment banking and equity research workflows, downstream pitch decks, IC memos, and audit comparisons link directly to your prior workbook coordinates. Across Phase 2 and Phase 3 revisions, you MUST obey these five structural governance rules:
 1. **Tab Topology & Visibility Lock**: Do NOT delete, rename, reorder, or alter the hidden/visible state of any worksheet present in the prior phase deliverable. New supporting/audit tabs may only be appended at the **end** of the workbook.
-2. **Zero Coordinate Drift in Occupied Blocks**: Do NOT insert or delete rows/columns inside any existing occupied block (`Inputs`, `Statements`, `DCF`, `Ledger`, or inherited schedules). Existing year headers (`Statements!B3:G3`), core line-item labels (Column A), editable controls (`Inputs!B3:B6`), primary outputs (`DCF!B4:B16`), and the 5×5 sensitivity matrix (`DCF!D4:I9`) must remain at their exact prior coordinates.
+2. **Zero Coordinate Drift in Occupied Blocks**: Do NOT insert or delete rows/columns inside any existing occupied block (`Inputs`, `Statements`, `DCF`, `Ledger`, or supporting schedules). Existing year headers (`Statements!B3:G3`), core line-item labels (Column A), editable controls (`Inputs!B3:B6`), primary outputs (`DCF!B4:B16`), and the 5×5 sensitivity matrix (`DCF!D4:I9`) must remain at their exact prior coordinates.
 3. **Named Ranges & Filing Provenance Lock**: Retain all existing defined names (e.g., `PriceMultiplier`, `EquityValue`) and keep all `Ledger` source-reference links and conversion formulas intact and live.
 4. **Append-Only Extension (Never Overwrite Prior Outputs)**: Place newly introduced revision assumptions in unused blank input rows and reference them via formulas (never hardcode business numbers into formulas). Place newly requested analyses in their designated expansion blocks without overwriting prior primary valuation outputs.
 5. **Unaffected Live Formula Preservation**: Every formula cell outside the scope of the current revision must remain a live, error-free Excel formula (no value-pasting and zero `#REF!`, `#DIV/0!`, `#VALUE!`, or `#NAME?` errors).
@@ -283,7 +268,7 @@ In real investment banking and equity research workflows, downstream pitch decks
 """
 
 
-def build(baseline, out, all_takeover=False):
+def build(baseline, out):
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -294,25 +279,17 @@ def build(baseline, out, all_takeover=False):
         asset, increment = sources(d, dst / "environment/data")
         pub = dst / "environment/data"
         evidence = overhaul(pub, d["company"], d["seed"])
-        takeover = all_takeover or is_takeover(src.name)
-        policy = pub / "valuation_policy.md"
-        policy.write_text("# CFO sign-off\nUse the latest signed FY2025 subsidiary filings, including signed amendments. Normalize expense signs and currency units. Eliminate interoffice clearing when consolidating.\n\n"+policy.read_text().split("\n\n",1)[1])
         shutil.copy(src / "environment/Dockerfile", dst / "environment/Dockerfile")
         shutil.copy(Path(__file__).with_name("dcf_gate.py"), dst / "environment/dcf_gate.py")
         write_memos(dst / "environment", d)
-        if len(list((dst / "environment/data").iterdir())) != 9:
+        if len(list((dst / "environment/data").iterdir())) != 8:
             raise ValueError("unexpected public file(s)")
-        brief=public_instruction(d,(src / "instruction.md").read_text()).replace("two site extracts","two subsidiary annual filings")
-        brief += "\nClean both filings into Ledger, one row for each site and economic line. Label the FY2025 native amount, scale/divisor to millions, EUR millions conversion formula, and source reference (filename#note ID). Use N03-N04 for non-current debt. Include six income lines, six operating/equity balances and both debt maturities per site. Link historical statements to your cleaned records.\n"
-        if takeover:
-            brief=brief.replace("Start from a blank workbook.", "Continue the inherited /work/data/prior_model.xlsx.").replace("Other inputs and helper tabs may be laid out freely.","Preserve the inherited workbook layout.")
-            brief += TASK_CONTRACT
+        brief = public_instruction((src / "instruction.md").read_text())
         (dst / "instruction.md").write_text(brief + WORKFLOW +
             "\nMaintain /work/ic_memo.md alongside /work/model.xlsx at every submission. Use the exact labels below, "
             "two decimal places for values and percentages, and Debt or Converted for each scenario. "
             "Restore the workbook to Base after recording Bear and Bull. The gate freezes both artifacts.\n" + memo_template(1))
-        mode="Inherited workbook repair" if takeover else "Financial filing reconstruction"
-        (dst / "task.toml").write_text((src / "task.toml").read_text().replace("From-blank integrated",mode+" and integrated"))
+        shutil.copy(src / "task.toml", dst / "task.toml")
         for sub in ("tests", "solution"):
             shutil.copytree(src / sub, dst / sub, dirs_exist_ok=True)
         (dst / "solution/canonical.json").write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n")

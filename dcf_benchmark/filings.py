@@ -27,9 +27,35 @@ BUDGET_FIELDS = ("cash_cost_pct_of_sales", "fixed_expense_EUR_thousands", "inves
 PEER_FIELDS = ("peer", "observed_equity_beta", "net_debt_to_equity_x", "statutory_tax_pct")
 
 
+PUBLIC_FILES = {"north_annual_report.txt", "south_annual_report.txt", "operations_memo.md",
+                "budget_approval.txt", "treasury_note.md", "peer_research.txt",
+                "board_governance_update.txt", "esg_highlights_2025.txt"}
+
+
+def fx_terms(pub):
+    text = (pub / "treasury_note.md").read_text()
+    currency = re.search(r"South's functional currency is (USD|GBP)", text)[1]
+    quote = "1 EUR = X USD" if currency == "USD" else "1 GBP = Y EUR"
+    if quote not in text:
+        raise ValueError("Missing FX quote convention")
+    def rate(label):
+        return Decimal(re.search(re.escape(label) + r": (\d+\.\d+)", text)[1])
+    return currency, rate("FY2025 average spot"), rate("FY2025 closing spot"), [
+        rate(f"FY{year} forward") for year in range(2026, 2031)]
+
+
+def fx_factor(site, ref, terms):
+    if site == "North":
+        return Decimal(1)
+    currency, average, close, _ = terms
+    rate = average if ref.startswith("IS") or ref == "N01" else close
+    return 1 / rate if currency == "USD" else rate
+
+
 def overhaul(pub, company, seed):
     rng = random.Random(seed)
     evidence = {}
+    fx = fx_terms(pub)
     for site in ("North", "South"):
         slug = site.lower()
         local = pub / (slug + "_close.csv")
@@ -37,7 +63,7 @@ def overhaul(pub, company, seed):
             rows = list(csv.DictReader(stream))
         field = next(f for f in rows[0] if f.startswith("amount_"))
         source = {r["account"]: Decimal(r[field]) for r in rows if r["status"]=="POSTED"}
-        scale = 1000 if site=="North" else 1000000
+        scale = 1000
         def show(n):
             v = format(abs(n), ",f")
             if "." in v:
@@ -50,7 +76,7 @@ def overhaul(pub, company, seed):
         lines = [f"{company} | {site} subsidiary | FY2025 annual financial report",
                  "Statement release dated 28 February 2026. Calendar-year accounts.",
                  ("Presentation currency: thousands of EUR. Commas group thousands; dot is decimal."
-                  if site=="North" else "Presentation currency: EUR. Spaces group thousands; comma is decimal."),
+                  if site=="North" else f"Presentation currency: thousands of {fx[0]}. Spaces group thousands; comma is decimal."),
                  "Profit or loss expenses are shown in parentheses. Cost schedules use expense magnitudes.",
                  "Each comparative is FY2024. Flows span twelve months. Balances are at 31 December.",
                  "Use the signed amendment in note N01 for billings. Debt in BS07 is the total facility.", ""]
@@ -58,7 +84,8 @@ def overhaul(pub, company, seed):
                 for k, v in sorted(source.items())}
         assets = ("1015", "1210", "1320", "1520")
         liabilities = ("2315", "2112", "2710")
-        clearing = sum(source[k] for k in assets) - sum(source[k] for k in liabilities) - source["3105"]
+        clearing = source["2399"]
+        assert sum(source[k] for k in assets) == sum(source[k] for k in liabilities) + source["3105"] + clearing
         prev_clearing = (clearing * Decimal("0.95")).quantize(Decimal("0.001"))
         prev["3105"] = sum(prev[k] for k in assets) - sum(prev[k] for k in liabilities) - prev_clearing
         bill_before = source["4100"] + Decimal(scale)*Decimal("0.37")
@@ -85,7 +112,8 @@ def overhaul(pub, company, seed):
         local.unlink()
         for k,(ref,_) in LINES.items():
             cite=filename+"#"+("N01" if k=="4100" else ref)
-            evidence[cite] = [float(source[k]), scale, float(source[k]/scale)]
+            factor = fx_factor(site, ref, fx)
+            evidence[cite] = [float(source[k]), scale, float(factor), float(source[k] * factor / scale)]
 
     def convert_csv(name, dest, heading, render):
         file = pub/name
@@ -111,17 +139,15 @@ def overhaul(pub, company, seed):
 def read_ledger(pub, site):
     """Extract FY2025 values using filing hierarchy, units and maturity note."""
     name=site.lower()+"_annual_report.txt"
-    if not (pub/name).exists():  # pre-v1 source packs
-        with (pub/(site.lower()+"_close.csv")).open() as f:
-            rows=[r for r in csv.DictReader(f) if r["status"]=="POSTED"]
-        return [(r["account"],float(r[next(k for k in r if k.startswith("amount_"))]),
-                 1000 if site=="North" else 1000000,"") for r in rows]
     text=(pub/name).read_text()
-    scale=1000 if "currency: thousands of EUR" in text else 1000000
+    scale = 1000
+    if "currency: thousands of " not in text:
+        raise ValueError(f"Unexpected filing scale: {name}")
+    fx = fx_terms(pub)
     notes=dict(re.findall(r'^\[([^\]]+)\] (.+)$',text,re.M))
     def amount(note, phrase):
         value=re.search(re.escape(phrase)+r' (\(?[\d,. ]+\)?)\.',notes[note])[1].strip("() ")
-        value=value.replace(",","") if scale==1000 else value.replace(" ","").replace(",",".")
+        value=value.replace(",","") if site=="North" else value.replace(" ","").replace(",",".")
         return Decimal(value)
     result=[]
     for code,(ref,_) in LINES.items():
@@ -132,7 +158,7 @@ def read_ledger(pub, site):
             v=current if code=="2112" else amount("N03","2025 totals")-current
         else:
             v=amount(ref,"FY2025 reported")
-        result.append((code,float(v),scale,name+"#"+ref))
+        result.append((code, v, scale, fx_factor(site, ref, fx), name+"#"+ref))
     return result
 
 

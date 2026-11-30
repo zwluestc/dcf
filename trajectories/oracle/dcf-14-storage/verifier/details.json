@@ -6,14 +6,7 @@
       "raw_score": 1.0,
       "dynamic_gate": 1.0,
       "structure_gate": 1.0,
-      "structure_checks": {
-        "sheets": true,
-        "visibility": true,
-        "defined_names": true,
-        "unaffected_formulas": true,
-        "preserved_labels": true,
-        "unaffected_schedule_values": true
-      },
+      "structure_checks": {},
       "formula_ratio": 1.0,
       "responsiveness_ratio": 1.0,
       "shock_ratio": 1.0,
@@ -34,24 +27,24 @@
           36
         ],
         "history": [
-          19,
-          19
+          22,
+          22
         ],
         "forecast": [
-          130,
-          130
+          145,
+          145
         ],
         "fcff": [
-          20,
-          20
+          25,
+          25
         ],
         "valuation": [
           11,
           11
         ],
         "formulas": [
-          181,
-          181
+          201,
+          201
         ],
         "filings": [
           28,
@@ -62,28 +55,28 @@
           13
         ],
         "ties": [
-          20,
-          20
+          30,
+          30
         ],
         "shock_operations": [
-          147,
-          147
+          153,
+          153
         ],
         "ties_shock": [
-          40,
-          40
+          60,
+          60
         ],
         "shock_collection": [
           70,
           70
         ],
         "shock_discount": [
-          38,
-          38
+          36,
+          36
         ],
         "scenarios": [
-          50,
-          50
+          230,
+          230
         ]
       },
       "examples": {},
@@ -106,14 +99,7 @@
       "raw_score": 1.0,
       "dynamic_gate": 1.0,
       "structure_gate": 1.0,
-      "structure_checks": {
-        "sheets": true,
-        "visibility": true,
-        "defined_names": true,
-        "unaffected_formulas": true,
-        "preserved_labels": true,
-        "unaffected_schedule_values": true
-      },
+      "structure_checks": {},
       "formula_ratio": 1.0,
       "responsiveness_ratio": 1.0,
       "shock_ratio": 1.0,
@@ -134,24 +120,24 @@
           36
         ],
         "history": [
-          19,
-          19
+          22,
+          22
         ],
         "forecast": [
-          130,
-          130
+          145,
+          145
         ],
         "fcff": [
-          20,
-          20
+          25,
+          25
         ],
         "valuation": [
           11,
           11
         ],
         "formulas": [
-          181,
-          181
+          201,
+          201
         ],
         "filings": [
           28,
@@ -162,28 +148,28 @@
           13
         ],
         "ties": [
-          20,
-          20
+          30,
+          30
         ],
         "shock_operations": [
-          147,
-          147
+          157,
+          157
         ],
         "ties_shock": [
-          40,
-          40
+          60,
+          60
         ],
         "shock_collection": [
-          70,
-          70
+          94,
+          94
         ],
         "shock_discount": [
           38,
           38
         ],
         "scenarios": [
-          50,
-          50
+          230,
+          230
         ]
       },
       "examples": {},
@@ -201,12 +187,12 @@
       "memo_factor": 1.0,
       "p1_to_p2_gate": {
         "worksheets": true,
+        "filing_coordinates": true,
         "defined_names": true,
         "anchor_labels": true,
         "preserved_live_formulas": true,
         "fy26_capex_revision": true,
-        "annual_collection_days": true,
-        "inherited_model": true
+        "annual_collection_days": true
       }
     },
     "phase3": {
@@ -215,14 +201,7 @@
       "raw_score": 1.0,
       "dynamic_gate": 1.0,
       "structure_gate": 1.0,
-      "structure_checks": {
-        "sheets": true,
-        "visibility": true,
-        "defined_names": true,
-        "unaffected_formulas": true,
-        "preserved_labels": true,
-        "unaffected_schedule_values": true
-      },
+      "structure_checks": {},
       "formula_ratio": 1.0,
       "responsiveness_ratio": 1.0,
       "shock_ratio": 1.0,
@@ -243,24 +222,24 @@
           36
         ],
         "history": [
-          19,
-          19
+          22,
+          22
         ],
         "forecast": [
-          130,
-          130
+          145,
+          145
         ],
         "fcff": [
-          20,
-          20
+          25,
+          25
         ],
         "valuation": [
           18,
           18
         ],
         "formulas": [
-          188,
-          188
+          208,
+          208
         ],
         "crosscheck_base": [
           7,
@@ -275,32 +254,32 @@
           13
         ],
         "ties": [
-          20,
-          20
+          30,
+          30
         ],
         "shock_operations": [
-          154,
-          154
+          164,
+          164
         ],
         "crosscheck_shocks": [
           21,
           21
         ],
         "ties_shock": [
-          40,
-          40
+          60,
+          60
         ],
         "shock_collection": [
-          75,
-          75
+          99,
+          99
         ],
         "shock_discount": [
           44,
           44
         ],
         "scenarios": [
-          64,
-          64
+          244,
+          244
         ],
         "crosscheck_scenarios": [
           14,
@@ -325,11 +304,12 @@
       "memo_factor": 1.0,
       "p2_to_p3_gate": {
         "worksheets": true,
+        "filing_coordinates": true,
         "defined_names": true,
         "anchor_labels": true,
         "preserved_live_formulas": true,
         "retained_outputs": true,
-        "inherited_model": true,
+        "retained_primary_formulas": true,
         "final_copy_matches": true
       }
     }

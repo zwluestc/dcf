@@ -335,7 +335,7 @@ def dry_action(ws, index):
     if index == 1:
         return "list_files", {"path": "/work/data"}
     if index == 2:
-        return "read_file", {"path": "/work/data/valuation_policy.md", "start_line": 1, "end_line": 3}
+        return "read_file", {"path": "/work/data/treasury_note.md", "start_line": 1, "end_line": 3}
     if index % 2:
         data = (ws.task / "solution" / PHASE_FILES[phase-1]).read_bytes()
         memo = (ws.task / "solution" / f"phase{phase}_ic_memo.md").read_text()

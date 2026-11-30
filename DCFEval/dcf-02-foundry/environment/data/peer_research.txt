@@ -1,7 +1,7 @@
 Treasury research | Market observations
 
-Quartz reports an observed equity beta of 0.6718621844849607022458975470. Net debt/equity is 0.26x and the statutory tax rate is 25.00%.
 Haven reports an observed equity beta of 1.116090481591977102363197041. Net debt/equity is 0.56x and the statutory tax rate is 27.00%.
+Vesper reports an observed equity beta of 0.4796163922844076496719734184. Net debt/equity is 0.26x and the statutory tax rate is 26.00%.
+Quartz reports an observed equity beta of 0.6718621844849607022458975470. Net debt/equity is 0.26x and the statutory tax rate is 25.00%.
 Aster reports an observed equity beta of 0.8965057702141685186576478541. Net debt/equity is 0.58x and the statutory tax rate is 24.00%.
 Slate reports an observed equity beta of 0.9046004899701661823619367986. Net debt/equity is 0.37x and the statutory tax rate is 27.00%.
-Vesper reports an observed equity beta of 0.4796163922844076496719734184. Net debt/equity is 0.26x and the statutory tax rate is 26.00%.

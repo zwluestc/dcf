@@ -1,7 +1,7 @@
 Treasury research | Market observations
 
-Alder reports an observed equity beta of 1.409467491049123059389366353. Net debt/equity is 0.64x and the statutory tax rate is 28.00%.
 Maple reports an observed equity beta of 1.551721589099844369865243682. Net debt/equity is 0.63x and the statutory tax rate is 23.00%.
-Slate reports an observed equity beta of 1.458463008780487970572682721. Net debt/equity is 0.41x and the statutory tax rate is 19.00%.
-Birch reports an observed equity beta of 1.584260752635212118345478519. Net debt/equity is 0.35x and the statutory tax rate is 25.00%.
 Haven reports an observed equity beta of 1.229955402901342451089279320. Net debt/equity is 0.52x and the statutory tax rate is 25.00%.
+Birch reports an observed equity beta of 1.584260752635212118345478519. Net debt/equity is 0.35x and the statutory tax rate is 25.00%.
+Slate reports an observed equity beta of 1.458463008780487970572682721. Net debt/equity is 0.41x and the statutory tax rate is 19.00%.
+Alder reports an observed equity beta of 1.409467491049123059389366353. Net debt/equity is 0.64x and the statutory tax rate is 28.00%.

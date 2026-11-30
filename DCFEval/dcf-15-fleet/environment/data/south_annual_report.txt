@@ -1,33 +1,33 @@
 Greenfield Equip (青浦工装) | South subsidiary | FY2025 annual financial report
 Statement release dated 28 February 2026. Calendar-year accounts.
-Presentation currency: EUR. Spaces group thousands; comma is decimal.
+Presentation currency: thousands of GBP. Spaces group thousands; comma is decimal.
 Profit or loss expenses are shown in parentheses. Cost schedules use expense magnitudes.
 Each comparative is FY2024. Flows span twelve months. Balances are at 31 December.
 Use the signed amendment in note N01 for billings. Debt in BS07 is the total facility.
 
 Statement of profit or loss
-[IS01] Customer billings. FY2024 comparative 49 550 358. FY2025 reported 58 121 000.
-[IS02] Direct fulfilment costs. FY2024 comparative (29 194 291). FY2025 reported (29 519 000).
-[IS03] Selling and administration. FY2024 comparative (10 831 644). FY2025 reported (11 916 000).
-[IS04] Depreciation. FY2024 comparative (10 201 020). FY2025 reported (9 316 000).
-[IS05] Finance expense. FY2024 comparative (706 428). FY2025 reported (633 000).
-[IS06] Current tax expense. FY2024 comparative (6 367 950,99). FY2025 reported (6 286 230).
+[IS01] Customer billings. FY2024 comparative 57 391,604. FY2025 reported 63 507,078.
+[IS02] Direct fulfilment costs. FY2024 comparative (27 952,448). FY2025 reported (25 527,35).
+[IS03] Selling and administration. FY2024 comparative (5 554,412). FY2025 reported (4 977,072).
+[IS04] Depreciation. FY2024 comparative (3 867,185). FY2025 reported (3 817,557).
+[IS05] Finance expense. FY2024 comparative (881,363). FY2025 reported (917,131).
+[IS06] Current tax expense. FY2024 comparative (3 459,188). FY2025 reported (3 679,987).
 
 Statement of financial position
-[BS01] Customer receivables. FY2024 comparative 15 084 300. FY2025 reported 14 366 000.
-[BS02] Merchandise on hand. FY2024 comparative 7 556 232. FY2025 reported 7 016 000.
-[BS03] Trade creditors. FY2024 comparative 7 697 580. FY2025 reported 7 194 000.
-[BS04] Operating plant, net. FY2024 comparative 60 018 876. FY2025 reported 54 662 000.
-[BS05] Cash at bank. FY2024 comparative 8 446 288. FY2025 reported 7 879 000.
-[BS06] Closing book capital. FY2024 comparative 61 779 623,75. FY2025 reported 52 147 000.
-[BS07] Borrowings, current and non-current together. FY2024 comparative 27 926 042,25. FY2025 reported 31 211 000.
-[BS08] Interoffice clearing receivable. FY2024 comparative 6 297 550. FY2025 reported 6 629 000. Eliminated on group consolidation.
+[BS01] Customer receivables. FY2024 comparative 10 891,943. FY2025 reported 10 113,225.
+[BS02] Merchandise on hand. FY2024 comparative 5 578,925. FY2025 reported 5 080,988.
+[BS03] Trade creditors. FY2024 comparative 5 974,581. FY2025 reported 6 883,158.
+[BS04] Operating plant, net. FY2024 comparative 32 956,656. FY2025 reported 33 801,698.
+[BS05] Cash at bank. FY2024 comparative 5 730,5. FY2025 reported 5 457,619.
+[BS06] Closing book capital. FY2024 comparative 37 364,446. FY2025 reported 34 631,61.
+[BS07] Borrowings, current and non-current together. FY2024 comparative 11 044,747. FY2025 reported 12 123,762.
+[BS08] Interoffice clearing payable. FY2024 comparative 774,25. FY2025 reported 815. Eliminated on group consolidation.
 
 Notes and subsequent amendment
-[N01] Signed amendment, 14 March 2026. For FY2025, replace IS01 with 57 751 000. Do not add both releases.
-[N03] Audited facility principal outstanding at 31 December 2025 totals 31 211 000.
-[N04] Included in N03, the principal due within the next twelve months is 7 802 750.
+[N01] Signed amendment, 14 March 2026. For FY2025, replace IS01 with 63 137,078. Do not add both releases.
+[N03] Audited facility principal outstanding at 31 December 2025 totals 12 123,762.
+[N04] Included in N03, the principal due within the next twelve months is 3 030,9405.
 The remainder of N03 is non-current. Both portions bear interest. Trade creditors exclude the facility.
 The group treasury note separately reconciles restricted cash and non-operating claims. BS05 includes all cash at bank, including restricted deposits.
-[M01] Prior unsigned credit proposal: projected new facility 15 605 500. It was never drawn.
-[M02] A non-recurring settlement gain of 240 000 was excluded from the operating lines presented above. The closing balance sheet already reflects its settlement.
+[M01] Prior unsigned credit proposal: projected new facility 6 061,881. It was never drawn.
+[M02] A non-recurring settlement gain of 240 was excluded from the operating lines presented above. The closing balance sheet already reflects its settlement.

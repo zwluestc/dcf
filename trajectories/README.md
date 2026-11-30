@@ -1,19 +1,19 @@
 # 解题轨迹归档目录（`trajectories/`）
 
-本目录按模型和题目归档 `DCFEval` 的解题轨迹与验证明细。默认题集包含 60 个三阶段委托。
+本目录按模型和题目归档 `DCFEval` 的解题轨迹与验证明细。默认题集包含 30 个三阶段委托。
 
 ## 目录结构规范
 
 ```text
 trajectories/
 ├── README.md                                 # 本说明文件
-├── oracle/                                   # 60 题的 Oracle 验收轨迹
+├── oracle/                                   # 30 题的 Oracle 验收轨迹
 │   ├── dcf-01-saas/
 │   │   ├── agent/trajectory.json             # 三次提交的工作簿与 IC 备忘录哈希、解锁的指令及阶段得分
 │   │   └── verifier/
-│   │       ├── details.json                  # DCFEval v3 三阶段逐项评分、连续性检查与错误示例
+│   │       ├── details.json                  # DCFEval v4 三阶段逐项评分、连续性检查与错误示例
 │   │       └── reward.txt                    # 最终得分（1.0）
-│   └── ... (dcf-02-foundry ~ dcf-60-returns)
+│   └── ... (dcf-02-foundry ~ dcf-30-returns)
 └── <model_slug>/                             # 各 Frontier Model 完整解题轨迹（评测完成后归档推送）
     └── dcf-XX-<slug>/
         ├── agent/
@@ -42,4 +42,4 @@ python3 dcf_benchmark/report.py \
   --json-out results/leaderboard.json
 ```
 
-> **脱敏保障**：`report.py` 在导出至 `trajectories/` 时会自动剔除本机绝对路径（`/Users/...`、`/home/...`）及任意 `Bearer` 凭证片段，确保轨迹可直接安全推送至公开仓库。
+> **脱敏保障**：`report.py` 在导出至 `trajectories/` 时会自动剔除本机绝对路径及任意 `Bearer` 凭证片段，确保轨迹可直接安全推送至公开仓库。

@@ -1,33 +1,33 @@
 EastIsle Home (东屿家居) | South subsidiary | FY2025 annual financial report
 Statement release dated 28 February 2026. Calendar-year accounts.
-Presentation currency: EUR. Spaces group thousands; comma is decimal.
+Presentation currency: thousands of USD. Spaces group thousands; comma is decimal.
 Profit or loss expenses are shown in parentheses. Cost schedules use expense magnitudes.
 Each comparative is FY2024. Flows span twelve months. Balances are at 31 December.
 Use the signed amendment in note N01 for billings. Debt in BS07 is the total facility.
 
 Statement of profit or loss
-[IS01] Customer billings. FY2024 comparative 74 987 796. FY2025 reported 67 684 000.
-[IS02] Direct fulfilment costs. FY2024 comparative (42 076 441). FY2025 reported (42 979 000).
-[IS03] Selling and administration. FY2024 comparative (14 475 024). FY2025 reported (16 524 000).
-[IS04] Depreciation. FY2024 comparative (8 194 584). FY2025 reported (7 356 000).
-[IS05] Finance expense. FY2024 comparative (2 583 167). FY2025 reported (2 867 000).
-[IS06] Current tax expense. FY2024 comparative (5 291 977,6). FY2025 reported (4 950 400).
+[IS01] Customer billings. FY2024 comparative 88 191,325. FY2025 reported 101 045,0283.
+[IS02] Direct fulfilment costs. FY2024 comparative (62 267,725). FY2025 reported (55 895,6237).
+[IS03] Selling and administration. FY2024 comparative (23 512,437). FY2025 reported (26 095,9342).
+[IS04] Depreciation. FY2024 comparative (14 432,767). FY2025 reported (13 501,1849).
+[IS05] Finance expense. FY2024 comparative (3 148,566). FY2025 reported (3 167,5714).
+[IS06] Current tax expense. FY2024 comparative (5 258,728). FY2025 reported (5 703,6098).
 
 Statement of financial position
-[BS01] Customer receivables. FY2024 comparative 14 280 900. FY2025 reported 15 780 000.
-[BS02] Merchandise on hand. FY2024 comparative 12 861 384. FY2025 reported 11 832 000.
-[BS03] Trade creditors. FY2024 comparative 8 258 500. FY2025 reported 8 300 000.
-[BS04] Operating plant, net. FY2024 comparative 36 864 660. FY2025 reported 37 617 000.
-[BS05] Cash at bank. FY2024 comparative 18 778 224. FY2025 reported 17 517 000.
-[BS06] Closing book capital. FY2024 comparative 86 887 978,9. FY2025 reported 88 026 000.
-[BS07] Borrowings, current and non-current together. FY2024 comparative 15 315 039,1. FY2025 reported 15 553 000.
-[BS08] Interoffice clearing receivable. FY2024 comparative 27 676 350. FY2025 reported 29 133 000. Eliminated on group consolidation.
+[BS01] Customer receivables. FY2024 comparative 16 016,102. FY2025 reported 14 734,2243.
+[BS02] Merchandise on hand. FY2024 comparative 13 677,841. FY2025 reported 13 956,9808.
+[BS03] Trade creditors. FY2024 comparative 10 662,255. FY2025 reported 10 535,8247.
+[BS04] Operating plant, net. FY2024 comparative 53 054,012. FY2025 reported 56 803,0105.
+[BS05] Cash at bank. FY2024 comparative 15 465,617. FY2025 reported 17 089,0794.
+[BS06] Closing book capital. FY2024 comparative 48 160,406. FY2025 reported 54 953,0425.
+[BS07] Borrowings, current and non-current together. FY2024 comparative 36 383,685. FY2025 reported 33 928,927.
+[BS08] Interoffice clearing payable. FY2024 comparative 3 007,226. FY2025 reported 3 165,5008. Eliminated on group consolidation.
 
 Notes and subsequent amendment
-[N01] Signed amendment, 14 March 2026. For FY2025, replace IS01 with 67 314 000. Do not add both releases.
-[N03] Audited facility principal outstanding at 31 December 2025 totals 15 553 000.
-[N04] Included in N03, the principal due within the next twelve months is 5 443 550.
+[N01] Signed amendment, 14 March 2026. For FY2025, replace IS01 with 100 675,0283. Do not add both releases.
+[N03] Audited facility principal outstanding at 31 December 2025 totals 33 928,927.
+[N04] Included in N03, the principal due within the next twelve months is 11 875,12445.
 The remainder of N03 is non-current. Both portions bear interest. Trade creditors exclude the facility.
 The group treasury note separately reconciles restricted cash and non-operating claims. BS05 includes all cash at bank, including restricted deposits.
-[M01] Prior unsigned credit proposal: projected new facility 10 887 100. It was never drawn.
-[M02] A non-recurring settlement gain of 240 000 was excluded from the operating lines presented above. The closing balance sheet already reflects its settlement.
+[M01] Prior unsigned credit proposal: projected new facility 23 750,2489. It was never drawn.
+[M02] A non-recurring settlement gain of 240 was excluded from the operating lines presented above. The closing balance sheet already reflects its settlement.

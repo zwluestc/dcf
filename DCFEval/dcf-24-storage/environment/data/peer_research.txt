@@ -1,7 +1,7 @@
 Treasury research | Market observations
 
-Aster reports an observed equity beta of 1.458813207098942343603464341. Net debt/equity is 0.66x and the statutory tax rate is 23.00%.
-Dune reports an observed equity beta of 0.9450334364975512263114633682. Net debt/equity is 0.41x and the statutory tax rate is 18.00%.
-Haven reports an observed equity beta of 1.111750870187417713572928716. Net debt/equity is 0.46x and the statutory tax rate is 18.00%.
-Flint reports an observed equity beta of 0.8165773547746183057821357682. Net debt/equity is 0.55x and the statutory tax rate is 29.00%.
 Onyx reports an observed equity beta of 1.345795773409075856341998993. Net debt/equity is 0.64x and the statutory tax rate is 27.00%.
+Aster reports an observed equity beta of 1.458813207098942343603464341. Net debt/equity is 0.66x and the statutory tax rate is 23.00%.
+Haven reports an observed equity beta of 1.111750870187417713572928716. Net debt/equity is 0.46x and the statutory tax rate is 18.00%.
+Dune reports an observed equity beta of 0.9450334364975512263114633682. Net debt/equity is 0.41x and the statutory tax rate is 18.00%.
+Flint reports an observed equity beta of 0.8165773547746183057821357682. Net debt/equity is 0.55x and the statutory tax rate is 29.00%.

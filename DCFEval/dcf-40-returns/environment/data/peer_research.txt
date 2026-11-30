@@ -1,5 +1,0 @@
-Treasury research | Market observations
-
-Birch reports an observed equity beta of 1.242024142025842736923046668. Net debt/equity is 0.46x and the statutory tax rate is 27.00%.
-Quartz reports an observed equity beta of 1.287230626818826611967908731. Net debt/equity is 0.29x and the statutory tax rate is 26.00%.
-Onyx reports an observed equity beta of 0.9569382732684072183125948847. Net debt/equity is 0.23x and the statutory tax rate is 21.00%.

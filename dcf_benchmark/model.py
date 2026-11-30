@@ -139,6 +139,10 @@ ROWS = dict(
             "Change in NWC",
             "FCFF",
             "PV of FCFF",
+            "Revolving credit facility",
+            "Revolver draw / (repayment)",
+            "Levered NOL closing balance",
+            "Unlevered NOL closing balance",
         ),
         4,
     )
@@ -158,7 +162,7 @@ VAL = dict(
     )
 )
 
-HIST = [4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 22, 23, 24, 25]
+HIST = [4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 22, 23, 24, 25, 34, 36, 37]
 VALUED = [4, 5, 6, 7, 8, 9]
 
 # Indices of drivers (A, B, C) expressed in operating-unit scale (proportional to opening_units)
@@ -331,16 +335,42 @@ def generate(k, seed, wave=0):
         ppe=ppe,
         debt=debt,
         cash=cash,
-        equity=equity,
     )
 
+    currency = "USD" if (k + 1) % 2 == 0 else "GBP"
+    avg = Decimal(str(round(r.uniform(1.04, 1.24), 4)))
+    close = (avg * Decimal(str(r.uniform(1.025, 1.048)))).quantize(Decimal("0.0001"))
+    inp["fx_fwd"] = [round(float(close) * r.uniform(.94, 1.06), 4) for _ in range(5)]
+    # Native millions per unit. The annual forward quote remains a separate pricing input.
+    inp["unit_price"] = [round(price * (float(avg) if currency == "USD" else 1 / float(avg)), 6)
+                         for price in inp["unit_price"]]
     ledger = []
     for key, v in raw.items():
         vd = Decimal(str(v))
-        a = Decimal(str(round(float(vd) * r.uniform(0.32, 0.68), 3)))
-        b = vd - a
-        for site, j in (("North", float(a)), ("South", float(b))):
-            ledger.append(dict(site=site, account=key, amount=j))
+        quote = avg if key in ("revenue", "cogs", "opex", "da", "interest", "tax") else close
+        south_eur = Decimal(str(round(v * r.uniform(.32, .68), 3)))
+        if currency == "USD":
+            native = south_eur * quote
+        else:
+            native = (south_eur / quote).quantize(Decimal("0.000001"))
+            south_eur = native * quote
+        north = vd - south_eur
+        for site, local, eur in (("North", north, north), ("South", native, south_eur)):
+            ledger.append(dict(site=site, account=key, native_thousands=float(local * 1000), amount=float(eur)))
+    # A documented cross-subsidiary transfer creates equal and opposite closing
+    # claims. Establish it independently of the local balance-sheet residuals.
+    transfer = Decimal(str(round(equity * r.uniform(.005, .025), 3))) * 1000
+    clearing_eur = transfer if currency == "USD" else transfer * close
+    clearing_south = transfer * close if currency == "USD" else transfer
+    clearing = {"North": -clearing_eur, "South": clearing_south}
+    for site, due_to_group in clearing.items():
+        accounts = {e["account"]: e for e in ledger if e["site"] == site}
+        local = {k: Decimal(str(e["native_thousands"])) for k, e in accounts.items()}
+        net_assets = sum(local[k] for k in ("ar", "inv", "ppe", "cash")) - local["ap"] - local["debt"]
+        capital = net_assets - due_to_group
+        factor = Decimal(1) if site == "North" else (1 / close if currency == "USD" else close)
+        ledger.append(dict(site=site, account="equity", native_thousands=float(capital),
+                           amount=float(capital * factor / 1000)))
     r.shuffle(ledger)
     draws.update(
         restricted_cash=round(cash * r.uniform(0.15, 0.30), 2),
@@ -357,7 +387,14 @@ def generate(k, seed, wave=0):
 
     draws["associates_book"] = round(draws["associates_fv"] * r.uniform(.60, .85), 2)
     draws["minority_book"] = round(draws["minority_fv"] * r.uniform(.65, .90), 2)
+    draws.update(fx_fy25_avg=float(avg), fx_fy25_close=float(close),
+                 nol_open=round(rev * .50, 2), nol_cap_pct=r.choice([.60, .70, .75]),
+                 nol_expiry_fy=r.choice([2028, 2029]), rev_limit=round(r.uniform(40, 80), 1),
+                 rev_spread=r.choice([.0125, .015]), rev_fee=r.choice([.0035, .005]),
+                 min_cash=round((cash - draws["restricted_cash"]) * r.uniform(.85, .96), 2))
     return dict(
+        interoffice_thousands={site: float(amount) for site, amount in clearing.items()},
+        currency=currency,
         finite_life=finite_life,
         seed=seed,
         wave=wave,
@@ -452,7 +489,15 @@ def calculate(d, override=None, phase=1):
     series = d["series"]
     h = defaultdict(float)
     for e in d["ledger"]:
-        h[e["account"]] += e["amount"]
+        if "native_thousands" in e:
+            amount = e["native_thousands"] / 1000
+            if e["site"] == "South":
+                flow = e["account"] in ("revenue", "cogs", "opex", "da", "interest", "tax")
+                quote = s["fx_fy25_avg" if flow else "fx_fy25_close"]
+                amount = amount / quote if d["currency"] == "USD" else amount * quote
+        else:
+            amount = e["amount"]
+        h[e["account"]] += amount
     hrow = {
         4: s["opening_units"],
         **{
@@ -474,6 +519,9 @@ def calculate(d, override=None, phase=1):
             }.items()
         },
     }
+    deep = "nol_open" in s
+    if deep:
+        hrow.update({34: 0., 36: s["nol_open"], 37: s["nol_open"]})
     hrow[10] = hrow[6] - sum(hrow[i] for i in (7, 8, 9))
     hrow[13] = hrow[10] - hrow[11] - hrow[12]
     hrow[17] = hrow[14] + hrow[15] - hrow[16]
@@ -493,6 +541,8 @@ def calculate(d, override=None, phase=1):
         x = {}
         x[4], x[5] = operating(d["slug"], p[4], i["A"], i["B"], i["C"])
         x[6] = x[5] * i["unit_price"] * price
+        if deep:
+            x[6] *= 1 / i["fx_fwd"] if d["currency"] == "USD" else i["fx_fwd"]
         x[7] = x[6] * i["cogs_pct"]
         x[8] = i["opex_fixed"]
         x[18] = x[6] * i["capex_pct"]
@@ -504,6 +554,15 @@ def calculate(d, override=None, phase=1):
         x[20] = p[20] - x[21]
         x[11] = (p[20] + x[20]) / 2 * s["debt_cost"]
         x[12] = max(0, x[10] - x[11]) * s["tax_rate"]
+        x[30] = max(0, x[10]) * s["tax_rate"]
+        if deep:
+            x[11] = (p[20] * s["debt_cost"] + p[34] * (s["debt_cost"] + s["rev_spread"])
+                     + (s["rev_limit"] - p[34]) * s["rev_fee"])
+            for balance, tax, income in ((36, 12, x[10] - x[11]), (37, 30, x[10])):
+                year = 2026 + t
+                used = min(p[balance], s["nol_cap_pct"] * max(0, income)) if year <= s["nol_expiry_fy"] else 0
+                x[tax] = (max(0, income) - used) * s["tax_rate"]
+                x[balance] = p[balance] - used + max(0, -income) if year < s["nol_expiry_fy"] else 0.
         x[13] = x[10] - x[11] - x[12]
         x[14] = x[6] * (i["dso"] + shift) / 365
         x[15] = x[7] * i["dio"] / 365
@@ -514,12 +573,16 @@ def calculate(d, override=None, phase=1):
         x[26] = x[13] + x[9] - x[31]
         x[27] = -x[18]
         x[28] = -x[21]
+        if deep:
+            surplus = p[22] + x[26] + x[27] - x[21] - s["restricted_cash"] - s["min_cash"]
+            x[35] = min(s["rev_limit"] - p[34], -surplus) if surplus < 0 else -min(p[34], surplus)
+            x[34] = p[34] + x[35]
+            x[28] += x[35]
         x[29] = x[26] + x[27] + x[28]
         x[22] = p[22] + x[29]
         x[23] = p[23] + x[13]
         x[24] = x[22] + x[14] + x[15] + x[19]
-        x[25] = x[16] + x[20] + x[23]
-        x[30] = max(0, x[10]) * s["tax_rate"]
+        x[25] = x[16] + x[20] + x.get(34, 0) + x[23]
         x[32] = x[10] - x[30] + x[9] - x[18] - x[31]
         x[33] = x[32] / (1 + w) ** (t + 1 - (0.5 if d["timing"] == "midyear" else 0))
         cols.append(x)

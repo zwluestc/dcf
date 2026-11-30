@@ -19,27 +19,25 @@ import model
 import reference
 from audit_sources import reconstruct
 from grade import check_accounting_ties, close, run_soffice_recalc
+from filings import PUBLIC_FILES
+from dcf_gate import PHASE_FILES
 from gt_cases import HAND_CASES, contribute_cash, split_shares, write_specimen
 from public_valuation import source_valuation
 
-PUBLIC_FILES = {
-    "north_close.csv", "south_close.csv", "operations_memo.md", "finance_budget.csv",
-    "treasury_note.md", "peer_set.csv", "valuation_policy.md",
-}
-SCENARIO_INPUTS = {"operations": "B4", "collection": "B5", "discount": "B6"}
 # Use the published cell contract for this five-year suite, including historical actuals.
 BASE_CELLS = {
-    "Statements": {f"{col}{row}" for col in "CDEFG" for row in range(4, 34)}
+    "Statements": {f"{col}{row}" for col in "CDEFG" for row in range(4, 38)}
     | {f"B{row}" for row in model.HIST},
-    "DCF": {f"B{row}" for row in (4, 5, 6, 7, 8, 9, 12, 13, 14, 15)},
+    "DCF": {f"B{row}" for row in (4, 5, 6, 7, 8, 9, 12, 13, 14, 15, 16)},
+    "Sensitivity": {f"{c}{r}" for c in "EFGHI" for r in range(5, 10)},
 }
 
 # Change both real implementations in memory. Stop if either injection point changes.
 MUTATIONS = {
     "short_terminal": ("terminal", ("tv / (1 + w) ** 5", "tv / (1 + w) ** 4.5"),
                        ("B5/(1+B4)^5", "B5/(1+B4)^4.5")),
-    "omit_cash": ("level", ('ev + h["cash"] - h["debt"]', 'ev - h["debt"]'),
-                  ("B7+Statements!B22-Statements!B20", "B7-Statements!B20")),
+    "omit_cash": ("level", ('enterprise + h["cash"] - s["restricted_cash"]', 'enterprise - s["restricted_cash"]'),
+                  ("=Statements!$B$22-Inputs!$B$32", "=-Inputs!$B$32")),
     "reverse_working_capital": ("collections", ("x[9] - x[18] - x[31]", "x[9] - x[18] + x[31]"),
                                 ("+{q(9)}-{q(18)}-{q(31)}", "+{q(9)}-{q(18)}+{q(31)}")),
 }
@@ -54,17 +52,20 @@ def frozen_inputs(cases):
     for task in cases:
         public = task / "environment/data"
         if {p.name for p in public.iterdir()} != PUBLIC_FILES:
-            raise ValueError(f"{task.name}: expected the seven from-scratch exhibits")
+            raise ValueError(f"{task.name}: expected the eight v4 exhibits")
         paths = [public / name for name in sorted(PUBLIC_FILES)]
         paths.extend(task / name for name in (
             "instruction.md", "task.toml", "environment/Dockerfile", "tests/answers.json",
             "tests/grade.py", "tests/test.sh", "solution/canonical.json", "solution/reference.xlsx",
         ))
+        paths.extend(sorted((task / "environment/mentor_memos").glob("*.md")))
+        paths.extend(task / "solution" / name for name in PHASE_FILES)
+        paths.extend(sorted((task / "solution").glob("phase*_ic_memo.md")))
         tasks[task.name] = {p.relative_to(task).as_posix(): digest(p) for p in paths}
     code = Path(__file__).resolve().parent
     sources = {f.name: digest(f) for f in (code / name for name in (
         "generate.py", "model.py", "raw.py", "reference.py", "audit_sources.py", "grade.py",
-        "verify_gt.py", "gt_cases.py", "public_valuation.py",
+        "verify_gt.py", "gt_cases.py", "public_valuation.py", "filings.py", "dcf_gate.py",
     ))}
     manifest = {"tasks": tasks, "sources": sources}
     data = json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode()
@@ -85,11 +86,11 @@ def prepare(case, destination, numeric=model, excel=reference):
     (case / "solution").mkdir(exist_ok=True)
     data, asset_beta, dilution = reconstruct(case / "environment/data")
     answer = numeric.calculate(data)
-    answer["DCF"].update(B12=data["scalar"]["beta"], B13=data["scalar"]["shares"],
+    answer["DCF"].update(B12=data["scalar"]["beta"],
                          B14=asset_beta, B15=dilution)
     with contextlib.redirect_stdout(io.StringIO()):
         excel.build_task_workbook(case)
-    shutil.copyfile(case / "solution/reference.xlsx", destination)
+    shutil.copyfile(case / "solution" / PHASE_FILES[0], destination)
     return {sheet + "!" + cell: value for sheet, cells in answer.items() for cell, value in cells.items()}
 
 
@@ -99,29 +100,16 @@ def recalc_batch(batch):
     run_soffice_recalc(source, output, timeout=240)
 
 
-def read_valuation(path, ties=False):
+def read_valuation(path, ties=False, phase=1):
     wb = load_workbook(path, data_only=True)
     try:
-        values = {sheet + "!" + cell: wb[sheet][cell].value for sheet, cells in BASE_CELLS.items() for cell in cells}
+        cells = BASE_CELLS | {"DCF": BASE_CELLS["DCF"] | ({f"B{i}" for i in range(18,25)} if phase == 3 else set())}
+        values = {sh + "!" + addr: wb["DCF" if sh == "Sensitivity" else sh][addr].value
+                  for sh, refs in cells.items() for addr in refs}
         residuals = check_accounting_ties(wb["Statements"]) if ties else []
         return values, residuals
     finally:
         wb.close()
-
-
-def scenarios_for(task):
-    spec = json.loads((task / "tests/answers.json").read_text())
-    if set(spec["shocks"]) != set(SCENARIO_INPUTS):
-        raise ValueError(f"{task.name}: missing or unexpected scenario")
-    for name, cell in SCENARIO_INPUTS.items():
-        if set(spec["shocks"][name]["changes"]) != {cell}:
-            raise ValueError(f"{task.name}/{name}: unexpected intervention")
-    scenarios = {"base": {"expected": spec["base"], "changes": {}}, **spec["shocks"]}
-    for name, entry in scenarios.items():
-        shape = {sheet: set(cells) for sheet, cells in entry["expected"].items()}
-        if shape != BASE_CELLS:
-            raise ValueError(f"{task.name}/{name}: incomplete reference targets")
-    return scenarios
 
 
 def variant_expectations(base, variant):
@@ -147,20 +135,25 @@ def evaluate(cases, work, check):
     for task in cases:
         case = work / "public" / task.name
         shutil.copytree(task / "environment/data", case / "environment/data")
+        shutil.copytree(task / "environment/mentor_memos", case / "environment/mentor_memos")
         base = task.name + "-base"
         make_book(case, base)
-        for name, entry in scenarios_for(task).items():
-            for metric, target in source_valuation(case, entry["changes"]).items():
-                sheet, cell = metric.split("!")
-                check("source", task.name, name, metric, "published GT", entry["expected"][sheet][cell], target)
-            if name != "base":
-                wb = load_workbook(pending / (base + ".xlsx"))
+        reference.evolve(case)
+        phases = json.loads((task / "tests/answers.json").read_text())["phases"]
+        for phase, name in enumerate(PHASE_FILES, 1):
+            spec = phases[f"phase{phase}"]
+            states = {"base": {"changes": {}, "expected": spec["base"]}, **spec["scenarios"], **spec["shocks"]}
+            for state, entry in states.items():
+                tag = f"{task.name}-p{phase}-{state}"
+                for metric, target in source_valuation(case, entry["changes"], phase).items():
+                    sheet, cell = metric.split("!")
+                    check("source", task.name, tag, metric, "published GT", entry["expected"][sheet][cell], target)
+                wb = load_workbook(case / "solution" / name)
                 for cell, value in entry["changes"].items():
                     wb["Inputs"][cell] = value
-                wb.save(pending / f"{task.name}-{name}.xlsx")
+                wb.save(pending / f"{tag}.xlsx")
                 wb.close()
-        # Recalculate the actual distributed reference, as well as the fresh public-only build.
-        shutil.copyfile(task / "solution/reference.xlsx", pending / f"{task.name}-published.xlsx")
+            shutil.copyfile(task / "solution" / name, pending / f"{task.name}-p{phase}-published.xlsx")
         for tag, transform in [("cash", contribute_cash), ("split", split_shares)]:
             variant = work / tag / task.name
             shutil.copytree(case / "environment/data", variant / "environment/data")
@@ -182,10 +175,10 @@ def evaluate(cases, work, check):
     files = sorted(pending.glob("*.xlsx"))
     batches = []
     results = {}
-    for start in range(0, len(files), 10):
+    for start in range(0, len(files), 40):
         source, output = work / f"input-{start}", work / f"output-{start}"
         source.mkdir()
-        for path in files[start:start + 10]:
+        for path in files[start:start + 40]:
             path.rename(source / path.name)
             results[path.stem] = output / path.name
         batches.append((source, output))
@@ -193,16 +186,21 @@ def evaluate(cases, work, check):
         list(pool.map(recalc_batch, batches))
 
     for task in cases:
-        scenarios = scenarios_for(task)
-        for scenario, entry in {**scenarios, "published": scenarios["base"]}.items():
-            values, residuals = read_valuation(results[f"{task.name}-{scenario}"], scenario in ("base", "operations", "collection"))
-            group = "published_excel" if scenario == "published" else "excel"
-            for sheet, targets in entry["expected"].items():
-                for cell, target in targets.items():
-                    key = sheet + "!" + cell
-                    check(group, task.name, scenario, key, "Calc", values[key], target)
-            for label, residual, _ in residuals:
-                check("identities", task.name, scenario, label, "Calc", residual, 0)
+        phases = json.loads((task / "tests/answers.json").read_text())["phases"]
+        for phase in (1,2,3):
+            spec = phases[f"phase{phase}"]
+            states = {"base": {"expected": spec["base"]}, "published": {"expected": spec["base"]},
+                      **spec["scenarios"], **spec["shocks"]}
+            for state, entry in states.items():
+                tag = f"{task.name}-p{phase}-{state}"
+                values, residuals = read_valuation(results[tag], True, phase)
+                group = "published_excel" if state == "published" else "excel"
+                for sheet, targets in entry["expected"].items():
+                    for cell, target in targets.items():
+                        key = sheet + "!" + cell
+                        check(group, task.name, tag, key, "Calc", values[key], target)
+                for label, residual, _ in residuals:
+                    check("identities", task.name, tag, label, "Calc", residual, 0)
         for variant in ["cash", "split"]:
             base, changed = task.name + "-base", task.name + "-" + variant
             for impl, initial, final in [
@@ -250,7 +248,7 @@ def run(dataset, destination, expected_freeze=None):
 
             def check(method, task, scenario, metric, implementation, actual, target):
                 expected = float(target)
-                ok = close(actual, expected)
+                ok = type(actual) in (int, float) and abs(actual - expected) < 1e-8
                 counts[method] += 1
                 passed[method] += int(ok)
                 writer.writerow([method, task, scenario, metric, implementation, actual, expected, ok])

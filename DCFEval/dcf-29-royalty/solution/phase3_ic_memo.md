@@ -1,12 +1,12 @@
 ## Key Valuation Summary
 - Phase: 3
-- WACC (%): 7.58%
-- Base Enterprise Value (EUR m): 994.56
-- Base Equity Value (EUR m): 966.97
-- Base Intrinsic Value per Share (EUR): 55.53
-- Bear Intrinsic Value per Share (EUR): 49.43
-- Bull Intrinsic Value per Share (EUR): 60.04
-- Convertible Status (Bear / Base / Bull): Debt / Converted / Converted
-- Cross-Check Value per Share (EUR): 40.21
-- Blended Midpoint Value per Share (EUR): 47.87
-- Method Spread (%): -27.58%
+- WACC (%): 9.21%
+- Base Enterprise Value (EUR m): 763.09
+- Base Equity Value (EUR m): 737.86
+- Base Intrinsic Value per Share (EUR): 67.30
+- Bear Intrinsic Value per Share (EUR): 59.65
+- Bull Intrinsic Value per Share (EUR): 75.66
+- Convertible Status (Bear / Base / Bull): Debt / Debt / Converted
+- Cross-Check Value per Share (EUR): 69.79
+- Blended Midpoint Value per Share (EUR): 68.54
+- Method Spread (%): +3.70%

@@ -4,7 +4,6 @@ In raw Harbor mode, ALL numeric inputs, schedules, and assumptions are parsed st
 public source exhibits in `environment/data/` — zero reliance on private `canonical.json` —
 making `reference.xlsx` + LibreOffice a genuinely independent verification path against `model.py`.
 """
-import json
 import re
 import shutil
 import sys
@@ -13,6 +12,7 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from openpyxl import Workbook, load_workbook
+from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.writer.excel import ExcelWriter
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
@@ -20,7 +20,7 @@ from openpyxl.utils import get_column_letter
 from audit_sources import reconstruct, read_revision, read_review
 from dcf_gate import PHASE_FILES
 from filings import read_ledger, plan_and_peers
-from model import calculate
+from model import calculate, ROWS
 from grade import memo_values, render_memo
 
 NF_NUM = '#,##0.00;(#,##0.00);"-"'
@@ -66,38 +66,15 @@ def convertible_shares(ev):
 def equity_formula(ev, incremental):
     return f"{ev}+$B$10-IF({incremental}>0,0,Inputs!$B$35)"
 
-STATEMENT_LABELS = [
-    "Closing operating units",
-    "Revenue-equivalent billable units",
-    "Revenue",
-    "Cash COGS",
-    "Cash operating expense",
-    "Depreciation",
-    "EBIT",
-    "Interest",
-    "Income tax",
-    "Net income",
-    "Receivables",
-    "Inventory",
-    "Payables",
-    "Net working capital",
-    "Capital expenditure",
-    "Net PP&E",
-    "Term debt",
-    "Principal repaid",
-    "Cash",
-    "Book equity",
-    "Assets",
-    "Liabilities and equity",
-    "Operating cash flow",
-    "Investing cash flow",
-    "Financing cash flow",
-    "Change in cash",
-    "Unlevered cash tax",
-    "Change in NWC",
-    "FCFF",
-    "PV of FCFF",
-]
+FACILITY_INPUTS = ("nol_open", "nol_cap_pct", "nol_expiry_fy", "rev_limit", "rev_spread", "rev_fee", "min_cash")
+
+
+def add_name(wb, name, target):
+    entry = DefinedName(name, attr_text=target)
+    if hasattr(wb.defined_names, "add"):
+        wb.defined_names.add(entry)
+    else:
+        wb.defined_names.append(entry)
 
 CHART_TO_KEY = {
     "4100": "revenue",
@@ -148,20 +125,11 @@ def save_workbook(wb, path):
 
 def build_task_workbook(root: Path):
     pub = root / "environment/data"
-    raw = not (pub / "case.json").exists()
-    if raw:
-        # Reconstruct solely from the public exhibits.
-        d, _, _ = reconstruct(pub)
-        driver_labels = {}
-        ops_lines = (pub / "operations_memo.md").read_text().splitlines()
-        first_fy = next(line for line in ops_lines if re.match(r"FY20\d\d:", line))
-        for k in "ABC":
-            m = re.search(r"[:;]\s*([^:;]+?)\s*\(" + k + r"\)\s*=", first_fy)
-            if m:
-                driver_labels[k] = m.group(1).strip()
-        d["driver_labels"] = driver_labels
-    else:
-        d = json.loads((pub / "case.json").read_text())
+    d, _, _ = reconstruct(pub)
+    ops = (pub / "operations_memo.md").read_text().splitlines()
+    first_year = next(line for line in ops if re.match(r"FY20\d\d:", line))
+    d["driver_labels"] = {key: re.search(r"[:;]\s*([^:;]+?)\s*\(" + key + r"\)\s*=", first_year)[1]
+                          for key in "ABC"}
 
     wb = Workbook()
     ws_dcf = wb.active
@@ -171,9 +139,9 @@ def build_task_workbook(root: Path):
     ws_led = wb.create_sheet("Ledger")
 
     style_sheet(ws_dcf, 16, 9)
-    style_sheet(ws_stmt, 34, 7)
-    style_sheet(ws_in, 35, 7)
-    style_sheet(ws_led, 40, 6 if raw else 3)
+    style_sheet(ws_stmt, 42, 7)
+    style_sheet(ws_in, 47, 7)
+    style_sheet(ws_led, 31, 9)
 
     ws_dcf["A1"] = "Enterprise valuation"
     ws_dcf["A3"], ws_dcf["B3"] = "As of FY2025 close", "EUR millions"
@@ -210,6 +178,17 @@ def build_task_workbook(root: Path):
         ws_in.cell(row, 1, key)
         ws_in.cell(row, 2, d["scalar"][key]).font = FONT_INPUT
 
+    for row, key in enumerate(FACILITY_INPUTS, 37):
+        ws_in.cell(row, 1, key)
+        ws_in.cell(row, 2, d["scalar"][key]).font = FONT_INPUT
+    for row, key in ((44, "fx_fy25_avg"), (45, "fx_fy25_close")):
+        ws_in.cell(row, 1, key)
+        ws_in.cell(row, 2, d["scalar"][key])
+    ws_in["A46"] = "Forward FX quote"
+    for col, rate in enumerate(d["series"]["fx_fwd"], 3):
+        ws_in.cell(46, col, rate)
+    add_name(wb, "PriceMultiplier", "'Inputs'!$B$4")
+    add_name(wb, "EquityValue", "'DCF'!$B$8")
     for row, measure, control in ((17, "price", "B4"), (18, "dso", "B5")):
         ws_in[f"A{row}"] = f"Effective {measure}"
         ws_in[f"B{row}"] = f"={control}+IF($B$3=1,E{row},IF($B$3=3,G{row},0))"
@@ -231,100 +210,92 @@ def build_task_workbook(root: Path):
         for j, val in enumerate(d["series"][k], start=3):
             ws_in.cell(row=r, column=j, value=val)
 
-    # Ledger sheet parsed directly from public site close CSVs in raw mode
     account_cells = {}
-    if raw:
-        ws_led["A1"] = "Actual posted ledger"
-        for j, h in enumerate(["Site", "Account", "Mapped key", "Native amount", "Scale", "EUR millions"], start=1):
-            ws_led.cell(row=3, column=j, value=h)
-        row_idx = 4
-        for site in ("north", "south"):
-            for acct, amount, scale, cite in read_ledger(pub,site.title()):
-                key = CHART_TO_KEY[acct]
-                for j, value in enumerate([site.title(),acct,key,amount,scale,f"=D{row_idx}/E{row_idx}",cite],1):
-                    ws_led.cell(row_idx,j,value)
-                account_cells.setdefault(key, []).append(f"Ledger!F{row_idx}")
-                row_idx += 1
-        ws_led["G3"]="Filing reference"
-        ws_led.column_dimensions["G"].width=36
-    else:
-        ws_led["A1"] = "Actual ledger"
-        for j, h in enumerate(["Site", "FY2025 account", "EUR millions"], start=1):
-            ws_led.cell(row=3, column=j, value=h)
-        for idx, rec in enumerate(d["ledger"]):
-            row_idx = 4 + idx
-            ws_led.cell(row=row_idx, column=1, value=rec["site"])
-            ws_led.cell(row=row_idx, column=2, value=rec["account"])
-            ws_led.cell(row=row_idx, column=3, value=rec["amount"])
-            account_cells.setdefault(rec["account"], []).append(f"Ledger!C{row_idx}")
+    ws_led["A1"] = "FY2025 subsidiary filings"
+    for col, label in enumerate(("Site", "Account", "Mapped key", "Native amount", "Scale",
+                                 "EUR millions", "Filing reference", "FX factor to EUR", "Quoted FX rate"), 1):
+        ws_led.cell(3, col, label)
+    row_idx = 4
+    for site in ("North", "South"):
+        for acct, amount, scale, _, cite in read_ledger(pub, site):
+            key = CHART_TO_KEY[acct]
+            quote = 1 if site == "North" else "=Inputs!$B$" + ("44" if acct in ("4100","5105","6202","6710","7102","7900") else "45")
+            factor = f"=1/I{row_idx}" if site == "South" and d["currency"] == "USD" else f"=I{row_idx}"
+            values = [site, acct, key, float(amount), scale, f"=D{row_idx}*H{row_idx}/E{row_idx}", cite, factor, quote]
+            for col, value in enumerate(values, 1):
+                ws_led.cell(row_idx, col, value)
+            account_cells.setdefault(key, []).append(f"Ledger!F{row_idx}")
+            row_idx += 1
+    ws_led.column_dimensions["G"].width = 40
 
-    # Capital & Dilution schedule for raw mode
-    if raw:
-        ws_cap = wb.create_sheet("Capital")
-        _,peer_rows=plan_and_peers(pub)
-        note_text = (pub / "treasury_note.md").read_text()
-        basic_shares = float(re.search(r"outstanding:\s*([\d.]+)\s*shares", note_text).group(1))
-        mkt_quote = float(re.search(r"quote:\s*EUR\s*([\d.]+)", note_text).group(1))
-        opt_matches = re.findall(r"([\d.]+)\s*options at EUR\s*([\d.]+)", note_text)
+    ws_cap = wb.create_sheet("Capital")
+    _,peer_rows=plan_and_peers(pub)
+    note_text = (pub / "treasury_note.md").read_text()
+    basic_shares = float(re.search(r"outstanding:\s*([\d.]+)\s*shares", note_text).group(1))
+    mkt_quote = float(re.search(r"quote:\s*EUR\s*([\d.]+)", note_text).group(1))
+    opt_matches = re.findall(r"([\d.]+)\s*options at EUR\s*([\d.]+)", note_text)
 
-        last_peer_row = 3 + len(peer_rows)
-        basic_row = last_peer_row + 3
-        quote_row = basic_row + 1
-        opt_hdr_row = quote_row + 2
-        opt_start = opt_hdr_row + 1
-        opt_end = opt_start + len(opt_matches) - 1
+    last_peer_row = 3 + len(peer_rows)
+    basic_row = last_peer_row + 3
+    quote_row = basic_row + 1
+    opt_hdr_row = quote_row + 2
+    opt_start = opt_hdr_row + 1
+    opt_end = opt_start + len(opt_matches) - 1
 
-        style_sheet(ws_cap, opt_end + 2, 5)
-        ws_cap["A1"] = "Capital and dilution"
-        for j, h in enumerate(["FY2025 peer", "Equity beta", "D/E", "Tax rate", "Asset beta"], start=1):
-            ws_cap.cell(row=3, column=j, value=h)
-        for idx, rec in enumerate(peer_rows):
-            r = 4 + idx
-            ws_cap.cell(row=r, column=1, value=rec["peer"])
-            ws_cap.cell(row=r, column=2, value=float(rec["observed_equity_beta"]))
-            ws_cap.cell(row=r, column=3, value=float(rec["net_debt_to_equity_x"]))
-            tax_cell = ws_cap.cell(row=r, column=4, value=float(rec["statutory_tax_pct"]) / 100.0)
-            tax_cell.number_format = NF_PCT
-            ws_cap.cell(row=r, column=5, value=f"=B{r}/(1+(1-D{r})*C{r})")
+    style_sheet(ws_cap, opt_end + 2, 5)
+    ws_cap["A1"] = "Capital and dilution"
+    for j, h in enumerate(["FY2025 peer", "Equity beta", "D/E", "Tax rate", "Asset beta"], start=1):
+        ws_cap.cell(row=3, column=j, value=h)
+    for idx, rec in enumerate(peer_rows):
+        r = 4 + idx
+        ws_cap.cell(row=r, column=1, value=rec["peer"])
+        ws_cap.cell(row=r, column=2, value=float(rec["observed_equity_beta"]))
+        ws_cap.cell(row=r, column=3, value=float(rec["net_debt_to_equity_x"]))
+        tax_cell = ws_cap.cell(row=r, column=4, value=float(rec["statutory_tax_pct"]) / 100.0)
+        tax_cell.number_format = NF_PCT
+        ws_cap.cell(row=r, column=5, value=f"=B{r}/(1+(1-D{r})*C{r})")
 
-        ws_cap.cell(row=basic_row, column=1, value="Basic shares (millions)")
-        ws_cap.cell(row=basic_row, column=2, value=basic_shares / 1e6)
-        ws_cap.cell(row=quote_row, column=1, value="Market quote (EUR)")
-        ws_cap.cell(row=quote_row, column=2, value=mkt_quote)
+    ws_cap.cell(row=basic_row, column=1, value="Basic shares (millions)")
+    ws_cap.cell(row=basic_row, column=2, value=basic_shares / 1e6)
+    ws_cap.cell(row=quote_row, column=1, value="Market quote (EUR)")
+    ws_cap.cell(row=quote_row, column=2, value=mkt_quote)
 
-        for j, h in enumerate(["Option tranche", "Count (millions)", "Strike (EUR)", "Incremental shares"], start=1):
-            cell = ws_cap.cell(row=opt_hdr_row, column=j, value=h)
-            cell.fill = HEADER_FILL
-            cell.font = FONT_HEADER
-        for idx, (cnt_str, stk_str) in enumerate(opt_matches):
-            r = opt_start + idx
-            ws_cap.cell(row=r, column=1, value=f"Tranche {idx + 1}")
-            ws_cap.cell(row=r, column=2, value=float(cnt_str) / 1e6)
-            ws_cap.cell(row=r, column=3, value=float(stk_str.rstrip(".")))
-            ws_cap.cell(row=r, column=4, value=f"=MAX(0,1-C{r}/$B${quote_row})*B{r}")
+    for j, h in enumerate(["Option tranche", "Count (millions)", "Strike (EUR)", "Incremental shares"], start=1):
+        cell = ws_cap.cell(row=opt_hdr_row, column=j, value=h)
+        cell.fill = HEADER_FILL
+        cell.font = FONT_HEADER
+    for idx, (cnt_str, stk_str) in enumerate(opt_matches):
+        r = opt_start + idx
+        ws_cap.cell(row=r, column=1, value=f"Tranche {idx + 1}")
+        ws_cap.cell(row=r, column=2, value=float(cnt_str) / 1e6)
+        ws_cap.cell(row=r, column=3, value=float(stk_str.rstrip(".")))
+        ws_cap.cell(row=r, column=4, value=f"=MAX(0,1-C{r}/$B${quote_row})*B{r}")
 
-        for j, label in enumerate(
-            ["Relevered equity beta", "Diluted shares (millions)", "Median asset beta", "TSM incremental shares"]
-        ):
-            ws_dcf.cell(row=12 + j, column=1, value=label)
+    for j, label in enumerate(
+        ["Relevered equity beta", "Diluted shares (millions)", "Median asset beta", "TSM incremental shares"]
+    ):
+        ws_dcf.cell(row=12 + j, column=1, value=label)
 
-        ws_dcf["B14"] = f"=MEDIAN(Capital!E4:E{last_peer_row})"
-        ws_dcf["B12"] = f"=B14*(1+(1-{inp_ref('tax_rate')})*{inp_ref('debt_weight')}/(1-{inp_ref('debt_weight')}))"
-        ws_dcf["B15"] = f"=SUM(Capital!D{opt_start}:D{opt_end})"
-        ws_dcf["B17"] = f"=Capital!B{basic_row}+B15"
+    ws_dcf["B14"] = f"=MEDIAN(Capital!E4:E{last_peer_row})"
+    ws_dcf["B12"] = f"=B14*(1+(1-{inp_ref('tax_rate')})*{inp_ref('debt_weight')}/(1-{inp_ref('debt_weight')}))"
+    ws_dcf["B15"] = f"=SUM(Capital!D{opt_start}:D{opt_end})"
+    ws_dcf["B17"] = f"=Capital!B{basic_row}+B15"
 
-        ws_in[f"B{4 + sc_keys.index('beta')}"] = "=DCF!B12"
-        ws_in[f"B{4 + sc_keys.index('shares')}"] = "=DCF!B17"
-    else:
-        ws_dcf["B17"] = "=" + inp_ref("shares")
+    ws_in[f"B{4 + sc_keys.index('beta')}"] = "=DCF!B12"
+    ws_in[f"B{4 + sc_keys.index('shares')}"] = "=DCF!B17"
 
     ws_dcf["A10"], ws_dcf["B10"] = "Bridge before convertible (EUR m)", "=Statements!$B$22-Inputs!$B$32+Inputs!$B$33-Statements!$B$20-Inputs!$B$34"
     ws_dcf["A16"], ws_dcf["B16"] = "Convertible incremental shares", "=" + convertible_shares("B7")
     ws_dcf["A17"] = "Pre-conversion diluted shares"
     ws_dcf["B13"] = "=B17+B16"
 
-    for idx, label in enumerate(STATEMENT_LABELS):
-        ws_stmt.cell(row=4 + idx, column=1, value=label)
+    for row, label in ROWS.items():
+        ws_stmt.cell(row, 1, label)
+    for row, label in enumerate(("Earnings before tax", "Levered NOL used", "Unlevered NOL used",
+                                 "Cash above floor before revolver"), 39):
+        ws_stmt.cell(row, 1, label)
+    ws_stmt["B34"] = "=0"
+    ws_stmt["B36"] = ws_stmt["B37"] = "=Inputs!$B$37"
 
     hist_map = {
         6: "revenue",
@@ -349,7 +320,7 @@ def build_task_workbook(root: Path):
     ws_stmt["B13"] = "=B10-B11-B12"
     ws_stmt["B17"] = "=B14+B15-B16"
     ws_stmt["B24"] = "=B22+B14+B15+B19"
-    ws_stmt["B25"] = "=B16+B20+B23"
+    ws_stmt["B25"] = "=B16+B20+B34+B23"
 
     for t in range(5):
         col = "CDEFG"[t]
@@ -383,16 +354,17 @@ def build_task_workbook(root: Path):
         }[d["slug"]]
 
         mid_adj = "-0.5" if d["timing"] == "midyear" else ""
+        fx_op = "/" if d["currency"] == "USD" else "*"
         formulas = {
             4: op_formulas[0],
             5: op_formulas[1],
-            6: f"{q(5)}*{dr('unit_price')}*Inputs!$B$17",
+            6: f"{q(5)}*{dr('unit_price')}{fx_op}Inputs!{col}46*Inputs!$B$17",
             7: f"{q(6)}*{dr('cogs_pct')}",
             8: dr("opex_fixed"),
             9: f"({p(19)}+{q(18)}/2)*{inp_ref('dep_rate')}",
             10: f"{q(6)}-SUM({q(7)}:{q(9)})",
-            11: f"AVERAGE({p(20)},{q(20)})*{inp_ref('debt_cost')}",
-            12: f"MAX(0,{q(10)}-{q(11)})*{inp_ref('tax_rate')}",
+            11: f"{p(20)}*Inputs!$B$10+{p(34)}*(Inputs!$B$10+Inputs!$B$41)+(Inputs!$B$40-{p(34)})*Inputs!$B$42",
+            12: f"(MAX(0,{q(39)})-{q(40)})*{inp_ref('tax_rate')}",
             13: f"{q(10)}-{q(11)}-{q(12)}",
             14: f"{q(6)}*({dr('dso')}+Inputs!$B$18)/365",
             15: f"{q(7)}*{dr('dio')}/365",
@@ -405,14 +377,22 @@ def build_task_workbook(root: Path):
             22: f"{p(22)}+{q(29)}",
             23: f"{p(23)}+{q(13)}",
             24: f"{q(14)}+{q(15)}+{q(19)}+{q(22)}",
-            25: f"{q(16)}+{q(20)}+{q(23)}",
+            25: f"{q(16)}+{q(20)}+{q(34)}+{q(23)}",
             26: f"{q(13)}+{q(9)}-{q(31)}",
             27: f"-{q(18)}",
-            28: f"-{q(21)}",
+            28: f"-{q(21)}+{q(35)}",
             29: f"SUM({q(26)}:{q(28)})",
-            30: f"MAX(0,{q(10)})*{inp_ref('tax_rate')}",
+            30: f"(MAX(0,{q(10)})-{q(41)})*{inp_ref('tax_rate')}",
             31: f"{q(17)}-{p(17)}",
             32: f"{q(10)}-{q(30)}+{q(9)}-{q(18)}-{q(31)}",
+            34: f"{p(34)}+{q(35)}",
+            35: f"IF({q(42)}<0,MIN(Inputs!$B$40-{p(34)},-{q(42)}),-MIN({p(34)},{q(42)}))",
+            36: f"IF({q(3)}>=Inputs!$B$39,0,{p(36)}-{q(40)}+MAX(0,-{q(39)}))",
+            37: f"IF({q(3)}>=Inputs!$B$39,0,{p(37)}-{q(41)}+MAX(0,-{q(10)}))",
+            39: f"{q(10)}-{q(11)}",
+            40: f"IF({q(3)}>Inputs!$B$39,0,MIN({p(36)},Inputs!$B$38*MAX(0,{q(39)})))",
+            41: f"IF({q(3)}>Inputs!$B$39,0,MIN({p(37)},Inputs!$B$38*MAX(0,{q(10)})))",
+            42: f"{p(22)}+{q(26)}+{q(27)}-{q(21)}-Inputs!$B$32-Inputs!$B$43",
             33: f"{q(32)}/(1+DCF!$B$4)^({col}3-$B$3{mid_adj})",
         }
         for row_num, expr in formulas.items():
@@ -483,7 +463,7 @@ def build_task_workbook(root: Path):
 
     out_path = root / "solution" / PHASE_FILES[0]
     save_workbook(wb, out_path)
-    print(f"built {root.name} (public-exhibits-only={raw}) -> {out_path}")
+    print(f"built {root.name} -> {out_path}")
 
 
 def evolve(root):
@@ -526,12 +506,10 @@ def evolve(root):
         (folder / f"phase{phase}_ic_memo.md").write_text(render_memo(memo_values(phase, *states)))
 
 
-def main(target_dir: Path, all_takeover=False):
-    from takeover import install
+def main(target_dir: Path):
     for task in sorted(target_dir.glob("dcf-*")):
         if task.is_dir():
             build_task_workbook(task)
-            install(task, all_takeover)
             evolve(task)
 
 

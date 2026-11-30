@@ -1,7 +1,0 @@
-Treasury research | Market observations
-
-Onyx reports an observed equity beta of 1.188484263227156522102956253. Net debt/equity is 0.54x and the statutory tax rate is 21.00%.
-Maple reports an observed equity beta of 1.216080655833444986570416995. Net debt/equity is 0.3x and the statutory tax rate is 21.00%.
-Linden reports an observed equity beta of 1.685194514210254003515691756. Net debt/equity is 0.65x and the statutory tax rate is 23.00%.
-Cobalt reports an observed equity beta of 1.545934133196036572583162611. Net debt/equity is 0.65x and the statutory tax rate is 28.00%.
-Haven reports an observed equity beta of 1.243477123265217369110593509. Net debt/equity is 0.53x and the statutory tax rate is 23.00%.

@@ -43,30 +43,17 @@ def save(p, data):
     p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
 
-SCENARIO_RULE = """Set Inputs!B3 to 1 for Bear, 2 for Base (signed default), or 3 for Bull.
-effective_price_multiplier = Inputs!B4 + IF(Inputs!B3=1, bear_price_delta, IF(Inputs!B3=3, bull_price_delta, 0))
-effective_dso_shift = Inputs!B5 + IF(Inputs!B3=1, bear_dso_delta, IF(Inputs!B3=3, bull_dso_delta, 0))
-Use the effective multiplier in revenue and add the effective shift to budget collection days."""
-
-
 def instruction(d):
     return f"""# {d['title']} | CFO valuation assignment
 
-Start from a new blank Excel workbook. Public source: /work/data/case.json (synthetic two-site FY2025 ledger, calendar-year drivers and scalar assumptions). Deliver a self-contained, formula-driven /work/output.xlsx, no external links or macros. Use Excel formulas in every required forecast and DCF output. Additional tabs and helper cells are welcome.
+Start from a blank workbook. Use the eight public exhibits in /work/data to reconstruct FY2025 actuals and build FY2026–2030 integrated statements and an FCFF valuation at 31 December 2025. Use EUR millions, millions of shares and EUR per share. Preserve full precision and fractional operating units. Include no external links or macros.
 
-## Mandate
-Build the FY2025 actuals, FY2026–2030 annual income statements, balance sheets, cash flows and an FCFF valuation at 31 Dec 2025. Currency EUR millions; shares in millions, values per share in EUR. Unit price is already millions EUR per unit. Rates are decimals; keep full precision and fractional operating units. Add the two sites by account; ledger expense, asset, equity and liability balances are positive magnitudes. All source records are final. No dividends, issuance, new borrowing, other accounts or transactions.
+Apply the operating recognition terms and statutory tax and funding covenants in the exhibits. Translate foreign flows and closing balances under IAS 21 and use each year's contracted FX forward for foreign billings. Fixed expenses and scheduled repayments are denominated in EUR. Cash COGS and CapEx are budget percentages of sales. Depreciation = dep_rate * (opening net PP&E + 0.5 * current capex). To avoid circularity, forecast term-loan interest, drawn revolver interest, and undrawn revolver commitment fees all accrue on opening-of-period facility balances. Cap principal repayments at opening term debt. Calculate receivables from sales and inventory and payables from cash COGS on a 365-day basis. Treat expenses and outlays as positive magnitudes and cash flows as signed. Equity accumulates retained income. There are no dividends or other transactions.
 
-## Operating contract
-Opening FY2026 operating units are scalar.opening_units. Series arrays run 2026 to 2030 in order. A/B/C stand for {d['driver_labels']}. {d['rule']} Billable units means the *revenue-equivalent* volume at full unit price (net of credits, including fees/minimums where relevant). Multiply it by that year's unit_price and the price_multiplier. Never round units for modelling.
-
-Cash COGS is cogs_pct of sales; operating expenses are opex_fixed excluding D&A. Capex equals capex_pct of sales, capitalized in full. D&A uses dep_rate on opening net PP&E plus half current capex. Cap principal repayments at opening debt; interest uses average opening/closing debt at debt_cost. Tax on positive EBT only, no tax benefit or carryforward. Unlevered tax is on positive EBIT. Receivables use sales and dso plus dso_shift; inventory and payables use cash COGS and dio/dpo, on a 365-day basis. NWC = AR + inventory less AP. Equity accumulates net income, and cash accumulates the three cash flows. Operating cash flow is after interest and tax. Show COGS, opex, D&A, tax, interest, capex and principal as positive expenses/outlays; investing/financing cash flows use cash signs. Change in NWC is closing less opening.
-
-## Valuation
-CAPM cost of equity: risk_free + beta times erp. WACC uses target debt_weight and statutory tax shield on debt_cost. Discount each forecast FCFF using {d['timing']} timing (0.5–4.5 for midyear; 1–5 for year-end). Terminal method: {d['terminal']}. Perpetuity uses 2030 FCFF grown one year at g; exit uses 2030 EBITDA times exit_multiple. Discount terminal value five years. If finite_life and FY2030 closing reserves are zero, use zero terminal value. Add FY2025 unrestricted cash and associates at fair value, subtract FY2025 bank debt, minority interests at fair value and the convertible face. If this equity divided by pre-conversion TSM shares exceeds conv_price, restore the face and issue conv_face / conv_price shares. Test each EV independently.
+Use CAPM with zero debt beta, the median unlevered peer beta, Hamada relevering and treasury stock option dilution. Apply the engagement's primary terminal method, subject to the asset's underlying operating life and economic sustainability. Apply an institutional fair-value EV→Equity bridge and independent If-Converted dilution to every enterprise value, including Bear, Base, Bull, each of the 5×5 sensitivity cells and the Phase 3 complementary EV. Discount terminal values five full years.
 
 ## Delivery contract
-{SCENARIO_RULE}
+Inputs!B3 selects Bear (1), Base (2) or Bull (3). Signed scenario deltas are additive to the price and days controls.
 
 Inputs!B4:B6 must be editable numeric values stored in the exact underlying units below (display formatting is optional), and downstream formulas must respond dynamically to edits:
 - Inputs!B4 (`price_multiplier`): dimensionless decimal multiplier (e.g., `1.0`).
@@ -76,18 +63,18 @@ Other inputs and helper tabs may be laid out freely.
 
 In DCF!D4 enter "Sensitivity (EUR/sh)". In D5:D9 link to B4 at offsets −1, −0.5, 0, +0.5 and +1 percentage points.
 In E4:I4 link to the assigned terminal input at the same percentage-point offsets for growth or −1, −0.5, 0, +0.5 and +1 turns for the exit multiple.
-Each cell in E5:I9 must explicitly discount the five annual FCFFs at its row WACC using the signed timing, discount its column's terminal value five years subject to the reserve-exhaustion policy, and apply the complete equity bridge and conversion test to that cell's EV. Use live Excel formulas throughout the table. G7 must equal B9. Reference business assumptions from input cells.
+Each cell in E5:I9 must explicitly discount the five annual FCFFs at its row WACC using the signed timing, discount its column's terminal value five years subject to the asset's operating life, and apply the complete equity bridge and conversion test to that cell's EV. Use live Excel formulas throughout the table. G7 must equal B9. Reference business assumptions from input cells.
 
-Formula scope: every required computed forecast cell in Statements!C4:G33 EXCEPT row 8 (exogenous Cash operating expense, which may either link to a budget sheet or hold the numeric EUR millions budget value), plus every required output in DCF!B4:B9 and B12:B16, MUST be a live Excel formula referencing upstream computation cells (hardcoded numbers, constant-only formulas such as `=1.13`, or bare links to hardcoded helper cells are rejected).
+Formula scope: every required computed forecast cell in Statements!C4:G37 EXCEPT row 8 (exogenous Cash operating expense, which may either link to a budget sheet or hold the numeric EUR millions budget value), plus every required output in DCF!B4:B9 and B12:B16, MUST be a live Excel formula referencing upstream computation cells (hardcoded numbers, constant-only formulas such as `=1.13`, or bare links to hardcoded helper cells are rejected). An explicit zero formula is acceptable for terminal outputs and method spread when operations permanently cease.
 
-Statements!B3:G3 must be the numeric years 2025–2030. Row numbers below denote outputs in that sheet. In B (actuals) only rows {', '.join(map(str, HIST))} are required. C:G require every row. Each row name below is also the requested metric definition. Balance-sheet assets are cash + receivables + inventory + net PP&E, liabilities and equity are AP + debt + equity.
+Statements!B3:G3 must be the numeric years 2025–2030. Row numbers below denote outputs in that sheet. In B (actuals) only rows {', '.join(map(str, HIST))} are required. C:G require every row. Each row name below is also the requested metric definition. Balance-sheet assets include total cash, receivables, inventory and net PP&E. Funding includes AP, term debt, the drawn revolver and book equity.
 
 {chr(10).join(f'- {n}: {v}' for n, v in ROWS.items())}
 
 DCF sheet outputs (rates such as WACC in B4 must evaluate to annual decimal fractions, e.g., `0.0827` for 8.27%):
 {chr(10).join(f'- B{n}: {v}' for n, v in VAL.items())}
 
-Numeric tolerance: greater of EUR million (or native-unit) absolute 0.000001 and 0.0001% relative. The four pillars cover financial statements and FCFF (40%), valuation including the sensitivity matrix (25%), reconciliation and controls (15%), and independent shocks plus scenario performance (20%). Formula liveness, filing provenance and inherited model preservation also affect the score.
+Numeric tolerance: greater of EUR million (or native-unit) absolute 0.000001 and 0.0001% relative. The four pillars cover financial statements and FCFF (40%), valuation including the sensitivity matrix (25%), reconciliation and controls (15%), and independent shocks plus scenario performance (20%). Formula liveness, filing provenance and workbook preservation also affect the score.
 """
 
 
@@ -129,7 +116,45 @@ def calibrate_strike(d):
     return False
 
 
-def build(out, seed, waves=6):
+def calibrate_financing(d):
+    s = d["scalar"]
+    initial = calculate(d)["Statements"]
+    # Some vintages retain a residual at expiry; others are exhausted during year three.
+    years = 3 if s["nol_expiry_fy"] == 2028 else 2
+    cap = s["nol_cap_pct"]
+    s["nol_open"] = round(cap * sum(max(0, initial[c+"10"]) for c in "CDE"[:years])
+                          + cap * (1.65 if years == 3 else .35) * max(0, initial["E10"]), 2)
+    initial = calculate(d)["Statements"]
+    floor = s["min_cash"] + s["restricted_cash"]
+    d["phase2"]["capex_add_fy26"] = round(max(8., initial["C22"] - floor + .18 * s["rev_limit"]), 1)
+
+
+def financing_passes(d):
+    s = d["scalar"]
+    draw_and_sweep = False
+    for phase in (1, 2):
+        for scenario in (1, 2, 3):
+            st = calculate(d, {"scenario": scenario}, phase)["Statements"]
+            for c in "CDEFG":
+                if st[c+"22"] + 1e-9 < s["restricted_cash"] + s["min_cash"] or st[c+"34"] > s["rev_limit"] + 1e-9:
+                    return False
+            if (phase, scenario) in ((1, 1), (2, 2)):
+                draw_and_sweep |= any(st[c+"34"] > .5 and any(st[later+"35"] < -.1 for later in "CDEFG"[i+1:])
+                                      for i, c in enumerate("CDEFG"))
+            if (phase, scenario) == (1, 2):
+                for bal, tax in ((36, 12), (37, 30)):
+                    incomes = [st[c+"10"] - (st[c+"11"] if bal == 36 else 0) for c in "CDEFG"]
+                    uses = [max(0, inc) - st[c+str(tax)] / s["tax_rate"] for c, inc in zip("CDEFG", incomes)]
+                    if not 2 <= sum(u > 1e-8 for u in uses) <= 3 or not any(
+                        u > 1e-8 and st[p+str(bal)] > s["nol_cap_pct"] * inc + 1e-8
+                        for p, u, inc in zip("BCDEF", uses, incomes)):
+                        return False
+                if not any(abs(st[c+"36"] - st[c+"37"]) > 1e-8 for c in "CDEFG"):
+                    return False
+    return draw_and_sweep
+
+
+def build(out, seed, waves=3):
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -141,6 +166,7 @@ def build(out, seed, waves=6):
             for attempt in range(600):
                 cand_seed = sd + attempt * 104729
                 d = generate(k, cand_seed, wave=wave)
+                calibrate_financing(d)
                 if not calibrate_strike(d):
                     continue
                 baseline = calculate(d)
@@ -167,6 +193,7 @@ def build(out, seed, waves=6):
                     and ((2.5 <= ev_mult <= 18.0) if d["finite_life"] else (4.5 <= ev_mult <= 22.0))
                     and branches_covered(d)
                     and revised_case_passes(d)
+                    and financing_passes(d)
                 ):
                     break
             else:
@@ -239,13 +266,13 @@ workdir = "/tests"
                 for i, (key, new, kind) in enumerate(zip(keys, vs, ("operations", "collection", "discount"))):
                     spec["shocks"][kind] = dict(changes={f"B{i + 4}": new}, expected=calculate(d, {key: new}, phase))
                 phases[f"phase{phase}"] = spec
-            save(task / "tests/answers.json", dict(schema="v3-long-horizon", phases=phases, **phases["phase3"]))
+            save(task / "tests/answers.json", dict(schema="v4-long-horizon", phases=phases, **phases["phase3"]))
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--out", type=Path, default=HERE.parent / "DCFEvalStructured")
     p.add_argument("--seed", type=int, default=2026)
-    p.add_argument("--waves", type=int, default=6, help="Number of ten-case waves")
+    p.add_argument("--waves", type=int, default=3, help="Number of ten-case waves")
     a = p.parse_args()
     build(a.out, a.seed, waves=a.waves)

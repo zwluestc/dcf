@@ -16,8 +16,9 @@ def forward(case, overrides=None, phase=1):
     groups = {
         "operations": [4, 5],
         "income_statement": [6, 7, 8, 9, 10, 11, 12, 13],
-        "balance_sheet": [14, 15, 16, 17, 19, 20, 22, 23, 24, 25],
-        "cash_flow_statement": [26, 27, 28, 29],
+        "balance_sheet": [14, 15, 16, 17, 19, 20, 22, 23, 24, 25, 34],
+        "cash_flow_statement": [26, 27, 28, 29, 35],
+        "tax_loss_balances": [36, 37],
         "supporting_schedules": [18, 21, 30, 31, 32, 33],
     }
     years = {}

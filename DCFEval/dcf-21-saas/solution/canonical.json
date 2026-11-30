@@ -1,4 +1,9 @@
 {
+  "interoffice_thousands": {
+    "North": -3533.0108,
+    "South": 3014.0
+  },
+  "currency": "GBP",
   "finite_life": false,
   "seed": 202032,
   "wave": 2,
@@ -35,11 +40,11 @@
       0.073212
     ],
     "unit_price": [
-      0.120545,
-      0.130918,
-      0.124139,
-      0.137695,
-      0.136301
+      0.106442,
+      0.115601,
+      0.109615,
+      0.121585,
+      0.120354
     ],
     "cogs_pct": [
       0.407068,
@@ -89,11 +94,18 @@
       6.709279,
       6.233517,
       6.60869
+    ],
+    "fx_fwd": [
+      1.1447,
+      1.2053,
+      1.1384,
+      1.1403,
+      1.192
     ]
   },
   "phase2": {
-    "dso_bump_fy27_28": 15,
-    "capex_add_fy26": 17.6
+    "dso_bump_fy27_28": 13,
+    "capex_add_fy26": 58.2
   },
   "scalar": {
     "price_multiplier": 1.0,
@@ -109,149 +121,184 @@
     "shares": 10.508,
     "opening_units": 1033,
     "dep_rate": 0.1389,
-    "restricted_cash": 5.39,
-    "associates_fv": 4.87,
-    "minority_fv": 6.98,
-    "conv_face": 32.0,
-    "conv_price": 95.16,
+    "restricted_cash": 3.69,
+    "associates_fv": 10.19,
+    "minority_fv": 13.26,
+    "conv_face": 31.4,
+    "conv_price": 93.67,
     "scenario": 2,
-    "bear_price_delta": -0.09,
-    "bear_dso_delta": 6,
-    "bull_price_delta": 0.09,
-    "bull_dso_delta": -6,
-    "associates_book": 3.42,
-    "minority_book": 5.76
+    "bear_price_delta": -0.08,
+    "bear_dso_delta": 4,
+    "bull_price_delta": 0.08,
+    "bull_dso_delta": -3,
+    "associates_book": 8.6,
+    "minority_book": 10.05,
+    "fx_fy25_avg": 1.1325,
+    "fx_fy25_close": 1.1722,
+    "nol_open": 84.5,
+    "nol_cap_pct": 0.7,
+    "nol_expiry_fy": 2029,
+    "rev_limit": 73.9,
+    "rev_spread": 0.0125,
+    "rev_fee": 0.0035,
+    "min_cash": 12.85
   },
   "ledger": [
     {
-      "site": "North",
-      "account": "opex",
-      "amount": 10.569
-    },
-    {
-      "site": "North",
-      "account": "tax",
-      "amount": 3.291
-    },
-    {
-      "site": "North",
+      "site": "South",
       "account": "equity",
-      "amount": 61.991
+      "native_thousands": 43728.876,
+      "amount": 51.2589884472
     },
     {
       "site": "South",
       "account": "tax",
-      "amount": 4.57348
+      "native_thousands": 3551.435,
+      "amount": 4.0220001375
     },
     {
-      "site": "South",
-      "account": "inv",
-      "amount": 7.114
+      "site": "North",
+      "account": "da",
+      "native_thousands": 4518.99995,
+      "amount": 4.51899995
     },
     {
-      "site": "South",
-      "account": "ppe",
-      "amount": 34.577
-    },
-    {
-      "site": "South",
+      "site": "North",
       "account": "debt",
-      "amount": 9.482
-    },
-    {
-      "site": "South",
-      "account": "revenue",
-      "amount": 79.124
-    },
-    {
-      "site": "North",
-      "account": "ppe",
-      "amount": 69.523
-    },
-    {
-      "site": "North",
-      "account": "cash",
-      "amount": 11.919
-    },
-    {
-      "site": "South",
-      "account": "equity",
-      "amount": 59.209
+      "native_thousands": 16620.9995768,
+      "amount": 16.6209995768
     },
     {
       "site": "South",
       "account": "opex",
-      "amount": 14.031
-    },
-    {
-      "site": "North",
-      "account": "da",
-      "amount": 7.133
-    },
-    {
-      "site": "North",
-      "account": "revenue",
-      "amount": 74.976
-    },
-    {
-      "site": "South",
-      "account": "ar",
-      "amount": 11.101
-    },
-    {
-      "site": "North",
-      "account": "debt",
-      "amount": 16.118
-    },
-    {
-      "site": "North",
-      "account": "inv",
-      "amount": 4.986
-    },
-    {
-      "site": "South",
-      "account": "ap",
-      "amount": 8.091
-    },
-    {
-      "site": "North",
-      "account": "cogs",
-      "amount": 31.017
-    },
-    {
-      "site": "North",
-      "account": "ar",
-      "amount": 13.599
-    },
-    {
-      "site": "South",
-      "account": "da",
-      "amount": 5.067
-    },
-    {
-      "site": "North",
-      "account": "ap",
-      "amount": 4.209
+      "native_thousands": 14506.843,
+      "amount": 16.4289996975
     },
     {
       "site": "North",
       "account": "interest",
-      "amount": 1.199
-    },
-    {
-      "site": "South",
-      "account": "interest",
-      "amount": 1.701
-    },
-    {
-      "site": "South",
-      "account": "cogs",
-      "amount": 33.983
+      "native_thousands": 1001.0002175,
+      "amount": 1.0010002175
     },
     {
       "site": "South",
       "account": "cash",
-      "amount": 6.281
+      "native_thousands": 7541.375,
+      "amount": 8.839999775
+    },
+    {
+      "site": "North",
+      "account": "equity",
+      "native_thousands": 69941.0115528,
+      "amount": 69.9410115528
+    },
+    {
+      "site": "North",
+      "account": "inv",
+      "native_thousands": 6929.0002914,
+      "amount": 6.9290002914
+    },
+    {
+      "site": "South",
+      "account": "debt",
+      "native_thousands": 7659.956,
+      "amount": 8.9790004232
+    },
+    {
+      "site": "North",
+      "account": "ar",
+      "native_thousands": 10269.9999708,
+      "amount": 10.2699999708
+    },
+    {
+      "site": "South",
+      "account": "revenue",
+      "native_thousands": 56067.991,
+      "amount": 63.4969998075
+    },
+    {
+      "site": "South",
+      "account": "ap",
+      "native_thousands": 5998.976,
+      "amount": 7.0319996672
+    },
+    {
+      "site": "South",
+      "account": "interest",
+      "native_thousands": 1676.821,
+      "amount": 1.8989997825
+    },
+    {
+      "site": "South",
+      "account": "inv",
+      "native_thousands": 4411.363,
+      "amount": 5.1709997086
+    },
+    {
+      "site": "South",
+      "account": "cogs",
+      "native_thousands": 19641.501,
+      "amount": 22.2439998825
+    },
+    {
+      "site": "South",
+      "account": "da",
+      "native_thousands": 6782.34,
+      "amount": 7.68100005
+    },
+    {
+      "site": "North",
+      "account": "ppe",
+      "native_thousands": 61738.0001752,
+      "amount": 61.7380001752
+    },
+    {
+      "site": "North",
+      "account": "cash",
+      "native_thousands": 9360.000225,
+      "amount": 9.360000225
+    },
+    {
+      "site": "North",
+      "account": "cogs",
+      "native_thousands": 42756.0001175,
+      "amount": 42.7560001175
+    },
+    {
+      "site": "North",
+      "account": "opex",
+      "native_thousands": 8171.0003025,
+      "amount": 8.1710003025
+    },
+    {
+      "site": "North",
+      "account": "ap",
+      "native_thousands": 5268.0003328,
+      "amount": 5.2680003328
+    },
+    {
+      "site": "South",
+      "account": "ppe",
+      "native_thousands": 36138.884,
+      "amount": 42.3619998248
+    },
+    {
+      "site": "North",
+      "account": "tax",
+      "native_thousands": 3842.4798625,
+      "amount": 3.8424798625
+    },
+    {
+      "site": "South",
+      "account": "ar",
+      "native_thousands": 12310.186,
+      "amount": 14.4300000292
+    },
+    {
+      "site": "North",
+      "account": "revenue",
+      "native_thousands": 90603.0001925,
+      "amount": 90.6030001925
     }
   ],
   "terminal": "perpetuity",

@@ -1,14 +1,28 @@
 # Treasury and equity note | FY2025 close
 FY2025 book debt weight was 36.60% of book debt plus equity. The board-approved market-value target debt weight is 38.6800%.
 Legacy facilities carry a historical weighted-average coupon of 373 bp. Current marginal pre-tax borrowing YTM is 488 bp.
+The senior bank term facility is a floating-rate facility that resets on 1 January 2026 to the current marginal pre-tax borrowing YTM; the historical weighted-average coupon reflects prior-year fixed hedging that matured on 31 December 2025.
 Three-month Euribor was 165 bp. The 10-year sovereign benchmark yield is 255 bp. The equity risk premium is 591 bp.
-A prior-year credit reduced the FY2025 effective tax rate to 22.0700%. The statutory marginal corporate tax rate is 26.8700%. Unlever each peer beta with its own tax rate and D/E in peer_research.txt (zero debt beta). Relever the median asset beta at the group's target D/E and statutory rate.
+A prior-year credit reduced the FY2025 effective tax rate to 22.0700%. The statutory marginal corporate tax rate is 26.8700%.
 
-Issued ordinary shares outstanding: 12148000 shares. Reference market quote: EUR 25 per share, for the treasury stock method only. Outstanding tranches: 250000 options at EUR 12; 250000 options at EUR 13; 550000 options at EUR 34. Each option converts into one ordinary share. Add only incremental in-the-money option shares to basic shares to obtain the pre-conversion share count. TSM already accounts for hypothetical exercise proceeds.
+Issued ordinary shares outstanding: 12148000 shares. Reference market quote: EUR 25 per share, for the treasury stock method only. Outstanding tranches: 250000 options at EUR 12; 250000 options at EUR 13; 550000 options at EUR 34. Each option converts into one ordinary share.
 
-[N05] Consolidated restricted cash: EUR 4.29 million, already included in reported FY2025 cash at bank.
-[N06] Non-consolidated equity-method associates: historical carrying cost EUR 9.57 million; fair value EUR 11.76 million.
-[N07] Non-controlling interests in consolidated subsidiaries: book value EUR 6.61 million; fair value EUR 9.05 million.
-[N08] Separate non-operating zero-coupon convertible: face EUR 22.7 million; conversion price EUR 52.12 per share. This claim is outside the two subsidiaries' operating statements and bank facilities. Model it only in the valuation bridge.
+[N05] Consolidated restricted cash: EUR 4.94 million, already included in reported FY2025 cash at bank.
+[N06] Non-consolidated equity-method associates: historical carrying cost EUR 4.67 million; fair value EUR 6.42 million.
+[N07] Non-controlling interests in consolidated subsidiaries: book value EUR 11.50 million; fair value EUR 13.83 million.
+[N08] Parent-level zero-coupon convertible, redeemable at par if unconverted: face EUR 22.3 million; conversion price EUR 56.24 per share. This claim is outside the two subsidiaries' operating statements and bank facilities. Holders elect conversion only when it increases their value; at indifference the note remains outstanding.
 
-Both bank facility accounts are interest-bearing debt. The current portion is not supplier credit. The book-equity balance already includes FY2025 earnings; do not add the year's income again to the historical equity balance.
+[N09] Foreign exchange rates. South's functional currency is GBP. All spot and forward rates use the quotation 1 GBP = Y EUR.
+FY2025 average spot: 1.2212. FY2025 closing spot: 1.2718.
+FY2026 forward: 1.2047.
+FY2027 forward: 1.2114.
+FY2028 forward: 1.3426.
+FY2029 forward: 1.2788.
+FY2030 forward: 1.2289.
+
+[N10] Tax loss carryforwards. Opening FY2026 loss pool: EUR 111.80 million. Annual utilization limit: 70.0% of positive taxable income. Final eligible fiscal year: 2029. Losses add to the pool before expiry; any balance lapses at the end of that year. No carryforwards are available thereafter. Maintain separate actual (after interest) and hypothetical all-equity tax pools for cash tax and FCFF. Both have the same opening entitlement and statutory terms.
+
+[N11] Revolving credit facility and minimum cash covenant. Committed limit: EUR 64.7 million. Drawn at FY2025 close: EUR 0.0 million. Drawn spread over the term facility: 125 bp. Undrawn commitment fee: 50 bp per year. Minimum unrestricted operating cash: EUR 12.56 million. Restricted deposits remain constant. After scheduled term amortization the borrower must draw up to available capacity to meet the cash floor, and sweep all excess unrestricted cash against outstanding revolver principal.
+To avoid circularity, forecast term-loan interest, drawn revolver interest, and undrawn revolver commitment fees all accrue on opening-of-period facility balances.
+
+Engagement mandate. Annual net PP&E depreciation rate 14.3400%. Timing: year-end for annual FCFFs. Terminal method is exit EBITDA; the reference going-concern growth mandate is 1.9100% and the exit EBITDA assumption is 7.21x.

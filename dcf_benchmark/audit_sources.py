@@ -7,7 +7,7 @@ from decimal import Decimal
 from pathlib import Path
 from statistics import median
 
-from filings import read_ledger, plan_and_peers
+from filings import read_ledger, plan_and_peers, fx_terms, PUBLIC_FILES
 from model import calculate
 from forward import forward
 from dcf_gate import MEMOS
@@ -39,17 +39,25 @@ def reconstruct(p: Path, phase=1):
 
     ops = read("operations_memo.md")
     tr = read("treasury_note.md")
-    vp = read("valuation_policy.md")
+    currency, avg, close, fwd = fx_terms(p)
 
     s = dict(
         opening_units=get(r"FY2025 closing .+?: " + numbers, ops),
-        price_multiplier=get("price multiplier " + numbers, vp),
-        dso_shift=get("days " + numbers, vp),
-        dep_rate=get("depreciation rate " + numbers + "%", vp) / 100,
-        g=get("mandate is " + numbers + "%", vp) / 100,
-        exit_multiple=get("assumption is " + numbers + "x", vp),
+        price_multiplier=get("price multiplier " + numbers, ops),
+        dso_shift=get("days " + numbers, ops),
+        dep_rate=get("depreciation rate " + numbers + "%", tr) / 100,
+        g=get("mandate is " + numbers + "%", tr) / 100,
+        exit_multiple=get("assumption is " + numbers + "x", tr),
     )
     s.update(
+        fx_fy25_avg=float(avg), fx_fy25_close=float(close),
+        nol_open=get("Opening FY2026 loss pool: EUR " + numbers, tr),
+        nol_cap_pct=get("Annual utilization limit: " + numbers, tr) / 100,
+        nol_expiry_fy=int(get("Final eligible fiscal year: " + numbers, tr)),
+        rev_limit=get("Committed limit: EUR " + numbers, tr),
+        rev_spread=get("Drawn spread over the term facility: " + numbers, tr) / 10000,
+        rev_fee=get("Undrawn commitment fee: " + numbers, tr) / 10000,
+        min_cash=get("Minimum unrestricted operating cash: EUR " + numbers, tr),
         tax_rate=get("statutory marginal corporate tax rate is " + numbers + "%", tr) / 100,
         debt_weight=get("market-value target debt weight is " + numbers + "%", tr) / 100,
         debt_cost=get("marginal pre-tax borrowing YTM is " + numbers + " bp", tr) / 10000,
@@ -63,9 +71,9 @@ def reconstruct(p: Path, phase=1):
         line = re.search(rf"^\[{note}\] (.+)$", tr, re.M)[1]
         s[key + "_book"] = get(r"(?:carrying cost|book value) EUR " + numbers, line)
         s[key + "_fv"] = get("fair value EUR " + numbers, line)
-    s["scenario"] = int(get(r"(\d+) for Base \(signed default\)", vp))
+    s["scenario"] = int(get(r"Scenario default = (\d+)", ops))
     for name in ("Bear", "Bull"):
-        price, days = re.search(rf"^{name}: ([+-][\d.]+), ([+-]\d+)$", vp, re.M).groups()
+        price, days = re.search(rf"^{name}: ([+-][\d.]+), ([+-]\d+)$", ops, re.M).groups()
         s[name.lower() + "_price_delta"] = float(price)
         s[name.lower() + "_dso_delta"] = int(days)
 
@@ -87,8 +95,9 @@ def reconstruct(p: Path, phase=1):
             continue
         for key in "ABC":
             a[key].append(get(r"\(" + key + r"\) = " + numbers, line))
-        a["unit_price"].append(get(r"(?:is|=)\s*EUR\s*" + numbers, line) / 1e6)
+        a["unit_price"].append(get(rf"=\s*{currency}\s*" + numbers, line) / 1e6)
 
+    a["fx_fwd"] = list(map(float, fwd))
     for e in sorted(budget, key=lambda x: x["fy"]):
         for k, n, f in [
             ("cogs_pct", "cash_cost_pct_of_sales", 100),
@@ -109,8 +118,8 @@ def reconstruct(p: Path, phase=1):
     )
     led = []
     for site in ["north", "south"]:
-        for account, native, scale, cite in read_ledger(p,site.title()):
-            led.append({"account":chart[account], "amount":native/scale})
+        for account, native, scale, factor, cite in read_ledger(p,site.title()):
+            led.append({"account":chart[account], "amount":float(native * factor / scale)})
 
     historical = {key: sum(e["amount"] for e in led if e["account"] == key)
                   for key in set(chart.values())}
@@ -119,18 +128,18 @@ def reconstruct(p: Path, phase=1):
         historical[key] for key in ("cogs", "opex", "da", "interest")))
     assert abs(get("book debt weight was " + numbers + "%", tr) - 100 * book_weight) <= .005000001
     assert abs(get("effective tax rate to " + numbers + "%", tr) - 100 * effective_tax) < .00001
-    assert abs(effective_tax - (s["tax_rate"] - .048)) < 1e-7
     assert math.isclose(get("coupon of " + numbers + " bp", tr), s["debt_cost"] * 10000 - 115)
     assert math.isclose(get("Euribor was " + numbers + " bp", tr), s["risk_free"] * 10000 - 90)
 
     case = dict(
+        currency=currency,
         finite_life="No economic reserve replacement exists beyond FY2030" in ops,
         slug=p.parent.parent.name.split("-", 2)[2],
         ledger=led,
         series=a,
         scalar=s,
-        terminal=re.search("Terminal method is (.+?);", vp)[1],
-        timing=re.search(r"Timing: (\S+)", vp)[1],
+        terminal=re.search("Terminal method is (.+?);", tr)[1],
+        timing=re.search(r"Timing: (\S+)", tr)[1],
     )
     if phase >= 2:
         case["phase2"] = read_revision(p.parent / "mentor_memos")
@@ -141,11 +150,12 @@ def reconstruct(p: Path, phase=1):
 
 def audit_filings(pub, evidence):
     extracted = {}
+    clearing_eur = Decimal(0)
     for site in ("North", "South"):
         entries = read_ledger(pub, site)
         assert len(entries) == 14
-        for _, native, scale, cite in entries:
-            extracted[cite] = [native, scale, native / scale]
+        for _, native, scale, factor, cite in entries:
+            extracted[cite] = [native, scale, factor, native * factor / scale]
         report = (pub / (site.lower() + "_annual_report.txt")).read_text()
         lines = dict(re.findall(r"^\[(BS\d+)\] (.+)$", report, re.M))
         for period in ("FY2024 comparative", "FY2025 reported"):
@@ -158,12 +168,16 @@ def audit_filings(pub, evidence):
             funding = sum(balances[k] for k in ("BS03", "BS06", "BS07"))
             clearing = balances["BS08"] * (-1 if "receivable" in lines["BS08"] else 1)
             assert assets == funding + clearing, (pub, site, period)
+            if period == "FY2025 reported":
+                clearing_eur += clearing * entries[-1][3] / 1000
+    assert abs(clearing_eur) < Decimal("1e-10"), (pub, clearing_eur)
     assert len(extracted) == 28 and extracted.keys() == evidence.keys(), pub
     for ref, values in extracted.items():
         assert all(math.isclose(a, b, rel_tol=1e-12) for a, b in zip(values, evidence[ref])), (pub, ref)
 
 
 def audit(task: Path):
+    assert {p.name for p in (task / "environment/data").iterdir()} == PUBLIC_FILES
     case, asset, inc = reconstruct(task / "environment/data", phase=3)
     root = task / "tests"
     gold = json.loads((root / "answers.json").read_text())
@@ -174,6 +188,7 @@ def audit(task: Path):
     assert case["finite_life"] == canon["finite_life"] == (case["slug"] == "mine" and canon["wave"] % 2 == 0)
     assert all(gold[k] == v for k, v in gold["phases"]["phase3"].items())
 
+    assert case["currency"] == canon["currency"]
     for k, v in canon["scalar"].items():
         assert eq(case["scalar"][k], v), (task, k, case["scalar"][k], v)
     for k, v in canon["series"].items():

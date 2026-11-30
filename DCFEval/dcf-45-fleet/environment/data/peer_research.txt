@@ -1,7 +1,0 @@
-Treasury research | Market observations
-
-Quartz reports an observed equity beta of 1.340501236625414211722736347. Net debt/equity is 0.63x and the statutory tax rate is 22.00%.
-Flint reports an observed equity beta of 0.8667599949000381856437356321. Net debt/equity is 0.21x and the statutory tax rate is 25.00%.
-Alder reports an observed equity beta of 1.142878999659148280749053688. Net debt/equity is 0.19x and the statutory tax rate is 18.00%.
-Birch reports an observed equity beta of 0.9102267204785250602897495890. Net debt/equity is 0.53x and the statutory tax rate is 28.00%.
-Aster reports an observed equity beta of 1.174258597792408489001765765. Net debt/equity is 0.54x and the statutory tax rate is 29.00%.
